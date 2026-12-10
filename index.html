@@ -845,6 +845,27 @@
       text-align: left;
     }
 
+    /* Teacher Mode (Chế độ Giáo viên - chỉ hiển thị cho người quản lí/giáo viên) */
+    body:not(.teacher-unlocked) .teacher-only-ui {
+      display: none !important;
+    }
+
+    .teacher-badge-pill {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    body.teacher-unlocked .teacher-badge-pill {
+      display: inline-flex;
+    }
+
     /* Poem & Chant (Thơ & Vè) Modal Box */
     .poem-card {
       background: linear-gradient(135deg, #faf5ff 0%, #fef3c7 100%);
@@ -2598,6 +2619,30 @@
     </div>
   </div>
 
+  <!-- Modal Mở Chế Độ Giáo Viên -->
+  <div id="teacherUnlockModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:460px;border-color:#16a34a;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #065f46, #059669);">
+        <h3>🔐 CHẾ ĐỘ GIÁO VIÊN (TRƯỜNG TIỂU HỌC VĂN PHÚ)</h3>
+        <button class="btn-close-modal" onclick="closeTeacherUnlockModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" style="text-align:left;">
+        <p style="font-size:0.94rem;color:#334155;margin-bottom:12px;line-height:1.5;">
+          Nhập mã mở khóa của giáo viên để hiện các nút cài đặt giọng đọc, API Key, tắt/bật đồng hồ và hiệu ứng. Học sinh mở link bình thường sẽ không thấy các nút cấu hình này.
+        </p>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>🔑 Mã giáo viên:</span></div>
+          <input type="password" id="teacherPinInput" class="voice-select-box" placeholder="Mặc định: vanphu2026" onkeydown="if(event.key==='Enter') verifyTeacherPin()" />
+          <div id="teacherPinError" class="student-name-error">⚠️ Mã giáo viên chưa đúng! (Gợi ý: vanphu2026)</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeTeacherUnlockModal()">Hủy</button>
+          <button type="button" class="btn-song-ctrl btn-song-play" style="background:linear-gradient(135deg,#059669,#047857);" onclick="verifyTeacherPin()">✅ Mở khóa chế độ GV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Thơ & Bài Vè Vui Đùa -->
   <div id="poemModal" class="modal-overlay">
     <div class="modal-box" style="border-color:#a855f7;">
@@ -2657,13 +2702,15 @@
       </div>
       <div class="controls-bar">
         <span id="deviceBadge" class="device-pill">💻 Máy tính</span>
+        <span id="teacherUnlockedBadge" class="teacher-badge-pill">👨‍🏫 Chế độ GV đang mở</span>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
-        <button id="btnChantMode" class="btn-icon active" onclick="toggleChantMode()">😂 Lời bình hài hước: BẬT</button>
-        <button id="btnVoice" class="btn-icon active" onclick="toggleVoice()">🗣️ Giọng đọc: BẬT</button>
-        <button class="btn-icon" onclick="openVoiceModal()" title="Chọn giọng Nam/Nữ, chỉnh tốc độ và cao độ">🎙️ Đổi giọng</button>
-        <button id="btnSound" class="btn-icon active" onclick="toggleSound()">🔊 Hiệu ứng: BẬT</button>
-        <button id="btnTimerToggle" class="btn-icon active" onclick="toggleTimerMode()">⏱️ 30s/câu</button>
+        <button id="btnChantMode" class="btn-icon active teacher-only-ui" onclick="toggleChantMode()">😂 Lời bình hài hước: BẬT</button>
+        <button id="btnVoice" class="btn-icon active teacher-only-ui" onclick="toggleVoice()">🗣️ Giọng đọc: BẬT</button>
+        <button class="btn-icon teacher-only-ui" onclick="openVoiceModal()" title="Chọn giọng Nam/Nữ, chỉnh tốc độ và cao độ">🎙️ Đổi giọng</button>
+        <button id="btnSound" class="btn-icon active teacher-only-ui" onclick="toggleSound()">🔊 Hiệu ứng: BẬT</button>
+        <button id="btnTimerToggle" class="btn-icon active teacher-only-ui" onclick="toggleTimerMode()">⏱️ 30s/câu</button>
+        <button id="btnLockTeacher" class="btn-icon teacher-only-ui" onclick="lockTeacherMode()" title="Khóa lại giao diện học sinh">🔒 Khóa chế độ GV</button>
         <button class="btn-icon" onclick="resetGame()">📚 Chọn môn / tuần</button>
       </div>
     </div>
@@ -2966,7 +3013,8 @@
     </div>
 
     <div class="footer-note">
-      Học liệu điện tử Tổ chuyên môn 4–5 • Trường Tiểu học Văn Phú • Trọn bộ 35 tuần GDPT 2018
+      Học liệu điện tử Tổ chuyên môn 4–5 • Trường Tiểu học Văn Phú • Trọn bộ 35 tuần GDPT 2018 •
+      <span id="teacherModeFooterBtn" onclick="openTeacherUnlockModal()" style="cursor:pointer;text-decoration:underline;font-weight:700;color:#1e3a8a;">🔐 Chế độ Giáo viên</span>
     </div>
   </div>
 
@@ -7501,7 +7549,8 @@
             }
           }
           clearPresetHighlights();
-          renderWeekGrid();
+          applyTeacherModeUI();
+        renderWeekGrid();
           updateConfigSummary();
           playSoundClick();
         };
@@ -9740,6 +9789,70 @@
       }
       draw();
     }
+
+    // ==================== CHẾ ĐỘ GIÁO VIÊN (ẨN CÁC NÚT CẤU HÌNH KHỎI HỌC SINH) ====================
+    const TEACHER_PIN_CODE = "vanphu2026";
+    const TEACHER_SESSION_KEY = "dau_truong_teacher_unlocked_v1";
+    let isTeacherUnlocked = false;
+
+    function applyTeacherModeUI() {
+      document.body.classList.toggle('teacher-unlocked', isTeacherUnlocked);
+      const footerBtn = document.getElementById('teacherModeFooterBtn');
+      if (footerBtn) {
+        footerBtn.textContent = isTeacherUnlocked ? '🔓 Đang mở Chế độ Giáo viên (Bấm để khóa)' : '🔐 Chế độ Giáo viên';
+      }
+    }
+
+    function openTeacherUnlockModal() {
+      if (isTeacherUnlocked) {
+        lockTeacherMode();
+        return;
+      }
+      const inp = document.getElementById('teacherPinInput');
+      const err = document.getElementById('teacherPinError');
+      if (inp) inp.value = '';
+      if (err) err.classList.remove('show');
+      document.getElementById('teacherUnlockModal').classList.add('open');
+      setTimeout(() => { if (inp) inp.focus(); }, 80);
+    }
+
+    function closeTeacherUnlockModal() {
+      document.getElementById('teacherUnlockModal').classList.remove('open');
+    }
+
+    function verifyTeacherPin() {
+      const inp = document.getElementById('teacherPinInput');
+      const err = document.getElementById('teacherPinError');
+      const val = (inp ? inp.value : '').trim();
+      if (val === TEACHER_PIN_CODE) {
+        isTeacherUnlocked = true;
+        try { sessionStorage.setItem(TEACHER_SESSION_KEY, '1'); } catch (e) {}
+        applyTeacherModeUI();
+        closeTeacherUnlockModal();
+        playSoundCorrect();
+      } else {
+        if (err) err.classList.add('show');
+        if (inp) {
+          inp.classList.remove('input-error');
+          void inp.offsetWidth;
+          inp.classList.add('input-error');
+        }
+        playSoundWrong();
+      }
+    }
+
+    function lockTeacherMode() {
+      isTeacherUnlocked = false;
+      try { sessionStorage.removeItem(TEACHER_SESSION_KEY); } catch (e) {}
+      applyTeacherModeUI();
+      playSoundClick();
+    }
+
+    try {
+      if (sessionStorage.getItem(TEACHER_SESSION_KEY) === '1') {
+        isTeacherUnlocked = true;
+      }
+    } catch (e) {}
 
     // Khởi tạo giao diện, khôi phục lịch sử chống trùng & tự động căn chỉnh theo thiết bị
     loadAskedHistory();
