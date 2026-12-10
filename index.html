@@ -2181,6 +2181,118 @@
       margin-top: 20px;
     }
 
+    /* Funny Song Gift Card (80% - 100% Reward) */
+    .funny-song-card {
+      max-width: 760px;
+      margin: 18px auto 20px auto;
+      background: linear-gradient(135deg, #fdf2f8 0%, #fef9c3 55%, #ecfdf5 100%);
+      border: 3px solid #ec4899;
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.22);
+      display: none;
+      text-align: center;
+      animation: memePopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .funny-song-card.show {
+      display: block;
+    }
+
+    .funny-song-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+
+    .funny-song-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #9d174d;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .song-dancer {
+      display: inline-block;
+      font-size: 1.7rem;
+      animation: memeDance 0.55s infinite alternate ease-in-out;
+    }
+
+    .funny-song-lyrics {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px dashed #f472b6;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.75;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .funny-song-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-song-ctrl {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s;
+    }
+
+    .btn-song-ctrl:hover {
+      transform: scale(1.04);
+    }
+
+    .btn-song-play {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+    }
+
+    .btn-song-next {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .btn-song-stop {
+      background: #64748b;
+    }
+
+    body.device-mobile .funny-song-card {
+      padding: 14px 12px;
+      border-radius: 16px;
+    }
+
+    body.device-mobile .funny-song-title {
+      font-size: 1.06rem;
+    }
+
+    body.device-mobile .funny-song-lyrics {
+      font-size: 0.96rem;
+      padding: 10px 12px;
+    }
+
     .auto-next-banner {
       max-width: 680px;
       margin: 0 auto 20px auto;
@@ -2526,7 +2638,7 @@
       <div>
         <label class="auto-toggle-box">
           <input type="checkbox" id="chkAutoRefresh" checked onchange="toggleAutoRefreshSetting()" />
-          <span>🔄 Tự động cập nhật & mở bộ câu hỏi mới sau khi hoàn thành lượt (đếm ngược 8 giây)</span>
+          <span>🎁 Luật thưởng: Đạt <strong>70%–dưới 80%</strong> tự động chuyển vòng mới • Đạt <strong>80%–100%</strong> tặng ngay 1 bài hát gây cười!</span>
         </label>
       </div>
 
@@ -2612,6 +2724,22 @@
       <div id="summaryIcon" class="trophy-icon">🏆</div>
       <h2 id="summaryHeading">Chúc mừng em đã hoàn thành Lượt 1!</h2>
       <p id="summaryMessage">Bảng tổng kết thành tích ôn tập Lớp 5:</p>
+
+      <!-- Quà tặng Bài Hát Gây Cười khi đạt 80% - 100% -->
+      <div id="funnySongGiftBox" class="funny-song-card">
+        <div class="funny-song-badge">🎁 QUÀ TẶNG ĐẶC BIỆT (ĐẠT 80% – 100%) 🎵</div>
+        <div class="funny-song-title">
+          <span class="song-dancer">🕺</span>
+          <span id="funnySongTitle">Bài hát gây cười</span>
+          <span class="song-dancer">💃</span>
+        </div>
+        <div id="funnySongLyrics" class="funny-song-lyrics"></div>
+        <div class="funny-song-controls">
+          <button type="button" class="btn-song-ctrl btn-song-play" onclick="playCurrentFunnySong()">🔊 Nghe lại bài hát</button>
+          <button type="button" class="btn-song-ctrl btn-song-next" onclick="playAnotherFunnySong()">🔀 Đổi bài hát khác</button>
+          <button type="button" class="btn-song-ctrl btn-song-stop" onclick="stopFunnySong()">⏹️ Tắt nhạc</button>
+        </div>
+      </div>
 
       <div id="autoNextBanner" class="auto-next-banner" style="display: none;">
         <div class="auto-next-text">
@@ -8110,6 +8238,7 @@
     }
 
     function startNewRound(isFirstRound) {
+      stopFunnySong();
       const nameInput = document.getElementById('studentNameInput');
       const enteredName = nameInput ? nameInput.value.trim() : studentFullName;
       if (!enteredName) {
@@ -8173,6 +8302,7 @@
     function resetGame() {
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
+      stopFunnySong();
       stopSpeech();
       playSoundClick();
       document.getElementById('quizScreen').style.display = 'none';
@@ -8478,8 +8608,147 @@
       playSoundClick();
     }
 
+    // ==================== KHO BÀI HÁT GÂY CƯỜI (QUÀ TẶNG KHI ĐẠT 80% - 100%) ====================
+    let funnySongBag = [];
+    let currentFunnySongObj = null;
+    let songMelodyTimer = null;
+
+    function getFunnySongsCatalog(name) {
+      return [
+        {
+          title: `🍗 Điệp Khúc Đùi Gà Của Ông Kễnh ${name}`,
+          tempoMs: 260,
+          notes: [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.5, 880, 783.99, 523.25],
+          lyrics:
+            `🎵 La lá la la, ông kễnh ${name} ơi!\n` +
+            `Làm bài quá đỉnh, điểm cao ngất trời!\n` +
+            `Tối nay về nhà, khoe mẹ khoe ba,\n` +
+            `Bố ơi mua gấp, một cái đùi gà!\n` +
+            `Cắn miếng thật to, cười ha há ha,\n` +
+            `Vừa ăn vừa múa, cả xóm vỗ tay theo à! 🍗😂`
+        },
+        {
+          title: `🦆 Vũ Điệu Con Vịt Khen Ông Nhõi ${name}`,
+          tempoMs: 240,
+          notes: [587.33, 587.33, 659.25, 783.99, 880, 880, 783.99, 659.25, 523.25, 659.25, 783.99, 783.99, 659.25, 587.33, 523.25, 0],
+          lyrics:
+            `🎵 Cạp cạp cạp cạp! Một đàn vịt con,\n` +
+            `Lạch bạch chạy tới, nhìn ${name} lon ton!\n` +
+            `Vịt kêu quạc quạc: “Ối giời giỏi ghê!”\n` +
+            `Đề thi khó thế, mà giải chẳng chê!\n` +
+            `Lắc cái mông tròn, xoay thêm một vòng,\n` +
+            `Ông nhõi ${name} ơi, đúng là siêu anh hùng! 🦆🕺`
+        },
+        {
+          title: `🐱 Bản Rap Mèo Béo Tặng Chiến Thần ${name}`,
+          tempoMs: 230,
+          notes: [523.25, 523.25, 783.99, 783.99, 880, 880, 783.99, 0, 698.46, 698.46, 659.25, 659.25, 587.33, 587.33, 523.25, 0],
+          lyrics:
+            `🎵 Meo meo meo meo, chú mèo béo tròn,\n` +
+            `Đeo kính râm đen, đánh trống tùng tùng!\n` +
+            `Khen bạn ${name} nay, học quá là sung,\n` +
+            `Câu nào cũng trúng, không hề lung tung!\n` +
+            `Mèo nhảy tưng tưng, rớt luôn củ cá,\n` +
+            `Hét vang cả lớp: “${name} đỉnh quá xá!” 🐱🕶️`
+        },
+        {
+          title: `🦖 Khúc Hát Khủng Long Nhí Cổ Vũ ${name}`,
+          tempoMs: 250,
+          notes: [440, 523.25, 659.25, 783.99, 659.25, 783.99, 880, 1046.5, 880, 783.99, 659.25, 587.33, 523.25, 659.25, 523.25, 0],
+          lyrics:
+            `🎵 Gầm gừ gầm gừ, khủng long tí hon,\n` +
+            `Tay ngắn cũn cỡn, nhưng thích vỗ tay!\n` +
+            `Thấy ${name} làm bài, điểm cao thế này,\n` +
+            `Khủng long nhảy múa, lắc lư suốt ngày!\n` +
+            `Bịch bịch bịch bịch, rung cả sân trường,\n` +
+            `Ông kễnh ${name} ơi, quá là phi thường! 🦖🎉`
+        },
+        {
+          title: `🍌 Bài Ca Quả Chuối Cười Tặng ${name}`,
+          tempoMs: 235,
+          notes: [659.25, 659.25, 659.25, 523.25, 659.25, 783.99, 0, 392, 523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25],
+          lyrics:
+            `🎵 Tùng dinh tùng dinh, chuối vàng biết hát,\n` +
+            `Trượt vỏ chuối đâu? Không hề trượt nha!\n` +
+            `Bạn ${name} hôm nay, mắt sáng như sao,\n` +
+            `Chọn câu nào cũng, trúng phóc điểm cao!\n` +
+            `Cười toe toét đi, khoe hàm răng trắng,\n` +
+            `Chiến thần ${name} ơi, hôm nay đại thắng! 🍌😄`
+        }
+      ];
+    }
+
+    function stopFunnySong() {
+      if (songMelodyTimer) {
+        clearInterval(songMelodyTimer);
+        songMelodyTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function startFunnyMelodyLoop(songObj) {
+      if (!soundEnabled || !songObj || !songObj.notes) return;
+      if (songMelodyTimer) clearInterval(songMelodyTimer);
+      let noteIdx = 0;
+      let loopsDone = 0;
+      const maxSteps = songObj.notes.length * 3; // Phát giai điệu vui nhộn khoảng 11-12 giây
+
+      songMelodyTimer = setInterval(() => {
+        if (!soundEnabled || loopsDone >= maxSteps) {
+          clearInterval(songMelodyTimer);
+          songMelodyTimer = null;
+          return;
+        }
+        const freq = songObj.notes[noteIdx % songObj.notes.length];
+        if (freq > 0) {
+          playTone(freq, 'triangle', 0.16, 0, 0.14);
+          if (noteIdx % 2 === 0) {
+            playTone(freq / 2, 'sine', 0.14, 0, 0.08);
+          }
+        }
+        noteIdx++;
+        loopsDone++;
+      }, songObj.tempoMs || 240);
+    }
+
+    function pickAndShowFunnySong() {
+      const callName = studentCallName || studentFullName || 'em';
+      const catalog = getFunnySongsCatalog(callName);
+      const pickedIdx = drawFromBag(funnySongBag, catalog.length);
+      currentFunnySongObj = catalog[pickedIdx];
+
+      const box = document.getElementById('funnySongGiftBox');
+      const titleEl = document.getElementById('funnySongTitle');
+      const lyricsEl = document.getElementById('funnySongLyrics');
+      if (box && titleEl && lyricsEl) {
+        titleEl.textContent = currentFunnySongObj.title;
+        lyricsEl.textContent = currentFunnySongObj.lyrics;
+        box.classList.add('show');
+      }
+    }
+
+    function playCurrentFunnySong() {
+      if (!currentFunnySongObj) return;
+      stopFunnySong();
+      spawnEmojiBurst(['🎵', '🎶', '😂', '🕺', '💃', '🎉'], 16);
+      startFunnyMelodyLoop(currentFunnySongObj);
+      if (voiceEnabled && 'speechSynthesis' in window) {
+        const cleanLyrics = currentFunnySongObj.lyrics.replace(/[🎵🍗😂🦆🕺🐱🕶️🦖🎉🍌😄]/g, '').replace(/\n/g, ', ');
+        speakUtterance(`Quà tặng đặc biệt! ${currentFunnySongObj.title.replace(/[🎵🍗😂🦆🕺🐱🕶️🦖🎉🍌😄]/g, '')}. ${cleanLyrics}`, null, null, 1.03);
+      }
+    }
+
+    function playAnotherFunnySong() {
+      pickAndShowFunnySong();
+      playCurrentFunnySong();
+    }
+
     function showSummary() {
       clearInterval(timerInterval);
+      clearInterval(autoNextInterval);
+      stopFunnySong();
       stopSpeech();
       document.getElementById('quizScreen').style.display = 'none';
       document.getElementById('statusBar').style.display = 'none';
@@ -8488,11 +8757,11 @@
       const totalQ = activeQuestions.length;
       const maxScore = totalQ * 10;
       const correctCount = score / 10;
-      const pct = (correctCount / totalQ) * 100;
+      const pct = totalQ > 0 ? Math.round((correctCount / totalQ) * 100) : 0;
       const subMeta = getSubjectMeta();
 
       document.getElementById('finalScore').textContent = `${score} / ${maxScore}`;
-      document.getElementById('finalCorrect').textContent = `${correctCount} / ${totalQ}`;
+      document.getElementById('finalCorrect').textContent = `${correctCount} / ${totalQ} (${pct}%)`;
       document.getElementById('summaryMessage').textContent = `Môn học: ${subMeta.name} • Phạm vi: ${getFormattedSelectedWeeksText()}`;
 
       let rank = '';
@@ -8501,28 +8770,33 @@
       const displayStudent = studentFullName || 'em';
       const callStudent = studentCallName || 'em';
       let summaryVoiceMsg = '';
-      if (pct >= 90) {
-        rank = 'Xuất sắc';
+
+      const songBox = document.getElementById('funnySongGiftBox');
+      if (songBox) songBox.classList.remove('show');
+
+      if (pct >= 80) {
+        rank = pct >= 90 ? 'Xuất sắc' : 'Hoàn thành tốt';
         icon = '👑';
-        heading = `Tuyệt vời! Bạn ${displayStudent} hoàn thành xuất sắc Lượt ${roundNumber}!`;
-        summaryVoiceMsg = `Xin chúc mừng bạn ${callStudent}! Em đạt ${score} trên ${maxScore} điểm, xếp loại Xuất sắc. Giỏi quá!`;
+        heading = `Quá đỉnh! Bạn ${displayStudent} đạt ${pct}% ở Lượt ${roundNumber} – Nhận ngay bài hát gây cười!`;
+        summaryVoiceMsg = ''; // Sẽ phát trực tiếp bài hát gây cười làm quà tặng!
         launchConfetti();
+        pickAndShowFunnySong();
       } else if (pct >= 70) {
         rank = 'Hoàn thành tốt';
-        icon = '🏆';
-        heading = `Chúc mừng bạn ${displayStudent} đã hoàn thành tốt Lượt ${roundNumber}!`;
-        summaryVoiceMsg = `Chúc mừng bạn ${callStudent} đã hoàn thành tốt lượt ôn tập với ${score} trên ${maxScore} điểm!`;
+        icon = '🚀';
+        heading = `Chúc mừng bạn ${displayStudent} đạt ${pct}%! Tự động mở vòng mới ngay nhé!`;
+        summaryVoiceMsg = `Chúc mừng bạn ${callStudent} đạt ${pct} phần trăm! Hệ thống sẽ tự động chuyển sang vòng mới ngay sau đây!`;
         launchConfetti();
       } else if (pct >= 50) {
         rank = 'Hoàn thành';
         icon = '⭐';
-        heading = `Bạn ${displayStudent} đã hoàn thành Lượt ${roundNumber}! Cố gắng thêm nhé!`;
-        summaryVoiceMsg = `Bạn ${callStudent} đã hoàn thành lượt ôn tập với ${score} điểm. Cố gắng thêm ở lượt sau nhé!`;
+        heading = `Bạn ${displayStudent} đạt ${pct}% ở Lượt ${roundNumber}! Cố gắng thêm nhé!`;
+        summaryVoiceMsg = `Bạn ${callStudent} đạt ${pct} phần trăm. Hãy xem lại các câu chưa đúng để lượt sau đạt trên 70 phần trăm nhé!`;
       } else {
         rank = 'Cần cố gắng';
         icon = '📚';
-        heading = `Bạn ${displayStudent} đã xong Lượt ${roundNumber}! Xem lại các câu chưa đúng nhé!`;
-        summaryVoiceMsg = `Bạn ${callStudent} đã hoàn thành lượt ôn tập. Em hãy xem lại lời giải các câu chưa đúng để làm tốt hơn nhé!`;
+        heading = `Bạn ${displayStudent} đạt ${pct}% ở Lượt ${roundNumber}! Xem lại các câu chưa đúng nhé!`;
+        summaryVoiceMsg = `Bạn ${callStudent} đạt ${pct} phần trăm. Em hãy xem lại lời giải các câu chưa đúng để làm tốt hơn nhé!`;
       }
 
       document.getElementById('finalRank').textContent = rank;
@@ -8560,15 +8834,22 @@
       }
 
       playSoundFanfare();
-      if (voiceEnabled && 'speechSynthesis' in window && summaryVoiceMsg) {
-        setTimeout(() => speakUtterance(summaryVoiceMsg, null, null, 1.03), 900);
-      }
 
       const banner = document.getElementById('autoNextBanner');
-      if (autoRefreshEnabled) {
+      if (pct >= 80) {
+        // 80% - 100%: Không tự động chuyển vòng vội để học sinh nghe trọn bài hát gây cười
+        banner.style.display = 'none';
+        setTimeout(() => {
+          playCurrentFunnySong();
+        }, 900);
+      } else if (pct >= 70 && pct < 80) {
+        // 70% - dưới 80%: Tự động chuyển sang vòng mới sau 6 giây
+        if (voiceEnabled && 'speechSynthesis' in window && summaryVoiceMsg) {
+          setTimeout(() => speakUtterance(summaryVoiceMsg, null, null, 1.03), 900);
+        }
         banner.style.display = 'flex';
         document.getElementById('nextRoundNum').textContent = roundNumber + 1;
-        autoSecondsLeft = 8;
+        autoSecondsLeft = 6;
         document.getElementById('autoCountdown').textContent = autoSecondsLeft;
 
         clearInterval(autoNextInterval);
@@ -8581,7 +8862,11 @@
           }
         }, 1000);
       } else {
+        // Dưới 70%: Dừng lại để xem lại bài sai
         banner.style.display = 'none';
+        if (voiceEnabled && 'speechSynthesis' in window && summaryVoiceMsg) {
+          setTimeout(() => speakUtterance(summaryVoiceMsg, null, null, 1.03), 900);
+        }
       }
     }
 
