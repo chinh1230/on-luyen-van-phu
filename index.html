@@ -5481,28 +5481,28 @@
 
     function getPraiseMessage(callName, currentStreak) {
       if (currentStreak >= 3) {
-        return `Quá đỉnh bạn ${callName} ơi! Đúng ${currentStreak} câu liên tiếp rồi, tiếp tục phát huy nhé!`;
+        return `Nhẹ nhàng mà chắc chắn quá bạn ${callName} ơi, em đã nối tiếp ${currentStreak} câu đúng rồi đấy.`;
       }
       const praises = [
-        `Hoan hô bạn ${callName}! Câu trả lời hoàn toàn chính xác, giỏi lắm!`,
-        `Tuyệt vời quá bạn ${callName} ơi! Em đã giành thêm 10 điểm rồi!`,
-        `Xuất sắc lắm bạn ${callName}! Cả lớp vỗ tay khen ngợi em nào!`,
-        `Chính xác rồi bạn ${callName} ơi! Em nắm bài rất chắc chắn!`,
-        `Rất tốt bạn ${callName} nhé! Trả lời nhanh và chuẩn xác quá!`
+        `Giỏi lắm bạn ${callName} ơi, em trả lời rất nhẹ nhàng và chuẩn xác.`,
+        `Tuyệt vời lắm bạn ${callName}, em đã nắm bài rất tốt rồi đấy.`,
+        `Đúng rồi bạn ${callName} ơi, em làm bài bình tĩnh và chính xác lắm.`,
+        `Thật đáng khen bạn ${callName}, câu trả lời của em rất hay và rõ ràng.`,
+        `Rất tốt bạn ${callName} nhé, tiếp tục giữ sự điềm tĩnh như thế này nhé.`
       ];
       return praises[randInt(0, praises.length - 1)];
     }
 
     function getWrongEncourageMessage(callName) {
       const msgs = [
-        `Tiếc quá bạn ${callName} ơi! Chưa chính xác rồi, cùng xem giải thích để rút kinh nghiệm nhé!`,
-        `Không sao đâu bạn ${callName} nhé! Câu này hơi thử thách một chút, mình xem lời giải nào!`,
-        `Cố gắng lên bạn ${callName} ơi! Xem kỹ giải thích để câu sau ghi điểm tuyệt đối nhé!`
+        `Chưa chính xác rồi ${nameOr(callName)} ơi. Đừng vội nhé, mình cùng xem lại từng bước một chút nào.`,
+        `Tiếc một chút thôi ${nameOr(callName)} à. Câu này hơi đánh lừa một xíu, mình xem lời giải để hiểu rõ hơn nhé.`,
+        `Không sao đâu ${nameOr(callName)} nhé. Sai một nhịp thì mình dừng lại nghe giải thích cho thật kĩ nào.`
       ];
+      function nameOr(n) { return n || "em"; }
       return msgs[randInt(0, msgs.length - 1)];
     }
 
-    
     // ==================== KHO MEME, HIỆU ỨNG & THƠ / BÀI VÈ VUI ĐÙA ====================
     const correctMemes = [
       { avatar: "😎", title: "10 ĐIỂM KHÔNG CÓ NHƯNG!", sub: "Đỉnh nóc, kịch trần, bay phấp phới luôn!" },
@@ -5720,120 +5720,65 @@
 
     function getCorrectChant(name) {
       const list = [
-        `Úi giời ơi! Ông tướng ${name} nay ăn gì mà thông minh đột xuất thế này? Chuẩn không cần chỉnh luôn!`,
-        `Á à! ${name} làm đúng rồi nhé! Thầy tưởng câu này làm khó được ông tướng cơ đấy, hóa ra dễ như ăn kẹo!`,
-        `Trời đất ơi, ${name} đỉnh của chóp luôn! 10 điểm về chỗ, không có nhưng nhị gì hết!`,
-        `Ảo thật đấy! Bạn ${name} bấm nhanh như điện giật mà vẫn đúng mới tài chứ lị!`,
-        `Ôi giời ơi, cả lớp nhìn ${name} kìa! Làm bài cứ gọi là mượt như bôi mỡ, chuẩn đét luôn!`,
-        `Ghê chưa ghê chưa! ${name} mà ra tay thì chỉ có nước hốt trọn 10 điểm thôi!`,
-        `Hết nước chấm luôn bạn ${name} ơi! Câu này thầy cho 10 điểm cộng thêm một tràng pháo tay thật to!`,
-        `Ối giời ơi, ${name} nay phong độ ngút trời! Sách giáo khoa gặp ông tướng này cũng phải chào thua!`,
-        `Đúng rồi nhé ${name} ơi! Quả này về khoe bố mẹ là tối nay có thêm đùi gà ăn cơm rồi!`,
-        `Chuẩn cơm mẹ nấu luôn bạn ${name} ạ! Đầu óc nay chạy nhanh hơn cả Wi-Fi nhà trường!`,
-        `Úi chà chà! ${name} chọn phát trúng phóc luôn! Đúng là cao thủ ẩn danh của lớp mình!`,
-        `Tuyệt vời ông mặt trời! Bạn ${name} làm thế này thì ai chơi lại được nữa!`,
-        `Ối dồi ôi, ${name} nay uống nhầm nước tăng lực tri thức hay sao mà giải nhanh thế nhỉ?`,
-        `Bái phục, bái phục! Ông tướng ${name} giải câu này nhẹ tựa lông hồng luôn!`,
-        `Cả lớp ơi, mau vỗ tay rào rào cho siêu sao ${name} đi nào! Trả lời chuẩn không lệch một mi-li-mét!`,
-        `Chà chà, ${name} nhìn đề cái là biết đáp án luôn, đúng là mắt thần xuyên thấu đề thi!`,
-        `Quá là uy tín luôn bạn ${name} ơi! Chọn đáp án nào là ăn chắc điểm câu đó!`,
-        `Úi giời, thầy chưa kịp đọc hết câu cổ vũ mà ${name} đã chốt đúng rồi! Tốc độ ánh sáng thật sự!`,
-        `Đẳng cấp là đây chứ đâu! Ông tướng ${name} nay làm bài sáng bừng cả góc lớp luôn!`,
-        `Hảo hán, hảo hán! Bạn ${name} vượt ải câu này ngọt xớt như ăn kem mùa hè!`,
-        `Ối giời ơi, ai trả lại bạn ${name} bình thường đi, sao nay học giỏi quá trời quá đất thế này!`,
-        `Chuẩn chỉnh từng xăng-ti-mét luôn ${name} nhé! Quả này đi thi chỉ có nước rinh điểm tuyệt đối!`,
-        `Xịn sò con bò luôn bạn ${name} ơi! Cứ đà này cuối năm nhận giấy khen mỏi tay nha!`,
-        `Trúng phóc hồng tâm! Ông tướng ${name} bắn phát nào ăn ngay 10 điểm phát đó!`,
-        `Ngọt như mía lùi luôn ${name} ạ! Thầy cô nhìn thấy câu trả lời này là cười tít cả mắt!`,
-        `Ối giời ơi ông kễnh ${name} ơi! Nay ăn phải khoai thần hay sao mà giải đúng phóc thế này?`,
-        `Ông nhõi ${name} ơi, nhìn cái mặt hí hửng kia là biết ăn chắc 10 điểm rồi nha! Giỏi lắm!`,
-        `Ái chà chà, ông kễnh ${name} nay ra dáng trạng nguyên nhí rồi đấy! Chuẩn đét luôn!`,
-        `Úi giời, tưởng ông nhõi ${name} định ngồi vò đầu bứt tai, ai ngờ bấm cái rụp đúng luôn!`,
-        `Kinh khủng khiếp thật sự! Ông kễnh ${name} nay bật chế độ học bá, câu nào cũng xơi tái ngon ơ!`,
-        `Ông cụ non ${name} ơi, giải bài bình tĩnh chuẩn xác thế này thì ai mà theo kịp được hả?`,
-        `Khét lẹt luôn ông nhõi ${name} ơi! Câu này tưởng lắt léo mà gặp em tắt điện toàn tập!`,
-        `Ối dồi ôi, ông kễnh ${name} nay làm thầy bất ngờ muốn rớt cả kính ra ngoài luôn đấy!`,
-        `Cười tít mắt nha ông nhõi ${name}! Đúng rồi đấy, về nhà cứ mạnh dạn đòi thưởng bim bim đi!`,
-        `Bái phục ông kễnh ${name} ba lạy! Nhìn đề thoáng qua mà chốt đáp án chuẩn như máy tính!`
+        `Dịu dàng mà chuẩn xác quá bạn ${name} ơi, em làm rất tốt rồi.`,
+        `Nhẹ nhàng ghi thêm 10 điểm nhé bạn ${name}, em hiểu bài sâu lắm.`,
+        `Thật êm ái và chính xác bạn ${name} ạ, cứ bình tĩnh như thế này là sẽ đạt điểm cao.`,
+        `Cô khen bạn ${name} nhé, em chọn đáp án rất rõ ràng và tự tin.`,
+        `Nghe thích tai thật đấy bạn ${name} ơi, câu trả lời của em hoàn toàn đúng.`
       ];
       return list[drawFromBag(correctLineBag, list.length)];
     }
 
     function getComboChant(name, currentStreak) {
       const list = [
-        `Ối dồi ôi! Ông tướng ${name} nay lên đồng hay sao mà đúng liền ${currentStreak} câu thế này? Cả lớp vỗ tay rần rần nào!`,
-        `Trời ơi là trời! ${name} đúng ${currentStreak} câu liên tiếp rồi! Có ai cản nổi chiến thần này không vậy?`,
-        `Khủng khiếp thật sự! Bạn ${name} làm chuỗi ${currentStreak} câu đúng như máy tính bỏ túi luôn! Quá đỉnh!`,
-        `Úi giời ơi! ${name} nay bật chế độ siêu nhân rồi, ${currentStreak} câu thông luôn, thầy cũng phải bái phục!`,
-        `Đỉnh nóc kịch trần luôn bạn ${name} ơi! Đúng liền ${currentStreak} câu, quả này chắc sắp thành thủ khoa rồi!`,
-        `Á à, ${name} đang cháy khét lẹt với ${currentStreak} câu đúng liên tiếp! Cứ đà này là phá đảo trò chơi mất thôi!`,
-        `Báo động đỏ, báo động đỏ! Ông tướng ${name} vừa tạo chuỗi ${currentStreak} câu đúng, nóng hơn cả mùa hè luôn!`,
-        `Không thể tin nổi! ${name} đi một mạch ${currentStreak} câu không trật phát nào, đúng là giáo sư nhí của lớp mình!`,
-        `Úi chà chà! Chuỗi ${currentStreak} câu đúng rồi nhé ${name} ơi! Máy chấm điểm sắp nổ tung vì khen em rồi đấy!`,
-        `Cả lớp nhìn kìa, ${name} đang cưỡi tên lửa bay vèo vèo với ${currentStreak} câu chuẩn đét liên tiếp!`,
-        `Trời đất ơi, ${name} ăn nguyên combo ${currentStreak} câu rồi! Đối thủ nào dám thi đua với ông tướng này đây?`,
-        `Siêu cấp vũ trụ luôn bạn ${name} ơi! ${currentStreak} câu đúng liền tù tì, xứng danh trùm cuối đấu trường!`,
-        `Ối giời ơi ông kễnh ${name} ơi! Làm một lèo ${currentStreak} câu đúng thế này thì còn ai chơi lại nữa hả?`,
-        `Ông nhõi ${name} ơi là ông nhõi! Đúng liền ${currentStreak} câu rồi đấy, định ẵm hết điểm 10 của cả lớp hay sao?`,
-        `Khiếp thật sự! Ông kễnh ${name} nay hóa rồng rồi, ${currentStreak} câu thông không trượt phát nào!`,
-        `Á à, ông cụ non ${name} đang càn quét bảng điểm với chuỗi ${currentStreak} câu chuẩn đét! Quá nể luôn!`,
-        `Cả lớp mau giữ chặt ông nhõi ${name} lại, không là bạn ấy bay thẳng lên cung trăng với ${currentStreak} câu đúng liên tiếp bây giờ!`
+        `Thật tuyệt vời bạn ${name} ơi, em đã đi liền ${currentStreak} câu đúng một cách rất nhẹ nhàng và vững vàng.`,
+        `Chuỗi ${currentStreak} câu đúng rồi đấy bạn ${name}, sự điềm tĩnh của em đang phát huy rất tốt.`,
+        `Êm ái mà chắc chắn quá bạn ${name} ơi, ${currentStreak} câu liên tiếp chính xác rồi, giữ nhịp này nhé.`
       ];
       return list[drawFromBag(comboLineBag, list.length)];
     }
 
     function getWrongChant(name) {
       const list = [
-        `Ối dồi ôi! Ông tướng ${name} làm sai mất tiêu rồi! Nhìn kĩ lại xem nào, suýt nữa thì đúng đấy!`,
-        `Ối giời ơi ${name} ơi là ${name}! Bấm vội quá hay sao mà trượt vỏ chuối câu này rồi?`,
-        `Toang rồi ông giáo ạ! Bạn ${name} chọn nhầm đáp án mất rồi, mau xem lời giải để câu sau phục thù nha!`,
-        `Úi giời ơi! ${name} ơi, câu này nó lừa em một cú ngoạn mục rồi! Cười lên cái rồi gỡ điểm câu sau nhé!`,
-        `Á à, phát hiện ông tướng ${name} đoán mò nha! Sai mất rồi, đọc kĩ giải thích để lần sau không bị sập bẫy nữa!`,
-        `Trời đất ơi ${name} ơi! Đáp án đúng nó đứng ngay bên cạnh mà em lại nỡ lòng nào bỏ qua thế?`,
-        `Hú hồn chưa ${name} ơi! Câu này bấm hơi run tay rồi, bình tĩnh lại hít thở sâu để câu sau ăn 10 điểm nhé!`,
-        `Ối dồi ôi, pha xử lí hơi cồng kềnh đến từ vị trí của bạn ${name}! Xem ngay đáp án đúng kẻo quên nha!`,
-        `Ủa alo ${name} ơi, máy tính trong đầu nay hơi lag một xíu hả? Không sao, nạp lại năng lượng câu sau làm lại!`,
-        `Tiếc hùi hụi luôn bạn ${name} ơi! Sai một li đi một dặm rồi, nhưng sai một lần là nhớ cả đời luôn nha!`,
-        `Ái chà chà! Ông tướng ${name} vừa trượt chân một cú nhẹ nhàng! Đứng dậy phủi bụi, câu sau làm trùm lại nào!`,
-        `Ơ kìa ${name} ơi! Đề bài nó gài bẫy nhẹ mà ông tướng nhảy thẳng vô luôn rồi! Xem lời giải ngay nhé!`,
-        `Ối giời ơi, suýt thì được 10 điểm rồi ${name} ạ! Hơi lệch sóng một tẹo thôi, dò lại đài câu sau nha!`,
-        `Bình tĩnh nào ông tướng ${name}! Tay nhanh hơn mắt là dễ chọn nhầm lắm đấy, câu sau đọc thật kĩ nhé!`,
-        `Cứu bồ, cứu bồ! Bạn ${name} vừa bấm nhầm nút mất rồi! Không sao đâu, xem giải thích là hiểu liền à!`,
-        `Ối dồi ôi, câu này khó nhằn quá làm ông tướng ${name} hơi chóng mặt rồi! Ngó qua đáp án đúng cho tỉnh táo nào!`,
-        `Chết dở chưa ${name} ơi! Cái đáp án sai nó mặc áo giống đáp án đúng quá nên em bị lừa tình rồi!`,
-        `Hihi, không sao hết bạn ${name} nhé! Cao thủ cũng có lúc bấm nhầm mà, câu sau mình lấy lại phong độ ngay!`,
-        `Úi chà, pha quay xe hơi gắt của bạn ${name} khiến điểm số bay mất tiêu rồi! Câu sau nhớ giữ vững tay lái nha!`,
-        `Ối giời ơi ${name} ơi, quên mang kính lúp soi đề rồi hả? Nhìn kĩ lời giải bên dưới để gỡ điểm câu tới nhé!`,
-        `Tí tẹo nữa thôi là trúng rồi bạn ${name} ơi! Đừng xị mặt ra nha, cười tươi lên câu sau hốt trọn 10 điểm!`,
-        `Á à, ông tướng ${name} đang thử lòng máy tính xem nó có biết báo sai không đúng không? Báo sai thật rồi nè!`,
-        `Trời ơi là trời! Đáp án đúng vẫy tay gọi mỏi cả tay mà ${name} lại đi chọn phương án khác mất tiêu!`,
-        `Ối dồi ôi, cú lừa thế kỉ đã gọi tên bạn ${name}! Đọc ngay giải thích để lần sau miễn nhiễm với bẫy đề thi nhé!`,
-        `Hơi buồn nhẹ 3 giây thôi nha ${name} ơi! Sau 3 giây là phải bật chế độ chiến thần để gỡ gạc câu tiếp theo!`,
-        `Ối giời ơi ông kễnh ${name} ơi! Làm sai mất tiêu rồi, nãy giờ có đọc kĩ đề không đấy hả?`,
-        `Ông nhõi ${name} ơi là ông nhõi! Đáp án đúng to đùng ngay kia mà lại đi bấm nhầm sang bên này!`,
-        `Á à, tóm gọn ông kễnh ${name} bấm bừa lấy hên nha! Lần này hên chưa tới, câu sau tính nháp đàng hoàng nha!`,
-        `Ối dồi ôi ông nhõi ${name} ơi, lại trượt vỏ chuối rồi! Xem ngay giải thích kẻo câu sau vấp nữa đấy!`,
-        `Thôi xong ông kễnh ${name} ơi! Pha chọn đáp án đi vào lòng đất rồi, mau ngó đáp án đúng để gỡ gạc nào!`,
-        `Ông cụ non ${name} ơi, câu này hơi xoắn não một tí đúng không? Không sao, đọc giải thích xong là thông suốt ngay!`,
-        `Ơ kìa ông nhõi ${name}, tay bấm nhanh hơn cả tốc độ suy nghĩ rồi! Hít thở sâu để câu sau chốt chuẩn đét nhé!`,
-        `Ối giời ơi, ông kễnh ${name} vừa tặng không 10 điểm cho máy tính rồi! Câu sau nhớ đòi lại cả vốn lẫn lời nha!`,
-        `Hết cứu rồi ông nhõi ${name} ơi, đùa thôi chứ xem lời giải là câu sau lại thành siêu sao ngay ý mà!`,
-        `Ái chà, ông kễnh ${name} đang giả vờ làm sai để nhường bạn khác đúng không? Câu sau không nhường nữa nhé!`
+        `Trời ơi là trời ${name} ơi! Câu dễ thế này mà cũng làm sai được hả? Có chịu đọc kĩ đề bài không đấy?`,
+        `Này ${name}! Làm gì mà ẩu thế hả? Sai bét rồi kìa! Tập trung vào, đừng có bấm bừa nữa!`,
+        `Chán ông tướng ${name} thật đấy! Đáp án sai sờ sờ ra mà cứ đâm đầu vào là sao hả?`,
+        `Ơ hay cái bạn ${name} này! Thầy giảng bao nhiêu lần rồi mà vẫn nhầm chỗ này à? Tỉnh táo lên xem nào!`,
+        `Ôi dồi ôi ${name} ơi là ${name}! Cẩu thả vừa thôi chứ! Làm sai mất 10 điểm rồi kìa, bực cả mình!`,
+        `Này nhé ${name}, học hành kiểu bấm vội vàng thế là hỏng đấy! Nhìn lại ngay phần giải thích đi!`,
+        `Bó tay với ${name} luôn! Câu này mà cũng trượt được thì chịu thật rồi! Đọc kĩ từng chữ vào!`,
+        `Thế này thì làm sao đạt điểm cao được hả ${name}? Sai rồi kìa! Nghiêm túc suy nghĩ lại đi!`,
+        `Này ông nhõi ${name}, đừng có vừa chơi vừa bấm! Sai rồi thấy chưa? Xem ngay lời giải cho nhớ!`,
+        `Trời đất ơi ${name}! Quên hết kiến thức rồi hay sao mà chọn nhầm đáp án ngớ ngẩn thế này?`,
+        `Đáp án đúng đập ngay vào mắt rồi mà ${name} vẫn chọn trật được! Bực không chịu được!`,
+        `Cái tính làm ẩu của ${name} bao giờ mới sửa được hả? Sai rồi đấy, ngồi thẳng lưng lên mà nhìn lại!`,
+        `Học kiểu này là chết dở rồi ${name} ơi! Đề bài rõ ràng thế mà bấm sai một cách vô lí!`,
+        `Này ${name}, thầy nhắc lại lần nữa: đọc hết 4 đáp án rồi hẵng chọn! Làm sai rồi kìa!`,
+        `Quá là cẩu thả luôn bạn ${name} ơi! Mới đọc nửa câu đã vội bấm nên mới ra nông nỗi này!`,
+        `Chán chẳng buồn nói luôn ${name} ạ! Câu này mà sai thì uổng công ôn tập nãy giờ quá!`,
+        `Ê ${name}, mắt để đâu mà chọn nhầm ngay đáp án sai thế hả? Tập trung tinh thần vào đi!`,
+        `Lại sai nữa rồi ${name}! Đừng có nhắm mắt bấm bừa như thế, đọc kĩ từng con số vào!`,
+        `Thất vọng nhẹ nha ${name}! Đáp án đúng đứng yên đấy mà em cứ cố tình né sang bên cạnh là sao?`,
+        `Cái kiểu làm ăn qua loa này của ${name} là không ổn chút nào đâu nhé! Xem ngay lời giải đi!`,
+        `Trời ơi ${name} ơi, đơn vị đo hay chữ số rõ ràng thế kia mà cũng nhầm được thì chịu thật!`,
+        `Này nhé ${name}, học hành mà cứ lơ đễnh thế này thì đến bao giờ mới tiến bộ được?`,
+        `Sai rành rành ra rồi kìa ${name}! Đừng có biện minh nữa, đọc kĩ phần giải thích bên dưới đi!`,
+        `Bực mình thật sự đấy ${name} ơi! Một phép tính hay một chữ thôi mà em cũng làm trật!`,
+        `Tỉnh ngủ chưa hả ${name}? Câu này mà còn bấm sai thì xem lại cách làm bài của mình ngay đi!`
       ];
       return list[drawFromBag(wrongLineBag, list.length)];
     }
 
     function getTimeoutChant(name) {
       const list = [
-        `Ối dồi ôi, hết giờ mất tiêu rồi ông tướng ${name} ơi! Đang mải suy nghĩ hay mải ngắm mây thế?`,
-        `Teng teng teng! Hết 30 giây rồi ${name} ơi! Đồng hồ chạy nhanh quá làm ông tướng chưa kịp chốt đơn!`,
-        `Úi giời ơi, hết giờ rồi bạn ${name} ạ! Câu sau nhớ bấm nhanh tay hơn một chút kẻo đồng hồ nó chạy mất nha!`,
-        `Toang rồi, hết thời gian mất tiêu! Ông tướng ${name} xem ngay lời giải để câu sau chốt đáp án trong chớp mắt nhé!`,
-        `Alo alo ${name} ơi, hết giờ rồi nè! Đừng suy nghĩ sâu quá mà quên bấm chọn đáp án nha!`,
-        `Ối giời ơi ông kễnh ${name} ơi, hết giờ rồi kìa! Ngồi suy tư sâu sắc quá quên luôn bấm chuột hả?`,
-        `Ông nhõi ${name} ơi, chuông reo hết giờ rồi! Câu sau nhanh tay lẹ mắt hơn chút nha!`,
-        `Tít tít tít! Ông kễnh ${name} ơi, đồng hồ nó đợi mãi mà em chưa chịu chốt đáp án kìa!`,
-        `Ối dồi ôi ông nhõi ${name}, mải đếm ngón tay hay sao mà hết veo 30 giây rồi thế?`
+        `Hết giờ rồi ${name} ơi! Ngồi mơ màng đi đâu mà để đồng hồ trôi tuột thế hả? Nhanh nhẹn lên chứ!`,
+        `Teng teng! Hết thời gian rồi kìa ${name}! Làm bài mà chậm chạp thế này thì đi thi sao kịp giờ?`,
+        `Này ${name}, hết 30 giây rồi! Đừng có ngồi ngẩn người ra nữa, tập trung và phản xạ nhanh lên!`,
+        `Đồng hồ hết giờ từ đời nào rồi kìa ${name}! Làm gì mà ngồi đếm chim thế hả? Nhanh tay lên!`,
+        `30 giây trôi qua vèo vèo mà ${name} vẫn chưa chốt được đáp án! Phản xạ chậm quá rồi đấy!`,
+        `Hết giờ mất rồi ông tướng ${name} ơi! Cứ chần chừ do dự thế này là mất điểm oan đấy!`,
+        `Này ${name}, hết giờ rồi nhé! Lần sau tính nháp nhanh và dứt khoát hơn đi!`,
+        `Chậm như sên thế này thì làm sao kịp làm bài hả ${name}? Hết thời gian rồi kìa!`
       ];
       return list[drawFromBag(timeoutLineBag, list.length)];
     }
@@ -8467,7 +8412,34 @@
       }
     }
 
-    function speakUtterance(rawText, onStartCb, onEndCb, rate = 1.02) {
+    function getEmotionAudioParams(emotion = 'neutral', baseRate = 1.02) {
+      if (emotion === 'gentle') {
+        // Giọng rất nhẹ nhàng, chậm rãi, dịu êm khi làm đúng
+        return {
+          rate: Math.max(0.72, Math.min(1.15, userVoiceRate * 0.80)),
+          pitch: 1.12,
+          fptSpeed: '-2',
+          stability: 0.82
+        };
+      }
+      if (emotion === 'scold') {
+        // Giọng cáu gắt, mắng, gắt gỏng, nhanh và cao hơn khi làm sai
+        return {
+          rate: Math.max(0.88, Math.min(1.35, userVoiceRate * 1.20)),
+          pitch: 1.20,
+          fptSpeed: '1',
+          stability: 0.22
+        };
+      }
+      return {
+        rate: Math.max(0.75, Math.min(1.25, userVoiceRate * (baseRate / 1.02))),
+        pitch: 1.00,
+        fptSpeed: '0',
+        stability: 0.50
+      };
+    }
+
+    function speakUtterance(rawText, onStartCb, onEndCb, rate = 1.02, emotion = 'neutral') {
       if (!voiceEnabled) {
         if (onEndCb) onEndCb();
         return;
@@ -8478,15 +8450,152 @@
         return;
       }
 
+      const emoParams = getEmotionAudioParams(emotion, rate);
       const mySeq = speechSequenceId;
+
+      const fallbackRun = () => {
+        if (!('speechSynthesis' in window)) {
+          if (onEndCb) onEndCb();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'vi-VN';
+        if (viVoice) utter.voice = viVoice;
+        utter.rate = emoParams.rate;
+        utter.pitch = emoParams.pitch;
+        utter.volume = 1.0;
+        utter.onstart = () => { if (onStartCb) onStartCb(); };
+        utter.onend = () => { if (onEndCb) onEndCb(); };
+        utter.onerror = () => { if (onEndCb) onEndCb(); };
+        window.speechSynthesis.speak(utter);
+      };
+
       if (userVoiceEngine === 'fpt_ai' && userAiApiKey) {
-        speakWithFptAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+        (async () => {
+          try {
+            const res = await fetch('https://api.fpt.ai/hmi/tts/v5', {
+              method: 'POST',
+              headers: {
+                'api-key': userAiApiKey,
+                'voice': userFptVoice || 'banmai',
+                'speed': emoParams.fptSpeed
+              },
+              body: cleanText
+            });
+            const data = await res.json();
+            if (!data || !data.async) throw new Error('FPT.AI TTS error');
+            await new Promise((r) => setTimeout(r, 900));
+            if (mySeq !== speechSequenceId) return;
+            const audio = new Audio(data.async);
+            audio.playbackRate = emoParams.rate;
+            currentTtsAudio = audio;
+            audio.onplay = () => { if (onStartCb) onStartCb(); };
+            audio.onended = () => {
+              currentTtsAudio = null;
+              if (mySeq === speechSequenceId && onEndCb) onEndCb();
+            };
+            audio.onerror = () => {
+              currentTtsAudio = null;
+              if (mySeq === speechSequenceId) fallbackRun();
+            };
+            await audio.play();
+          } catch (e) {
+            if (mySeq === speechSequenceId) fallbackRun();
+          }
+        })();
       } else if (userVoiceEngine === 'openai_tts' && userAiApiKey) {
-        speakWithOpenAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+        (async () => {
+          try {
+            const res = await fetch('https://api.openai.com/v1/audio/speech', {
+              method: 'POST',
+              headers: {
+                'Authorization': 'Bearer ' + userAiApiKey,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                model: 'tts-1',
+                input: cleanText,
+                voice: userOpenAiVoice || 'nova',
+                speed: Math.max(0.75, Math.min(1.25, emoParams.rate))
+              })
+            });
+            if (!res.ok) throw new Error('OpenAI TTS HTTP ' + res.status);
+            const blob = await res.blob();
+            if (mySeq !== speechSequenceId) return;
+            const url = URL.createObjectURL(blob);
+            const audio = new Audio(url);
+            currentTtsAudio = audio;
+            audio.onplay = () => { if (onStartCb) onStartCb(); };
+            audio.onended = () => {
+              URL.revokeObjectURL(url);
+              currentTtsAudio = null;
+              if (mySeq === speechSequenceId && onEndCb) onEndCb();
+            };
+            audio.onerror = () => {
+              URL.revokeObjectURL(url);
+              currentTtsAudio = null;
+              if (mySeq === speechSequenceId) fallbackRun();
+            };
+            await audio.play();
+          } catch (e) {
+            if (mySeq === speechSequenceId) fallbackRun();
+          }
+        })();
       } else if (userVoiceEngine === 'device_ai') {
-        speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+        fallbackRun();
       } else {
-        speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+        // universal_ai
+        if (viVoice && (viVoice.name.toLowerCase().includes('natural') || viVoice.name.toLowerCase().includes('online'))) {
+          fallbackRun();
+          return;
+        }
+        if (navigator.onLine === false) {
+          fallbackRun();
+          return;
+        }
+        const chunks = splitTextForOnlineTTS(cleanText, 165);
+        let idx = 0;
+        let started = false;
+        function playNextChunk() {
+          if (mySeq !== speechSequenceId) return;
+          if (idx >= chunks.length) {
+            currentTtsAudio = null;
+            if (onEndCb) onEndCb();
+            return;
+          }
+          const chunk = chunks[idx++];
+          const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=' + encodeURIComponent(chunk);
+          const audio = new Audio();
+          audio.referrerPolicy = 'no-referrer';
+          audio.src = url;
+          audio.playbackRate = emoParams.rate;
+          currentTtsAudio = audio;
+          audio.onplay = () => {
+            if (!started) {
+              started = true;
+              if (onStartCb) onStartCb();
+            }
+          };
+          audio.onended = () => {
+            if (mySeq === speechSequenceId) playNextChunk();
+          };
+          audio.onerror = () => {
+            if (mySeq === speechSequenceId) {
+              currentTtsAudio = null;
+              fallbackRun();
+            }
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (mySeq === speechSequenceId) {
+                currentTtsAudio = null;
+                fallbackRun();
+              }
+            });
+          }
+        }
+        playNextChunk();
       }
     }
 
@@ -9227,7 +9336,7 @@
       showChantInFeedback(false, timeoutChant, false);
       if (voiceEnabled && 'speechSynthesis' in window) {
         const spoken = chantEnabled ? timeoutChant : timeoutMsg;
-        speakUtterance(spoken + ". " + q.explanation, null, null, 1.02);
+        speakUtterance(spoken + ". " + q.explanation, null, null, 1.02, 'scold');
       }
       document.getElementById('btnNext').classList.add('show');
     }
@@ -9372,7 +9481,7 @@
           const voiceFeedback = q.explanation.startsWith("Giải thích")
             ? chantSpoken + ". " + q.explanation
             : chantSpoken;
-          speakUtterance(voiceFeedback, null, null, 1.03);
+          speakUtterance(voiceFeedback, null, null, 1.03, 'gentle');
         }
       } else {
         streak = 0;
@@ -9391,7 +9500,7 @@
 
         if (voiceEnabled && 'speechSynthesis' in window) {
           const chantSpoken = chantEnabled ? wrongChant.replace(/\n/g, ', ') : wrongText;
-          speakUtterance(chantSpoken + ". " + q.explanation, null, null, 1.02);
+          speakUtterance(chantSpoken + ". " + q.explanation, null, null, 1.02, 'scold');
         }
       }
 
