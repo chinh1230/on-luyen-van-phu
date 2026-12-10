@@ -2508,6 +2508,155 @@
       border-top: 1px solid #e2e8f0;
     }
 
+
+    /* Math Calculator Floating Widget */
+    .btn-math-calc {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: 1.5px solid #047857;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-math-calc:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+    }
+
+    .btn-math-calc.active {
+      background: #064e3b;
+      color: #fde047;
+      border-color: #fde047;
+    }
+
+    .math-calc-panel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 290px;
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.55);
+      z-index: 1150;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: memePopIn 0.25s ease;
+    }
+
+    .math-calc-panel.open {
+      display: flex;
+    }
+
+    .math-calc-header {
+      background: linear-gradient(90deg, #1e3a8a, #0284c7);
+      color: #fde047;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .math-calc-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .math-calc-display {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 2px solid #334155;
+    }
+
+    .math-calc-expr {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      min-height: 18px;
+      word-break: break-all;
+    }
+
+    .math-calc-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fde047;
+      min-height: 34px;
+      word-break: break-all;
+    }
+
+    .math-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      padding: 12px;
+      background: #0f172a;
+    }
+
+    .calc-key {
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: none;
+      background: #334155;
+      color: #ffffff;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .calc-key:active {
+      transform: scale(0.94);
+    }
+
+    .calc-key:hover {
+      background: #475569;
+    }
+
+    .calc-key.op {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .calc-key.op:hover {
+      background: #1d4ed8;
+    }
+
+    .calc-key.clear {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .calc-key.eq {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      grid-column: span 2;
+      font-size: 1.25rem;
+    }
+
+    body.device-mobile .math-calc-panel {
+      width: calc(100vw - 24px);
+      max-width: 320px;
+      right: 12px;
+      bottom: 12px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -2528,6 +2677,44 @@
     <div>
       <div id="memeTitle" class="meme-caption-title">10 ĐIỂM KHÔNG CÓ NHƯNG!</div>
       <div id="memeSub" class="meme-caption-sub">Quá đỉnh luôn bạn ơi!</div>
+    </div>
+  </div>
+
+  <!-- Máy Tính Cầm Tay Mini (Chỉ hiển thị cho Môn Toán) -->
+  <div id="mathCalcPanel" class="math-calc-panel" role="dialog" aria-label="Máy tính bỏ túi môn Toán">
+    <div class="math-calc-header">
+      <span>🧮 MÁY TÍNH BỎ TÚI (TOÁN)</span>
+      <button type="button" class="math-calc-close" onclick="toggleMathCalc(false)">✖</button>
+    </div>
+    <div class="math-calc-display">
+      <div id="mathCalcExpr" class="math-calc-expr"></div>
+      <div id="mathCalcVal" class="math-calc-val">0</div>
+    </div>
+    <div class="math-calc-grid">
+      <button type="button" class="calc-key clear" onclick="calcClear()">C</button>
+      <button type="button" class="calc-key op" onclick="calcBackspace()">⌫</button>
+      <button type="button" class="calc-key op" onclick="calcAppend('(')">(</button>
+      <button type="button" class="calc-key op" onclick="calcAppend('÷')">÷</button>
+
+      <button type="button" class="calc-key" onclick="calcAppend('7')">7</button>
+      <button type="button" class="calc-key" onclick="calcAppend('8')">8</button>
+      <button type="button" class="calc-key" onclick="calcAppend('9')">9</button>
+      <button type="button" class="calc-key op" onclick="calcAppend('×')">×</button>
+
+      <button type="button" class="calc-key" onclick="calcAppend('4')">4</button>
+      <button type="button" class="calc-key" onclick="calcAppend('5')">5</button>
+      <button type="button" class="calc-key" onclick="calcAppend('6')">6</button>
+      <button type="button" class="calc-key op" onclick="calcAppend('−')">−</button>
+
+      <button type="button" class="calc-key" onclick="calcAppend('1')">1</button>
+      <button type="button" class="calc-key" onclick="calcAppend('2')">2</button>
+      <button type="button" class="calc-key" onclick="calcAppend('3')">3</button>
+      <button type="button" class="calc-key op" onclick="calcAppend('+')">+</button>
+
+      <button type="button" class="calc-key" onclick="calcAppend('0')">0</button>
+      <button type="button" class="calc-key" onclick="calcAppend(',')">,</button>
+      <button type="button" class="calc-key op" onclick="calcAppend(')')">)</button>
+      <button type="button" class="calc-key eq" style="grid-column:span 1;" onclick="calcEvaluate()">=</button>
     </div>
   </div>
 
@@ -2919,6 +3106,9 @@
           <span id="tagDynamic" class="tag tag-dynamic" style="display: none;">✨ Câu mới tạo</span>
         </div>
         <div class="right-meta-actions">
+          <button type="button" id="btnMathCalc" class="btn-math-calc" onclick="toggleMathCalc()" title="Mở máy tính bỏ túi để tính nháp nhanh">
+            🧮 Máy tính
+          </button>
           <button class="btn-read-again" onclick="readCurrentQuestionAndOptions()">
             🔊 Đọc lại câu hỏi & đáp án
           </button>
@@ -9528,6 +9718,7 @@
     }
 
     function resetGame() {
+      toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
       stopFunnySong();
@@ -9633,6 +9824,14 @@
       document.getElementById('tagLevel').textContent = q.level;
       document.getElementById('tagTopic').textContent = q.topic;
       document.getElementById('tagDynamic').style.display = q.isDynamic ? 'inline-block' : 'none';
+
+      // Chỉ hiển thị nút Máy tính bỏ túi khi câu hỏi thuộc môn Toán
+      const calcBtn = document.getElementById('btnMathCalc');
+      if (calcBtn) {
+        const isMathQ = (q.subject === 'toan');
+        calcBtn.style.display = isMathQ ? 'inline-flex' : 'none';
+        if (!isMathQ) toggleMathCalc(false);
+      }
 
       // Hiển thị ngữ liệu Đọc hiểu nếu câu hỏi thuộc bài đọc hiểu (VD: Ngọn đèn nhỏ bên bờ suối)
       const rpCard = document.getElementById('readingPassageCard');
@@ -10007,6 +10206,7 @@
     }
 
     function showSummary() {
+      toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
       stopFunnySong();
@@ -10248,6 +10448,93 @@
         if (inp) inp.value = savedName;
       }
     } catch (e) {}
+  
+    // ==================== MÁY TÍNH BỎ TÚI MINI (CHỈ DÀNH CHO MÔN TOÁN) ====================
+    let mathCalcExpression = "";
+    let mathCalcJustEvaluated = false;
+
+    function toggleMathCalc(forceState) {
+      const panel = document.getElementById('mathCalcPanel');
+      const btn = document.getElementById('btnMathCalc');
+      if (!panel) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+      panel.classList.toggle('open', shouldOpen);
+      if (btn) btn.classList.toggle('active', shouldOpen);
+      if (shouldOpen) playSoundClick();
+    }
+
+    function updateCalcDisplay(valText) {
+      const exprEl = document.getElementById('mathCalcExpr');
+      const valEl = document.getElementById('mathCalcVal');
+      if (exprEl) exprEl.textContent = mathCalcExpression;
+      if (valEl) valEl.textContent = valText !== undefined ? valText : (mathCalcExpression || '0');
+    }
+
+    function calcClear() {
+      mathCalcExpression = "";
+      mathCalcJustEvaluated = false;
+      updateCalcDisplay('0');
+      playSoundClick();
+    }
+
+    function calcBackspace() {
+      if (mathCalcJustEvaluated) {
+        calcClear();
+        return;
+      }
+      mathCalcExpression = mathCalcExpression.slice(0, -1);
+      updateCalcDisplay();
+      playSoundClick();
+    }
+
+    function calcAppend(ch) {
+      const ops = ['+', '−', '×', '÷'];
+      if (mathCalcJustEvaluated) {
+        if (!ops.includes(ch)) {
+          mathCalcExpression = "";
+        }
+        mathCalcJustEvaluated = false;
+      }
+      if (mathCalcExpression.length >= 28) return;
+      mathCalcExpression += ch;
+      updateCalcDisplay();
+      playSoundClick();
+    }
+
+    function calcEvaluate() {
+      if (!mathCalcExpression.trim()) return;
+      try {
+        const jsExpr = mathCalcExpression
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/,/g, '.');
+        // Chỉ cho phép kí tự toán học an toàn
+        if (!/^[0-9+\-*/().\s]+$/.test(jsExpr)) {
+          updateCalcDisplay('Lỗi phép tính');
+          return;
+        }
+        const rawRes = Function('"use strict"; return (' + jsExpr + ')')();
+        if (typeof rawRes !== 'number' || !isFinite(rawRes)) {
+          updateCalcDisplay('Không chia được cho 0');
+          mathCalcJustEvaluated = true;
+          return;
+        }
+        const rounded = Math.round(rawRes * 1000000) / 1000000;
+        const formatted = String(rounded).replace('.', ',');
+        const exprEl = document.getElementById('mathCalcExpr');
+        const valEl = document.getElementById('mathCalcVal');
+        if (exprEl) exprEl.textContent = mathCalcExpression + ' =';
+        if (valEl) valEl.textContent = formatted;
+        mathCalcExpression = formatted;
+        mathCalcJustEvaluated = true;
+        playSoundClick();
+      } catch (e) {
+        updateCalcDisplay('Lỗi phép tính');
+        mathCalcJustEvaluated = true;
+      }
+    }
+
   </script>
 </body>
 </html>
