@@ -795,6 +795,56 @@
       100% { opacity: 0; transform: translateY(-190px) scale(0.9) rotate(-15deg); }
     }
 
+    /* Voice Settings Modal */
+    .voice-setting-group {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .voice-setting-label {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .voice-select-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #93c5fd;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .voice-range {
+      width: 100%;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .voice-tip-box {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #1e40af;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
     /* Poem & Chant (Thơ & Vè) Modal Box */
     .poem-card {
       background: linear-gradient(135deg, #faf5ff 0%, #fef3c7 100%);
@@ -2460,6 +2510,56 @@
     </div>
   </div>
 
+  <!-- Modal Đổi Giọng Đọc & Tinh Chỉnh Âm Thanh -->
+  <div id="voiceModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:600px;border-color:#2563eb;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #1e3a8a, #0284c7);">
+        <h3>🎙️ ĐỔI GIỌNG ĐỌC & TINH CHỈNH TỐC ĐỘ</h3>
+        <button class="btn-close-modal" onclick="closeVoiceModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="voice-setting-group">
+          <div class="voice-setting-label">
+            <span>🗣️ Chọn giọng đọc Tiếng Việt trên thiết bị:</span>
+            <span id="voiceCountBadge" style="font-size:0.8rem;color:#059669;">Đang tải...</span>
+          </div>
+          <select id="voiceSelectDropdown" class="voice-select-box" onchange="onSelectVoiceChange()"></select>
+        </div>
+
+        <div class="voice-setting-group">
+          <div class="voice-setting-label">
+            <span>⏩ Tốc độ đọc:</span>
+            <span id="voiceRateVal" style="color:#2563eb;">0.96x (Tự nhiên)</span>
+          </div>
+          <input type="range" id="voiceRateSlider" class="voice-range" min="0.75" max="1.20" step="0.02" value="0.96" oninput="onVoiceSliderChange()" />
+        </div>
+
+        <div class="voice-setting-group">
+          <div class="voice-setting-label">
+            <span>🎚️ Cao độ giọng (Trầm ↔ Cao):</span>
+            <span id="voicePitchVal" style="color:#2563eb;">1.00 (Chuẩn)</span>
+          </div>
+          <input type="range" id="voicePitchSlider" class="voice-range" min="0.80" max="1.20" step="0.02" value="1.00" oninput="onVoiceSliderChange()" />
+        </div>
+
+        <div class="voice-tip-box">
+          💡 <strong>Mẹo để có giọng đọc hay nhất như người thật:</strong><br/>
+          • Trên máy tính Windows: Mở link bằng trình duyệt <strong>Microsoft Edge</strong> để có sẵn giọng AI tự nhiên <em>Microsoft HoaiMy Online (Natural)</em> (Nữ) và <em>NamMinh Online (Natural)</em> (Nam).<br/>
+          • Trên điện thoại Android / iPhone: Chọn giọng <em>Google Tiếng Việt</em> hoặc <em>Linh</em>.
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-song-ctrl btn-song-play" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);padding:11px 22px;" onclick="testSelectedVoice()">
+            🔊 Nghe thử giọng này
+          </button>
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;padding:11px 18px;" onclick="resetVoiceSettings()">
+            ↺ Đặt lại mặc định
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Thơ & Bài Vè Vui Đùa -->
   <div id="poemModal" class="modal-overlay">
     <div class="modal-box" style="border-color:#a855f7;">
@@ -2523,6 +2623,7 @@
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
         <button id="btnChantMode" class="btn-icon active" onclick="toggleChantMode()">😂 Lời bình hài hước: BẬT</button>
         <button id="btnVoice" class="btn-icon active" onclick="toggleVoice()">🗣️ Giọng đọc: BẬT</button>
+        <button class="btn-icon" onclick="openVoiceModal()" title="Chọn giọng Nam/Nữ, chỉnh tốc độ và cao độ">🎙️ Đổi giọng</button>
         <button id="btnSound" class="btn-icon active" onclick="toggleSound()">🔊 Hiệu ứng: BẬT</button>
         <button id="btnTimerToggle" class="btn-icon active" onclick="toggleTimerMode()">⏱️ 30s/câu</button>
         <button class="btn-icon" onclick="resetGame()">📚 Chọn môn / tuần</button>
@@ -7798,16 +7899,157 @@
 
     // 3. Giọng đọc tiếng Việt (Đã sửa chuẩn: cm = xăng-ti-mét, không đọc dấu hai chấm cuối câu)
     let viVoice = null;
+    let availableViVoices = [];
+    let userVoiceName = "";
+    let userVoiceRate = 0.96;
+    let userVoicePitch = 1.00;
     let speechSequenceId = 0;
+
+    function loadSavedVoicePrefs() {
+      try {
+        const raw = localStorage.getItem('dau_truong_voice_prefs_v1');
+        if (raw) {
+          const prefs = JSON.parse(raw);
+          if (prefs.name) userVoiceName = prefs.name;
+          if (typeof prefs.rate === 'number') userVoiceRate = prefs.rate;
+          if (typeof prefs.pitch === 'number') userVoicePitch = prefs.pitch;
+        }
+      } catch (e) {}
+    }
+
+    function saveVoicePrefs() {
+      try {
+        localStorage.setItem('dau_truong_voice_prefs_v1', JSON.stringify({
+          name: userVoiceName,
+          rate: userVoiceRate,
+          pitch: userVoicePitch
+        }));
+      } catch (e) {}
+    }
+
+    function scoreVietnameseVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      let score = 0;
+      if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 100;
+      if (name.includes('hoaimy')) score += 60;
+      if (name.includes('namminh')) score += 55;
+      if (name.includes('google')) score += 50;
+      if (name.includes('linh')) score += 45;
+      if (name.includes('microsoft an')) score -= 40; // Giọng SAPI cũ nghe cứng hơn
+      return score;
+    }
 
     function loadVietnameseVoice() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      viVoice =
-        voices.find((v) => v.lang.toLowerCase().includes('vi') && v.name.toLowerCase().includes('hoaimy')) ||
-        voices.find((v) => v.lang.toLowerCase().includes('vi') && v.name.toLowerCase().includes('google')) ||
-        voices.find((v) => v.lang.toLowerCase().includes('vi')) ||
-        null;
+      loadSavedVoicePrefs();
+      const allVoices = window.speechSynthesis.getVoices();
+      availableViVoices = allVoices
+        .filter((v) => (v.lang || '').toLowerCase().includes('vi') || (v.name || '').toLowerCase().includes('vietnam'))
+        .sort((a, b) => scoreVietnameseVoice(b) - scoreVietnameseVoice(a));
+
+      if (userVoiceName) {
+        const matched = availableViVoices.find((v) => v.name === userVoiceName);
+        viVoice = matched || availableViVoices[0] || null;
+      } else {
+        viVoice = availableViVoices[0] || null;
+      }
+      if (viVoice && !userVoiceName) {
+        userVoiceName = viVoice.name;
+      }
+      populateVoiceDropdown();
+    }
+
+    function populateVoiceDropdown() {
+      const sel = document.getElementById('voiceSelectDropdown');
+      const badge = document.getElementById('voiceCountBadge');
+      if (!sel) return;
+      sel.innerHTML = '';
+
+      if (availableViVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Mặc định trình duyệt (Chưa thấy giọng Tiếng Việt riêng)';
+        sel.appendChild(opt);
+        if (badge) badge.textContent = '0 giọng Việt';
+        return;
+      }
+
+      if (badge) badge.textContent = `Có ${availableViVoices.length} giọng Việt`;
+      availableViVoices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        const lower = v.name.toLowerCase();
+        let tag = '';
+        if (lower.includes('natural') || lower.includes('online')) tag = ' ⭐ (AI Tự nhiên)';
+        else if (lower.includes('google')) tag = ' ⭐ (Google)';
+        opt.textContent = v.name + tag;
+        if (viVoice && v.name === viVoice.name) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function openVoiceModal() {
+      loadVietnameseVoice();
+      const rateSlider = document.getElementById('voiceRateSlider');
+      const pitchSlider = document.getElementById('voicePitchSlider');
+      if (rateSlider) rateSlider.value = userVoiceRate;
+      if (pitchSlider) pitchSlider.value = userVoicePitch;
+      updateVoiceSliderLabels();
+      document.getElementById('voiceModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeVoiceModal() {
+      stopSpeech();
+      document.getElementById('voiceModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function updateVoiceSliderLabels() {
+      const rEl = document.getElementById('voiceRateVal');
+      const pEl = document.getElementById('voicePitchVal');
+      if (rEl) rEl.textContent = `${userVoiceRate.toFixed(2)}x`;
+      if (pEl) pEl.textContent = `${userVoicePitch.toFixed(2)}`;
+    }
+
+    function onSelectVoiceChange() {
+      const sel = document.getElementById('voiceSelectDropdown');
+      if (!sel) return;
+      userVoiceName = sel.value;
+      viVoice = availableViVoices.find((v) => v.name === userVoiceName) || availableViVoices[0] || null;
+      saveVoicePrefs();
+      testSelectedVoice();
+    }
+
+    function onVoiceSliderChange() {
+      const rateSlider = document.getElementById('voiceRateSlider');
+      const pitchSlider = document.getElementById('voicePitchSlider');
+      if (rateSlider) userVoiceRate = parseFloat(rateSlider.value);
+      if (pitchSlider) userVoicePitch = parseFloat(pitchSlider.value);
+      updateVoiceSliderLabels();
+      saveVoicePrefs();
+    }
+
+    function testSelectedVoice() {
+      stopSpeech();
+      setTimeout(() => {
+        speakUtterance("Xin chào các em học sinh! Đây là giọng đọc mới của Đấu Trường Tri Thức. Chúc các em ôn tập thật vui và đạt điểm 10 nhé!", null, null, 1.0);
+      }, 100);
+    }
+
+    function resetVoiceSettings() {
+      userVoiceName = availableViVoices[0] ? availableViVoices[0].name : '';
+      viVoice = availableViVoices[0] || null;
+      userVoiceRate = 0.96;
+      userVoicePitch = 1.00;
+      saveVoicePrefs();
+      populateVoiceDropdown();
+      const rateSlider = document.getElementById('voiceRateSlider');
+      const pitchSlider = document.getElementById('voicePitchSlider');
+      if (rateSlider) rateSlider.value = userVoiceRate;
+      if (pitchSlider) pitchSlider.value = userVoicePitch;
+      updateVoiceSliderLabels();
+      testSelectedVoice();
     }
 
     if ('speechSynthesis' in window) {
@@ -7889,8 +8131,8 @@
       const utter = new SpeechSynthesisUtterance(formatMathForSpeech(rawText));
       utter.lang = 'vi-VN';
       if (viVoice) utter.voice = viVoice;
-      utter.rate = rate;
-      utter.pitch = 1.05;
+      utter.rate = Math.max(0.7, Math.min(1.3, userVoiceRate * (rate / 1.02)));
+      utter.pitch = userVoicePitch;
       utter.volume = 1.0;
 
       utter.onstart = () => {
