@@ -3296,7 +3296,7 @@
         <button id="btnNextExamOrRound" class="btn-secondary-start" onclick="handleNextExamOrRound()">✨ LÀM ĐỀ MỚI TIẾP THEO</button>
         <button class="btn-start" onclick="resetGame()">📚 CHỌN ĐỀ / MÔN KHÁC</button>
       </div>
-      <div id="copyToastNote" class="copy-toast-note">✅ Đã tự động sao chép kết quả & mở nhóm Zalo lớp! Em/Phụ huynh chỉ cần bấm <strong>Dán (Paste) → Gửi</strong> nhé!</div>
+      <div id="copyToastNote" class="copy-toast-note">✅ Đã chuẩn bị xong kết quả! Trên điện thoại: chọn <strong>Zalo → Nhóm lớp → Gửi</strong> (tự điền sẵn chữ). Trên máy tính: bấm <strong>Ctrl + V → Gửi</strong> nhé!</div>
     </div>
 
     <div class="footer-note">
@@ -7473,6 +7473,7 @@
 
     function sendResultToZaloGroup() {
       const reportText = buildTeacherReportText();
+      // Luôn sao chép dự phòng vào bộ nhớ tạm
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(reportText).then(() => {
           showCopyToast();
@@ -7482,11 +7483,26 @@
       }
       playSoundCorrect();
 
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
       const zaloLink = getZaloGroupLink();
+
+      // Trên điện thoại: dùng tính năng Chia sẻ gốc (Web Share) để tự động điền sẵn nội dung vào tin nhắn Zalo, không cần dán thủ công
+      if (isMobile && navigator.share) {
+        navigator.share({
+          title: 'Kết quả Đấu Trường Tri Thức',
+          text: reportText
+        }).catch(() => {
+          // Nếu học sinh đóng bảng chia sẻ, tự mở thẳng link nhóm Zalo (kết quả đã copy sẵn)
+          if (zaloLink) window.open(zaloLink, '_blank');
+        });
+        return;
+      }
+
+      // Trên máy tính: mở thẳng link nhóm Zalo lớp (học sinh bấm Ctrl + V rồi Enter)
       if (zaloLink) {
         setTimeout(() => {
           window.open(zaloLink, '_blank');
-        }, 250);
+        }, 200);
       }
     }
 
