@@ -5791,24 +5791,9 @@
 
     function showChantInFeedback(isCorrect, chantText, isCombo = false) {
       const box = document.getElementById('chantBox');
-      const titleEl = document.getElementById('chantTitle');
-      const bodyEl = document.getElementById('chantBody');
-      if (!box || !bodyEl) return;
-
       currentChantText = chantText || "";
-      if (!chantEnabled || !chantText) {
-        box.className = 'chant-box';
-        return;
-      }
-
-      if (isCorrect) {
-        box.className = 'chant-box show';
-        titleEl.textContent = isCombo ? '🔥 Lời bình Combo cực cháy:' : '😂 Lời khen siêu lầy:';
-      } else {
-        box.className = 'chant-box show chant-wrong';
-        titleEl.textContent = '😡 QUÁT NẶNG LỜI (ĐANG BỰC TỨC):';
-      }
-      bodyEl.textContent = chantText;
+      // Chỉ đọc thành tiếng, không hiển thị lời nhận xét/quát trên giao diện
+      if (box) box.className = 'chant-box';
     }
 
     function replayCurrentChant() {
@@ -9635,7 +9620,7 @@
         const chantText = isCombo ? getComboChant(callName, streak) : getCorrectChant(callName);
 
         document.getElementById('mascotEmoji').textContent = isCombo ? "🔥" : "🎉";
-        document.getElementById('encouragementText').textContent = praiseText;
+        document.getElementById('encouragementText').textContent = isCombo ? `Chuỗi ${streak} câu đúng liên tiếp! (+10 điểm)` : 'Chính xác! (+10 điểm)';
         showFeedback(true, q.explanation, q, praiseText);
         showChantInFeedback(true, chantText, isCombo);
 
@@ -9667,7 +9652,7 @@
         const wrongChant = getWrongChant(callName);
 
         document.getElementById('mascotEmoji').textContent = "😡";
-        document.getElementById('encouragementText').textContent = wrongText;
+        document.getElementById('encouragementText').textContent = 'Chưa chính xác! Hãy xem phần giải thích bên dưới.';
         showFeedback(false, q.explanation, q, wrongText);
         showChantInFeedback(false, wrongChant, false);
 
@@ -9690,11 +9675,7 @@
       const kBody = document.getElementById('knowledgeCardBody');
 
       fb.className = 'feedback-box show ' + (isCorrect ? 'is-correct' : 'is-wrong');
-      if (customTitle) {
-        title.textContent = (isCorrect ? '🎉 ' : '💡 ') + customTitle + (isCorrect ? ' (+10 điểm)' : '');
-      } else {
-        title.textContent = isCorrect ? '🎉 Chính xác! (+10 điểm)' : '💡 Chưa chính xác rồi! Cùng xem giải thích nhé:';
-      }
+      title.textContent = isCorrect ? '🎉 Chính xác! (+10 điểm)' : '❌ Chưa chính xác! Xem giải thích:';
       body.textContent = text;
 
       // Hiển thị Thơ ghi nhớ công thức (Toán), Bài văn mẫu (Tiếng Việt) hoặc Mốc thời gian (Lịch sử & Địa lí)
