@@ -8416,27 +8416,183 @@
       if (emotion === 'gentle') {
         // Giọng rất nhẹ nhàng, chậm rãi, dịu êm khi làm đúng
         return {
-          rate: Math.max(0.72, Math.min(1.15, userVoiceRate * 0.80)),
-          pitch: 1.12,
+          rate: Math.max(0.72, Math.min(1.12, userVoiceRate * 0.78)),
+          pitch: 1.14,
           fptSpeed: '-2',
-          stability: 0.82
+          stability: 0.85
         };
       }
       if (emotion === 'scold') {
         // Giọng cáu gắt, mắng, gắt gỏng, nhanh và cao hơn khi làm sai
         return {
-          rate: Math.max(0.88, Math.min(1.35, userVoiceRate * 1.20)),
-          pitch: 1.20,
+          rate: Math.max(0.90, Math.min(1.36, userVoiceRate * 1.22)),
+          pitch: 1.22,
           fptSpeed: '1',
-          stability: 0.22
+          stability: 0.20
         };
       }
       return {
-        rate: Math.max(0.75, Math.min(1.25, userVoiceRate * (baseRate / 1.02))),
-        pitch: 1.00,
+        rate: Math.max(0.78, Math.min(1.25, userVoiceRate * (baseRate / 1.02))),
+        pitch: 1.02,
         fptSpeed: '0',
-        stability: 0.50
+        stability: 0.55
       };
+    }
+
+    function buildNaturalSpeechSegments(cleanText, emotion = 'neutral') {
+      // Tách câu theo dấu ngắt tự nhiên và thêm nhịp thở phù hợp cảm xúc (không tốn phí)
+      const rawParts = cleanText
+        .replace(/([.!?…;:])\s+/g, '$1|')
+        .replace(/,\s+/g, ',|')
+        .split('|')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const segments = [];
+      for (const part of rawParts) {
+        if (part.length <= 165) {
+          segments.push(part);
+        } else {
+          const subChunks = splitTextForOnlineTTS(part, 155);
+          segments.push(...subChunks);
+        }
+      }
+
+      if (emotion === 'gentle') {
+        // Giọng khen dịu dàng: ngắt nhịp hơi chậm giữa các cụm để nghe êm ái
+        return segments.map((s, idx) =>
+          idx < segments.length - 1 && !/[.!?]$/.test(s) ? s + '...' : s
+        );
+      }
+      if (emotion === 'scold') {
+        // Giọng mắng gắt: nối gọn, dứt khoát, không kéo dài lê thê
+        return segments.map((s) => s.replace(/\.{2,}/g, '!'));
+      }
+      return segments;
+    }
+
+    function speakFreeWebSpeechSegment(text, emoParams, onStartCb, onEndCb) {
+      if (!('speechSynthesis' in window)) {
+        if (onEndCb) onEndCb();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      if (viVoice) utter.voice = viVoice;
+      utter.rate = emoParams.rate;
+      utter.pitch = emoParams.pitch;
+      utter.volume = 1.0;
+      utter.onstart = () => { if (onStartCb) onStartCb(); };
+      utter.onend = () => { if (onEndCb) onEndCb(); };
+      utter.onerror = () => { if (onEndCb) onEndCb(); };
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (onEndCb) onEndCb();
+      }
+    }
+
+    function speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb) {
+      const segments = buildNaturalSpeechSegments(cleanText, emotion);
+      if (!segments.length) {
+        if (onEndCb) onEndCb();
+        return;
+      }
+
+      const pauseMs = emotion === 'gentle' ? 240 : (emotion === 'scold' ? 70 : 140);
+      let idx = 0;
+      let started = false;
+
+      function runSegmentLoop() {
+        if (mySeq !== speechSequenceId) return;
+        if (idx >= segments.length) {
+          currentTtsAudio = null;
+          if (onEndCb) onEndCb();
+          return;
+        }
+        const seg = segments[idx++];
+
+        // Ưu tiên giọng Edge Natural/Online nếu có sẵn trên trình duyệt
+        if (viVoice && (viVoice.name.toLowerCase().includes('natural') || viVoice.name.toLowerCase().includes('online'))) {
+          speakFreeWebSpeechSegment(seg, emoParams, !started ? () => { started = true; if (onStartCb) onStartCb(); } : null, () => {
+            if (mySeq !== speechSequenceId) return;
+            if (idx < segments.length) {
+              setTimeout(runSegmentLoop, pauseMs);
+            } else {
+              if (onEndCb) onEndCb();
+            }
+          });
+          return;
+        }
+
+        if (navigator.onLine === false) {
+          speakFreeWebSpeechSegment(seg, emoParams, !started ? () => { started = true; if (onStartCb) onStartCb(); } : null, () => {
+            if (mySeq === speechSequenceId) {
+              if (idx < segments.length) setTimeout(runSegmentLoop, pauseMs);
+              else if (onEndCb) onEndCb();
+            }
+          });
+          return;
+        }
+
+        const encoded = encodeURIComponent(seg);
+        const candidates = [
+          'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=' + encoded,
+          'https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=vi&q=' + encoded
+        ];
+
+        let cIdx = 0;
+        function tryAudioUrl() {
+          if (mySeq !== speechSequenceId) return;
+          if (cIdx >= candidates.length) {
+            currentTtsAudio = null;
+            speakFreeWebSpeechSegment(seg, emoParams, !started ? () => { started = true; if (onStartCb) onStartCb(); } : null, () => {
+              if (mySeq === speechSequenceId) {
+                if (idx < segments.length) setTimeout(runSegmentLoop, pauseMs);
+                else if (onEndCb) onEndCb();
+              }
+            });
+            return;
+          }
+          const audio = new Audio();
+          audio.referrerPolicy = 'no-referrer';
+          audio.src = candidates[cIdx++];
+          audio.playbackRate = emoParams.rate;
+          currentTtsAudio = audio;
+
+          audio.onplay = () => {
+            if (!started) {
+              started = true;
+              if (onStartCb) onStartCb();
+            }
+          };
+          audio.onended = () => {
+            if (mySeq !== speechSequenceId) return;
+            currentTtsAudio = null;
+            if (idx < segments.length) {
+              setTimeout(runSegmentLoop, pauseMs);
+            } else if (onEndCb) {
+              onEndCb();
+            }
+          };
+          audio.onerror = () => {
+            if (mySeq !== speechSequenceId) return;
+            currentTtsAudio = null;
+            tryAudioUrl();
+          };
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (mySeq !== speechSequenceId) return;
+              currentTtsAudio = null;
+              tryAudioUrl();
+            });
+          }
+        }
+        tryAudioUrl();
+      }
+
+      runSegmentLoop();
     }
 
     function speakUtterance(rawText, onStartCb, onEndCb, rate = 1.02, emotion = 'neutral') {
@@ -8452,23 +8608,6 @@
 
       const emoParams = getEmotionAudioParams(emotion, rate);
       const mySeq = speechSequenceId;
-
-      const fallbackRun = () => {
-        if (!('speechSynthesis' in window)) {
-          if (onEndCb) onEndCb();
-          return;
-        }
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        utter.lang = 'vi-VN';
-        if (viVoice) utter.voice = viVoice;
-        utter.rate = emoParams.rate;
-        utter.pitch = emoParams.pitch;
-        utter.volume = 1.0;
-        utter.onstart = () => { if (onStartCb) onStartCb(); };
-        utter.onend = () => { if (onEndCb) onEndCb(); };
-        utter.onerror = () => { if (onEndCb) onEndCb(); };
-        window.speechSynthesis.speak(utter);
-      };
 
       if (userVoiceEngine === 'fpt_ai' && userAiApiKey) {
         (async () => {
@@ -8496,11 +8635,11 @@
             };
             audio.onerror = () => {
               currentTtsAudio = null;
-              if (mySeq === speechSequenceId) fallbackRun();
+              if (mySeq === speechSequenceId) speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb);
             };
             await audio.play();
           } catch (e) {
-            if (mySeq === speechSequenceId) fallbackRun();
+            if (mySeq === speechSequenceId) speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb);
           }
         })();
       } else if (userVoiceEngine === 'openai_tts' && userAiApiKey) {
@@ -8534,68 +8673,29 @@
             audio.onerror = () => {
               URL.revokeObjectURL(url);
               currentTtsAudio = null;
-              if (mySeq === speechSequenceId) fallbackRun();
+              if (mySeq === speechSequenceId) speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb);
             };
             await audio.play();
           } catch (e) {
-            if (mySeq === speechSequenceId) fallbackRun();
+            if (mySeq === speechSequenceId) speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb);
           }
         })();
       } else if (userVoiceEngine === 'device_ai') {
-        fallbackRun();
-      } else {
-        // universal_ai
-        if (viVoice && (viVoice.name.toLowerCase().includes('natural') || viVoice.name.toLowerCase().includes('online'))) {
-          fallbackRun();
-          return;
-        }
-        if (navigator.onLine === false) {
-          fallbackRun();
-          return;
-        }
-        const chunks = splitTextForOnlineTTS(cleanText, 165);
-        let idx = 0;
+        const segs = buildNaturalSpeechSegments(cleanText, emotion);
+        let i = 0;
         let started = false;
-        function playNextChunk() {
-          if (mySeq !== speechSequenceId) return;
-          if (idx >= chunks.length) {
-            currentTtsAudio = null;
+        function nextDev() {
+          if (mySeq !== speechSequenceId || i >= segs.length) {
             if (onEndCb) onEndCb();
             return;
           }
-          const chunk = chunks[idx++];
-          const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=' + encodeURIComponent(chunk);
-          const audio = new Audio();
-          audio.referrerPolicy = 'no-referrer';
-          audio.src = url;
-          audio.playbackRate = emoParams.rate;
-          currentTtsAudio = audio;
-          audio.onplay = () => {
-            if (!started) {
-              started = true;
-              if (onStartCb) onStartCb();
-            }
-          };
-          audio.onended = () => {
-            if (mySeq === speechSequenceId) playNextChunk();
-          };
-          audio.onerror = () => {
-            if (mySeq === speechSequenceId) {
-              currentTtsAudio = null;
-              fallbackRun();
-            }
-          };
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (mySeq === speechSequenceId) {
-                currentTtsAudio = null;
-                fallbackRun();
-              }
-            });
-          }
+          speakFreeWebSpeechSegment(segs[i++], emoParams, !started ? () => { started = true; if (onStartCb) onStartCb(); } : null, () => {
+            if (mySeq === speechSequenceId) setTimeout(nextDev, emotion === 'gentle' ? 220 : 80);
+          });
         }
-        playNextChunk();
+        nextDev();
+      } else {
+        speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb);
       }
     }
 
