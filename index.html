@@ -5494,12 +5494,13 @@
     }
 
     function getWrongEncourageMessage(callName) {
+      const n = callName || "em";
       const msgs = [
-        `Chưa chính xác rồi ${nameOr(callName)} ơi. Đừng vội nhé, mình cùng xem lại từng bước một chút nào.`,
-        `Tiếc một chút thôi ${nameOr(callName)} à. Câu này hơi đánh lừa một xíu, mình xem lời giải để hiểu rõ hơn nhé.`,
-        `Không sao đâu ${nameOr(callName)} nhé. Sai một nhịp thì mình dừng lại nghe giải thích cho thật kĩ nào.`
+        `SAI BÉT RỒI ${n.toUpperCase()} ƠI! Làm bài kiểu gì mà cẩu thả thế hả?!`,
+        `TRỜI ĐẤT ƠI ${n.toUpperCase()}! Đọc kĩ đề bài đi chứ, bấm bừa thế là hỏng hết rồi!`,
+        `BỰC MÌNH THẬT SỰ ĐẤY ${n.toUpperCase()}! Câu dễ thế này mà cũng làm sai được à?!`,
+        `KHÔNG THỂ CHẤP NHẬN ĐƯỢC ${n.toUpperCase()} ƠI! Tập trung ngay vào, nhìn lời giải đi!`
       ];
-      function nameOr(n) { return n || "em"; }
       return msgs[randInt(0, msgs.length - 1)];
     }
 
@@ -5519,10 +5520,10 @@
     ];
 
     const wrongMemes = [
-      { avatar: "🙈", title: "Ủa alo, nhầm xíu thui!", sub: "Khỉ con che mắt, câu sau mình gỡ lại 10 điểm nha!" },
-      { avatar: "🐶", title: "Cún con cổ vũ nè!", sub: "Gâu gâu! Sai một câu là nhớ bài lâu hơn đó!" },
-      { avatar: "🐢", title: "Chậm mà chắc nha!", sub: "Bình tĩnh đọc kỹ giải thích, câu sau là trùm liền!" },
-      { avatar: "🐼", title: "Gấu trúc ôm động viên!", sub: "Không sao hết, thử thách này hơi lắt léo xíu thôi!" }
+      { avatar: "😡", title: "SAI BÉT RỒI! BỰC QUÁ ĐI!", sub: "Có chịu đọc kĩ đề bài không đấy hả?!" },
+      { avatar: "😤", title: "QUÁ CẨU THẢ LUÔN!", sub: "Tập trung tinh thần vào, đừng có bấm bừa nữa!" },
+      { avatar: "💢", title: "CHÁN KHÔNG BUỒN NÓI!", sub: "Đáp án đúng rành rành ra mà vẫn chọn trật!" },
+      { avatar: "⚡", title: "TỈNH NGỦ NGAY LẬP TỨC!", sub: "Xem ngay lời giải bên dưới kẻo lần sau lại sai!" }
     ];
 
     // Kho Thơ & Bài Vè vui đùa phong phú (12 bài đủ các môn & chủ đề học tập Khối 4 - 5)
@@ -5740,31 +5741,36 @@
 
     function getWrongChant(name) {
       const list = [
-        `Trời ơi là trời ${name} ơi! Câu dễ thế này mà cũng làm sai được hả? Có chịu đọc kĩ đề bài không đấy?`,
-        `Này ${name}! Làm gì mà ẩu thế hả? Sai bét rồi kìa! Tập trung vào, đừng có bấm bừa nữa!`,
-        `Chán ông tướng ${name} thật đấy! Đáp án sai sờ sờ ra mà cứ đâm đầu vào là sao hả?`,
-        `Ơ hay cái bạn ${name} này! Thầy giảng bao nhiêu lần rồi mà vẫn nhầm chỗ này à? Tỉnh táo lên xem nào!`,
-        `Ôi dồi ôi ${name} ơi là ${name}! Cẩu thả vừa thôi chứ! Làm sai mất 10 điểm rồi kìa, bực cả mình!`,
-        `Này nhé ${name}, học hành kiểu bấm vội vàng thế là hỏng đấy! Nhìn lại ngay phần giải thích đi!`,
-        `Bó tay với ${name} luôn! Câu này mà cũng trượt được thì chịu thật rồi! Đọc kĩ từng chữ vào!`,
-        `Thế này thì làm sao đạt điểm cao được hả ${name}? Sai rồi kìa! Nghiêm túc suy nghĩ lại đi!`,
-        `Này ông nhõi ${name}, đừng có vừa chơi vừa bấm! Sai rồi thấy chưa? Xem ngay lời giải cho nhớ!`,
-        `Trời đất ơi ${name}! Quên hết kiến thức rồi hay sao mà chọn nhầm đáp án ngớ ngẩn thế này?`,
-        `Đáp án đúng đập ngay vào mắt rồi mà ${name} vẫn chọn trật được! Bực không chịu được!`,
-        `Cái tính làm ẩu của ${name} bao giờ mới sửa được hả? Sai rồi đấy, ngồi thẳng lưng lên mà nhìn lại!`,
-        `Học kiểu này là chết dở rồi ${name} ơi! Đề bài rõ ràng thế mà bấm sai một cách vô lí!`,
-        `Này ${name}, thầy nhắc lại lần nữa: đọc hết 4 đáp án rồi hẵng chọn! Làm sai rồi kìa!`,
-        `Quá là cẩu thả luôn bạn ${name} ơi! Mới đọc nửa câu đã vội bấm nên mới ra nông nỗi này!`,
-        `Chán chẳng buồn nói luôn ${name} ạ! Câu này mà sai thì uổng công ôn tập nãy giờ quá!`,
-        `Ê ${name}, mắt để đâu mà chọn nhầm ngay đáp án sai thế hả? Tập trung tinh thần vào đi!`,
-        `Lại sai nữa rồi ${name}! Đừng có nhắm mắt bấm bừa như thế, đọc kĩ từng con số vào!`,
-        `Thất vọng nhẹ nha ${name}! Đáp án đúng đứng yên đấy mà em cứ cố tình né sang bên cạnh là sao?`,
-        `Cái kiểu làm ăn qua loa này của ${name} là không ổn chút nào đâu nhé! Xem ngay lời giải đi!`,
-        `Trời ơi ${name} ơi, đơn vị đo hay chữ số rõ ràng thế kia mà cũng nhầm được thì chịu thật!`,
-        `Này nhé ${name}, học hành mà cứ lơ đễnh thế này thì đến bao giờ mới tiến bộ được?`,
-        `Sai rành rành ra rồi kìa ${name}! Đừng có biện minh nữa, đọc kĩ phần giải thích bên dưới đi!`,
-        `Bực mình thật sự đấy ${name} ơi! Một phép tính hay một chữ thôi mà em cũng làm trật!`,
-        `Tỉnh ngủ chưa hả ${name}? Câu này mà còn bấm sai thì xem lại cách làm bài của mình ngay đi!`
+        `SAI BÉT RỒI ${name} ƠI! Câu dễ thế này mà cũng làm sai được hả?! Có chịu đọc kĩ đề bài không đấy?!`,
+        `NÀY ${name}! Làm gì mà ẩu tả thế hả?! Sai lè ra rồi kìa! Tập trung vào, đừng có bấm bừa nữa!`,
+        `TRỜI ƠI LÀ TRỜI ${name} ƠI! Giảng đi giảng lại bao nhiêu lần rồi mà vẫn chọn sai được à?! Bực cả mình!`,
+        `DỪNG LẠI NGAY ${name}! Đầu óc đang để đi đâu thế hả?! Đáp án sai sờ sờ ra mà cứ đâm đầu vào là sao?!`,
+        `KHÔNG THỂ CHẤP NHẬN ĐƯỢC ${name} À! Cẩu thả vừa phải thôi chứ! Mất trắng 10 điểm rồi kìa!`,
+        `CHÁN ÔNG TƯỚNG ${name} THẬT SỰ LUÔN! Học hành kiểu bấm vội bấm vàng thế là hỏng hết kiến thức rồi!`,
+        `Ơ HAY CÁI BẠN ${name} NÀY! Mắt để đi đâu mà chọn ngay đáp án sai thế hả?! Tỉnh táo lại ngay cho tôi!`,
+        `BÓ TAY CHẤM COM VỚI ${name} LUÔN! Câu này mà cũng làm trượt được thì chịu thật sự rồi đấy!`,
+        `THẾ NÀY THÌ THI CỬ KIỂU GÌ HẢ ${name}?! Sai rành rành ra kìa! Ngồi thẳng lưng lên mà nhìn lại ngay!`,
+        `NÀY NHÉ ${name}! Đừng có vừa chơi vừa bấm linh tinh như thế! Bực không chịu nổi nữa rồi!`,
+        `TRỜI ĐẤT ƠI ${name}! Quên sạch sẽ kiến thức rồi hay sao mà chọn đáp án vô lí thế này hả?!`,
+        `BỰC MÌNH THẬT SỰ ĐẤY ${name} ƠI! Đáp án đúng đập ngay vào mắt rồi mà vẫn cố tình bấm trật được!`,
+        `CÁI TÍNH LÀM ẨU CỦA ${name} BAO GIỜ MỚI SỬA ĐƯỢC HẢ?! Đọc chưa hết câu đã vội vàng bấm chọn!`,
+        `HỌC HÀNH KIỂU NÀY LÀ CHẾT DỞ RỒI ${name} ƠI! Đề bài rõ mồn một ra đấy mà vẫn làm sai!`,
+        `TÔI NHẮC LẠI LẦN CUỐI NHÉ ${name}! Phải đọc hết cả bốn đáp án rồi mới được chọn! Sai rồi kìa!`,
+        `QUÁ LÀ CẨU THẢ LUÔN BẠN ${name} ƠI! Không chịu nháp, không chịu nghĩ, cứ thế mà bấm bừa!`,
+        `TỨC KHÔNG CHỊU ĐƯỢC ${name} À! Ôn tập nãy giờ công cốc hết rồi hay sao mà vẫn nhầm câu này?!`,
+        `Ê ${name}! Tỉnh ngủ ngay lập tức! Câu dễ như ăn kẹo thế này mà cũng làm sai là sao hả?!`,
+        `LẠI SAI NỮA RỒI ${name}! Đừng có nhắm mắt bấm đại như thế nữa! Đọc từng chữ từng số vào!`,
+        `THẤT VỌNG QUÁ ĐI MẤT ${name} ƠI! Đáp án đúng đứng sờ sờ ra đấy mà cứ né sang câu sai!`,
+        `CÁI KIỂU LÀM BÀI QUA LOA NÀY CỦA ${name} LÀ KHÔNG ỔN CHÚT NÀO! Xem ngay phần giải thích đi!`,
+        `TRỜI ƠI ${name} ƠI! Đơn vị đo với con số rõ ràng thế kia mà cũng nhầm lẫn được thì hết nói nổi!`,
+        `NÀY NHÉ ${name}! Học mà cứ lơ đễnh mất tập trung thế này thì bao giờ mới tiến bộ được hả?!`,
+        `SAI LÈ LÈ RA RỒI KÌA ${name}! Đừng có cãi nữa, nhìn xuống phần lời giải bên dưới cho nhớ đời đi!`,
+        `ĐIÊN TIẾT THẬT SỰ ĐẤY ${name} ƠI! Chỉ một phép tính cỏn con thôi mà em cũng làm trật được!`,
+        `CÓ CHỊU TẬP TRUNG KHÔNG HẢ ${name}?! Làm bài kiểu gì mà sai ngớ ngẩn thế này?!`,
+        `ÔI DỒI ÔI ${name} ƠI LÀ ${name}! Nhìn lại xem mình vừa bấm cái gì thế kia?! Sai hoàn toàn rồi!`,
+        `HẾT NÓI NỔI VỚI ${name} RỒI! Câu này mà không làm đúng được thì phải chép phạt lại quy tắc đi thôi!`,
+        `NHANH ẨU ĐOẢNG QUÁ RỒI ĐẤY ${name}! Chưa kịp suy nghĩ đã bấm cho xong, kết quả sai bét!`,
+        `NGHIÊM TÚC LẠI NGAY CHO TÔI ${name}! Đừng có đùa cợt khi làm bài nữa, đọc kĩ lời giải ngay!`
       ];
       return list[drawFromBag(wrongLineBag, list.length)];
     }
@@ -5800,7 +5806,7 @@
         titleEl.textContent = isCombo ? '🔥 Lời bình Combo cực cháy:' : '😂 Lời khen siêu lầy:';
       } else {
         box.className = 'chant-box show chant-wrong';
-        titleEl.textContent = '🤣 Ối dồi ôi, nghe nhắc nhẹ nè:';
+        titleEl.textContent = '😡 QUÁT NẶNG LỜI (ĐANG BỰC TỨC):';
       }
       bodyEl.textContent = chantText;
     }
@@ -8413,26 +8419,36 @@
     }
 
     function getEmotionAudioParams(emotion = 'neutral', baseRate = 1.02) {
+      const mobile = typeof isMobileBrowser === 'function' ? isMobileBrowser() : false;
       if (emotion === 'gentle') {
-        // Giọng rất nhẹ nhàng, chậm rãi, dịu êm khi làm đúng
+        // Giọng nhẹ nhàng, dịu êm khi làm đúng
+        const r = mobile
+          ? Math.max(0.80, Math.min(1.06, userVoiceRate * 0.86))
+          : Math.max(0.72, Math.min(1.10, userVoiceRate * 0.78));
         return {
-          rate: Math.max(0.72, Math.min(1.12, userVoiceRate * 0.78)),
-          pitch: 1.14,
+          rate: r,
+          pitch: mobile ? 1.08 : 1.14,
           fptSpeed: '-2',
           stability: 0.85
         };
       }
       if (emotion === 'scold') {
-        // Giọng cáu gắt, mắng, gắt gỏng, nhanh và cao hơn khi làm sai
+        // Giọng quát bực tức, gắt gỏng, nhanh, dồn dập và âm vực cao rõ rệt khi làm sai
+        const r = mobile
+          ? Math.max(1.08, Math.min(1.30, userVoiceRate * 1.20))
+          : Math.max(1.10, Math.min(1.42, userVoiceRate * 1.28));
         return {
-          rate: Math.max(0.90, Math.min(1.36, userVoiceRate * 1.22)),
-          pitch: 1.22,
-          fptSpeed: '1',
-          stability: 0.20
+          rate: r,
+          pitch: mobile ? 1.28 : 1.35,
+          fptSpeed: '2',
+          stability: 0.12
         };
       }
+      const rNeutral = mobile
+        ? Math.max(0.85, Math.min(1.12, userVoiceRate * 0.96))
+        : Math.max(0.78, Math.min(1.25, userVoiceRate * (baseRate / 1.02)));
       return {
-        rate: Math.max(0.78, Math.min(1.25, userVoiceRate * (baseRate / 1.02))),
+        rate: rNeutral,
         pitch: 1.02,
         fptSpeed: '0',
         stability: 0.55
@@ -8729,6 +8745,38 @@
       }
     }
 
+    function speakScoldThenExplain(scoldText, explainText) {
+      if (!voiceEnabled) return;
+      const mySeq = speechSequenceId;
+      const cleanScold = formatMathForSpeech(scoldText);
+      const cleanExplain = formatMathForSpeech(explainText || "");
+
+      // Trên điện thoại: xếp hàng đồng bộ 2 câu ngay trong sự kiện chạm để giữ quyền phát âm thanh
+      if (isMobileBrowser() && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const scoldParams = getEmotionAudioParams('scold', 1.02);
+        const neutralParams = getEmotionAudioParams('neutral', 1.00);
+        if (cleanScold.trim()) {
+          speakFreeWebSpeechSegment(cleanScold, scoldParams, null, null);
+        }
+        if (cleanExplain.trim()) {
+          speakFreeWebSpeechSegment("Nghe giải thích đây: " + cleanExplain, neutralParams, null, null);
+        }
+        return;
+      }
+
+      // Trên máy tính: quát bực tức trước, sau đó đọc giải thích rõ ràng
+      speakUtterance(scoldText, null, () => {
+        if (mySeq !== speechSequenceId) return;
+        if (cleanExplain.trim()) {
+          setTimeout(() => {
+            if (mySeq !== speechSequenceId) return;
+            speakUtterance("Nghe giải thích đây: " + explainText, null, null, 1.00, 'neutral');
+          }, 220);
+        }
+      }, 1.08, 'scold');
+    }
+
     function readCurrentQuestionAndOptions() {
       stopSpeech();
       if (!voiceEnabled || !('speechSynthesis' in window)) return;
@@ -8862,8 +8910,9 @@
     }
 
     function playSoundWrong() {
-      playTone(290, 'sawtooth', 0.22, 0, 0.32);
-      playTone(210, 'sawtooth', 0.36, 0.18, 0.32);
+      playTone(320, 'sawtooth', 0.18, 0, 0.45);
+      playTone(240, 'square', 0.22, 0.14, 0.45);
+      playTone(165, 'sawtooth', 0.38, 0.30, 0.48);
     }
 
     function playSoundTickNormal() {
@@ -9619,18 +9668,18 @@
         playSoundWrong();
         triggerScreenShake();
         showMemeToast('wrong');
-        spawnEmojiBurst(['💪', '💡', '📚', '🥁'], 7);
+        spawnEmojiBurst(['😡', '💢', '⚡', '😤'], 10);
         const wrongText = getWrongEncourageMessage(callName);
         const wrongChant = getWrongChant(callName);
 
-        document.getElementById('mascotEmoji').textContent = "💪";
+        document.getElementById('mascotEmoji').textContent = "😡";
         document.getElementById('encouragementText').textContent = wrongText;
         showFeedback(false, q.explanation, q, wrongText);
         showChantInFeedback(false, wrongChant, false);
 
-        if (voiceEnabled && 'speechSynthesis' in window) {
+        if (voiceEnabled) {
           const chantSpoken = chantEnabled ? wrongChant.replace(/\n/g, ', ') : wrongText;
-          speakUtterance(chantSpoken + ". " + q.explanation, null, null, 1.02, 'scold');
+          speakScoldThenExplain(chantSpoken, q.explanation);
         }
       }
 
