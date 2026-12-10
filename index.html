@@ -8418,48 +8418,47 @@
       }
     }
 
-    function getEmotionAudioParams(emotion = 'neutral', baseRate = 1.02) {
+    function getEmotionAudioParams(emotion = 'neutral', baseRate = 1.00) {
       const mobile = typeof isMobileBrowser === 'function' ? isMobileBrowser() : false;
       if (emotion === 'gentle') {
-        // Giọng nhẹ nhàng, dịu êm khi làm đúng
+        // Giọng nhẹ nhàng, tự nhiên (không kéo chậm quá mức gây méo tiếng)
         const r = mobile
-          ? Math.max(0.80, Math.min(1.06, userVoiceRate * 0.86))
-          : Math.max(0.72, Math.min(1.10, userVoiceRate * 0.78));
+          ? Math.max(0.86, Math.min(1.02, userVoiceRate * 0.92))
+          : Math.max(0.85, Math.min(1.04, userVoiceRate * 0.90));
         return {
           rate: r,
-          pitch: mobile ? 1.08 : 1.14,
-          fptSpeed: '-2',
+          pitch: 1.03,
+          fptSpeed: '-1',
           stability: 0.85
         };
       }
       if (emotion === 'scold') {
-        // Giọng quát bực tức, gắt gỏng, nhanh, dồn dập và âm vực cao rõ rệt khi làm sai
+        // Giọng nghiêm khắc, bực tức tự nhiên (hơi nhanh và trầm chắc, không đẩy pitch quá cao gây giọng vịt/máy)
         const r = mobile
-          ? Math.max(1.08, Math.min(1.30, userVoiceRate * 1.20))
-          : Math.max(1.10, Math.min(1.42, userVoiceRate * 1.28));
+          ? Math.max(1.02, Math.min(1.16, userVoiceRate * 1.09))
+          : Math.max(1.04, Math.min(1.18, userVoiceRate * 1.11));
         return {
           rate: r,
-          pitch: mobile ? 1.28 : 1.35,
-          fptSpeed: '2',
-          stability: 0.12
+          pitch: 0.95,
+          fptSpeed: '1',
+          stability: 0.25
         };
       }
       const rNeutral = mobile
-        ? Math.max(0.85, Math.min(1.12, userVoiceRate * 0.96))
-        : Math.max(0.78, Math.min(1.25, userVoiceRate * (baseRate / 1.02)));
+        ? Math.max(0.90, Math.min(1.08, userVoiceRate * 0.98))
+        : Math.max(0.88, Math.min(1.12, userVoiceRate * (baseRate / 1.02)));
       return {
         rate: rNeutral,
-        pitch: 1.02,
+        pitch: 1.00,
         fptSpeed: '0',
-        stability: 0.55
+        stability: 0.60
       };
     }
 
     function buildNaturalSpeechSegments(cleanText, emotion = 'neutral') {
-      // Tách câu theo dấu ngắt tự nhiên và thêm nhịp thở phù hợp cảm xúc (không tốn phí)
+      // Chỉ tách theo hết câu (. ! ? ;) để giữ ngữ điệu liền mạch tự nhiên, không cắt vụn ở dấu phẩy
       const rawParts = cleanText
-        .replace(/([.!?…;:])\s+/g, '$1|')
-        .replace(/,\s+/g, ',|')
+        .replace(/([.!?…;]+)\s+/g, '$1|')
         .split('|')
         .map((s) => s.trim())
         .filter(Boolean);
@@ -8472,17 +8471,6 @@
           const subChunks = splitTextForOnlineTTS(part, 155);
           segments.push(...subChunks);
         }
-      }
-
-      if (emotion === 'gentle') {
-        // Giọng khen dịu dàng: ngắt nhịp hơi chậm giữa các cụm để nghe êm ái
-        return segments.map((s, idx) =>
-          idx < segments.length - 1 && !/[.!?]$/.test(s) ? s + '...' : s
-        );
-      }
-      if (emotion === 'scold') {
-        // Giọng mắng gắt: nối gọn, dứt khoát, không kéo dài lê thê
-        return segments.map((s) => s.replace(/\.{2,}/g, '!'));
       }
       return segments;
     }
@@ -8545,7 +8533,7 @@
         return;
       }
 
-      const pauseMs = emotion === 'gentle' ? 240 : (emotion === 'scold' ? 70 : 140);
+      const pauseMs = emotion === 'gentle' ? 160 : (emotion === 'scold' ? 40 : 90);
       let idx = 0;
       let started = false;
 
@@ -8603,6 +8591,9 @@
           const audio = new Audio();
           audio.referrerPolicy = 'no-referrer';
           audio.src = candidates[cIdx++];
+          audio.preservesPitch = true;
+          audio.mozPreservesPitch = true;
+          audio.webkitPreservesPitch = true;
           audio.playbackRate = emoParams.rate;
           currentTtsAudio = audio;
 
@@ -8672,7 +8663,10 @@
             await new Promise((r) => setTimeout(r, 900));
             if (mySeq !== speechSequenceId) return;
             const audio = new Audio(data.async);
-            audio.playbackRate = emoParams.rate;
+            audio.preservesPitch = true;
+          audio.mozPreservesPitch = true;
+          audio.webkitPreservesPitch = true;
+          audio.playbackRate = emoParams.rate;
             currentTtsAudio = audio;
             audio.onplay = () => { if (onStartCb) onStartCb(); };
             audio.onended = () => {
