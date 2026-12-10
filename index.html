@@ -1527,6 +1527,55 @@
       display: block;
     }
 
+    .knowledge-card.is-formula {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
+      border-color: #10b981;
+    }
+
+    .knowledge-card.is-formula .knowledge-card-header {
+      color: #065f46;
+    }
+
+    .formula-card-item {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #34d399;
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .formula-card-header {
+      font-weight: 900;
+      font-size: 1.06rem;
+      color: #065f46;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      background: #065f46;
+      color: #fde047;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .formula-poem-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.7;
+      white-space: pre-line;
+      font-style: italic;
+    }
+
     .knowledge-card.is-history {
       background: #eff6ff;
       border-color: #3b82f6;
@@ -2450,11 +2499,12 @@
   <div id="libraryModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📚 KHO TƯ LIỆU MỞ RỘNG: BÀI VĂN MẪU & MỐC LỊCH SỬ KHỐI 4 – 5</h3>
+        <h3>📚 KHO TƯ LIỆU: THƠ CÔNG THỨC TOÁN • VĂN MẪU • MỐC LỊCH SỬ</h3>
         <button class="btn-close-modal" onclick="closeLibraryModal()">✖ Đóng</button>
       </div>
       <div class="modal-tabs">
-        <button class="tab-btn active" id="tabEssayBtn" onclick="switchLibraryTab('essays')">✍️ Bài Văn Mẫu (Khối 4 & 5)</button>
+        <button class="tab-btn active" id="tabFormulaBtn" onclick="switchLibraryTab('formulas')">📐 Thơ Công Thức Toán</button>
+        <button class="tab-btn" id="tabEssayBtn" onclick="switchLibraryTab('essays')">✍️ Bài Văn Mẫu (Khối 4 & 5)</button>
         <button class="tab-btn" id="tabHistoryBtn" onclick="switchLibraryTab('history')">⏳ Bảng Mốc Thời Gian Lịch Sử</button>
       </div>
       <div id="modalBodyContent" class="modal-body"></div>
@@ -2469,7 +2519,7 @@
       </div>
       <div class="controls-bar">
         <span id="deviceBadge" class="device-pill">💻 Máy tính</span>
-        <button class="btn-icon btn-library" onclick="openLibraryModal('essays')">📖 Văn mẫu & Mốc LS</button>
+        <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
         <button id="btnChantMode" class="btn-icon active" onclick="toggleChantMode()">😂 Lời bình hài hước: BẬT</button>
         <button id="btnVoice" class="btn-icon active" onclick="toggleVoice()">🗣️ Giọng đọc: BẬT</button>
@@ -7417,12 +7467,223 @@
       playSoundClick();
     }
 
+    // ==================== KHO THƠ VẦN GHI NHỚ CÔNG THỨC TOÁN (KHỐI 4 & 5) ====================
+    const formulaMemoryRhymes = [
+      {
+        id: "hinh_thang",
+        grade: "Lớp 5",
+        title: "Diện tích hình thang",
+        formula: "S = (đáy lớn + đáy bé) × chiều cao : 2",
+        keywords: ["hình thang"],
+        poem:
+          "Muốn tính diện tích hình thang,\n" +
+          "Đáy lớn, đáy nhỏ ta mang cộng vào.\n" +
+          "Rồi đem nhân với chiều cao,\n" +
+          "Chia đôi lấy nửa thế nào cũng ra!"
+      },
+      {
+        id: "hinh_tam_giac",
+        grade: "Lớp 5",
+        title: "Diện tích hình tam giác",
+        formula: "S = (đáy × chiều cao) : 2 (cùng đơn vị đo)",
+        keywords: ["tam giác"],
+        poem:
+          "Tam giác muốn tính diện tích này,\n" +
+          "Độ dài đáy nhân với chiều cao ngay.\n" +
+          "Đổi cùng đơn vị kẻo sai đấy,\n" +
+          "Chia đôi lấy nửa đúng liền tay!"
+      },
+      {
+        id: "hinh_tron",
+        grade: "Lớp 5",
+        title: "Chu vi & Diện tích hình tròn",
+        formula: "C = d × 3,14 = r × 2 × 3,14  |  S = r × r × 3,14",
+        keywords: ["hình tròn", "bánh xe", "bồn hoa"],
+        poem:
+          "Chu vi hình tròn nhớ thật mau:\n" +
+          "Đường kính nhân 3,14 vào.\n" +
+          "Diện tích hình tròn thì khác đấy:\n" +
+          "Bán kính nhân bán kính, nhân 3,14 ngay!"
+      },
+      {
+        id: "hhcn",
+        grade: "Lớp 5",
+        title: "Hình hộp chữ nhật (Sxq, Stp, Thể tích)",
+        formula: "Sxq = (dài + rộng) × 2 × cao  |  V = dài × rộng × cao",
+        keywords: ["hình hộp chữ nhật", "bể nước"],
+        poem:
+          "Xung quanh hình hộp dễ làm sao,\n" +
+          "Chu vi mặt đáy nhân chiều cao.\n" +
+          "Thể tích hình hộp càng nhanh nữa:\n" +
+          "Dài nhân với rộng, nhân chiều cao!"
+      },
+      {
+        id: "hlp",
+        grade: "Lớp 5",
+        title: "Hình lập phương (Sxq, Stp, Thể tích)",
+        formula: "Sxq = a × a × 4  |  Stp = a × a × 6  |  V = a × a × a",
+        keywords: ["hình lập phương"],
+        poem:
+          "Lập phương sáu mặt đều như nhau,\n" +
+          "Xung quanh bốn mặt, toàn phần sáu.\n" +
+          "Thể tích nhớ lấy cạnh nhân cạnh,\n" +
+          "Nhân thêm cạnh nữa, đúng không sai!"
+      },
+      {
+        id: "chuyen_dong",
+        grade: "Lớp 5",
+        title: "Vận tốc – Quãng đường – Thời gian",
+        formula: "v = s : t   |   s = v × t   |   t = s : v",
+        keywords: ["vận tốc", "quãng đường", "thời gian chuyển động", "ngược chiều", "ô tô", "xe máy", "ca nô"],
+        poem:
+          "Quãng đường lấy vận tốc nhân thời gian,\n" +
+          "Tìm vận tốc: lấy quãng đường chia thời gian.\n" +
+          "Tìm thời gian: chia quãng đường cho vận tốc,\n" +
+          "Ngược chiều gặp nhau: cộng vận tốc rồi chia!"
+      },
+      {
+        id: "phan_tram",
+        grade: "Lớp 5",
+        title: "Tỉ số phần trăm",
+        formula: "Tỉ số % = (a : b) × 100%  |  Tìm m% của A = A × m : 100",
+        keywords: ["phần trăm", "%", "biểu đồ"],
+        poem:
+          "Tìm tỉ số phần trăm của hai số,\n" +
+          "Tìm thương xong nhân nhẩm với một trăm.\n" +
+          "Tìm m phần trăm của một số,\n" +
+          "Nhân với m rồi chia cho một trăm!"
+      },
+      {
+        id: "nhan_chia_nham",
+        grade: "Lớp 5",
+        title: "Nhân / Chia nhẩm số thập phân với 10, 100, 0,1, 0,01",
+        formula: "× 10, 100 (dịch phải) | : 10, 100 (dịch trái) | × 0,1 (trái) | : 0,1 (phải)",
+        keywords: ["0,1", "0,01", "× 100", ": 100", "nhân stp", "chia stp"],
+        poem:
+          "Nhân mười, nhân trăm: dấu phẩy sang phải,\n" +
+          "Chia mười, chia trăm: dấu phẩy sang trái.\n" +
+          "Nhân không phẩy một: dịch trái một hàng,\n" +
+          "Chia không phẩy một: dịch phải dễ dàng!"
+      },
+      {
+        id: "thuan_tien",
+        grade: "Lớp 4 & 5",
+        title: "Tính bằng cách thuận tiện nhất",
+        formula: "a × b + a × c = a × (b + c)  |  Nhóm tròn chục, tròn trăm",
+        keywords: ["thuận tiện", "tính chất phép nhân"],
+        poem:
+          "Tính thuận tiện nhìn xem số giống nhau,\n" +
+          "Đặt thừa số chung ra ngoài ngoặc mau.\n" +
+          "Bên trong cộng trừ ra mười, trăm chẵn,\n" +
+          "Nhân nhẩm một giây, điểm mười về tay!"
+      },
+      {
+        id: "don_vi_do",
+        grade: "Lớp 4 & 5",
+        title: "Đổi đơn vị đo diện tích & thể tích",
+        formula: "1 ha = 10 000 m² | 1 km² = 100 ha | 1 m³ = 1 000 dm³",
+        keywords: ["đơn vị đo", "ha", "m²", "m³", "dm³", "tấn", "kg"],
+        poem:
+          "Độ dài mỗi bậc gấp mười lần,\n" +
+          "Diện tích hai số (gấp một trăm).\n" +
+          "Thể tích ba số (gấp một nghìn),\n" +
+          "Một héc-ta đúng mười nghìn mét vuông!"
+      },
+      {
+        id: "tong_hieu",
+        grade: "Lớp 4",
+        title: "Tìm hai số khi biết Tổng và Hiệu",
+        formula: "Số lớn = (Tổng + Hiệu) : 2  |  Số bé = (Tổng − Hiệu) : 2",
+        keywords: ["tổng và hiệu", "số lớn", "số bé"],
+        poem:
+          "Tìm số lớn: lấy Tổng cộng Hiệu,\n" +
+          "Rồi chia đôi là thấy kết quả liền.\n" +
+          "Tìm số bé: lấy Tổng trừ đi Hiệu,\n" +
+          "Cũng chia đôi, chính xác chẳng sai đâu!"
+      },
+      {
+        id: "trung_binh_cong",
+        grade: "Lớp 4",
+        title: "Tìm số Trung bình cộng",
+        formula: "TBC = Tổng các số : Số các số hạng",
+        keywords: ["trung bình cộng"],
+        poem:
+          "Muốn tìm trung bình cộng nhiều số,\n" +
+          "Tính tổng tất cả các số hạng vào.\n" +
+          "Đếm xem có mấy số hạng đó,\n" +
+          "Lấy tổng đem chia, đúng chẳng sai nào!"
+      },
+      {
+        id: "hcn_hv",
+        grade: "Lớp 4",
+        title: "Chu vi & Diện tích Hình chữ nhật, Hình vuông",
+        formula: "HCN: P = (dài + rộng) × 2; S = dài × rộng | HV: P = a × 4; S = a × a",
+        keywords: ["hình chữ nhật", "hình vuông"],
+        poem:
+          "Chữ nhật chu vi: dài cộng rộng,\n" +
+          "Đem nhân với hai, nhớ ngoặc đàng hoàng.\n" +
+          "Diện tích chữ nhật: dài nhân rộng,\n" +
+          "Hình vuông: cạnh nhân cạnh thật gọn gàng!"
+      },
+      {
+        id: "phan_so",
+        grade: "Lớp 4 & 5",
+        title: "Cộng, Trừ, Nhân, Chia & Rút gọn Phân số",
+        formula: "Nhân: tử × tử, mẫu × mẫu | Chia: nhân phân số thứ hai đảo ngược",
+        keywords: ["phân số"],
+        poem:
+          "Cộng trừ phân số phải cùng mẫu,\n" +
+          "Khác mẫu quy đồng rồi mới tính ngay.\n" +
+          "Nhân thì tử với tử, mẫu nhân mẫu,\n" +
+          "Chia thì đảo ngược số hai nhân liền tay!"
+      }
+    ];
+
+    function getFormulaRhymeForQuestion(qObj) {
+      if (!qObj || qObj.subject !== "toan") return null;
+      const hay = ((qObj.topic || "") + " " + (qObj.question || "")).toLowerCase();
+      for (const item of formulaMemoryRhymes) {
+        if (item.keywords.some((kw) => hay.includes(kw))) {
+          return item;
+        }
+      }
+      return null;
+    }
+
+    function speakFormulaItem(idx) {
+      stopSpeech();
+      const item = formulaMemoryRhymes[idx];
+      if (!item) return;
+      spawnEmojiBurst(['📐', '🎵', '✨', '💡'], 10);
+      speakUtterance(`Quy tắc ghi nhớ ${item.title}. ${item.poem.replace(/\n/g, ', ')}`, null, null, 0.98);
+    }
+
     function switchLibraryTab(tabName) {
+      const fBtn = document.getElementById('tabFormulaBtn');
+      if (fBtn) fBtn.classList.toggle('active', tabName === 'formulas');
       document.getElementById('tabEssayBtn').classList.toggle('active', tabName === 'essays');
       document.getElementById('tabHistoryBtn').classList.toggle('active', tabName === 'history');
       const body = document.getElementById('modalBodyContent');
 
-      if (tabName === 'essays') {
+      if (tabName === 'formulas') {
+        body.innerHTML =
+          `<p style="margin-bottom:14px;font-weight:800;color:#065f46;">
+            📐 <strong>14 Bài Thơ Vần Ghi Nhớ Công Thức Toán (Khối 4 & 5)</strong> — Bấm <strong>🔊 Nghe đọc thơ</strong> để nhẩm theo cực dễ thuộc!
+          </p>` +
+          formulaMemoryRhymes
+            .map(
+              (item, idx) => `
+              <div class="formula-card-item">
+                <div class="formula-card-header">
+                  <span>📐 ${idx + 1}. ${item.title} (${item.grade})</span>
+                  <button class="btn-speak-mini" style="background:#059669;" onclick="speakFormulaItem(${idx})">🔊 Nghe đọc thơ</button>
+                </div>
+                <div class="formula-pill">Công thức: ${item.formula}</div>
+                <div class="formula-poem-text">${item.poem}</div>
+              </div>`
+            )
+            .join('');
+      } else if (tabName === 'essays') {
         renderEssaysByCategory();
       } else {
         body.innerHTML = `
@@ -8570,7 +8831,8 @@
       }
       body.textContent = text;
 
-      // Hiển thị Bài văn mẫu (nếu là Tiếng Việt) hoặc Mốc thời gian mở rộng (nếu là Lịch sử & Địa lí)
+      // Hiển thị Thơ ghi nhớ công thức (Toán), Bài văn mẫu (Tiếng Việt) hoặc Mốc thời gian (Lịch sử & Địa lí)
+      const matchedFormula = getFormulaRhymeForQuestion(qObj);
       if (qObj && qObj.essayRef) {
         kCard.className = 'knowledge-card show';
         kTitle.textContent = `✍️ ${qObj.essayRef.title}`;
@@ -8579,6 +8841,10 @@
         kCard.className = 'knowledge-card show is-history';
         kTitle.textContent = '⏳ Mở rộng kiến thức Lịch sử';
         kBody.textContent = qObj.historyMilestone;
+      } else if (matchedFormula) {
+        kCard.className = 'knowledge-card show is-formula';
+        kTitle.textContent = `📐 Thơ vần ghi nhớ: ${matchedFormula.title}`;
+        kBody.textContent = `Công thức: ${matchedFormula.formula}\n\n${matchedFormula.poem}`;
       } else {
         kCard.className = 'knowledge-card';
       }
