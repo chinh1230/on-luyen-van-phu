@@ -2727,6 +2727,143 @@
       bottom: 12px;
     }
 
+
+    /* Marquee Scrolling Notice */
+    .notice-marquee-wrap {
+      background: #dc2626;
+      color: #fef08a;
+      border-radius: 10px;
+      margin: 6px 0 8px 0;
+      padding: 9px 0;
+      overflow: hidden;
+      position: relative;
+      border: 1.5px solid #f59e0b;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .notice-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding-left: 100%;
+      animation: noticeMarquee 18s linear infinite;
+    }
+
+    .notice-marquee-wrap:hover .notice-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes noticeMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Guide Button */
+    .btn-guide {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .guide-step-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-left: 6px solid #2563eb;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .guide-step-title {
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: #1e3a8a;
+      margin-bottom: 5px;
+    }
+
+    .guide-step-desc {
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    /* Author Information Card in Footer */
+    .author-info-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-top: 2.5px solid #93c5fd;
+      padding: 14px 22px;
+      text-align: center;
+      color: #1e293b;
+    }
+
+    .author-info-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .author-info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .author-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .author-pill strong {
+      color: #0f172a;
+    }
+
+    .btn-copy-stk {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .btn-copy-stk:hover {
+      background: #1d4ed8;
+    }
+
+    body.device-mobile .notice-marquee-track {
+      font-size: 0.92rem;
+      animation-duration: 15s;
+    }
+
+    body.device-mobile .author-info-card {
+      padding: 12px 12px;
+    }
+
+    body.device-mobile .author-pill {
+      font-size: 0.82rem;
+      padding: 4px 10px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -2785,6 +2922,56 @@
       <button type="button" class="calc-key" onclick="calcAppend(',')">,</button>
       <button type="button" class="calc-key op" onclick="calcAppend(')')">)</button>
       <button type="button" class="calc-key eq" style="grid-column:span 1;" onclick="calcEvaluate()">=</button>
+    </div>
+  </div>
+
+  <!-- Modal Hướng Dẫn Sử Dụng Chi Tiết -->
+  <div id="guideModal" class="modal-overlay">
+    <div class="modal-box" style="border-color:#0284c7;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #0369a1, #0284c7);">
+        <h3>📖 HƯỚNG DẪN SỬ DỤNG TIỆN ÍCH ĐẤU TRƯỜNG TRI THỨC</h3>
+        <button class="btn-close-modal" onclick="closeGuideModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabGuideStudentBtn" onclick="switchGuideTab('student')">🎒 Dành cho Học sinh &amp; Phụ huynh</button>
+        <button class="tab-btn" id="tabGuideTeacherBtn" onclick="switchGuideTab('teacher')">👨‍🏫 Dành cho Giáo viên</button>
+      </div>
+      <div id="guideModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Cài Đặt Thông Tin Tác Giả (Chế độ Giáo viên) -->
+  <div id="authorConfigModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:540px;border-color:#2563eb;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #1e3a8a, #2563eb);">
+        <h3>👤 CẬP NHẬT THÔNG TIN TÁC GIẢ TIỆN ÍCH</h3>
+        <button class="btn-close-modal" onclick="closeAuthorConfigModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" style="text-align:left;">
+        <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;line-height:1.5;">
+          Nhập thông tin tác giả để hiển thị ở cuối trang. Để mọi máy học sinh truy cập từ GitHub đều hiển thị cố định, thầy/cô cũng có thể sửa trực tiếp biến <code>DEFAULT_AUTHOR_INFO</code> trong tệp HTML.
+        </p>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>👤 Họ và tên tác giả:</span></div>
+          <input type="text" id="authorNameInput" class="voice-select-box" placeholder="VD: Nguyễn Phan Duy Chinh (Chinh TH Văn Phú)" />
+        </div>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>📞 Số điện thoại:</span></div>
+          <input type="text" id="authorPhoneInput" class="voice-select-box" placeholder="VD: 09xx.xxx.xxx" />
+        </div>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>✉️ Gmail liên hệ:</span></div>
+          <input type="email" id="authorEmailInput" class="voice-select-box" placeholder="VD: tenban@gmail.com" />
+        </div>
+        <div class="voice-setting-group" style="margin-bottom:12px;">
+          <div class="voice-setting-label"><span>🏦 Số tài khoản (STK &amp; Ngân hàng):</span></div>
+          <input type="text" id="authorBankInput" class="voice-select-box" placeholder="VD: 1234567890 - Ngân hàng MB / Vietcombank" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeAuthorConfigModal()">Đóng</button>
+          <button type="button" class="btn-song-ctrl btn-song-play" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);" onclick="saveAuthorInfoConfig()">💾 Lưu thông tin tác giả</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2986,6 +3173,7 @@
       <div class="controls-bar">
         <span id="deviceBadge" class="device-pill">💻 Máy tính</span>
         <span id="teacherUnlockedBadge" class="teacher-badge-pill">👨‍🏫 Chế độ GV đang mở</span>
+        <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
         <button id="btnChantMode" class="btn-icon active teacher-only-ui" onclick="toggleChantMode()">😂 Lời bình hài hước: BẬT</button>
@@ -2994,6 +3182,7 @@
         <button id="btnSound" class="btn-icon active teacher-only-ui" onclick="toggleSound()">🔊 Hiệu ứng: BẬT</button>
         <button id="btnTimerToggle" class="btn-icon active teacher-only-ui" onclick="toggleTimerMode()">⏱️ 30s/câu</button>
         <button class="btn-icon teacher-only-ui" onclick="openZaloConfigModal()" title="Cài đặt đường link nhóm Zalo lớp">💬 Link Zalo nhóm</button>
+        <button class="btn-icon teacher-only-ui" onclick="openAuthorConfigModal()" title="Cập nhật Tên, SĐT, Gmail, STK tác giả">👤 TT Tác giả</button>
         <button id="btnLockTeacher" class="btn-icon teacher-only-ui" onclick="lockTeacherMode()" title="Khóa lại giao diện học sinh">🔒 Khóa chế độ GV</button>
         <button class="btn-icon" onclick="resetGame()">📚 Chọn môn / tuần</button>
       </div>
@@ -3044,8 +3233,13 @@
         <div class="official-notice-header">
           <div class="official-notice-title">📢 THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH & HỌC SINH</div>
         </div>
+        <div class="notice-marquee-wrap" title="Di chuột vào để tạm dừng đọc">
+          <div class="notice-marquee-track">
+            ⚠️ THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH &amp; HỌC SINH: TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO TRỰC TIẾP RA ĐỀ CHUNG! — KÍNH MONG QUÝ PHỤ HUYNH NHẮC NHỞ CÁC EM ÔN TẬP ĐỀU ĐẶN, NẮM CHẮC KIẾN THỨC TRỌNG TÂM ĐỂ ĐẠT KẾT QUẢ CAO NHẤT! &nbsp;&nbsp;&nbsp; 📢 TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO RA ĐỀ!
+          </div>
+        </div>
         <div class="official-notice-body">
-          Kì kiểm tra định kì sắp tới sẽ do <strong>Sở Giáo dục và Đào tạo trực tiếp ra đề chung</strong>. Trò chơi ôn tập này được biên soạn bám sát chương trình GDPT 2018 (bộ sách <em>Kết nối tri thức với cuộc sống</em>) nhằm giúp các em củng cố kiến thức trọng tâm và rèn kĩ năng làm bài. Kính mong quý phụ huynh nhắc nhở các em ôn tập đều đặn, nắm chắc bản chất kiến thức và cách trình bày bài để đạt kết quả tốt nhất!
+          Kì kiểm tra định kì sắp tới, <strong>toàn bộ đề thi sẽ do Sở Giáo dục và Đào tạo trực tiếp ra đề chung</strong>. Trò chơi ôn tập này được biên soạn bám sát chương trình GDPT 2018 (bộ sách <em>Kết nối tri thức với cuộc sống</em>) nhằm giúp các em củng cố kiến thức trọng tâm và rèn kĩ năng làm bài. Kính mong quý phụ huynh nhắc nhở các em ôn tập đều đặn, nắm chắc bản chất kiến thức và cách trình bày bài để đạt kết quả tốt nhất!
         </div>
       </div>
 
@@ -3297,6 +3491,12 @@
         <button class="btn-start" onclick="resetGame()">📚 CHỌN ĐỀ / MÔN KHÁC</button>
       </div>
       <div id="copyToastNote" class="copy-toast-note">✅ Đã chuẩn bị xong kết quả! Trên điện thoại: chọn <strong>Zalo → Nhóm lớp → Gửi</strong> (tự điền sẵn chữ). Trên máy tính: bấm <strong>Ctrl + V → Gửi</strong> nhé!</div>
+    </div>
+
+    <!-- Khung Thông Tin Tác Giả -->
+    <div class="author-info-card">
+      <div class="author-info-title">👨‍💻 THÔNG TIN TÁC GIẢ VIẾT TIỆN ÍCH</div>
+      <div id="authorInfoDisplay" class="author-info-grid"></div>
     </div>
 
     <div class="footer-note">
@@ -10629,6 +10829,174 @@
         mathCalcJustEvaluated = true;
       }
     }
+
+  
+    // ==================== THÔNG TIN TÁC GIẢ & HƯỚNG DẪN SỬ DỤNG ====================
+    // Thầy/cô có thể điền trực tiếp SĐT, Gmail, STK vào bên dưới trước khi tải lên GitHub:
+    const DEFAULT_AUTHOR_INFO = {
+      name: "Nguyễn Phan Duy Chinh (Chinh TH Văn Phú)",
+      phone: "Đang cập nhật (Sửa trong Chế độ GV)",
+      email: "Đang cập nhật (Sửa trong Chế độ GV)",
+      bank: "Đang cập nhật (Sửa trong Chế độ GV)"
+    };
+    const AUTHOR_INFO_STORAGE_KEY = "dau_truong_author_info_v1";
+
+    function getAuthorInfo() {
+      try {
+        const raw = localStorage.getItem(AUTHOR_INFO_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            name: (parsed.name && parsed.name.trim()) ? parsed.name.trim() : DEFAULT_AUTHOR_INFO.name,
+            phone: (parsed.phone && parsed.phone.trim()) ? parsed.phone.trim() : DEFAULT_AUTHOR_INFO.phone,
+            email: (parsed.email && parsed.email.trim()) ? parsed.email.trim() : DEFAULT_AUTHOR_INFO.email,
+            bank: (parsed.bank && parsed.bank.trim()) ? parsed.bank.trim() : DEFAULT_AUTHOR_INFO.bank
+          };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_AUTHOR_INFO };
+    }
+
+    function renderAuthorInfo() {
+      const box = document.getElementById('authorInfoDisplay');
+      if (!box) return;
+      const info = getAuthorInfo();
+      const canCopyBank = info.bank && !info.bank.includes('Đang cập nhật');
+      box.innerHTML = `
+        <span class="author-pill">👤 <strong>Tác giả:</strong> ${info.name}</span>
+        <span class="author-pill">📞 <strong>SĐT:</strong> ${info.phone}</span>
+        <span class="author-pill">✉️ <strong>Gmail:</strong> ${info.email}</span>
+        <span class="author-pill">🏦 <strong>STK:</strong> ${info.bank}${canCopyBank ? ' <button type="button" class="btn-copy-stk" onclick="copyAuthorBank()">📋 Copy</button>' : ''}</span>
+      `;
+    }
+
+    function copyAuthorBank() {
+      const info = getAuthorInfo();
+      if (!info.bank) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(info.bank).then(() => {
+          alert('✅ Đã sao chép STK: ' + info.bank);
+        }).catch(() => fallbackCopyText(info.bank));
+      } else {
+        fallbackCopyText(info.bank);
+        alert('✅ Đã sao chép STK: ' + info.bank);
+      }
+      playSoundClick();
+    }
+
+    function openAuthorConfigModal() {
+      const info = getAuthorInfo();
+      document.getElementById('authorNameInput').value = info.name;
+      document.getElementById('authorPhoneInput').value = info.phone.includes('Đang cập nhật') ? '' : info.phone;
+      document.getElementById('authorEmailInput').value = info.email.includes('Đang cập nhật') ? '' : info.email;
+      document.getElementById('authorBankInput').value = info.bank.includes('Đang cập nhật') ? '' : info.bank;
+      document.getElementById('authorConfigModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeAuthorConfigModal() {
+      document.getElementById('authorConfigModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function saveAuthorInfoConfig() {
+      const data = {
+        name: document.getElementById('authorNameInput').value.trim() || DEFAULT_AUTHOR_INFO.name,
+        phone: document.getElementById('authorPhoneInput').value.trim() || DEFAULT_AUTHOR_INFO.phone,
+        email: document.getElementById('authorEmailInput').value.trim() || DEFAULT_AUTHOR_INFO.email,
+        bank: document.getElementById('authorBankInput').value.trim() || DEFAULT_AUTHOR_INFO.bank
+      };
+      try {
+        localStorage.setItem(AUTHOR_INFO_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+      renderAuthorInfo();
+      closeAuthorConfigModal();
+      alert('✅ Đã cập nhật thông tin tác giả ở cuối trang!');
+    }
+
+    // --- Modal Hướng dẫn sử dụng ---
+    function openGuideModal(tabName) {
+      stopSpeech();
+      document.getElementById('guideModal').classList.add('open');
+      switchGuideTab(tabName || 'student');
+      playSoundClick();
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guideModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function switchGuideTab(tabName) {
+      document.getElementById('tabGuideStudentBtn').classList.toggle('active', tabName === 'student');
+      document.getElementById('tabGuideTeacherBtn').classList.toggle('active', tabName === 'teacher');
+      const body = document.getElementById('guideModalBody');
+
+      if (tabName === 'student') {
+        body.innerHTML = `
+          <div class="guide-step-card">
+            <div class="guide-step-title">Bước 1: Nhập họ và tên của em</div>
+            <div class="guide-step-desc">Gõ đầy đủ họ tên vào ô màu xanh ở đầu trang (ví dụ: <em>Nguyễn Minh Khôi</em>). Hệ thống sẽ gọi tên cổ vũ em khi làm bài và ghi tên vào phiếu điểm gửi thầy/cô.</div>
+          </div>
+          <div class="guide-step-card">
+            <div class="guide-step-title">Bước 2: Chọn chế độ ôn tập phù hợp</div>
+            <div class="guide-step-desc">
+              • <strong>Làm Bộ Đề Kiểm Tra Thử Chuẩn Sở GDĐT:</strong> Bấm trực tiếp vào từng đề Toán (Đề 1, 2, 3, Ngẫu nhiên) hoặc Tiếng Việt (Đề 1, 2, 3) ở khung màu vàng. Máy tự lưu điểm cao nhất của từng đề.<br/>
+              • <strong>Ôn theo Khối / Môn / Tuần:</strong> Chọn Khối 4 hoặc Khối 5 → Chọn 1 trong 7 môn học (hoặc Tất cả) → Chọn mốc kiểm tra / từng tuần từ Tuần 1 đến Tuần 35 → Bấm <strong>▶️ BẮT ĐẦU TRẬN ĐẤU</strong>.
+            </div>
+          </div>
+          <div class="guide-step-card" style="border-left-color:#10b981;">
+            <div class="guide-step-title">Bước 3: Sử dụng công cụ hỗ trợ thông minh khi làm bài</div>
+            <div class="guide-step-desc">
+              • <strong>🧮 Máy tính bỏ túi (chỉ hiện ở Môn Toán):</strong> Bấm nút màu xanh lá ngay phía trên câu hỏi để tính nháp nhanh (hỗ trợ dấu phẩy thập phân, dấu ngoặc).<br/>
+              • <strong>✂️ Loại bỏ 50/50:</strong> Có 3 lượt mỗi vòng giúp gạch bỏ 2 đáp án sai.<br/>
+              • <strong>🔊 Đọc lại câu hỏi &amp; đáp án:</strong> Bấm để nghe giọng đọc đọc lại toàn bộ đề bài và bài đọc hiểu.
+            </div>
+          </div>
+          <div class="guide-step-card" style="border-left-color:#f59e0b;">
+            <div class="guide-step-title">Bước 4: Tra cứu Kho Thơ Công Thức Toán, Văn Mẫu &amp; Mốc Lịch Sử</div>
+            <div class="guide-step-desc">
+              Bấm nút <strong>📐 Thơ Công Thức &amp; Văn mẫu</strong> trên thanh đầu trang để học thuộc công thức bằng thơ vần, xem bảng mốc Lịch sử và đọc mẫu Tập làm văn (chú ý phân biệt rõ nhãn <strong>📝 ĐOẠN VĂN – 1 đoạn liền mạch</strong> và <strong>📄 BÀI VĂN – 3 phần Mở/Thân/Kết</strong>).
+            </div>
+          </div>
+          <div class="guide-step-card" style="border-left-color:#0284c7;">
+            <div class="guide-step-title">Bước 5: Nhận thưởng &amp; Gửi kết quả vào Zalo nhóm lớp</div>
+            <div class="guide-step-desc">
+              • Đạt <strong>80% – 100%</strong> số câu đúng: Tặng ngay 1 bài hát vui nhộn cổ vũ.<br/>
+              • Bấm <strong>📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</strong>: Trên điện thoại chọn <strong>Zalo → Nhóm lớp → Gửi</strong> (nội dung tự điền sẵn). Trên máy tính mở nhóm Zalo rồi bấm <strong>Ctrl + V → Enter</strong>.
+            </div>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="guide-step-card" style="border-left-color:#059669;">
+            <div class="guide-step-title">1. Trình chiếu ôn tập trực tiếp trên lớp</div>
+            <div class="guide-step-desc">
+              • Dùng nút <strong>🔍 Phóng to chiếu bảng</strong> và cụm <strong>A- / A+</strong> trên thanh trạng thái để điều chỉnh cỡ chữ rõ nét cho học sinh cuối lớp.<br/>
+              • Chế độ <strong>Chống trùng lặp thông minh</strong> tự động ghi nhớ câu đã ôn và thay đổi số liệu Toán học ở mỗi lượt mới.
+            </div>
+          </div>
+          <div class="guide-step-card" style="border-left-color:#7c3aed;">
+            <div class="guide-step-title">2. Xem &amp; In Bộ Đề Kiểm Tra Thử A4</div>
+            <div class="guide-step-desc">
+              Bấm nút <strong>🖨️ Xem &amp; In Bộ Đề Thi Thử A4 (Toán + TV)</strong> ngay ở màn hình chính để xem đề chuẩn font <em>Times New Roman</em>, có thể bật/tắt kèm Đáp án &amp; Hướng dẫn chấm trước khi in giấy.
+            </div>
+          </div>
+          <div class="guide-step-card" style="border-left-color:#dc2626;">
+            <div class="guide-step-title">3. Mở khóa Chế độ Giáo viên (Cấu hình nâng cao)</div>
+            <div class="guide-step-desc">
+              Bấm dòng <strong>🔐 Chế độ Giáo viên</strong> ở góc dưới chân trang để mở các công cụ quản trị (ẩn mặc định với học sinh):<br/>
+              • <strong>🎙️ Đổi giọng:</strong> Chọn giọng AI Trực tuyến, FPT.AI (Ban Mai/Lê Minh), OpenAI hoặc giọng trên thiết bị.<br/>
+              • <strong>💬 Link Zalo nhóm:</strong> Cập nhật đường link mời nhóm Zalo lớp.<br/>
+              • <strong>👤 TT Tác giả:</strong> Cập nhật Tên, SĐT, Gmail, STK hiển thị ở chân trang.<br/>
+              • Bật/tắt đồng hồ 30s, hiệu ứng âm thanh, lời bình hài hước.
+            </div>
+          </div>`;
+      }
+      playSoundClick();
+    }
+
+    // Khởi chạy hiển thị thông tin tác giả ngay khi tải trang
+    renderAuthorInfo();
 
   </script>
 </body>
