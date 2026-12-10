@@ -2643,6 +2643,32 @@
     </div>
   </div>
 
+  <!-- Modal Cài Đặt Link Nhóm Zalo Lớp (Chế độ Giáo viên) -->
+  <div id="zaloConfigModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:520px;border-color:#0284c7;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #0369a1, #0284c7);">
+        <h3>💬 CÀI ĐẶT LINK ZALO NHÓM LỚP</h3>
+        <button class="btn-close-modal" onclick="closeZaloConfigModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" style="text-align:left;">
+        <p style="font-size:0.93rem;color:#334155;margin-bottom:10px;line-height:1.5;">
+          Dán đường link mời tham gia nhóm Zalo lớp (ví dụ: <code>https://zalo.me/g/xxxxxx</code>). Khi học sinh làm xong bài, hệ thống sẽ <strong>tự động sao chép kết quả</strong> và mở thẳng nhóm Zalo lớp để học sinh/phụ huynh chỉ cần bấm <strong>Dán → Gửi</strong>.
+        </p>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>🔗 Link nhóm Zalo lớp:</span></div>
+          <input type="url" id="zaloGroupLinkInput" class="voice-select-box" placeholder="https://zalo.me/g/..." />
+        </div>
+        <p style="font-size:0.84rem;color:#64748b;margin-bottom:12px;">
+          💡 <em>Mẹo:</em> Để mọi điện thoại học sinh đều tự có sẵn link này khi truy cập GitHub, thầy/cô cũng có thể dán link vào dòng <code>DEFAULT_ZALO_GROUP_LINK</code> trong file HTML trước khi tải lên GitHub.
+        </p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeZaloConfigModal()">Đóng</button>
+          <button type="button" class="btn-song-ctrl btn-song-play" style="background:linear-gradient(135deg,#0284c7,#0369a1);" onclick="saveZaloGroupLink()">💾 Lưu link nhóm Zalo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Thơ & Bài Vè Vui Đùa -->
   <div id="poemModal" class="modal-overlay">
     <div class="modal-box" style="border-color:#a855f7;">
@@ -2710,6 +2736,7 @@
         <button class="btn-icon teacher-only-ui" onclick="openVoiceModal()" title="Chọn giọng Nam/Nữ, chỉnh tốc độ và cao độ">🎙️ Đổi giọng</button>
         <button id="btnSound" class="btn-icon active teacher-only-ui" onclick="toggleSound()">🔊 Hiệu ứng: BẬT</button>
         <button id="btnTimerToggle" class="btn-icon active teacher-only-ui" onclick="toggleTimerMode()">⏱️ 30s/câu</button>
+        <button class="btn-icon teacher-only-ui" onclick="openZaloConfigModal()" title="Cài đặt đường link nhóm Zalo lớp">💬 Link Zalo nhóm</button>
         <button id="btnLockTeacher" class="btn-icon teacher-only-ui" onclick="lockTeacherMode()" title="Khóa lại giao diện học sinh">🔒 Khóa chế độ GV</button>
         <button class="btn-icon" onclick="resetGame()">📚 Chọn môn / tuần</button>
       </div>
@@ -3005,7 +3032,7 @@
       </div>
 
       <div class="summary-actions">
-        <button type="button" class="btn-copy-zalo" onclick="copyResultForTeacher()">📋 SAO CHÉP KẾT QUẢ GỬI THẦY/CÔ (ZALO)</button>
+        <button type="button" class="btn-copy-zalo" onclick="sendResultToZaloGroup()">📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</button>
         <button id="btnNextExamOrRound" class="btn-secondary-start" onclick="handleNextExamOrRound()">✨ LÀM ĐỀ MỚI TIẾP THEO</button>
         <button class="btn-start" onclick="resetGame()">📚 CHỌN ĐỀ / MÔN KHÁC</button>
       </div>
@@ -7134,7 +7161,42 @@
       startNewRound(false);
     }
 
-    function copyResultForTeacher() {
+    // Link nhóm Zalo lớp mặc định (Thầy/cô dán link mời nhóm Zalo vào giữa hai dấu nháy kép, ví dụ: "https://zalo.me/g/abcdef123")
+    const DEFAULT_ZALO_GROUP_LINK = "https://zalo.me/g/fmnutn191";
+    const ZALO_LINK_STORAGE_KEY = "dau_truong_zalo_group_link_v1";
+
+    function getZaloGroupLink() {
+      try {
+        const saved = localStorage.getItem(ZALO_LINK_STORAGE_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_ZALO_GROUP_LINK.trim();
+    }
+
+    function openZaloConfigModal() {
+      const inp = document.getElementById('zaloGroupLinkInput');
+      if (inp) inp.value = getZaloGroupLink();
+      document.getElementById('zaloConfigModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeZaloConfigModal() {
+      document.getElementById('zaloConfigModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function saveZaloGroupLink() {
+      const inp = document.getElementById('zaloGroupLinkInput');
+      const val = inp ? inp.value.trim() : "";
+      try {
+        if (val) localStorage.setItem(ZALO_LINK_STORAGE_KEY, val);
+        else localStorage.removeItem(ZALO_LINK_STORAGE_KEY);
+      } catch (e) {}
+      closeZaloConfigModal();
+      alert(val ? "✅ Đã lưu link nhóm Zalo lớp! Khi làm xong, học sinh bấm nút sẽ mở thẳng nhóm Zalo." : "Đã xóa link nhóm Zalo tùy chỉnh.");
+    }
+
+    function buildTeacherReportText() {
       const totalQ = activeQuestions.length;
       const maxScore = totalQ * 10;
       const correctCount = score / 10;
@@ -7143,14 +7205,27 @@
         ? `${currentMatrixExamTitle} (Chuẩn Ma trận Sở HK1)`
         : `${getSubjectMeta().name} – ${getFormattedSelectedWeeksText()}`;
       const nowStr = new Date().toLocaleString('vi-VN');
-      const reportText =
+      return (
         `🏆 KẾT QUẢ ÔN TẬP ĐẤU TRƯỜNG TRI THỨC\n` +
         `👤 Học sinh: ${studentFullName || 'Học sinh'} (Khối ${selectedGrade})\n` +
         `📝 Nội dung: ${examLabel}\n` +
         `✅ Số câu đúng: ${correctCount}/${totalQ} câu\n` +
         `⭐ Điểm số: ${score}/${maxScore} điểm (${rank})\n` +
-        `🕒 Thời gian nộp: ${nowStr}`;
+        `🕒 Thời gian nộp: ${nowStr}`
+      );
+    }
 
+    function autoCopyResultOnFinish() {
+      const reportText = buildTeacherReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(reportText).then(() => {
+          showCopyToast();
+        }).catch(() => {});
+      }
+    }
+
+    function sendResultToZaloGroup() {
+      const reportText = buildTeacherReportText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(reportText).then(() => {
           showCopyToast();
@@ -7159,6 +7234,17 @@
         fallbackCopyText(reportText);
       }
       playSoundCorrect();
+
+      const zaloLink = getZaloGroupLink();
+      if (zaloLink) {
+        setTimeout(() => {
+          window.open(zaloLink, '_blank');
+        }, 250);
+      }
+    }
+
+    function copyResultForTeacher() {
+      sendResultToZaloGroup();
     }
 
     function fallbackCopyText(text) {
@@ -8986,10 +9072,28 @@
         const found = list.find((e) => e.id === currentMatrixExamId);
         if (found && found.isRandom) {
           picked = generateRandomMatrixMathExam();
-        } else if (found && found.bank) {
-          picked = found.bank.slice(0, count);
+        } else if (matrixExamSubject === 'toan') {
+          // Trộn thứ tự câu hỏi + thay ngẫu nhiên 4 câu bằng câu Toán sinh số mới để mỗi học sinh có đề khác nhau
+          const baseBank = (found && found.bank ? found.bank : matrixToan5HK1Bank).slice(0, count);
+          const dynPool = shuffleArray([
+            ...generateDynamicMathForWeek(randInt(1, 9)),
+            ...generateDynamicMathForWeek(randInt(10, 16))
+          ]);
+          const mixed = shuffleArray(baseBank).slice(0, Math.max(1, count - 4));
+          const usedSigs = new Set(mixed.map((q) => getQuestionSignature(q)));
+          for (const dq of dynPool) {
+            const sig = getQuestionSignature(dq);
+            if (!usedSigs.has(sig)) {
+              usedSigs.add(sig);
+              mixed.push(dq);
+            }
+            if (mixed.length >= count) break;
+          }
+          picked = shuffleArray(mixed);
         } else {
-          picked = (matrixExamSubject === 'toan' ? matrixToan5HK1Bank : matrixTV5HK1Bank).slice(0, count);
+          // Môn Tiếng Việt: trộn ngẫu nhiên thứ tự 10 câu đọc hiểu để mỗi học sinh làm theo thứ tự khác nhau
+          const baseBank = (found && found.bank ? found.bank : matrixTV5HK1Bank).slice(0, count);
+          picked = shuffleArray(baseBank);
         }
         return picked.map((q) => {
           const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
@@ -9979,6 +10083,7 @@
       }
 
       playSoundFanfare();
+      autoCopyResultOnFinish();
 
       const banner = document.getElementById('autoNextBanner');
       if (pct >= 80) {
