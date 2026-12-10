@@ -6797,18 +6797,27 @@
         ...matrixToan5Exam3.slice(4)
       ]);
       const seen = new Set();
+      const tCounts = {};
       const res = [];
-      for (const q of part1Pool) {
+      function tryAdd(q) {
         const sig = getQuestionSignature(q);
-        if (!seen.has(sig)) { seen.add(sig); res.push(q); }
+        if (seen.has(sig)) return;
+        const tk = getNormalizedTopicKey(q);
+        if (tk === "tinh_thuan_tien" && (tCounts[tk] || 0) >= 1) return;
+        if ((tCounts[tk] || 0) >= 2) return;
+        seen.add(sig);
+        tCounts[tk] = (tCounts[tk] || 0) + 1;
+        res.push(q);
+      }
+      for (const q of part1Pool) {
+        tryAdd(q);
         if (res.length >= 3) break;
       }
       for (const q of part2Pool) {
-        const sig = getQuestionSignature(q);
-        if (!seen.has(sig)) { seen.add(sig); res.push(q); }
+        tryAdd(q);
         if (res.length >= 10) break;
       }
-      return res;
+      return interleaveQuestionsAntiCluster(res);
     }
 
     function handleNextExamOrRound() {
@@ -7679,6 +7688,56 @@
       return copy;
     }
 
+    // ==================== BỘ LỌC GIỚI HẠN DẠNG BÀI & SẮP XẾP XEN KẼ KHÔNG TRÙNG DẠNG GẦN NHAU ====================
+    function getNormalizedTopicKey(q) {
+      const t = (q.topic || "").toLowerCase().trim();
+      const qText = (q.question || "").toLowerCase();
+      if (t.includes("thuận tiện") || qText.includes("thuận tiện") || t.includes("tính chất phép nhân")) {
+        return "tinh_thuan_tien";
+      }
+      return (q.subject || "") + "::" + t;
+    }
+
+    function interleaveQuestionsAntiCluster(questions) {
+      if (!questions || questions.length <= 2) return questions;
+      const remaining = shuffleArray(questions);
+      const ordered = [];
+
+      while (remaining.length > 0) {
+        const prev1 = ordered.length >= 1 ? ordered[ordered.length - 1] : null;
+        const prev2 = ordered.length >= 2 ? ordered[ordered.length - 2] : null;
+        const prev1Topic = prev1 ? getNormalizedTopicKey(prev1) : null;
+        const prev2Topic = prev2 ? getNormalizedTopicKey(prev2) : null;
+        const prev1Sub = prev1 ? prev1.subject : null;
+
+        // Ưu tiên 1: Khác dạng bài với 2 câu trước VÀ khác môn với câu liền trước (nếu chọn nhiều môn)
+        let pickIdx = remaining.findIndex((q) => {
+          const tk = getNormalizedTopicKey(q);
+          return tk !== prev1Topic && tk !== prev2Topic && q.subject !== prev1Sub;
+        });
+
+        // Ưu tiên 2: Khác dạng bài với 2 câu trước
+        if (pickIdx === -1) {
+          pickIdx = remaining.findIndex((q) => {
+            const tk = getNormalizedTopicKey(q);
+            return tk !== prev1Topic && tk !== prev2Topic;
+          });
+        }
+
+        // Ưu tiên 3: Khác dạng bài với câu liền trước
+        if (pickIdx === -1) {
+          pickIdx = remaining.findIndex((q) => getNormalizedTopicKey(q) !== prev1Topic);
+        }
+
+        // Dự phòng cuối: lấy phần tử đầu tiên
+        if (pickIdx === -1) pickIdx = 0;
+
+        ordered.push(remaining.splice(pickIdx, 1)[0]);
+      }
+
+      return ordered;
+    }
+
     // 5. Xây dựng bộ câu hỏi MỚI HOÀN TOÀN (dù chọn chỉ 1 tuần hay cả mốc kiểm tra, mỗi lượt ôn đều không giống nhau)
     function buildFreshQuestionSet(count) {
       if (isMatrixExamMode && selectedGrade === 5) {
@@ -7785,24 +7844,36 @@
       ]);
 
       const seenInBatch = new Set();
+      const topicCounts = {};
       let freshCandidates = [];
+      const maxThuanTien = count <= 10 ? 1 : 2;
+      const maxPerTopic = count <= 10 ? 2 : 3;
 
-      function appendFreshFrom(pool, enforceHistory = true) {
+      function appendFreshFrom(pool, enforceHistory = true, enforceTopicCap = true) {
         for (const q of pool) {
           const sig = getQuestionSignature(q);
           if (seenInBatch.has(sig)) continue;
           if (enforceHistory && askedQuestionSignatures.has(sig)) continue;
+
+          const tKey = getNormalizedTopicKey(q);
+          const curCount = topicCounts[tKey] || 0;
+          if (enforceTopicCap) {
+            if (tKey === "tinh_thuan_tien" && curCount >= maxThuanTien) continue;
+            if (curCount >= maxPerTopic) continue;
+          }
+
           seenInBatch.add(sig);
+          topicCounts[tKey] = curCount + 1;
           freshCandidates.push(q);
           if (freshCandidates.length >= count) return true;
         }
         return false;
       }
 
-      // Lọc tuyệt đối không trùng lịch sử đã hỏi
-      if (!appendFreshFrom(tier1, true)) {
-        if (!appendFreshFrom(tier2, true)) {
-          appendFreshFrom(tier3, true);
+      // Lọc tuyệt đối không trùng lịch sử đã hỏi + giới hạn tối đa mỗi dạng bài (Tính thuận tiện tối đa 1–2 câu)
+      if (!appendFreshFrom(tier1, true, true)) {
+        if (!appendFreshFrom(tier2, true, true)) {
+          appendFreshFrom(tier3, true, true);
         }
       }
 
@@ -7821,20 +7892,24 @@
               freshMath.push(...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w) : generateDynamicMathForWeek(w)));
             }
           }
-          appendFreshFrom(shuffleArray(freshMath), true);
+          appendFreshFrom(shuffleArray(freshMath), true, true);
         }
 
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier1), true);
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier2), true);
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier3), true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier1), true, true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier2), true, true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier3), true, true);
       }
 
-      // Dự phòng cuối cùng nếu môn có ít hơn `count` câu toàn năm
+      // Dự phòng cuối cùng nếu phạm vi quá hẹp
       if (freshCandidates.length < count) {
-        appendFreshFrom(shuffleArray([...tier1, ...tier2, ...tier3]), false);
+        appendFreshFrom(shuffleArray([...tier1, ...tier2, ...tier3]), false, true);
+      }
+      if (freshCandidates.length < count) {
+        appendFreshFrom(shuffleArray([...tier1, ...tier2, ...tier3]), false, false);
       }
 
-      const finalSelected = shuffleArray(freshCandidates).slice(0, count);
+      // Sắp xếp xen kẽ thông minh: không bao giờ đặt 2 câu cùng dạng bài (hoặc cùng kiểu) đứng liền kề nhau
+      const finalSelected = interleaveQuestionsAntiCluster(freshCandidates.slice(0, count));
 
       // Lưu dấu vân tay các câu của lượt này vào lịch sử & localStorage
       finalSelected.forEach((q) => {
