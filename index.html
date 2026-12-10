@@ -2514,38 +2514,48 @@
   <div id="voiceModal" class="modal-overlay">
     <div class="modal-box" style="max-width:650px;border-color:#2563eb;">
       <div class="modal-header" style="background:linear-gradient(90deg, #1e3a8a, #0284c7);">
-        <h3>🎙️ CHỌN GIỌNG ĐỌC AI TỰ NHIÊN</h3>
+        <h3>🎙️ GIỌNG ĐỌC AI (CHẠY TRÊN TẤT CẢ TRÌNH DUYỆT)</h3>
         <button class="btn-close-modal" onclick="closeVoiceModal()">✖ Đóng</button>
       </div>
       <div class="modal-body">
         <div class="voice-setting-group" style="background:#f0fdf4;border-color:#86efac;">
           <div class="voice-setting-label" style="color:#166534;">
-            <span>✨ Chọn chế độ giọng đọc AI:</span>
+            <span>✨ Chọn nguồn giọng đọc AI (Hoạt động trên Chrome, Edge, Safari, Zalo, Điện thoại):</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px;">
-            <button type="button" id="presetVoiceEdgeFemale" class="essay-cat-btn" onclick="applyVoicePreset('ai_female')" style="padding:10px;text-align:left;">
-              👩‍🏫 <strong>AI Nữ Tự Nhiên (Miễn phí)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Ưu tiên HoaiMy AI (Edge) / Google</span>
+            <button type="button" id="presetVoiceUniversal" class="essay-cat-btn" onclick="applyVoicePreset('universal_ai')" style="padding:10px;text-align:left;">
+              🌐 <strong>AI Trực Tuyến (Mọi trình duyệt)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Miễn phí • Tự động phát trên Chrome/Safari/Zalo</span>
             </button>
-            <button type="button" id="presetVoiceEdgeMale" class="essay-cat-btn" onclick="applyVoicePreset('ai_male')" style="padding:10px;text-align:left;">
-              👨‍🏫 <strong>AI Nam Tự Nhiên (Miễn phí)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Ưu tiên NamMinh AI (Edge)</span>
+            <button type="button" id="presetVoiceFpt" class="essay-cat-btn" onclick="applyVoicePreset('fpt_ai')" style="padding:10px;text-align:left;">
+              🇻🇳 <strong>FPT.AI Việt Nam (Ban Mai / Lê Minh)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Giọng MC Việt siêu hay • Miễn phí 50k chữ/tháng</span>
             </button>
             <button type="button" id="presetVoiceOpenAI" class="essay-cat-btn" onclick="applyVoicePreset('openai_tts')" style="padding:10px;text-align:left;">
-              🎙️ <strong>AI Phòng Thu (OpenAI)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Giọng MC siêu thật (Cần API Key)</span>
+              🎙️ <strong>OpenAI Phòng Thu (Nova / Onyx)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Giọng AI tự nhiên • Dùng được mọi trình duyệt</span>
             </button>
-            <button type="button" id="presetVoiceEleven" class="essay-cat-btn" onclick="applyVoicePreset('elevenlabs_tts')" style="padding:10px;text-align:left;">
-              🌟 <strong>AI Cảm Xúc (ElevenLabs)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">Đọc văn, thơ cực hay (Cần API Key)</span>
+            <button type="button" id="presetVoiceDevice" class="essay-cat-btn" onclick="applyVoicePreset('device_ai')" style="padding:10px;text-align:left;">
+              💻 <strong>Giọng Trình Duyệt (Offline)</strong><br/><span style="font-size:0.78rem;font-weight:600;opacity:0.85;">HoaiMy/NamMinh (Edge) hoặc giọng trên máy</span>
             </button>
           </div>
         </div>
 
-        <!-- Cấu hình API Key cho AI Phòng Thu (chỉ hiện khi chọn OpenAI hoặc ElevenLabs) -->
+        <!-- Cấu hình API Key cho FPT.AI / OpenAI -->
         <div id="aiApiKeyGroup" class="voice-setting-group" style="display:none;background:#fffbeb;border-color:#fbbf24;">
           <div class="voice-setting-label" style="color:#92400e;">
             <span id="aiApiKeyLabel">🔑 Nhập API Key (Chỉ lưu trên máy của bạn):</span>
           </div>
           <input type="password" id="aiApiKeyInput" class="voice-select-box" style="margin-bottom:8px;" placeholder="Dán API Key vào đây..." oninput="onAiApiKeyChange()" />
-          <div id="openAiVoicePickerRow">
-            <label style="font-size:0.85rem;font-weight:800;color:#92400e;display:block;margin-bottom:4px;">Chọn nhân vật giọng AI:</label>
+          <div id="fptVoicePickerRow" style="display:none;">
+            <label style="font-size:0.85rem;font-weight:800;color:#92400e;display:block;margin-bottom:4px;">Chọn giọng đọc Việt Nam (FPT.AI):</label>
+            <select id="fptVoiceSelect" class="voice-select-box" onchange="onAiApiKeyChange()">
+              <option value="banmai">👩‍🏫 Ban Mai (Nữ Miền Bắc – Chuẩn, nhẹ nhàng)</option>
+              <option value="lannhi">👩 Lan Nhi (Nữ Miền Nam – Dễ thương)</option>
+              <option value="leminh">👨‍🏫 Lê Minh (Nam Miền Bắc – Trầm ấm)</option>
+              <option value="thuminh">👩‍💼 Thu Minh (Nữ Miền Bắc – Truyền cảm)</option>
+              <option value="myan">👧 Mỹ An (Nữ Miền Trung – Dịu dàng)</option>
+            </select>
+          </div>
+          <div id="openAiVoicePickerRow" style="display:none;">
+            <label style="font-size:0.85rem;font-weight:800;color:#92400e;display:block;margin-bottom:4px;">Chọn nhân vật giọng AI (OpenAI):</label>
             <select id="openAiVoiceSelect" class="voice-select-box" onchange="onAiApiKeyChange()">
               <option value="nova">👩‍🏫 Nova (Nữ trẻ trung, vui tươi – Hợp Tiểu học)</option>
               <option value="shimmer">👩 Shimmer (Nữ dịu dàng, truyền cảm)</option>
@@ -2555,9 +2565,9 @@
           </div>
         </div>
 
-        <div id="deviceVoiceGroup" class="voice-setting-group">
+        <div id="deviceVoiceGroup" class="voice-setting-group" style="display:none;">
           <div class="voice-setting-label">
-            <span>🗣️ Danh sách giọng AI / Tiếng Việt trên trình duyệt:</span>
+            <span>🗣️ Chọn giọng có sẵn trên trình duyệt:</span>
             <span id="voiceCountBadge" style="font-size:0.8rem;color:#059669;">Đang tải...</span>
           </div>
           <select id="voiceSelectDropdown" class="voice-select-box" onchange="onSelectVoiceChange()"></select>
@@ -2568,20 +2578,20 @@
             <span>⏩ Tốc độ đọc:</span>
             <span id="voiceRateVal" style="color:#2563eb;">1.00x</span>
           </div>
-          <input type="range" id="voiceRateSlider" class="voice-range" min="0.75" max="1.25" step="0.02" value="1.00" oninput="onVoiceSliderChange()" />
+          <input type="range" id="voiceRateSlider" class="voice-range" min="0.80" max="1.25" step="0.02" value="1.00" oninput="onVoiceSliderChange()" />
         </div>
 
         <div class="voice-tip-box">
-          💡 <strong>Cách nghe giọng AI Việt Nam miễn phí hay như người thật (không cần Key):</strong><br/>
-          Mở đường link trò chơi bằng trình duyệt <strong>Microsoft Edge</strong> (có sẵn trên Windows 10/11). Hệ thống sẽ tự động kích hoạt giọng AI <strong>Microsoft HoaiMy Online (Natural)</strong> hoặc <strong>NamMinh Online (Natural)</strong> cực kì tự nhiên!
+          💡 <strong>Mẹo dùng giọng MC Việt Nam (Ban Mai / Lê Minh) miễn phí trên mọi trình duyệt:</strong><br/>
+          Đăng ký miễn phí tại <strong>fpt.ai</strong> (được tặng 50.000 kí tự/tháng) → Lấy API Key dán vào mục <strong>FPT.AI Việt Nam</strong> ở trên. Mọi trình duyệt từ Chrome, Cốc Cốc đến iPhone đều đọc mượt như phát thanh viên!
         </div>
 
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
           <button type="button" class="btn-song-ctrl btn-song-play" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);padding:11px 22px;" onclick="testSelectedVoice()">
-            🔊 Nghe thử giọng AI
+            🔊 Nghe thử giọng này
           </button>
           <button type="button" class="btn-song-ctrl" style="background:#64748b;padding:11px 18px;" onclick="resetVoiceSettings()">
-            ↺ Mặc định AI Nữ
+            ↺ Mặc định (Mọi trình duyệt)
           </button>
         </div>
       </div>
@@ -7926,21 +7936,26 @@
     }
 
     // 3. Giọng đọc tiếng Việt (Đã sửa chuẩn: cm = xăng-ti-mét, không đọc dấu hai chấm cuối câu)
+    // Nếu thầy muốn tất cả học sinh mở link trên mọi trình duyệt đều nghe giọng MC FPT.AI ngay lập tức,
+    // chỉ cần dán API Key FPT.AI vào giữa hai dấu nháy bên dưới:
+    const EMBEDDED_FPT_AI_KEY = "";
+
     let viVoice = null;
     let availableViVoices = [];
-    let userVoiceEngine = "device"; // 'device' | 'openai_tts' | 'elevenlabs_tts'
-    let userVoicePreset = "ai_female";
+    let userVoiceEngine = EMBEDDED_FPT_AI_KEY ? "fpt_ai" : "universal_ai"; // Mặc định chạy tốt trên TẤT CẢ trình duyệt
+    let userVoicePreset = EMBEDDED_FPT_AI_KEY ? "fpt_ai" : "universal_ai";
     let userVoiceName = "";
     let userVoiceRate = 1.00;
     let userVoicePitch = 1.00;
-    let userAiApiKey = "";
+    let userAiApiKey = EMBEDDED_FPT_AI_KEY;
+    let userFptVoice = "banmai";
     let userOpenAiVoice = "nova";
     let speechSequenceId = 0;
     let currentTtsAudio = null;
 
     function loadSavedVoicePrefs() {
       try {
-        const raw = localStorage.getItem('dau_truong_voice_prefs_v4');
+        const raw = localStorage.getItem('dau_truong_voice_prefs_v5');
         if (raw) {
           const prefs = JSON.parse(raw);
           if (prefs.engine) userVoiceEngine = prefs.engine;
@@ -7949,6 +7964,7 @@
           if (typeof prefs.rate === 'number') userVoiceRate = prefs.rate;
           if (typeof prefs.pitch === 'number') userVoicePitch = prefs.pitch;
           if (prefs.apiKey) userAiApiKey = prefs.apiKey;
+          if (prefs.fptVoice) userFptVoice = prefs.fptVoice;
           if (prefs.openAiVoice) userOpenAiVoice = prefs.openAiVoice;
         }
       } catch (e) {}
@@ -7956,37 +7972,29 @@
 
     function saveVoicePrefs() {
       try {
-        localStorage.setItem('dau_truong_voice_prefs_v4', JSON.stringify({
+        localStorage.setItem('dau_truong_voice_prefs_v5', JSON.stringify({
           engine: userVoiceEngine,
           preset: userVoicePreset,
           name: userVoiceName,
           rate: userVoiceRate,
           pitch: userVoicePitch,
           apiKey: userAiApiKey,
+          fptVoice: userFptVoice,
           openAiVoice: userOpenAiVoice
         }));
       } catch (e) {}
     }
 
-    function scoreVietnameseVoice(v, preferMale = false) {
+    function scoreVietnameseVoice(v) {
       const name = (v.name || '').toLowerCase();
       let score = 0;
       if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 200;
-      if (preferMale) {
-        if (name.includes('namminh') || name.includes('male') || name.includes('nam')) score += 90;
-      } else {
-        if (name.includes('hoaimy') || name.includes('linh') || name.includes('female') || name.includes('nữ')) score += 90;
-      }
+      if (name.includes('hoaimy')) score += 90;
+      if (name.includes('namminh')) score += 85;
       if (name.includes('google')) score += 60;
+      if (name.includes('linh')) score += 55;
       if (name.includes('microsoft an')) score -= 80;
       return score;
-    }
-
-    function pickBestVoiceForPreset(preset) {
-      if (availableViVoices.length === 0) return null;
-      const preferMale = (preset === 'ai_male');
-      const sorted = [...availableViVoices].sort((a, b) => scoreVietnameseVoice(b, preferMale) - scoreVietnameseVoice(a, preferMale));
-      return sorted[0];
     }
 
     function loadVietnameseVoice() {
@@ -7995,13 +8003,13 @@
       const allVoices = window.speechSynthesis.getVoices();
       availableViVoices = allVoices
         .filter((v) => (v.lang || '').toLowerCase().includes('vi') || (v.name || '').toLowerCase().includes('vietnam'))
-        .sort((a, b) => scoreVietnameseVoice(b, userVoicePreset === 'ai_male') - scoreVietnameseVoice(a, userVoicePreset === 'ai_male'));
+        .sort((a, b) => scoreVietnameseVoice(b) - scoreVietnameseVoice(a));
 
       if (userVoiceName) {
         const matched = availableViVoices.find((v) => v.name === userVoiceName);
-        viVoice = matched || pickBestVoiceForPreset(userVoicePreset);
+        viVoice = matched || availableViVoices[0] || null;
       } else {
-        viVoice = pickBestVoiceForPreset(userVoicePreset);
+        viVoice = availableViVoices[0] || null;
       }
       if (viVoice && !userVoiceName) {
         userVoiceName = viVoice.name;
@@ -8012,61 +8020,55 @@
 
     function highlightActiveVoicePreset() {
       const map = {
-        ai_female: 'presetVoiceEdgeFemale',
-        ai_male: 'presetVoiceEdgeMale',
+        universal_ai: 'presetVoiceUniversal',
+        fpt_ai: 'presetVoiceFpt',
         openai_tts: 'presetVoiceOpenAI',
-        elevenlabs_tts: 'presetVoiceEleven'
+        device_ai: 'presetVoiceDevice'
       };
       Object.keys(map).forEach((k) => {
         const el = document.getElementById(map[k]);
         if (el) el.classList.toggle('active', userVoicePreset === k);
       });
-      const isCloud = (userVoiceEngine === 'openai_tts' || userVoiceEngine === 'elevenlabs_tts');
+      const isCloudKey = (userVoiceEngine === 'fpt_ai' || userVoiceEngine === 'openai_tts');
       const apiGroup = document.getElementById('aiApiKeyGroup');
       const devGroup = document.getElementById('deviceVoiceGroup');
+      const fptRow = document.getElementById('fptVoicePickerRow');
       const openAiRow = document.getElementById('openAiVoicePickerRow');
       const apiLabel = document.getElementById('aiApiKeyLabel');
-      if (apiGroup) apiGroup.style.display = isCloud ? 'block' : 'none';
-      if (devGroup) devGroup.style.display = isCloud ? 'none' : 'block';
-      if (openAiRow) openAiRow.style.display = userVoiceEngine === 'openai_tts' ? 'block' : 'none';
+      if (apiGroup) apiGroup.style.display = isCloudKey ? 'block' : 'none';
+      if (devGroup) devGroup.style.display = (userVoiceEngine === 'device_ai') ? 'block' : 'none';
+      if (fptRow) fptRow.style.display = (userVoiceEngine === 'fpt_ai') ? 'block' : 'none';
+      if (openAiRow) openAiRow.style.display = (userVoiceEngine === 'openai_tts') ? 'block' : 'none';
       if (apiLabel) {
-        apiLabel.textContent = userVoiceEngine === 'openai_tts'
-          ? '🔑 Nhập OpenAI API Key (sk-...):'
-          : '🔑 Nhập ElevenLabs API Key:';
+        apiLabel.textContent = userVoiceEngine === 'fpt_ai'
+          ? '🔑 Nhập API Key FPT.AI (lấy miễn phí tại console.fpt.ai):'
+          : '🔑 Nhập OpenAI API Key (sk-...):';
       }
     }
 
     function applyVoicePreset(preset) {
       userVoicePreset = preset;
-      if (preset === 'openai_tts') {
-        userVoiceEngine = 'openai_tts';
-        userVoiceRate = 1.00;
-      } else if (preset === 'elevenlabs_tts') {
-        userVoiceEngine = 'elevenlabs_tts';
-        userVoiceRate = 1.00;
-      } else {
-        userVoiceEngine = 'device';
-        viVoice = pickBestVoiceForPreset(preset);
-        userVoiceName = viVoice ? viVoice.name : '';
-        userVoiceRate = 1.00;
-        userVoicePitch = (preset === 'ai_male' && viVoice && !viVoice.name.toLowerCase().includes('namminh')) ? 0.85 : 1.00;
-      }
+      userVoiceEngine = preset;
+      userVoiceRate = 1.00;
+      userVoicePitch = 1.00;
       saveVoicePrefs();
       populateVoiceDropdown();
       highlightActiveVoicePreset();
       const rateSlider = document.getElementById('voiceRateSlider');
       if (rateSlider) rateSlider.value = userVoiceRate;
       updateVoiceSliderLabels();
-      if (userVoiceEngine === 'device' || userAiApiKey.trim()) {
+      if (preset === 'universal_ai' || preset === 'device_ai' || userAiApiKey.trim()) {
         testSelectedVoice();
       }
     }
 
     function onAiApiKeyChange() {
       const inp = document.getElementById('aiApiKeyInput');
-      const sel = document.getElementById('openAiVoiceSelect');
+      const fptSel = document.getElementById('fptVoiceSelect');
+      const openAiSel = document.getElementById('openAiVoiceSelect');
       if (inp) userAiApiKey = inp.value.trim();
-      if (sel) userOpenAiVoice = sel.value;
+      if (fptSel) userFptVoice = fptSel.value;
+      if (openAiSel) userOpenAiVoice = openAiSel.value;
       saveVoicePrefs();
     }
 
@@ -8079,7 +8081,7 @@
       if (availableViVoices.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = 'Chưa thấy giọng AI (Hãy mở bằng Microsoft Edge để có HoaiMy AI)';
+        opt.textContent = 'Mặc định trình duyệt';
         sel.appendChild(opt);
         if (badge) badge.textContent = '0 giọng Việt';
         return;
@@ -8103,9 +8105,11 @@
       loadVietnameseVoice();
       const rateSlider = document.getElementById('voiceRateSlider');
       const apiInp = document.getElementById('aiApiKeyInput');
+      const fptSel = document.getElementById('fptVoiceSelect');
       const openAiSel = document.getElementById('openAiVoiceSelect');
       if (rateSlider) rateSlider.value = userVoiceRate;
       if (apiInp) apiInp.value = userAiApiKey;
+      if (fptSel) fptSel.value = userFptVoice;
       if (openAiSel) openAiSel.value = userOpenAiVoice;
       updateVoiceSliderLabels();
       highlightActiveVoicePreset();
@@ -8127,7 +8131,8 @@
     function onSelectVoiceChange() {
       const sel = document.getElementById('voiceSelectDropdown');
       if (!sel) return;
-      userVoiceEngine = 'device';
+      userVoiceEngine = 'device_ai';
+      userVoicePreset = 'device_ai';
       userVoiceName = sel.value;
       viVoice = availableViVoices.find((v) => v.name === userVoiceName) || availableViVoices[0] || null;
       saveVoicePrefs();
@@ -8150,7 +8155,7 @@
     }
 
     function resetVoiceSettings() {
-      applyVoicePreset('ai_female');
+      applyVoicePreset('universal_ai');
     }
 
     if ('speechSynthesis' in window) {
@@ -8282,6 +8287,99 @@
       window.speechSynthesis.speak(utter);
     }
 
+    function speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate) {
+      // Nếu đang ở Microsoft Edge có sẵn giọng AI HoaiMy/NamMinh Natural thì ưu tiên dùng luôn (không độ trễ, siêu tự nhiên)
+      if (viVoice && (viVoice.name.toLowerCase().includes('natural') || viVoice.name.toLowerCase().includes('online'))) {
+        speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+        return;
+      }
+
+      if (navigator.onLine === false) {
+        speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+        return;
+      }
+
+      const chunks = splitTextForOnlineTTS(cleanText, 165);
+      let idx = 0;
+      let started = false;
+
+      function playNextChunk() {
+        if (mySeq !== speechSequenceId) return;
+        if (idx >= chunks.length) {
+          currentTtsAudio = null;
+          if (onEndCb) onEndCb();
+          return;
+        }
+        const chunk = chunks[idx++];
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=gtx&q=' + encodeURIComponent(chunk);
+        const audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.src = url;
+        audio.playbackRate = Math.max(0.8, Math.min(1.3, userVoiceRate * (rate / 1.02)));
+        currentTtsAudio = audio;
+
+        audio.onplay = () => {
+          if (!started) {
+            started = true;
+            if (onStartCb) onStartCb();
+          }
+        };
+        audio.onended = () => {
+          if (mySeq === speechSequenceId) playNextChunk();
+        };
+        audio.onerror = () => {
+          if (mySeq === speechSequenceId) {
+            currentTtsAudio = null;
+            speakOfflineFallback(chunks.slice(idx - 1).join(' '), started ? null : onStartCb, onEndCb, rate);
+          }
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (mySeq === speechSequenceId) {
+              currentTtsAudio = null;
+              speakOfflineFallback(chunks.slice(idx - 1).join(' '), started ? null : onStartCb, onEndCb, rate);
+            }
+          });
+        }
+      }
+      playNextChunk();
+    }
+
+    async function speakWithFptAI(cleanText, mySeq, onStartCb, onEndCb, rate) {
+      try {
+        const res = await fetch('https://api.fpt.ai/hmi/tts/v5', {
+          method: 'POST',
+          headers: {
+            'api-key': userAiApiKey,
+            'voice': userFptVoice || 'banmai',
+            'speed': '0'
+          },
+          body: cleanText
+        });
+        const data = await res.json();
+        if (!data || !data.async) throw new Error('FPT.AI TTS error');
+        // Chờ file âm thanh FPT.AI khởi tạo xong (thường 0.6 - 1.2 giây)
+        await new Promise((r) => setTimeout(r, 900));
+        if (mySeq !== speechSequenceId) return;
+        const audio = new Audio(data.async);
+        audio.playbackRate = Math.max(0.8, Math.min(1.25, userVoiceRate));
+        currentTtsAudio = audio;
+        audio.onplay = () => { if (onStartCb) onStartCb(); };
+        audio.onended = () => {
+          currentTtsAudio = null;
+          if (mySeq === speechSequenceId && onEndCb) onEndCb();
+        };
+        audio.onerror = () => {
+          currentTtsAudio = null;
+          if (mySeq === speechSequenceId) speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+        };
+        await audio.play();
+      } catch (e) {
+        if (mySeq === speechSequenceId) speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+      }
+    }
+
     async function speakWithOpenAI(cleanText, mySeq, onStartCb, onEndCb, rate) {
       try {
         const res = await fetch('https://api.openai.com/v1/audio/speech', {
@@ -8312,52 +8410,11 @@
         audio.onerror = () => {
           URL.revokeObjectURL(url);
           currentTtsAudio = null;
-          if (mySeq === speechSequenceId) speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+          if (mySeq === speechSequenceId) speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
         };
         await audio.play();
       } catch (e) {
-        if (mySeq === speechSequenceId) speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
-      }
-    }
-
-    async function speakWithElevenLabs(cleanText, mySeq, onStartCb, onEndCb, rate) {
-      try {
-        // Giọng đa ngôn ngữ tự nhiên (eleven_multilingual_v2) hỗ trợ Tiếng Việt rất tốt
-        const voiceId = '21m00Tcm4TlvDq8ikWAM'; // Rachel (Multilingual)
-        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
-          method: 'POST',
-          headers: {
-            'xi-api-key': userAiApiKey,
-            'Content-Type': 'application/json',
-            'Accept': 'audio/mpeg'
-          },
-          body: JSON.stringify({
-            text: cleanText,
-            model_id: 'eleven_multilingual_v2',
-            voice_settings: { stability: 0.5, similarity_boost: 0.75 }
-          })
-        });
-        if (!res.ok) throw new Error('ElevenLabs HTTP ' + res.status);
-        const blob = await res.blob();
-        if (mySeq !== speechSequenceId) return;
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        audio.playbackRate = Math.max(0.75, Math.min(1.25, userVoiceRate));
-        currentTtsAudio = audio;
-        audio.onplay = () => { if (onStartCb) onStartCb(); };
-        audio.onended = () => {
-          URL.revokeObjectURL(url);
-          currentTtsAudio = null;
-          if (mySeq === speechSequenceId && onEndCb) onEndCb();
-        };
-        audio.onerror = () => {
-          URL.revokeObjectURL(url);
-          currentTtsAudio = null;
-          if (mySeq === speechSequenceId) speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
-        };
-        await audio.play();
-      } catch (e) {
-        if (mySeq === speechSequenceId) speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+        if (mySeq === speechSequenceId) speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
       }
     }
 
@@ -8373,12 +8430,14 @@
       }
 
       const mySeq = speechSequenceId;
-      if (userVoiceEngine === 'openai_tts' && userAiApiKey) {
+      if (userVoiceEngine === 'fpt_ai' && userAiApiKey) {
+        speakWithFptAI(cleanText, mySeq, onStartCb, onEndCb, rate);
+      } else if (userVoiceEngine === 'openai_tts' && userAiApiKey) {
         speakWithOpenAI(cleanText, mySeq, onStartCb, onEndCb, rate);
-      } else if (userVoiceEngine === 'elevenlabs_tts' && userAiApiKey) {
-        speakWithElevenLabs(cleanText, mySeq, onStartCb, onEndCb, rate);
-      } else {
+      } else if (userVoiceEngine === 'device_ai') {
         speakOfflineFallback(cleanText, onStartCb, onEndCb, rate);
+      } else {
+        speakWithUniversalOnlineAI(cleanText, mySeq, onStartCb, onEndCb, rate);
       }
     }
 
