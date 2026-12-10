@@ -3036,7 +3036,7 @@
         <button id="btnNextExamOrRound" class="btn-secondary-start" onclick="handleNextExamOrRound()">✨ LÀM ĐỀ MỚI TIẾP THEO</button>
         <button class="btn-start" onclick="resetGame()">📚 CHỌN ĐỀ / MÔN KHÁC</button>
       </div>
-      <div id="copyToastNote" class="copy-toast-note">✅ Đã sao chép kết quả! Em/Phụ huynh chỉ cần mở Zalo và bấm Dán (Paste) để gửi cho thầy/cô nhé!</div>
+      <div id="copyToastNote" class="copy-toast-note">✅ Đã tự động sao chép kết quả & mở nhóm Zalo lớp! Em/Phụ huynh chỉ cần bấm <strong>Dán (Paste) → Gửi</strong> nhé!</div>
     </div>
 
     <div class="footer-note">
@@ -7220,7 +7220,19 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(reportText).then(() => {
           showCopyToast();
-        }).catch(() => {});
+        }).catch(() => {
+          fallbackCopyText(reportText);
+        });
+      } else {
+        fallbackCopyText(reportText);
+      }
+
+      const zaloLink = getZaloGroupLink();
+      if (zaloLink) {
+        // Tự động mở nhóm Zalo lớp ngay khi hoàn thành bài (nếu trình duyệt chặn popup thì học sinh bấm nút xanh)
+        try {
+          window.open(zaloLink, '_blank');
+        } catch (e) {}
       }
     }
 
