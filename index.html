@@ -8492,7 +8492,37 @@
       }
     }
 
+    let mobileSpeechUnlocked = false;
+    function isMobileBrowser() {
+      return /Android|iPhone|iPad|iPod|Mobile|Zalo/i.test(navigator.userAgent || '');
+    }
+
+    function unlockMobileSpeechOnce() {
+      if (mobileSpeechUnlocked) return;
+      mobileSpeechUnlocked = true;
+      try {
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance('');
+          u.lang = 'vi-VN';
+          u.volume = 0;
+          window.speechSynthesis.speak(u);
+          loadVietnameseVoice();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('touchstart', unlockMobileSpeechOnce, { once: true, passive: true });
+    document.addEventListener('click', unlockMobileSpeechOnce, { once: true, passive: true });
+
     function speakFreeOnlineMultiEngine(cleanText, emoParams, emotion, mySeq, onStartCb, onEndCb) {
+      // Trên điện thoại (iPhone/Android/Zalo): gọi thẳng speechSynthesis đồng bộ trong sự kiện chạm
+      // để tránh bị trình duyệt chặn autoplay khi rớt từ luồng Audio ngoài hoặc setTimeout
+      if (isMobileBrowser() && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        speakFreeWebSpeechSegment(cleanText, emoParams, onStartCb, onEndCb);
+        return;
+      }
+
       const segments = buildNaturalSpeechSegments(cleanText, emotion);
       if (!segments.length) {
         if (onEndCb) onEndCb();
