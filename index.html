@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đấu Trường Tri Thức Khối 4 - 5 - Trọn Năm 35 Tuần (Kết Nối Tri Thức)</title>
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Đấu Trường 4-5" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e3a8a%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22468%22%20height%3D%22468%22%20rx%3D%2292%22%20fill%3D%22none%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%2218%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22300%22%20font-size%3D%22230%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%86%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22435%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2262%22%20fill%3D%22%23fde047%22%20text-anchor%3D%22middle%22%3EKH%E1%BB%90I%204%20-%205%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e3a8a%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22110%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22468%22%20height%3D%22468%22%20rx%3D%2292%22%20fill%3D%22none%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%2218%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22300%22%20font-size%3D%22230%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%86%3C/text%3E%3Ctext%20x%3D%22256%22%20y%3D%22435%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2262%22%20fill%3D%22%23fde047%22%20text-anchor%3D%22middle%22%3EKH%E1%BB%90I%204%20-%205%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -4732,7 +4739,8 @@
           <div id="jitsiFrameWrap" class="jitsi-frame-wrap">
             <div class="jitsi-frame-bar">
               <span id="jitsiActiveRoomTitle">🎥 Đang trong phòng học nhóm...</span>
-              <div style="display:flex;gap:6px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="btnSwitchCallServer" class="btn-speak-mini" style="background:#7c3aed;" onclick="switchGroupVideoProvider()" title="Chuyển đổi nếu máy chủ hiện tại chậm">🔀 Đổi máy chủ (Không đăng nhập)</button>
                 <button type="button" class="btn-speak-mini" style="background:#0284c7;" onclick="inviteJitsiRoomToChat()">📤 Gửi lời mời vào Chat</button>
                 <button type="button" class="btn-speak-mini" style="background:#dc2626;" onclick="leaveJitsiStudyRoom()">📵 Rời phòng</button>
               </div>
@@ -5203,6 +5211,7 @@
         <button id="btnHeaderFeed" class="btn-icon btn-eco-feed" onclick="openSocialFeedModal()" title="Đăng ảnh, khoe thành tích và bình luận cùng bạn bè">🌟 Góc Khoe Thành Tích (<span id="headerFeedCount">0</span>)</button>
         <button id="btnHeaderAccount" class="btn-icon btn-eco-account" onclick="openStudentAccountModal()" title="Tạo tài khoản hoặc đăng nhập học sinh">👤 Tài khoản HS</button>
         <button id="btnHeaderCall" class="btn-icon btn-eco-call" onclick="openCallCenterModal()" title="Gọi thoại / Gọi video 1-1 hoặc Phòng học nhóm">📞 Gọi thoại / Video</button>
+        <button id="btnInstallPwa" class="btn-icon" style="background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#7dd3fc;" onclick="triggerPwaInstall()" title="Cài đặt thành ứng dụng trên màn hình chính điện thoại">📲 Cài App</button>
         <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
@@ -14854,9 +14863,13 @@
         .slice(0, 32);
     }
 
+    let groupVideoProvider = 'ffmuc'; // 'ffmuc' (Jitsi không cần đăng nhập Google) | 'vdoninja' (dự phòng siêu nhẹ)
+    let currentJitsiRoomSlug = 'Lop5A3_HocNhom';
+
     function joinJitsiStudyRoom(roomSlug, displayLabel) {
       if (!canStudentUseCallFeature()) return;
       const slug = sanitizeJitsiRoomSlug(roomSlug) || 'HocNhomChung';
+      currentJitsiRoomSlug = slug;
       currentJitsiRoomId = 'DauTruongTriThuc_VanPhu_' + slug;
       currentJitsiRoomLabel = displayLabel || ('Phòng ' + slug);
 
@@ -14867,13 +14880,33 @@
       const iframe = document.getElementById('jitsiIframe');
       const wrap = document.getElementById('jitsiFrameWrap');
       const titleEl = document.getElementById('jitsiActiveRoomTitle');
-      if (titleEl) titleEl.textContent = `🎥 Đang trong: ${currentJitsiRoomLabel}`;
+      const swBtn = document.getElementById('btnSwitchCallServer');
+
+      if (titleEl) {
+        const srvName = groupVideoProvider === 'ffmuc' ? 'Máy chủ 1 (Không đăng nhập)' : 'Máy chủ 2 (VDO.Ninja)';
+        titleEl.textContent = `🎥 ${currentJitsiRoomLabel} • ${srvName}`;
+      }
+      if (swBtn) {
+        swBtn.textContent = groupVideoProvider === 'ffmuc' ? '🔀 Chuyển sang VDO.Ninja' : '🔀 Chuyển sang Phòng Jitsi';
+      }
+
       if (iframe) {
-        const hashCfg = `#userInfo.displayName="${encodeURIComponent(userName)}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=false`;
-        iframe.src = `https://meet.jit.si/${currentJitsiRoomId}${hashCfg}`;
+        if (groupVideoProvider === 'ffmuc') {
+          // Máy chủ cộng đồng Freifunk (meet.ffmuc.net) - Vào gọi luôn KHÔNG bắt đăng nhập Google
+          const hashCfg = `#userInfo.displayName="${encodeURIComponent(userName)}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=false&config.disableDeepLinking=true`;
+          iframe.src = `https://meet.ffmuc.net/${currentJitsiRoomId}${hashCfg}`;
+        } else {
+          // Máy chủ dự phòng VDO.Ninja - 100% không cần đăng nhập, siêu nhẹ cho 4G
+          iframe.src = `https://vdo.ninja/?room=${encodeURIComponent(currentJitsiRoomId)}&label=${encodeURIComponent(userName)}&autostart&cleanoutput`;
+        }
       }
       if (wrap) wrap.classList.add('open');
       playSoundClick();
+    }
+
+    function switchGroupVideoProvider() {
+      groupVideoProvider = groupVideoProvider === 'ffmuc' ? 'vdoninja' : 'ffmuc';
+      joinJitsiStudyRoom(currentJitsiRoomSlug, currentJitsiRoomLabel);
     }
 
     function joinCustomJitsiRoom() {
@@ -15269,6 +15302,57 @@
 
     loadCallLockStateLocal();
     fetchCallFeatureLockState();
+
+  
+    // ==================== CÀI ĐẶT ỨNG DỤNG TRỰC TIẾP TỪ WEB (PWA) ====================
+    let deferredPwaPrompt = null;
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.textContent = '✅ Đã cài App';
+    });
+
+    async function triggerPwaInstall() {
+      playSoundClick();
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredPwaPrompt = null;
+        }
+        return;
+      }
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIos) {
+        alert(
+          '📲 Cách cài ứng dụng trên iPhone / iPad (Safari):\n\n' +
+          '1. Bấm biểu tượng Chia sẻ (ô vuông có mũi tên hướng lên ⬆️) ở dưới màn hình.\n' +
+          '2. Cuộn xuống chọn "Thêm vào MH chính" (Add to Home Screen).\n' +
+          '3. Bấm "Thêm" ở góc trên bên phải là có ngay biểu tượng App!'
+        );
+      } else {
+        alert(
+          '📲 Cách cài ứng dụng về điện thoại / máy tính (Chrome / Edge):\n\n' +
+          '1. Bấm dấu 3 chấm (⋮ hoặc ⋯) ở góc trên/dưới trình duyệt.\n' +
+          '2. Chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính".\n' +
+          '3. Bấm "Cài đặt" là xong!'
+        );
+      }
+    }
 
   </script>
 </body>
