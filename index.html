@@ -1360,6 +1360,86 @@
     }
 
     
+    /* Multi-Subject Matrix Tabs & Spec Banner */
+    .matrix-sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .matrix-sub-tab-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .matrix-sub-tab-btn:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .matrix-sub-tab-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fde047;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+    }
+
+    .matrix-tab-pill {
+      background: rgba(15, 23, 42, 0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .matrix-sub-tab-btn.active .matrix-tab-pill {
+      background: rgba(253, 224, 71, 0.24);
+      color: #fef08a;
+    }
+
+    .matrix-spec-banner {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      font-size: 0.79rem;
+      color: #78350f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .btn-view-matrix-mini {
+      background: #0f172a;
+      color: #fde047;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-view-matrix-mini:hover {
+      background: #1e3a8a;
+    }
+
     /* Multi-Exam Selector Grid */
     .exam-subject-group {
       background: rgba(255, 255, 255, 0.72);
@@ -5347,10 +5427,7 @@
         <h3>🖨️ BỘ ĐỀ KIỂM TRA THỬ CUỐI HK1 LỚP 5 (CHUẨN MA TRẬN SỞ GDĐT)</h3>
         <button class="btn-close-modal" onclick="closeExamPrintModal()">✖ Đóng</button>
       </div>
-      <div class="modal-tabs">
-        <button class="tab-btn active" id="tabPrintMathBtn" onclick="switchExamPrintTab('math')">📐 Đề Toán 5 (40 phút)</button>
-        <button class="tab-btn" id="tabPrintTvBtn" onclick="switchExamPrintTab('tv')">📖 Đề Tiếng Việt 5 (Đọc hiểu & Viết)</button>
-      </div>
+      <div id="examPrintTabsBar" class="modal-tabs" style="flex-wrap:wrap;gap:6px;padding-bottom:8px;"></div>
       <div class="exam-sheet-toolbar">
         <label style="display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#1e3a8a;cursor:pointer;">
           <input type="checkbox" id="chkShowExamAnswers" checked onchange="renderExamPrintSheet()" style="width:18px;height:18px;accent-color:#7c3aed;" />
@@ -5479,6 +5556,7 @@
         <span id="badgeStep" class="badge badge-step">Câu 1 / 10</span>
         <span id="badgeScore" class="badge badge-score">Điểm: 0</span>
         <span id="badgeStreak" class="badge badge-streak">🔥 Chuỗi: 0</span>
+        <span id="badgeFullscreen" class="badge" style="display:none;background:#7f1d1d;color:#fef08a;border:1px solid #ef4444;cursor:pointer;" onclick="requestExamFullscreen()" title="Đang bật giám sát Toàn màn hình (Không nhấn ESC hoặc thoát ra ngoài)">🖥️ Toàn màn hình: BẬT</span>
       </div>
 
       <div class="right-tools">
@@ -5600,37 +5678,39 @@
 
       <button class="btn-start" onclick="isMatrixExamMode=false; startNewRound(true)">▶️ BẮT ĐẦU ÔN TẬP (TUẦN 1 – 35)</button>
 
-      <!-- PHẦN 2 (Ở DƯỚI): BỘ ĐỀ KIỂM TRA THỬ CUỐI HK1 CHUẨN MA TRẬN SỞ GDĐT -->
+      <!-- PHẦN 2 (Ở DƯỚI): BỘ ĐỀ KIỂM TRA THỬ ĐỊNH KÌ CHUẨN MA TRẬN TẤT CẢ CÁC MÔN -->
       <div class="matrix-mode-panel" style="margin-top:18px;">
         <div class="matrix-mode-title">
-          <span>🎯 BỘ ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I CHUẨN MA TRẬN SỞ GDĐT (LỚP 5 – NĂM HỌC 2026–2027)</span>
+          <span id="matrixPanelHeaderTitle">🎯 BỘ ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I CHUẨN MA TRẬN CÁC MÔN (LỚP 5 – NĂM HỌC 2026–2027)</span>
         </div>
         <div class="matrix-mode-desc">
-          Sau khi ôn tập xong các tuần ở trên, em chọn từng đề kiểm tra thử bên dưới để làm bài. Hệ thống tự động <strong>lưu điểm cao nhất của từng đề</strong> ngay trên máy để em theo dõi tiến độ!
+          Tất cả các môn học đều được xây dựng theo <strong>Ma trận 3 mức độ chuẩn GDPT 2018</strong> (40% Mức 1 • 40% Mức 2 • 20% Mức 3; phân bổ 25% Tuần 1–9 và 75% Tuần 10–16). Hệ thống tự động <strong>lưu điểm cao nhất của từng đề</strong> ngay trên máy!<br/>
+          <span style="color:#991b1b;font-weight:800;">🖥️ Chế độ phòng thi nghiêm túc: Khi bấm chọn đề kiểm tra thử, hệ thống tự động bật <strong>Toàn màn hình</strong>; nếu nhấn ESC hoặc thoát toàn màn hình khi chưa nộp bài sẽ bị tính <strong>PHẠM QUY (0 điểm)</strong>.</span>
         </div>
+
+        <!-- Thanh chọn 7 môn học chuẩn Ma trận -->
+        <div id="matrixSubjectTabsRow" class="matrix-sub-tabs"></div>
 
         <div class="exam-subject-group">
           <div class="exam-subject-label">
-            <span>📐 BỘ ĐỀ MÔN TOÁN LỚP 5 (Chuẩn 25% Tuần 1–9 • 75% Tuần 10–16)</span>
-            <span id="mathExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
+            <span id="activeMatrixSubjectLabel">📐 BỘ ĐỀ MÔN TOÁN LỚP 5 (Chuẩn Ma trận)</span>
+            <span id="activeMatrixProgressText" style="font-size:0.8rem;color:#15803d;">Đã hoàn thành: 0/3 đề chuẩn</span>
           </div>
-          <div id="mathExamCards" class="exam-cards-row"></div>
-        </div>
 
-        <div class="exam-subject-group">
-          <div class="exam-subject-label" style="color:#065f46;">
-            <span>📖 BỘ ĐỀ MÔN TIẾNG VIỆT LỚP 5 (Đọc hiểu 10 câu + Ngữ liệu mới)</span>
-            <span id="tvExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
+          <div id="matrixSpecBanner" class="matrix-spec-banner">
+            <span id="matrixSpecText">📊 Ma trận chuẩn: 25% Tuần 1–9 • 75% Tuần 10–16 | Mức 1 (40%) • Mức 2 (40%) • Mức 3 (20%)</span>
+            <button type="button" class="btn-view-matrix-mini" onclick="openCurrentMatrixSheet()">📊 Xem Bảng Ma Trận Môn Này</button>
           </div>
-          <div id="tvExamCards" class="exam-cards-row"></div>
+
+          <div id="activeSubjectExamCards" class="exam-cards-row"></div>
         </div>
 
         <div class="matrix-btn-row" style="margin-top:8px;">
           <button type="button" class="btn-matrix-launch essay-btn" onclick="openHk1MatrixEssays()">
             ✍️ Xem 6 Dạng Văn Mẫu HK1 Chuẩn Sở
           </button>
-          <button type="button" class="btn-matrix-launch print-btn" onclick="openExamPrintModal('math')">
-            🖨️ Xem & In Bộ Đề Thi Thử A4 (Toán + TV)
+          <button type="button" class="btn-matrix-launch print-btn" onclick="openExamPrintModal(activeMatrixTabSubject)">
+            🖨️ Xem Ma Trận &amp; In Đề Thi Thử A4 (Tất cả 7 môn)
           </button>
         </div>
       </div>
@@ -9896,20 +9976,730 @@
       }
     ];
 
-    // Danh mục quản lý Nhiều Đề Kiểm Tra Thử Cuối HK1 (Lưu tiến độ làm bài trên máy học sinh)
-    const matrixExamCatalog = {
-      toan: [
-        { id: "toan_de1", title: "Đề Toán số 1", sub: "10 câu chuẩn Sở (Tuần 1–16)", bank: matrixToan5HK1Bank.slice(0, 10) },
-        { id: "toan_de2", title: "Đề Toán số 2", sub: "10 câu mới 100% (Mức 1–2–3)", bank: matrixToan5Exam2 },
-        { id: "toan_de3", title: "Đề Toán số 3", sub: "10 câu mới 100% (Chu vi, chia STP)", bank: matrixToan5Exam3 },
-        { id: "toan_rand", title: "✨ Đề Toán Ngẫu Nhiên", sub: "Tự tạo đề mới không giới hạn!", isRandom: true }
-      ],
-      tieng_viet: [
-        { id: "tv_de1", title: "Đề TV số 1", sub: "Bài đọc: Ngọn đèn nhỏ bên bờ suối", bank: matrixTV5HK1Bank },
-        { id: "tv_de2", title: "Đề TV số 2", sub: "Bài đọc: Khu vườn nhỏ trên triền đồi", bank: matrixTV5Exam2 },
-        { id: "tv_de3", title: "Đề TV số 3", sub: "Bài đọc: Chiếc cặp cũ của anh Hai", bank: matrixTV5Exam3 }
-      ]
+
+    // ==================== NGÂN HÀNG ĐỀ KIỂM TRA CHUẨN MA TRẬN CHO TẤT CẢ 7 MÔN (KHỐI 5 & KHỐI 4) ====================
+    let activeMatrixTabSubject = 'toan';
+
+    const matrixSubjectMeta = {
+      toan: {
+        icon: "📐",
+        name: "Toán",
+        time: "40 phút",
+        domains: [
+          { name: "Số học & Phép tính (Phân số, Số thập phân, Tỉ số %)", m1: "3 câu (3,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "6 câu (6,0đ – 60%)" },
+          { name: "Đại lượng & Đo lường (Diện tích km², ha, m²)", m1: "1 câu (1,0đ)", m2: "0 câu (0,0đ)", m3: "0 câu (0,0đ)", total: "1 câu (1,0đ – 10%)" },
+          { name: "Hình học & Giải toán có lời văn (Tam giác, Thang, Tròn)", m1: "0 câu (0,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "3 câu (3,0đ – 30%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Số học (60%) • Đo lường (10%) • Hình học (30%) | Mức 1 (40%) • Mức 2 (40%) • Mức 3 (20%)"
+      },
+      tieng_viet: {
+        icon: "📖",
+        name: "Tiếng Việt",
+        time: "75 phút (Đọc hiểu 35p + Viết 40p)",
+        domains: [
+          { name: "Đọc hiểu nội dung văn bản (Nhân vật, chi tiết, ý chính)", m1: "5 câu (3,0đ)", m2: "1 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "7 câu (5,0đ – 50%)" },
+          { name: "Luyện từ và câu & Biện pháp tu từ (Đại từ, Kết từ, Dấu câu)", m1: "0 câu (0,0đ)", m2: "2 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "3 câu (2,0đ – 20%)" },
+          { name: "Viết đoạn văn / bài văn sáng tạo theo yêu cầu", m1: "0 câu (0,0đ)", m2: "0 câu (0,0đ)", m3: "1 bài (3,0đ)", total: "1 bài (3,0đ – 30%)" }
+        ],
+        summaryText: "Đọc hiểu văn bản (50%) • Luyện từ & câu (20%) • Tập làm văn (30%) | Mức 1 (40%) • Mức 2 (40%) • Mức 3 (20%)"
+      },
+      khoa_hoc: {
+        icon: "🔬",
+        name: "Khoa học",
+        time: "40 phút",
+        domains: [
+          { name: "Chất và sự biến đổi của chất (Đất, Hỗn hợp, Biến đổi hóa học)", m1: "2 câu (2,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "5 câu (5,0đ – 50%)" },
+          { name: "Năng lượng & Mạch điện đơn giản (Dẫn điện, Cách điện, An toàn)", m1: "2 câu (2,0đ)", m2: "1 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "4 câu (4,0đ – 40%)" },
+          { name: "Thực vật, Động vật & Môi trường sống", m1: "0 câu (0,0đ)", m2: "1 câu (1,0đ)", m3: "0 câu (0,0đ)", total: "1 câu (1,0đ – 10%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Chất & Biến đổi (50%) • Năng lượng & Điện (40%) • Sinh vật (10%) | M1: 40% • M2: 40% • M3: 20%"
+      },
+      lich_su_dia_li: {
+        icon: "🌏",
+        name: "Lịch sử & Địa lí",
+        time: "40 phút",
+        domains: [
+          { name: "Địa lí Việt Nam (Vị trí địa lí, Thiên nhiên, Dân cư, Biển đảo)", m1: "2 câu (2,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "5 câu (5,0đ – 50%)" },
+          { name: "Lịch sử Việt Nam (Văn Lang–Âu Lạc, Bạch Đằng, Lý–Trần–Lê)", m1: "2 câu (2,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "5 câu (5,0đ – 50%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Phân môn Địa lí (50%) • Phân môn Lịch sử (50%) | Mức 1 (40%) • Mức 2 (40%) • Mức 3 (20%)"
+      },
+      tin_hoc: {
+        icon: "💻",
+        name: "Tin học",
+        time: "40 phút",
+        domains: [
+          { name: "Máy tính và Em & Mạng Internet (Tìm kiếm thông tin số)", m1: "2 câu (2,0đ)", m2: "1 câu (1,0đ)", m3: "0 câu (0,0đ)", total: "3 câu (3,0đ – 30%)" },
+          { name: "Đạo đức, Pháp luật & Bản quyền trong môi trường số", m1: "1 câu (1,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "4 câu (4,0đ – 40%)" },
+          { name: "Ứng dụng Tin học & Giải quyết vấn đề (Soạn thảo, Trình chiếu)", m1: "1 câu (1,0đ)", m2: "1 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "3 câu (3,0đ – 30%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Máy tính & Mạng (30%) • Bản quyền số (40%) • Ứng dụng (30%) | M1: 40% • M2: 40% • M3: 20%"
+      },
+      cong_nghe: {
+        icon: "🛠️",
+        name: "Công nghệ",
+        time: "40 phút",
+        domains: [
+          { name: "Công nghệ & Đời sống (Vai trò sản phẩm công nghệ, Nhà sáng chế)", m1: "2 câu (2,0đ)", m2: "1 câu (1,0đ)", m3: "0 câu (0,0đ)", total: "3 câu (3,0đ – 30%)" },
+          { name: "Sử dụng điện thoại & Tủ lạnh an toàn, tiết kiệm", m1: "1 câu (1,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "4 câu (4,0đ – 40%)" },
+          { name: "Thiết kế sản phẩm công nghệ (Quy trình & Vật liệu)", m1: "1 câu (1,0đ)", m2: "1 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "3 câu (3,0đ – 30%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Công nghệ & Đời sống (30%) • Sử dụng thiết bị (40%) • Thiết kế (30%) | M1: 40% • M2: 40% • M3: 20%"
+      },
+      dao_duc: {
+        icon: "💖",
+        name: "Đạo đức",
+        time: "35 phút",
+        domains: [
+          { name: "Biết ơn những người có công với quê hương, đất nước", m1: "2 câu (2,0đ)", m2: "1 câu (1,0đ)", m3: "0 câu (0,0đ)", total: "3 câu (3,0đ – 30%)" },
+          { name: "Tôn trọng sự khác biệt của người khác", m1: "1 câu (1,0đ)", m2: "2 câu (2,0đ)", m3: "1 câu (1,0đ)", total: "4 câu (4,0đ – 40%)" },
+          { name: "Vượt qua khó khăn & Bảo vệ cái đúng, cái tốt", m1: "1 câu (1,0đ)", m2: "1 câu (1,0đ)", m3: "1 câu (1,0đ)", total: "3 câu (3,0đ – 30%)" }
+        ],
+        summaryText: "25% Tuần 1–9 • 75% Tuần 10–16 | Biết ơn (30%) • Tôn trọng khác biệt (40%) • Vượt khó & Bảo vệ cái đúng (30%) | M1: 40% • M2: 40% • M3: 20%"
+      }
     };
+
+    // === KHO ĐỀ CHUẨN MA TRẬN: KHOA HỌC 5 (ĐỀ 1 & ĐỀ 2) ===
+    const matrixKhoaHoc5Exam1 = [
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Thành phần của đất",
+        question: "Thành phần nào trong đất cung cấp chất dinh dưỡng cần thiết giúp cây trồng sinh trưởng và phát triển tốt?",
+        options: ["Chất khoáng và mùn", "Chỉ có sỏi và đá cuội", "Chỉ có cát trắng khô", "Chỉ có các mảnh nhựa vụn"],
+        correctIndex: 0, explanation: "Chất khoáng và mùn (chất hữu cơ) cung cấp dinh dưỡng nuôi cây trồng phát triển." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 5, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Hỗn hợp và dung dịch",
+        question: "Trường hợp nào dưới đây tạo thành một dung dịch?",
+        options: ["Hòa tan hoàn toàn đường trắng vào nước lọc", "Trộn cát vàng với sỏi nhỏ trong chậu khô", "Rắc hạt tiêu xay vào bát muối tinh", "Cho mạt sắt trộn lẫn với vụn gỗ khô"],
+        correctIndex: 0, explanation: "Đường tan đều trong nước tạo thành hỗn hợp đồng nhất gọi là dung dịch." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 7, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Sự biến đổi trạng thái",
+        question: "Hiện tượng nào dưới đây chỉ là sự biến đổi lí học (không tạo thành chất mới)?",
+        options: ["Nước lỏng để trong ngăn đá tủ lạnh đông đặc thành nước đá", "Đốt cháy một tờ giấy trắng thành tro đen và khói", "Đinh sắt để lâu ngoài trời mưa bị gỉ sét màu nâu đỏ", "Nung đá vôi ở nhiệt độ cao tạo thành vôi sống"],
+        correctIndex: 0, explanation: "Nước lỏng đông đặc thành nước đá chỉ thay đổi thể (trạng thái), vẫn là chất nước nên là biến đổi lí học." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Biến đổi hóa học",
+        question: "Dấu hiệu nào cho thấy đã xảy ra sự biến đổi hóa học khi vắt nước chanh vào cốc sữa tươi?",
+        options: ["Sữa bị vón cục và xuất hiện chất mới khác ban đầu", "Cốc sữa chỉ thay đổi nhiệt độ từ lạnh sang ấm", "Thể tích nước trong cốc tăng lên đôi chút", "Màu sắc và mùi vị của sữa hoàn toàn giữ nguyên"],
+        correctIndex: 0, explanation: "A-xít trong chanh tác dụng với chất đạm trong sữa tạo ra kết tủa vón cục – đó là sự biến đổi hóa học." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Năng lượng chất đốt",
+        question: "Nguồn năng lượng nào dưới đây thuộc nhóm năng lượng sạch, tái tạo và thân thiện với môi trường?",
+        options: ["Năng lượng mặt trời và năng lượng gió", "Năng lượng từ đốt than đá và dầu mỏ", "Năng lượng từ đốt củi khô và rơm rạ", "Năng lượng từ đốt khí ga hóa lỏng"],
+        correctIndex: 0, explanation: "Năng lượng mặt trời và năng lượng gió không gây khói bụi ô nhiễm và có thể tái tạo lâu dài." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Mạch điện thắp sáng",
+        question: "Trong một mạch điện thắp sáng đơn giản gồm pin, bóng đèn và dây dẫn, bóng đèn chỉ phát sáng khi nào?",
+        options: ["Mạch điện kín, dòng điện chạy qua dây tóc bóng đèn", "Một đầu dây dẫn được ngắt rời khỏi cực dương của pin", "Thay dây dẫn bằng đồng bằng một sợi chỉ vải khô", "Tháo bỏ pin ra khỏi mạch điện rồi bật công tắc"],
+        correctIndex: 0, explanation: "Bóng đèn phát sáng khi mạch điện tạo thành vòng kín từ cực dương qua bóng đèn về cực âm của pin." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Vật dẫn điện và cách điện",
+        question: "Vì sao phần vỏ bọc bên ngoài dây điện và tay cầm của kìm điện thường được làm bằng nhựa hoặc cao su?",
+        options: ["Vì nhựa và cao su là vật cách điện, giúp phòng tránh điện giật", "Vì nhựa và cao su dẫn điện tốt hơn dây đồng bên trong", "Vì nhựa và cao su giúp dòng điện chạy nhanh hơn tới bóng đèn", "Vì nhựa và cao su dễ nóng chảy khi có dòng điện chạy qua"],
+        correctIndex: 0, explanation: "Nhựa và cao su không cho dòng điện chạy qua (vật cách điện) nên bảo vệ an toàn cho người sử dụng." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Bảo vệ môi trường đất",
+        question: "Ở vùng đồi núi dốc, biện pháp canh tác nào giúp hạn chế rửa trôi đất màu và chống xói mòn hiệu quả nhất?",
+        options: ["Làm ruộng bậc thang kết hợp trồng cây phủ xanh đồi trọc", "Chặt hạ toàn bộ cây rừng trên đỉnh đồi để lấy đất trống", "Cày xới đất theo chiều thẳng đứng từ đỉnh dốc xuống chân dốc", "Sử dụng thuốc diệt cỏ hóa học phun khắp triền đồi"],
+        correctIndex: 0, explanation: "Ruộng bậc thang giữ nước, giảm tốc độ dòng chảy và rễ cây rừng giữ đất chống xói mòn." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "An toàn điện trong gia đình",
+        question: "Khi phát hiện một dây điện bị hở lớp vỏ nhựa rơi xuống nền nhà ẩm ướt, việc làm nào dưới đây là ĐÚNG và AN TOÀN nhất?",
+        options: ["Không lại gần, báo ngay cho người lớn ngắt cầu dao điện", "Dùng tay trần cầm ngay đoạn dây điện kéo gọn vào góc tường", "Lấy một thanh sắt dài gạt sợi dây điện ra khỏi vũng nước", "Đổ thêm nước lên nền nhà để làm mát đoạn dây điện bị hở"],
+        correctIndex: 0, explanation: "Tuyệt đối không chạm trực tiếp hay dùng vật dẫn điện (sắt, nước) tiếp xúc với dây điện hở; phải ngắt nguồn điện và báo người lớn." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Tách chất ra khỏi hỗn hợp",
+        question: "Để tách riêng cát sạch ra khỏi hỗn hợp nước và cát, em nên sử dụng phương pháp nào phù hợp nhất?",
+        options: ["Lọc hỗn hợp qua giấy lọc hoặc vải sạch để giữ lại cát", "Dùng nam châm đưa lại gần cốc nước để hút cát lên", "Khuấy đều cốc nước thật mạnh rồi để nguyên trong bóng tối", "Cho thêm muối ăn vào cốc nước để cát tự bay hơi hết"],
+        correctIndex: 0, explanation: "Cát không tan trong nước và có kích thước hạt lớn hơn lỗ giấy lọc nên dùng phương pháp lọc sẽ tách được cát ra khỏi nước." }
+    ];
+
+    const matrixKhoaHoc5Exam2 = [
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 2, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Vai trò của đất",
+        question: "Vai trò quan trọng nhất của đất đối với cây trồng trên cạn là gì?",
+        options: ["Giữ chặt rễ cây, cung cấp nước, không khí và chất khoáng", "Chỉ làm chỗ đứng cho cây mà không chứa nước hay chất dinh dưỡng", "Ngăn cản ánh sáng mặt trời chiếu xuống phần gốc cây", "Làm cho lá cây tự đổi sang màu xanh mà không cần quang hợp"],
+        correctIndex: 0, explanation: "Đất giúp cây đứng vững và cung cấp nước, chất khoáng, không khí cho rễ cây hô hấp." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 4, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Ô nhiễm đất",
+        question: "Nguyên nhân chủ yếu nào dưới đây gây ô nhiễm môi trường đất ở nông thôn và miền núi?",
+        options: ["Lạm dụng thuốc trừ sâu, phân hóa học và vứt rác thải nhựa bừa bãi", "Trồng xen canh các loại cây họ đậu để cải tạo độ phì nhiêu của đất", "Bón phân chuồng đã ủ hoai mục cho vườn cây ăn quả", "Phủ rơm rạ khô lên mặt luống rau để giữ ẩm cho đất"],
+        correctIndex: 0, explanation: "Rác thải nhựa khó phân hủy và dư lượng thuốc bảo vệ thực vật làm đất bị ô nhiễm, thoái hóa." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Biến đổi hóa học",
+        question: "Khi nung nóng đường trắng trong ống nghiệm trên ngọn lửa đèn cồn, đường chuyển sang màu nâu đen và có mùi khét. Đây là hiện tượng gì?",
+        options: ["Sự biến đổi hóa học vì đường đã biến thành chất khác", "Sự biến đổi lí học vì đường chỉ tan chảy thành nước", "Sự bay hơi của nước có sẵn bên trong các hạt đường", "Sự đông đặc của đường khi gặp nhiệt độ cao"],
+        correctIndex: 0, explanation: "Đường bị phân hủy tạo thành chất mới màu đen (than) và hơi nước nên là biến đổi hóa học." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Nguồn điện",
+        question: "Trong các vật dưới đây, vật nào đóng vai trò là nguồn cung cấp điện cho mạch điện thắp sáng mini?",
+        options: ["Pin hoặc ắc quy", "Bóng đèn dây tóc nhỏ", "Công tắc đóng ngắt mạch", "Đoạn dây đồng bọc nhựa"],
+        correctIndex: 0, explanation: "Pin và ắc quy là nguồn điện cung cấp năng lượng điện để thắp sáng bóng đèn." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Vật dẫn điện",
+        question: "Nhóm vật liệu nào dưới đây gồm toàn các vật dẫn điện?",
+        options: ["Dây đồng, lá nhôm, thìa inox", "Thước nhựa, cục tẩy, đũa tre khô", "Ống cao su, cốc thủy tinh, khăn vải khô", "Tờ giấy trắng, bút chì gỗ, túi ni-lông"],
+        correctIndex: 0, explanation: "Đồng, nhôm, inox đều là kim loại nên cho dòng điện chạy qua." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tiết kiệm năng lượng",
+        question: "Hành động nào của học sinh thể hiện sử dụng tiết kiệm điện năng ở trường và ở nhà?",
+        options: ["Tắt đèn, tắt quạt khi ra khỏi phòng học hoặc khi trời đủ sáng", "Bật tất cả đèn điện trong phòng học dù ban ngày trời nắng sáng", "Mở cửa tủ lạnh thật lâu để đứng chọn đồ uống cho mát", "Bật ti vi và máy tính suốt cả ngày dù không có ai xem"],
+        correctIndex: 0, explanation: "Tắt các thiết bị điện khi không sử dụng giúp tiết kiệm điện và bảo vệ nguồn tài nguyên." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Năng lượng gió và nước chảy",
+        question: "Người dân vùng cao thường lắp đặt cọn nước (guồng nước) bên bờ suối để làm gì?",
+        options: ["Tận dụng năng lượng nước chảy đưa nước lên ruộng cao", "Dùng sức gió thổi làm quay cánh quạt phát điện", "Ngăn không cho dòng nước suối chảy về vùng hạ lưu", "Lọc sạch rác thải nhựa trôi nổi trên mặt nước suối"],
+        correctIndex: 0, explanation: "Cọn nước sử dụng sức chảy của dòng nước suối để quay guồng và múc nước tưới cho đồng ruộng vùng cao." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "An toàn chất đốt",
+        question: "Để phòng tránh cháy nổ khi sử dụng bếp ga đun nấu trong gia đình, chúng ta cần lưu ý điều gì?",
+        options: ["Khóa chặt van bình ga ngay sau khi đun nấu xong", "Để các vật dễ cháy như giấy báo, khăn khô ngay sát bếp lửa", "Dùng bật lửa soi trực tiếp vào ống dẫn ga khi ngửi thấy mùi ga", "Rời khỏi nhà đi chơi khi trên bếp vẫn đang đun nấu thức ăn"],
+        correctIndex: 0, explanation: "Khóa van bình ga sau khi dùng giúp ngăn khí ga rò rỉ ra ngoài gây cháy nổ." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Thí nghiệm mạch điện",
+        question: "Bạn Nam lắp mạch điện gồm 1 pin, 1 công tắc và 1 bóng đèn. Khi đóng công tắc nhưng đèn không sáng, nguyên nhân nào KHÔNG thể xảy ra?",
+        options: ["Vỏ nhựa bọc ngoài dây dẫn có màu xanh thay vì màu đỏ", "Pin đã hết điện hoặc lắp ngược hai cực của pin", "Dây tóc bên trong bóng đèn đã bị đứt hỏng", "Đầu dây đồng tiếp xúc lỏng lẻo với đui đèn hoặc cực pin"],
+        correctIndex: 0, explanation: "Màu sắc của vỏ nhựa cách điện bên ngoài không ảnh hưởng tới dòng điện chạy trong lõi đồng." },
+      { grade: 5, subject: "khoa_hoc", subjectName: "Khoa học 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Tách muối ra khỏi nước muối",
+        question: "Muốn thu được muối tinh từ dung dịch nước muối trong phòng thí nghiệm, cách làm nào dưới đây cho kết quả đúng?",
+        options: ["Đun nóng dung dịch nước muối cho nước bay hơi hết, còn lại muối", "Đổ nước muối qua phễu có lót giấy lọc để giữ muối trên giấy", "Để cốc nước muối vào ngăn mát tủ lạnh trong 30 phút", "Khuấy thêm thật nhiều nước lọc vào cốc nước muối ban đầu"],
+        correctIndex: 0, explanation: "Muối không bay hơi theo nước nên khi đun nóng cho nước bay hơi hết sẽ thu được các hạt muối kết tinh." }
+    ];
+
+    // === KHO ĐỀ CHUẨN MA TRẬN: LỊCH SỬ & ĐỊA LÍ 5 (ĐỀ 1 & ĐỀ 2) ===
+    const matrixLichSuDiaLi5Exam1 = [
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 2, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Vị trí địa lí Việt Nam",
+        question: "Trên bản đồ, phần đất liền của nước ta có dạng hình chữ S nằm ở khu vực nào của châu Á?",
+        options: ["Khu vực Đông Nam Á", "Khu vực Tây Nam Á", "Khu vực Bắc Á", "Khu vực Trung Á"],
+        correctIndex: 0, explanation: "Việt Nam nằm ở bán đảo Đông Dương, thuộc khu vực Đông Nam Á, giáp Biển Đông rộng lớn." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 5, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Biển, đảo Việt Nam",
+        question: "Hai quần đảo xa bờ lớn nhất thuộc chủ quyền thiêng liêng của Tổ quốc ta trên Biển Đông là:",
+        options: ["Quần đảo Hoàng Sa và quần đảo Trường Sa", "Quần đảo Cô Tô và quần đảo Cát Bà", "Đảo Phú Quốc và quần đảo Thổ Chu", "Đảo Lý Sơn và đảo Bạch Long Vĩ"],
+        correctIndex: 0, explanation: "Quần đảo Hoàng Sa (Đà Nẵng) và quần đảo Trường Sa (Khánh Hòa) là hai quần đảo xa bờ của Việt Nam." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Dân cư và các dân tộc Việt Nam",
+        question: "Nước ta có bao nhiêu dân tộc anh em cùng chung sống đoàn kết trên khắp mọi miền Tổ quốc?",
+        options: ["54 dân tộc", "45 dân tộc", "63 dân tộc", "36 dân tộc"],
+        correctIndex: 0, explanation: "Việt Nam có 54 dân tộc anh em, trong đó dân tộc Kinh có số dân đông nhất." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Nhà nước Văn Lang",
+        question: "Nhà nước đầu tiên của dân tộc ta có tên gọi là gì và đóng đô ở đâu?",
+        options: ["Nước Văn Lang, đóng đô ở Phong Châu (Phú Thọ)", "Nước Đại Cồ Việt, đóng đô ở Hoa Lư (Ninh Bình)", "Nước Đại Việt, đóng đô ở Thăng Long (Hà Nội)", "Nước Âu Lạc, đóng đô ở Cổ Loa (Đông Anh)"],
+        correctIndex: 0, explanation: "Khoảng năm 700 TCN, các Vua Hùng lập nên nhà nước Văn Lang, đóng đô ở Phong Châu (Phú Thọ)." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Chiến thắng Bạch Đằng năm 938",
+        question: "Năm 938, vị anh hùng dân tộc nào đã dùng kế đóng cọc gỗ đầu bịt sắt nhọn dưới lòng sông Bạch Đằng đánh tan quân Nam Hán?",
+        options: ["Ngô Quyền", "Lý Thường Kiệt", "Trần Hưng Đạo", "Lê Hoàn"],
+        correctIndex: 0, explanation: "Chiến thắng Bạch Đằng năm 938 của Ngô Quyền đã chấm dứt hơn 1000 năm Bắc thuộc, mở ra kỉ nguyên độc lập lâu dài." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Chiếu dời đô năm 1010",
+        question: "Vì sao năm 1010 vua Lý Thái Tổ quyết định dời kinh đô từ Hoa Lư (Ninh Bình) về thành Đại La và đổi tên là Thăng Long?",
+        options: ["Vì vùng đất bằng phẳng, rộng lớn, ở trung tâm đất nước, thuận lợi phát triển", "Vì thành Hoa Lư ở gần biển nên thường xuyên bị sóng thần tàn phá", "Vì nhân dân vùng Hoa Lư đã chuyển hết lên sinh sống ở miền núi phía Bắc", "Vì thành Đại La nằm trên đỉnh núi cao hiểm trở dễ phòng thủ hơn"],
+        correctIndex: 0, explanation: "Thăng Long là nơi đất rộng, bằng phẳng, ở giữa khu vực trời đất, rất thuận lợi cho việc phát triển đất nước lâu dài." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Kháng chiến chống quân Mông – Nguyên",
+        question: "Tại Hội nghị Diên Hồng (năm 1285), các bô lão đại diện cho nhân dân cả nước đã đồng thanh hô vang quyết tâm gì trước họa xâm lược của quân Nguyên?",
+        options: ["“Đánh!”", "“Hòa!”", "“Rút lui!”", "“Cầu hòa!”"],
+        correctIndex: 0, explanation: "Các bô lão đồng thanh hô vang 'Đánh!', thể hiện ý chí đoàn kết một lòng quyết tâm bảo vệ Tổ quốc của quân dân nhà Trần." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Khí hậu và sông ngòi Việt Nam",
+        question: "Đặc điểm nổi bật của khí hậu miền Bắc nước ta (trong đó có tỉnh Tuyên Quang) khác với miền Nam như thế nào?",
+        options: ["Có mùa đông lạnh, ít mưa và mùa hạ nóng, mưa nhiều", "Nóng ẩm quanh năm, chỉ có hai mùa mưa và mùa khô rõ rệt", "Quanh năm tuyết rơi dày đặc và nhiệt độ luôn dưới 0 độ C", "Khí hậu khô hạn quanh năm, hầu như không có mưa vào mùa hạ"],
+        correctIndex: 0, explanation: "Miền Bắc chịu ảnh hưởng của gió mùa Đông Bắc nên có mùa đông lạnh, tạo nên 4 mùa xuân, hạ, thu, đông rõ rệt." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Bài học lịch sử giữ nước",
+        question: "Điểm chung làm nên thắng lợi của quân dân ta trong cả ba cuộc kháng chiến thời Lý, thời Trần và khởi nghĩa Lam Sơn là gì?",
+        options: ["Tinh thần yêu nước nồng nàn, đoàn kết toàn dân và cách đánh giặc mưu trí", "Có số lượng quân đội đông gấp nhiều lần so với quân xâm lược", "Được các nước lớn ở châu Âu viện trợ vũ khí hiện đại", "Chỉ dựa vào địa hình núi cao mà không cần sự ủng hộ của nhân dân"],
+        correctIndex: 0, explanation: "Lòng yêu nước, sức mạnh đại đoàn kết toàn dân cùng nghệ thuật quân sự sáng tạo là cội nguồn sức mạnh chiến thắng." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Trách nhiệm bảo vệ chủ quyền",
+        question: "Học sinh lớp 5 có thể làm gì thiết thực để thể hiện tình yêu quê hương và ý thức bảo vệ chủ quyền biển, đảo Việt Nam?",
+        options: ["Chăm chỉ học tập, tìm hiểu lịch sử – địa lí và tuyên truyền bảo vệ môi trường biển", "Chỉ cần ghi nhớ tên một vài bãi biển du lịch nổi tiếng để đi nghỉ mát", "Chờ đến khi trưởng thành mới cần quan tâm đến lịch sử dân tộc", "Không cần tìm hiểu về hai quần đảo Hoàng Sa và Trường Sa"],
+        correctIndex: 0, explanation: "Học tập tốt, nắm vững kiến thức lịch sử chủ quyền và chung tay bảo vệ môi trường là hành động thiết thực của học sinh." }
+    ];
+
+    const matrixLichSuDiaLi5Exam2 = [
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Địa hình Việt Nam",
+        question: "Trên phần đất liền nước ta, diện tích đồi núi chiếm khoảng bao nhiêu phần diện tích lãnh thổ?",
+        options: ["Khoảng 3/4 diện tích", "Khoảng 1/4 diện tích", "Khoảng 1/2 diện tích", "Khoảng 1/10 diện tích"],
+        correctIndex: 0, explanation: "Đồi núi chiếm khoảng 3/4 diện tích phần đất liền, còn đồng bằng chiếm khoảng 1/4 diện tích." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 6, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Tài nguyên khoáng sản & Rừng",
+        question: "Loại rừng nào phân bố chủ yếu ở vùng ven biển nước ta, có tác dụng chắn sóng, chống sạt lở bờ biển rất tốt?",
+        options: ["Rừng ngập mặn", "Rừng lá kim ôn đới", "Rừng thông trên núi cao", "Rừng khộp rụng lá mùa khô"],
+        correctIndex: 0, explanation: "Rừng ngập mặn ven biển giữ đất, chắn sóng bảo vệ đê điều và là nơi sinh sống của nhiều loài thủy sản." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 9, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Phân bố dân cư",
+        question: "Dân cư nước ta phân bố tập trung đông đúc nhất ở khu vực nào?",
+        options: ["Các vùng đồng bằng và ven biển", "Các vùng núi cao biên giới phía Bắc", "Vùng cao nguyên đá hiểm trở", "Các đảo nhỏ xa bờ ngoài khơi"],
+        correctIndex: 0, explanation: "Vùng đồng bằng và ven biển có địa hình bằng phẳng, đất màu mỡ, giao thông thuận lợi nên dân cư tập trung đông." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Nước Âu Lạc",
+        question: "Dưới thời An Dương Vương, nhân dân Âu Lạc đã xây dựng công trình phòng thủ nổi tiếng nào với các vòng thành xoáy trôn ốc?",
+        options: ["Thành Cổ Loa", "Kinh thành Huế", "Thành nhà Hồ", "Hoàng thành Thăng Long"],
+        correctIndex: 0, explanation: "Thành Cổ Loa (thuộc Đông Anh, Hà Nội ngày nay) là tòa thành quân sự độc đáo thời Âu Lạc." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Kháng chiến chống quân Tống",
+        question: "Bài thơ thần “Nam quốc sơn hà” (Sông núi nước Nam) gắn liền với tên tuổi vị danh tướng nào trong cuộc kháng chiến chống quân Tống năm 1077?",
+        options: ["Lý Thường Kiệt", "Trần Quốc Toản", "Nguyễn Trãi", "Phạm Ngũ Lão"],
+        correctIndex: 0, explanation: "Lý Thường Kiệt lập phòng tuyến sông Như Nguyệt và cho vang lên bài thơ 'Nam quốc sơn hà' khích lệ quân sĩ đánh tan quân Tống." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Khởi nghĩa Lam Sơn",
+        question: "Sau khi khởi nghĩa Lam Sơn toàn thắng năm 1427, ai là người thay mặt Lê Lợi viết áng thiên cổ hùng văn “Bình Ngô đại cáo”?",
+        options: ["Nguyễn Trãi", "Lê Lai", "Trần Nguyên Hãn", "Lương Thế Vinh"],
+        correctIndex: 0, explanation: "Đầu năm 1428, Nguyễn Trãi viết 'Bình Ngô đại cáo' tổng kết thắng lợi oanh liệt của khởi nghĩa Lam Sơn." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Triều Hậu Lê",
+        question: "Dưới thời vua Lê Thánh Tông, bộ luật tiến bộ nào được ban hành nhằm bảo vệ quyền lợi của nhân dân, phụ nữ và giữ gìn kỉ cương phép nước?",
+        options: ["Bộ luật Hồng Đức", "Bộ luật Gia Long", "Chiếu dời đô", "Hịch tướng sĩ"],
+        correctIndex: 0, explanation: "Bộ luật Hồng Đức là bộ luật hoàn chỉnh và tiến bộ bậc nhất trong lịch sử phong kiến Việt Nam." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Di sản văn hóa thế giới",
+        question: "Quần thể danh thắng Tràng An (Ninh Bình) và Vịnh Hạ Long (Quảng Ninh) được UNESCO công nhận là gì?",
+        options: ["Di sản Thế giới", "Khu công nghiệp trọng điểm", "Vùng chuyên canh cây công nghiệp", "Trung tâm tài chính quốc tế"],
+        correctIndex: 0, explanation: "Vịnh Hạ Long và Quần thể danh thắng Tràng An đều là Di sản Thế giới nổi tiếng của Việt Nam." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "So sánh 3 trận Bạch Đằng",
+        question: "Điểm giống nhau độc đáo về cách đánh giặc của Ngô Quyền (năm 938) và Trần Hưng Đạo (năm 1288) trên sông Bạch Đằng là gì?",
+        options: ["Lợi dụng thủy triều lên xuống và bãi cọc ngầm tiêu diệt thủy quân địch", "Dùng pháo binh hạng nặng bắn từ trên đỉnh núi xuống lòng sông", "Xây dựng tường thành bằng đá kiên cố chắn ngang cửa sông", "Dùng khinh khí cầu quan sát toàn bộ đội hình thuyền chiến của giặc"],
+        correctIndex: 0, explanation: "Cả hai vị anh hùng đều nắm vững quy luật con nước thủy triều trên sông Bạch Đằng để nhử địch vào bãi cọc ngầm." },
+      { grade: 5, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Ứng xử với thiên tai",
+        question: "Vào mùa mưa bão, ở vùng trung du và miền núi thường xảy ra hiện tượng thiên tai nguy hiểm nào mà người dân cần chủ động phòng tránh?",
+        options: ["Lũ quét và sạt lở đất đá", "Sóng thần và động đất dưới đáy biển", "Hạn hán kéo dài làm nứt nẻ ruộng đồng", "Triều cường nước mặn dâng ngập đồng bằng"],
+        correctIndex: 0, explanation: "Địa hình đồi núi dốc kết hợp mưa lớn kéo dài dễ gây ra lũ quét và sạt lở đất ở các tỉnh miền núi phía Bắc." }
+    ];
+
+    // === KHO ĐỀ CHUẨN MA TRẬN: TIN HỌC 5 (ĐỀ 1 & ĐỀ 2) ===
+    const matrixTinHoc5Exam1 = [
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 2, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Lợi ích của máy tính",
+        question: "Việc làm nào dưới đây cho thấy máy tính giúp ích cho học sinh trong học tập?",
+        options: ["Tra cứu từ điển, làm bài ôn tập trực tuyến và gõ văn bản", "Chơi trò chơi điện tử liên tục suốt cả buổi tối không nghỉ", "Tự ý xóa các tệp tin hệ thống trên máy tính phòng thực hành", "Chia sẻ mật khẩu tài khoản cá nhân cho người lạ trên mạng"],
+        correctIndex: 0, explanation: "Máy tính là công cụ đắc lực giúp học sinh tra cứu kiến thức, luyện tập và soạn thảo văn bản." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 5, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Tìm kiếm thông tin trên Internet",
+        question: "Để tìm kiếm thông tin trên Internet nhanh và chính xác nhất, em nên nhập nội dung gì vào ô tìm kiếm của Google?",
+        options: ["Các từ khóa ngắn gọn, đúng trọng tâm nội dung cần tìm", "Gõ một đoạn văn dài hàng trăm chữ không có dấu câu", "Chỉ gõ duy nhất một chữ cái bất kì rồi nhấn Enter", "Gõ tên riêng của bản thân vào ô tìm kiếm"],
+        correctIndex: 0, explanation: "Sử dụng từ khóa ngắn gọn, chính xác giúp máy tìm kiếm trả về kết quả đúng trọng tâm nhất." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tổ chức lưu trữ tệp và thư mục",
+        question: "Vì sao em nên đặt tên tệp và thư mục gợi nhớ, ngắn gọn và sắp xếp theo từng môn học?",
+        options: ["Giúp dễ dàng tìm kiếm, quản lí và tránh nhầm lẫn dữ liệu", "Giúp dung lượng ổ cứng máy tính tự động tăng gấp đôi", "Giúp máy tính kết nối mạng Wi-Fi nhanh hơn bình thường", "Vì máy tính không cho phép lưu tệp nếu tên không có số"],
+        correctIndex: 0, explanation: "Sắp xếp thư mục khoa học theo chủ đề/môn học giúp tìm lại bài làm nhanh chóng, không bị thất lạc." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Bản quyền thông tin số",
+        question: "Sản phẩm nào dưới đây được pháp luật bảo hộ quyền tác giả (bản quyền)?",
+        options: ["Bài thơ, bức tranh, bản nhạc và phần mềm máy tính", "Không khí tự nhiên và ánh sáng mặt trời ngoài trời", "Nước mưa rơi tự nhiên từ trên bầu trời xuống", "Những viên sỏi cuội tự nhiên dưới lòng suối"],
+        correctIndex: 0, explanation: "Các tác phẩm văn học, nghệ thuật, khoa học và phần mềm do con người sáng tạo đều được bảo hộ bản quyền." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Phần mềm soạn thảo Word",
+        question: "Trong phần mềm soạn thảo văn bản Word, nút lệnh có chữ B in đậm (hoặc tổ hợp phím Ctrl + B) dùng để làm gì?",
+        options: ["Định dạng chữ in đậm cho đoạn văn bản đã chọn", "Định dạng chữ in nghiêng cho đoạn văn bản", "Gạch chân phía dưới toàn bộ đoạn văn bản", "Căn lề giữa cho tiêu đề của trang văn bản"],
+        correctIndex: 0, explanation: "Nút B (Bold) hoặc phím tắt Ctrl + B dùng để in đậm chữ." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tôn trọng bản quyền",
+        question: "Khi lấy một bức ảnh đẹp trên Internet để minh họa cho bài trình chiếu của nhóm, em cần làm gì để tôn trọng bản quyền?",
+        options: ["Ghi rõ nguồn trích dẫn và tên tác giả của bức ảnh đó", "Cắt bỏ chữ kí của tác giả trên ảnh rồi ghi tên mình vào", "Khẳng định với cả lớp rằng bức ảnh đó do chính mình tự chụp", "Sao chép bức ảnh đem in bán lấy tiền mà không xin phép"],
+        correctIndex: 0, explanation: "Khi sử dụng tài nguyên của người khác, cần xin phép và ghi rõ tên tác giả, nguồn gốc." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Chèn hình ảnh vào văn bản",
+        question: "Trong phần mềm Word, để chèn một tệp hình ảnh có sẵn từ máy tính vào trang soạn thảo, em chọn thẻ nào trên thanh bảng chọn?",
+        options: ["Thẻ Insert → chọn Pictures", "Thẻ Layout → chọn Margins", "Thẻ View → chọn Zoom", "Thẻ Review → chọn Spelling"],
+        correctIndex: 0, explanation: "Trong Word, thẻ Insert (Chèn) chứa công cụ Pictures dùng để chèn hình ảnh vào văn bản." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Định dạng đoạn văn bản",
+        question: "Khi trình bày tiêu đề của một bài văn hoặc bản báo cáo trong Word, kiểu căn lề nào thường được sử dụng để tiêu đề cân đối, đẹp mắt?",
+        options: ["Căn giữa (Center)", "Căn thẳng lề trái (Align Left)", "Căn thẳng lề phải (Align Right)", "Thụt lề đầu dòng sang bên phải"],
+        correctIndex: 0, explanation: "Tiêu đề bài viết thường được căn giữa trang và in đậm để nổi bật, cân đối." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Xử lí tình huống an toàn số",
+        question: "Bạn Lan nhận được tin nhắn từ một tài khoản lạ tự xưng là ban tổ chức cuộc thi, yêu cầu gửi ảnh thẻ căn cước của bố mẹ và mã OTP để nhận quà. Lan nên làm gì?",
+        options: ["Không gửi bất kì thông tin nào, chặn tin nhắn và báo ngay cho bố mẹ", "Chụp ngay giấy tờ của bố mẹ gửi qua để không bỏ lỡ phần thưởng", "Chia sẻ tin nhắn đó cho các bạn trong lớp cùng gửi thông tin", "Nhắn lại hỏi địa chỉ rồi tự đi một mình đến nhận quà"],
+        correctIndex: 0, explanation: "Không bao giờ cung cấp giấy tờ tùy thân, mật khẩu hay mã OTP cho người lạ trên mạng." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Thao tác chỉnh sửa văn bản",
+        question: "Khi gõ nhầm một đoạn văn bản và lỡ tay xóa mất một câu quan trọng trong Word, tổ hợp phím nào giúp em khôi phục lại ngay thao tác vừa làm?",
+        options: ["Ctrl + Z (Hoàn tác / Undo)", "Ctrl + C (Sao chép / Copy)", "Ctrl + P (In văn bản / Print)", "Ctrl + A (Chọn tất cả / Select All)"],
+        correctIndex: 0, explanation: "Tổ hợp phím Ctrl + Z (Undo) giúp quay lại trạng thái trước đó và khôi phục nội dung vừa lỡ xóa." }
+    ];
+
+    const matrixTinHoc5Exam2 = [
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Thông tin và quyết định",
+        question: "Khi xem dự báo thời tiết trên ti vi thấy báo ngày mai trời có mưa rét, em quyết định mặc thêm áo ấm khi đi học. Trong tình huống này, thông tin đóng vai trò gì?",
+        options: ["Giúp em đưa ra quyết định phù hợp để bảo vệ sức khỏe", "Làm cho thời tiết ngày mai chuyển sang nắng ấm hơn", "Giúp em hoàn thành nhanh bài tập môn Toán ở nhà", "Làm cho chiếc cặp sách của em nhẹ hơn khi đến lớp"],
+        correctIndex: 0, explanation: "Thông tin chính xác giúp con người đưa ra những quyết định đúng đắn và an toàn trong cuộc sống." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 6, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Trình duyệt web",
+        question: "Phần mềm nào dưới đây là trình duyệt web dùng để truy cập các trang thông tin trên Internet?",
+        options: ["Microsoft Edge hoặc Google Chrome", "Phần mềm vẽ tranh Paint", "Phần mềm bảng tính Excel", "Máy tính bỏ túi Calculator"],
+        correctIndex: 0, explanation: "Microsoft Edge và Google Chrome là các trình duyệt web phổ biến để mở trang web." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 9, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Đánh giá thông tin trên mạng",
+        question: "Khi tìm được một bài viết về sức khỏe trên mạng Internet, làm thế nào để biết thông tin đó có đáng tin cậy hay không?",
+        options: ["Kiểm tra nguồn trang web chính thống (Bộ Y tế, báo uy tín) và hỏi người lớn", "Tin ngay lập tức nếu thấy bài viết có nhiều hình ảnh màu sắc bắt mắt", "Chỉ cần thấy có nhiều người bấm thích thì chắc chắn là thông tin đúng", "Chia sẻ ngay cho tất cả bạn bè trước khi kiểm tra nguồn gốc bài viết"],
+        correctIndex: 0, explanation: "Cần đối chiếu thông tin từ các trang web chính thống của cơ quan nhà nước, giáo dục, y tế uy tín." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Quyền riêng tư trên mạng",
+        question: "Thông tin nào dưới đây là thông tin cá nhân cần được bảo mật, không nên đăng công khai lên mạng xã hội?",
+        options: ["Địa chỉ nhà riêng, số điện thoại gia đình và mật khẩu tài khoản", "Tên một loài hoa đẹp mà em yêu thích nhất trong vườn trường", "Tên một cuốn truyện thiếu nhi hay có trong thư viện trường", "Thời tiết nắng đẹp vào buổi sáng chủ nhật cuối tuần"],
+        correctIndex: 0, explanation: "Địa chỉ nhà, số điện thoại, mật khẩu là dữ liệu cá nhân nhạy cảm cần giữ bí mật." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Phím tắt soạn thảo",
+        question: "Tổ hợp phím nào dùng để lưu tệp văn bản đang soạn thảo vào máy tính?",
+        options: ["Ctrl + S", "Ctrl + V", "Ctrl + X", "Ctrl + I"],
+        correctIndex: 0, explanation: "Ctrl + S (Save) dùng để lưu tệp tin đang làm việc." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Sao chép và di chuyển văn bản",
+        question: "Sự khác nhau giữa lệnh Sao chép (Copy) và lệnh Cắt (Cut) một đoạn văn bản là gì?",
+        options: ["Copy giữ nguyên bản gốc ở vị trí cũ, còn Cut xóa bản gốc để chuyển sang chỗ mới", "Copy xóa mất văn bản gốc, còn Cut tạo ra hai bản giống hệt nhau", "Cả hai lệnh đều xóa toàn bộ nội dung trang văn bản hiện tại", "Lệnh Copy chỉ dùng cho hình ảnh, không dùng được cho chữ viết"],
+        correctIndex: 0, explanation: "Copy (Ctrl+C) tạo bản sao giữ nguyên gốc; Cut (Ctrl+X) di chuyển nội dung sang vị trí mới." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Thay đổi kích thước hình ảnh",
+        question: "Khi đã chèn một bức ảnh vào trang Word, muốn thu nhỏ hoặc phóng to bức ảnh mà vẫn giữ đúng tỉ lệ cân đối, em nên kéo chuột ở vị trí nào của khung ảnh?",
+        options: ["Kéo ở một trong bốn nút tròn tại bốn góc của bức ảnh", "Kéo nút ở chính giữa cạnh trên xuống thật sát cạnh dưới", "Kéo nút ở chính giữa cạnh trái sang sát cạnh bên phải", "Nhấn phím Delete trên bàn phím để ảnh tự thu nhỏ lại"],
+        correctIndex: 0, explanation: "Kéo tại 4 góc của khung ảnh giúp thay đổi kích thước đồng đều theo cả chiều rộng và chiều cao." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Gõ tiếng Việt có dấu",
+        question: "Theo kiểu gõ Telex, để gõ được chữ “Trường Tiểu học Văn Phú”, em cần gõ các phím chữ nào để tạo dấu “ươ” và dấu huyền?",
+        options: ["Gõ 'uwow' để được 'ươ' và gõ phím 'f' để tạo dấu huyền", "Gõ 'oo' để được 'ươ' và gõ phím 's' để tạo dấu huyền", "Gõ 'aa' để được 'ươ' và gõ phím 'r' để tạo dấu huyền", "Gõ 'ee' để được 'ươ' và gõ phím 'x' để tạo dấu huyền"],
+        correctIndex: 0, explanation: "Trong kiểu gõ Telex: uw = ư, ow = ơ (uwow = ươ), f = dấu huyền." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Tạo bài trình chiếu đẹp",
+        question: "Khi thiết kế một trang trình chiếu (Slide) giới thiệu về quê hương Tuyên Quang, cách trình bày nào dưới đây hợp lí và khoa học nhất?",
+        options: ["Chọn phông chữ rõ ràng, cỡ chữ lớn, ý chính ngắn gọn kèm 1–2 ảnh minh họa", "Chép nguyên một bài văn dài 30 dòng với cỡ chữ thật nhỏ kín đặc trang chiếu", "Dùng 10 màu chữ sặc sỡ khác nhau trên cùng một dòng cho nổi bật", "Chèn thật nhiều hiệu ứng chuyển động quay vòng liên tục gây chóng mặt"],
+        correctIndex: 0, explanation: "Trang trình chiếu cần cô đọng ý chính, cỡ chữ đủ lớn, màu sắc hài hòa và hình ảnh minh họa rõ nét." },
+      { grade: 5, subject: "tin_hoc", subjectName: "Tin học 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Ứng xử văn minh trên mạng",
+        question: "Khi tham gia bình luận trong phòng chat lớp học hoặc góc giao lưu học tập, hành động nào thể hiện em là người có văn hóa số?",
+        options: ["Dùng lời lẽ lịch sự, tích cực khích lệ và tôn trọng ý kiến của bạn bè", "Viết chữ in hoa toàn bộ kèm lời lẽ trêu chọc khi bạn làm sai câu hỏi", "Gửi liên tiếp hàng chục biểu tượng cảm xúc làm trôi hết tin nhắn của lớp", "Đăng bình luận chế giễu ngoại hình hoặc giọng nói của bạn cùng lớp"],
+        correctIndex: 0, explanation: "Giao tiếp lịch sự, tôn trọng và động viên lẫn nhau tạo nên môi trường học tập số lành mạnh." }
+    ];
+
+    // === KHO ĐỀ CHUẨN MA TRẬN: CÔNG NGHỆ 5 (ĐỀ 1 & ĐỀ 2) ===
+    const matrixCongNghe5Exam1 = [
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 2, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Vai trò của sản phẩm công nghệ",
+        question: "Sản phẩm công nghệ nào dưới đây giúp bảo quản thực phẩm tươi ngon lâu hơn trong gia đình?",
+        options: ["Tủ lạnh", "Bàn là điện", "Quạt trần", "Máy hút bụi"],
+        correctIndex: 0, explanation: "Tủ lạnh duy trì nhiệt độ thấp giúp hạn chế vi khuẩn phát triển, bảo quản thực phẩm tươi lâu." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 5, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Nhà sáng chế nổi tiếng",
+        question: "Nhà sáng chế người Mĩ Tô-mát Ê-đi-xơn (Thomas Edison) nổi tiếng thế giới với việc sáng chế và hoàn thiện sản phẩm công nghệ nào giúp thắp sáng cho nhân loại?",
+        options: ["Bóng đèn điện sợi đốt", "Máy bay phản lực chở khách", "Tàu ngầm chạy bằng năng lượng hạt nhân", "Điện thoại thông minh màn hình cảm ứng"],
+        correctIndex: 0, explanation: "Tô-mát Ê-đi-xơn đã sáng chế và cải tiến thành công bóng đèn điện sợi đốt có thời gian chiếu sáng bền bỉ." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tác động trái chiều của công nghệ",
+        question: "Việc lạm dụng điện thoại thông minh và ti vi quá nhiều giờ mỗi ngày có thể gây ra tác hại gì đối với học sinh?",
+        options: ["Gây mỏi mắt, cận thị, giảm vận động và ảnh hưởng kết quả học tập", "Giúp đôi mắt sáng khỏe hơn và tăng chiều cao nhanh chóng", "Giúp cơ thể dẻo dai hơn mà không cần tập thể dục thể thao", "Giúp giao tiếp trực tiếp với bạn bè và người thân nhiều hơn"],
+        correctIndex: 0, explanation: "Sử dụng thiết bị điện tử quá mức gây hại cho thị lực, cột sống và làm xao nhãng việc học." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Sử dụng điện thoại an toàn",
+        question: "Số điện thoại khẩn cấp nào dưới đây dùng để gọi lực lượng Cảnh sát phản ứng nhanh khi gặp nguy hiểm hoặc sự cố an ninh trật tự?",
+        options: ["113", "114", "115", "111"],
+        correctIndex: 0, explanation: "111: Tổng đài bảo vệ trẻ em; 113: Cảnh sát phản ứng nhanh; 114: Cứu hỏa – Cứu nạn; 115: Cấp cứu y tế." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Các bước thiết kế sản phẩm",
+        question: "Trong quy trình thiết kế một sản phẩm công nghệ (ví dụ: làm giá đỡ điện thoại bằng bìa cứng), bước đầu tiên cần thực hiện là gì?",
+        options: ["Hình thành ý tưởng và xác định yêu cầu của sản phẩm", "Mang sản phẩm đi trưng bày trước cả lớp", "Vẽ trang trí màu sắc lên sản phẩm khi chưa cắt ghép", "Kiểm tra độ bền của sản phẩm sau khi hoàn thành"],
+        correctIndex: 0, explanation: "Bước 1 của quy trình thiết kế là xác định mục đích, yêu cầu và hình thành ý tưởng sản phẩm." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Sử dụng tủ lạnh đúng cách",
+        question: "Việc làm nào dưới đây giúp sử dụng tủ lạnh an toàn, tiết kiệm điện và bảo quản thực phẩm tốt nhất?",
+        options: ["Sắp xếp thực phẩm gọn gàng, không để thức ăn còn nóng vào tủ và đóng kín cửa tủ", "Mở cửa tủ lạnh thật lâu để hơi lạnh tỏa ra làm mát cả phòng bếp", "Cho ngay nồi canh vừa nấu sôi sùng sục vào ngăn mát tủ lạnh", "Nhét thực phẩm chật cứng che kín lỗ thông hơi lạnh bên trong tủ"],
+        correctIndex: 0, explanation: "Để nguội thức ăn trước khi cất, sắp xếp thoáng và đóng kín cửa tủ giúp tủ lạnh bền và tiết kiệm điện." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Lựa chọn vật liệu thiết kế",
+        question: "Khi thiết kế mô hình nhà nổi hoặc thuyền đồ chơi nổi được trên mặt nước, em nên lựa chọn nhóm vật liệu nào?",
+        options: ["Chai nhựa rỗng đậy kín nắp, xốp nhẹ và ống hút nhựa", "Những viên gạch đặc, sỏi đá nặng và thanh sắt đặc", "Các miếng đất sét ướt và tấm kim loại dày nặng", "Giấy ăn mỏng dễ thấm nước và rã nát ngay khi gặp nước"],
+        correctIndex: 0, explanation: "Chai nhựa rỗng kín nắp và xốp nhẹ có lực đẩy nổi tốt và không thấm nước." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "An toàn khi sử dụng dụng cụ thủ công",
+        question: "Khi dùng kéo, dao rọc giấy hoặc súng bắn keo nến để chế tạo mô hình kĩ thuật, em cần tuân thủ quy tắc an toàn nào?",
+        options: ["Cẩn thận khi thao tác, không đùa nghịch và không chạm tay vào đầu súng bắn keo nóng", "Vừa cầm kéo sắc vừa chạy nhảy vui đùa khắp phòng học", "Chạm ngón tay trực tiếp vào đầu kim loại của súng bắn keo đang cắm điện", "Để lưỡi dao rọc giấy thò dài ra ngoài rồi bỏ lẫn vào hộp bút"],
+        correctIndex: 0, explanation: "Tập trung, thao tác đúng kĩ thuật và tránh chạm vào bề mặt nóng/sắc nhọn giúp đảm bảo an toàn." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Xử lí tình huống khẩn cấp",
+        question: "Khi đang ở nhà một mình, em phát hiện có khói và lửa bốc lên từ ổ cắm điện ở phòng khách. Em cần xử lí như thế nào?",
+        options: ["Chạy nhanh ra ngoài nơi an toàn, hô hoán người lớn và gọi số khẩn cấp 114", "Lấy ngay một xô nước lạnh hắt thẳng vào ổ cắm điện đang cháy", "Chui vào gầm giường hoặc tủ quần áo đóng kín cửa trốn bên trong", "Cố gắng ở lại thu gom hết đồ chơi và sách vở rồi mới chạy ra ngoài"],
+        correctIndex: 0, explanation: "Tuyệt đối không dùng nước dập cháy điện; phải thoát ra nơi an toàn ngay, báo người lớn và gọi 114." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Cải tiến sản phẩm thiết kế",
+        question: "Sau khi làm thử chiếc giá đỡ điện thoại bằng bìa các-tông, em thấy giá đỡ dễ bị đổ ngửa ra phía sau khi đặt điện thoại lên. Cách khắc phục nào hợp lí nhất?",
+        options: ["Mở rộng chân đế phía sau và gia cố thêm thanh chống cho vững chắc", "Cắt bớt phần chân đế cho nhỏ lại để giá đỡ nhẹ hơn", "Dùng giấy mỏng thay thế cho lớp bìa các-tông cứng", "Tô thêm nhiều màu sáp lên mặt trước của giá đỡ"],
+        correctIndex: 0, explanation: "Mở rộng mặt chân đế và thêm thanh chống giúp hạ thấp trọng tâm, giữ điện thoại đứng vững." }
+    ];
+
+    const matrixCongNghe5Exam2 = [
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Tự nhiên và Công nghệ",
+        question: "Đối tượng nào dưới đây là sản phẩm công nghệ do con người tạo ra?",
+        options: ["Cầu treo dây văng, xe đạp điện và đèn học để bàn", "Dòng suối tự nhiên, ngọn núi đá và đám mây trắng", "Cây cổ thụ trong rừng nguyên sinh và thác nước tự nhiên", "Mặt Trăng, Mặt Trời và các vì sao trên bầu trời đêm"],
+        correctIndex: 0, explanation: "Cầu treo, xe đạp điện, đèn học là các sản phẩm công nghệ do con người sáng chế để phục vụ đời sống." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 6, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Lịch sử sáng chế",
+        question: "Chiếc điện thoại đầu tiên trên thế giới giúp truyền tiếng nói của con người đi xa gắn liền với tên tuổi nhà sáng chế nào?",
+        options: ["A-lếch-xan-đơ Gra-ham Beo (Alexander Graham Bell)", "Giêm Oát (James Watt)", "Anh em nhà Rai (Wright)", "Các Ben (Karl Benz)"],
+        correctIndex: 0, explanation: "Năm 1876, Alexander Graham Bell đã sáng chế thành công chiếc điện thoại đầu tiên." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 9, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Sử dụng điện thoại lịch sự",
+        question: "Hành động nào thể hiện văn hóa sử dụng điện thoại văn minh, lịch sự nơi công cộng?",
+        options: ["Chuyển điện thoại sang chế độ rung hoặc im lặng và nói chuyện nhỏ nhẹ", "Bật loa ngoài hết cỡ để nghe nhạc và xem video trên xe buýt", "Gọi điện thoại nói chuyện thật to trong thư viện hoặc bệnh viện", "Vừa đi xe đạp ngoài đường vừa cúi mặt nhắn tin điện thoại"],
+        correctIndex: 0, explanation: "Giữ trật tự, để chế độ rung nơi công cộng và không dùng điện thoại khi tham gia giao thông là hành vi văn minh." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Các ngăn của tủ lạnh",
+        question: "Trong tủ lạnh gia đình, thực phẩm tươi sống như thịt, cá muốn bảo quản đông lạnh dài ngày cần đặt ở ngăn nào?",
+        options: ["Ngăn đá (ngăn đông lạnh)", "Ngăn đựng rau củ quả ở phía dưới cùng", "Khay đựng chai nước ở cánh cửa tủ", "Ngăn đựng trứng ở phía trên cánh cửa"],
+        correctIndex: 0, explanation: "Ngăn đá có nhiệt độ dưới 0°C giúp cấp đông thịt, cá tươi sống để bảo quản dài ngày." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Số điện thoại khẩn cấp",
+        question: "Khi có người bị tai nạn hoặc ốm nặng cần xe cấp cứu y tế khẩn cấp, em gọi số điện thoại nào?",
+        options: ["115", "113", "114", "112"],
+        correctIndex: 0, explanation: "115 là số điện thoại gọi Cấp cứu y tế trên toàn quốc." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Bản vẽ phác thảo sản phẩm",
+        question: "Vì sao trước khi cắt vật liệu làm sản phẩm công nghệ, người thiết kế cần vẽ phác thảo sản phẩm trên giấy?",
+        options: ["Giúp hình dung rõ hình dáng, kích thước và tránh lãng phí vật liệu", "Chỉ để nộp cho đẹp vở chứ không cần làm theo kích thước đã vẽ", "Vì nếu không vẽ trước thì kéo và hồ dán sẽ không dính được", "Để thay thế hoàn toàn việc chế tạo sản phẩm thật sau này"],
+        correctIndex: 0, explanation: "Bản vẽ phác thảo giúp xác định trước cấu tạo, kích thước các bộ phận để chế tạo chính xác, tiết kiệm vật liệu." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tái chế vật liệu bảo vệ môi trường",
+        question: "Việc tận dụng chai nhựa đã qua sử dụng, bìa các-tông cũ để làm hộp đựng bút hoặc chậu trồng hoa mang lại lợi ích gì?",
+        options: ["Tiết kiệm chi phí, rèn sự khéo léo và giảm thiểu rác thải nhựa ra môi trường", "Làm tăng thêm lượng rác thải nhựa khó phân hủy ra sông suối", "Khiến góc học tập trở nên bừa bộn và mất vệ sinh hơn", "Làm tốn kém nhiều tiền bạc hơn so với việc mua đồ nhựa mới"],
+        correctIndex: 0, explanation: "Tái chế vật liệu cũ vừa tiết kiệm vừa góp phần bảo vệ môi trường xanh – sạch – đẹp." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "An toàn điện với điện thoại",
+        question: "Thói quen nào dưới đây RẤT NGUY HIỂM khi sử dụng điện thoại di động?",
+        options: ["Vừa cắm sạc pin điện thoại vừa chơi trò chơi hoặc nghe gọi", "Rút bộ sạc ra khỏi ổ cắm điện sau khi pin đã sạc đầy 100%", "Sử dụng bộ sạc chính hãng đúng tiêu chuẩn của nhà sản xuất", "Đặt điện thoại ở nơi khô ráo, thoáng mát khi đang sạc pin"],
+        correctIndex: 0, explanation: "Vừa sạc vừa dùng điện thoại dễ làm pin quá nhiệt, gây cháy nổ hoặc rò rỉ điện rất nguy hiểm." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Bảo quản thực phẩm trong tủ lạnh",
+        question: "Mẹ mới mua rau xanh, thịt cá tươi và một hộp sữa chua về nhà. Cách sắp xếp nào vào tủ lạnh là khoa học và hợp vệ sinh nhất?",
+        options: ["Bọc kín thịt cá để ngăn đá; rau xanh để ngăn rau; sữa chua để ngăn mát", "Xếp lẫn thịt cá sống chưa bọc kín ngay cạnh hộp sữa chua ăn liền", "Cho cả rau xanh và hộp sữa chua lên ngăn đá cho nhanh mát", "Để tất cả thực phẩm ngoài bàn bếp cả ngày rồi tối mới cất tủ"],
+        correctIndex: 0, explanation: "Phân loại thực phẩm sống – chín riêng biệt, bọc kín và đặt đúng ngăn giúp tránh nhiễm khuẩn chéo và giữ trọn dinh dưỡng." },
+      { grade: 5, subject: "cong_nghe", subjectName: "Công nghệ 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Gọi điện thoại khẩn cấp",
+        question: "Khi gọi tới số điện thoại khẩn cấp (113, 114, 115), người gọi cần cung cấp thông tin gì quan trọng nhất để được hỗ trợ kịp thời?",
+        options: ["Nói rõ sự việc đang xảy ra, địa chỉ chính xác và giữ bình tĩnh nghe hướng dẫn", "Chỉ hét thật to vào điện thoại rồi tắt máy ngay lập tức", "Gọi thử để trêu đùa xem có ai nghe máy hay không", "Kể lại thật dài dòng câu chuyện từ ngày hôm qua trước khi nêu địa chỉ"],
+        correctIndex: 0, explanation: "Cung cấp ngắn gọn, chính xác tính chất sự việc và địa điểm xảy ra giúp lực lượng chức năng tiếp cận nhanh nhất." }
+    ];
+
+    // === KHO ĐỀ CHUẨN MA TRẬN: ĐẠO ĐỨC 5 (ĐỀ 1 & ĐỀ 2) ===
+    const matrixDaoDuc5Exam1 = [
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 2, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Biết ơn người có công",
+        question: "Ngày Thương binh – Liệt sĩ hằng năm của nước ta là ngày nào?",
+        options: ["Ngày 27 tháng 7", "Ngày 20 tháng 11", "Ngày 22 tháng 12", "Ngày 08 tháng 3"],
+        correctIndex: 0, explanation: "Ngày 27/7 hằng năm là Ngày Thương binh – Liệt sĩ để toàn dân tri ân các anh hùng liệt sĩ, thương binh, bệnh binh." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 5, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Thể hiện lòng biết ơn",
+        question: "Việc làm nào của học sinh thể hiện lòng biết ơn đối với những người có công với quê hương, đất nước?",
+        options: ["Chăm sóc đài tưởng niệm liệt sĩ và thăm hỏi gia đình thương binh", "Cười đùa, chạy nhảy nghịch ngợm trong khuôn viên nghĩa trang liệt sĩ", "Cho rằng việc đền ơn đáp nghĩa chỉ là trách nhiệm của người lớn", "Quên lãng những câu chuyện về sự hi sinh của các thế hệ cha anh"],
+        correctIndex: 0, explanation: "Chăm sóc di tích lịch sử, thăm hỏi gia đình chính sách và chăm ngoan học giỏi là hành động tri ân thiết thực." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tôn trọng sự khác biệt",
+        question: "Vì sao mỗi người trong lớp đều có những điểm khác biệt về ngoại hình, tính cách, sở thích nhưng chúng ta vẫn cần tôn trọng nhau?",
+        options: ["Vì mỗi người đều có giá trị riêng, tôn trọng nhau giúp tập thể đoàn kết, vui vẻ", "Vì bắt buộc mọi bạn trong lớp phải có sở thích giống hệt nhau", "Vì chỉ những bạn học giỏi nhất mới xứng đáng được tôn trọng", "Vì trêu chọc sự khác biệt của bạn sẽ làm không khí lớp vui hơn"],
+        correctIndex: 0, explanation: "Tôn trọng sự đa dạng và khác biệt giúp mọi người tự tin, yêu thương và gắn bó với nhau." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Vượt qua khó khăn",
+        question: "Biểu hiện nào cho thấy một bạn học sinh biết cố gắng vượt qua khó khăn trong học tập?",
+        options: ["Kiên trì luyện tập, mạnh dạn hỏi thầy cô và bạn bè khi gặp bài khó", "Bỏ trắng bài kiểm tra ngay khi nhìn thấy một bài toán hơi dài", "Chép bài của bạn ngồi bên cạnh để nộp cho nhanh", "Khóc lóc, chán nản và không bao giờ mở sách ra ôn lại"],
+        correctIndex: 0, explanation: "Chủ động tìm cách giải quyết, kiên trì rèn luyện và nhờ trợ giúp đúng cách là biểu hiện của tinh thần vượt khó." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Bảo vệ cái đúng, cái tốt",
+        question: "Hành động nào dưới đây thể hiện em biết bảo vệ cái đúng, cái tốt trong cuộc sống?",
+        options: ["Dũng cảm bênh vực bạn bị bắt nạt và báo với thầy cô giáo", "Im lặng làm ngơ khi thấy bạn khác cố tình phá hoại bàn ghế lớp", "Hùa theo nhóm bạn trêu chọc một bạn mới chuyển đến lớp", "Bao che cho lỗi sai của bạn thân vì sợ bạn giận mình"],
+        correctIndex: 0, explanation: "Ủng hộ việc làm tốt, dũng cảm lên tiếng trước hành vi sai trái là bảo vệ lẽ phải." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Ứng xử tôn trọng bạn bè",
+        question: "Trong giờ thảo luận nhóm, một bạn đưa ra ý kiến khác với suy nghĩ của em. Em nên ứng xử như thế nào?",
+        options: ["Lắng nghe hết ý kiến của bạn và trao đổi nhẹ nhàng, lịch sự", "Ngắt lời bạn ngay lập tức và chê ý kiến của bạn là sai", "Bỏ sang nhóm khác ngồi vì không muốn nghe bạn trình bày", "Cười ồ lên chế giễu khiến bạn ngại ngùng không dám nói tiếp"],
+        correctIndex: 0, explanation: "Lắng nghe và phản hồi tôn trọng giúp nhóm tìm ra phương án tốt nhất và giữ tình bạn đẹp." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Rèn luyện ý chí vượt khó",
+        question: "Nhà em ở xa trường, đường đồi núi đi lại vất vả vào những ngày mưa rét. Cách ứng xử nào thể hiện tinh thần vượt khó của em?",
+        options: ["Chuẩn bị áo mưa, dậy sớm hơn một chút để đến lớp đúng giờ, chuyên cần", "Thường xuyên xin nghỉ học ở nhà mỗi khi trời hơi se lạnh", "Đổ lỗi cho đường xa nên không làm bài tập về nhà", "Nhờ bạn điểm danh hộ để ở nhà ngủ thêm"],
+        correctIndex: 0, explanation: "Chủ động khắc phục khó khăn ngoại cảnh để đi học chuyên cần thể hiện ý chí nghị lực đáng khen." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Trung thực và bảo vệ cái đúng",
+        question: "Khi vô tình làm vỡ lọ hoa trên bàn giáo viên lúc chưa có ai vào lớp, em nên làm gì?",
+        options: ["Dọn dẹp gọn gàng mảnh vỡ an toàn và thành thật nhận lỗi với thầy cô", "Lặng lẽ bỏ ra ngoài sân chơi và coi như không biết chuyện gì xảy ra", "Đổ lỗi cho một bạn khác ngồi ở bàn đầu làm vỡ lọ hoa", "Giấu các mảnh vỡ vào ngăn bàn để không ai nhìn thấy"],
+        correctIndex: 0, explanation: "Dũng cảm nhận lỗi và khắc phục hậu quả là biểu hiện của sự trung thực và trách nhiệm." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Giải quyết tình huống bảo vệ cái đúng",
+        question: "Giờ ra chơi, em thấy hai bạn lớn hơn đang ép một bạn lớp 3 phải đưa đồ ăn sáng cho họ. Em sẽ chọn cách xử lí nào vừa dũng cảm vừa an toàn?",
+        options: ["Nhanh chóng chạy đi báo ngay cho thầy cô giáo hoặc bác bảo vệ gần đó", "Xông vào đánh nhau một mình với hai bạn lớn hơn", "Đứng nhìn và cổ vũ cho hai bạn lớn hơn trêu chọc em nhỏ", "Quay mặt bỏ đi thật nhanh vì sợ liên lụy đến bản thân"],
+        correctIndex: 0, explanation: "Báo ngay cho thầy cô giáo/người lớn là cách bảo vệ cái đúng thông minh, kịp thời và an toàn nhất cho cả em và bạn nhỏ." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Lập kế hoạch vượt khó",
+        question: "Nếu điểm kiểm tra giữa kì môn Tiếng Việt của em chưa cao như mong muốn, em nên làm gì để cải thiện ở kì thi cuối kì?",
+        options: ["Xem lại lỗi sai, dành 20 phút đọc sách mỗi ngày và luyện viết đoạn văn", "Cất kín bài kiểm tra đi không cho bố mẹ xem và không ôn tập thêm", "Cho rằng mình không có năng khiếu nên bỏ hẳn môn Tiếng Việt", "Chỉ học thuộc lòng một bài văn mẫu duy nhất cho mọi đề bài"],
+        correctIndex: 0, explanation: "Nhìn nhận đúng điểm yếu và kiên trì luyện tập hằng ngày giúp tiến bộ vững chắc." }
+    ];
+
+    const matrixDaoDuc5Exam2 = [
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Gương người có công",
+        question: "Trong các nhân vật lịch sử dưới đây, ai là người anh hùng nhỏ tuổi đã hi sinh anh dũng khi làm nhiệm vụ giao liên bảo vệ cán bộ cách mạng?",
+        options: ["Anh Kim Đồng (Nông Văn Dền)", "Trạng nguyên Lương Thế Vinh", "Nhà bác học Lê Quý Đôn", "Danh y Hải Thượng Lãn Ông"],
+        correctIndex: 0, explanation: "Anh Kim Đồng là tấm gương thiếu niên anh hùng bất khuất của dân tộc Việt Nam." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 6, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Tôn trọng sự khác biệt",
+        question: "Hành vi nào dưới đây KHÔNG tôn trọng sự khác biệt của người khác?",
+        options: ["Đặt biệt danh xấu để chế giễu ngoại hình hoặc giọng nói của bạn", "Vui vẻ kết bạn và học hỏi những nét văn hóa đẹp của các dân tộc", "Khen ngợi bức tranh vẽ sáng tạo mang phong cách riêng của bạn", "Tôn trọng sở thích đọc sách và chơi thể thao khác nhau của các bạn"],
+        correctIndex: 0, explanation: "Chế giễu ngoại hình, giọng nói hay đặt biệt danh xấu làm tổn thương người khác và thiếu tôn trọng." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 9, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Biết ơn trong cuộc sống",
+        question: "Vì sao chúng ta phải luôn ghi nhớ và biết ơn những người đã có công xây dựng và bảo vệ Tổ quốc?",
+        options: ["Vì nhờ sự cống hiến, hi sinh của họ mà chúng ta có cuộc sống hòa bình, ấm no hôm nay", "Vì đó chỉ là quy định bắt buộc trong một vài ngày lễ của năm", "Vì chỉ những người làm nghề bộ đội mới cần biết ơn", "Vì biết ơn giúp chúng ta không cần phải cố gắng học tập nữa"],
+        correctIndex: 0, explanation: "'Uống nước nhớ nguồn' là truyền thống đạo lí tốt đẹp của dân tộc Việt Nam." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Gương vượt khó",
+        question: "Thầy giáo Nguyễn Ngọc Ký dù bị liệt cả hai tay từ nhỏ nhưng đã vượt qua nghịch cảnh bằng cách nào để trở thành nhà giáo ưu tú?",
+        options: ["Kiên trì tập viết chữ và làm mọi việc bằng đôi chân của mình", "Nhờ người khác viết bài hộ trong suốt những năm đi học", "Bỏ học ở nhà vì nghĩ mình không thể viết được chữ", "Chỉ nghe giảng mà không bao giờ làm bài tập thực hành"],
+        correctIndex: 0, explanation: "Thầy Nguyễn Ngọc Ký là tấm gương sáng ngời về nghị lực phi thường tập viết bằng chân." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Cái đúng, cái tốt",
+        question: "Nhặt được chiếc ví có tiền và giấy tờ tùy thân rơi trên sân trường, việc làm nào là đúng đắn nhất?",
+        options: ["Mang ngay lên phòng Hội đồng hoặc nộp cho thầy cô giáo để trả lại người mất", "Cất kín vào cặp mang về nhà chia cho bạn thân một nửa", "Lấy hết tiền bên trong rồi vứt chiếc ví vào thùng rác", "Đứng chờ hết buổi học nếu không ai hỏi thì giữ làm của riêng"],
+        correctIndex: 0, explanation: "Nhặt được của rơi trả lại người mất là hành động trung thực, đáng biểu dương." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Giúp đỡ bạn vượt khó",
+        question: "Khi thấy một bạn trong lớp gặp khó khăn vì gia đình vừa bị ảnh hưởng bởi mưa lũ, em và các bạn nên làm gì?",
+        options: ["Động viên, chia sẻ sách vở đồ dùng học tập và giúp bạn chép bài", "Xa lánh bạn vì thấy quần áo và cặp sách của bạn đã cũ", "Kể chuyện khó khăn của bạn ra để trêu đùa trong giờ ra chơi", "Cho rằng đó không phải việc của mình nên không cần quan tâm"],
+        correctIndex: 0, explanation: "Sự sẻ chia, đùm bọc kịp thời tiếp thêm sức mạnh giúp bạn vượt qua giai đoạn khó khăn." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Bảo vệ môi trường chung",
+        question: "Thấy một nhóm bạn nhỏ đang bẻ cành hoa trong công viên, lời khuyên nào của em thể hiện sự bảo vệ cái đúng một cách lịch sự?",
+        options: ["“Các em ơi, hoa trồng để làm đẹp cho mọi người cùng ngắm, đừng bẻ cành nhé!”", "Quát mắng thật to và giật mạnh cành hoa trên tay các em nhỏ", "Đứng cổ vũ các em nhỏ bẻ thêm nhiều hoa nữa mang về nhà", "Lờ đi coi như không nhìn thấy gì để khỏi mất thời gian"],
+        correctIndex: 0, explanation: "Nhắc nhở nhẹ nhàng, có lí có tình giúp người khác nhận ra lỗi sai và tự giác sửa đổi." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Hòa nhập và tôn trọng",
+        question: "Trong lớp có bạn mới chuyển từ vùng khác đến, nói giọng địa phương chưa quen nên hay rụt rè. Em nên làm gì?",
+        options: ["Chủ động làm quen, trò chuyện thân thiện và mời bạn cùng tham gia trò chơi", "Nhại lại giọng nói của bạn mỗi khi bạn đứng lên phát biểu bài", "Không xếp bạn vào nhóm trực nhật hay nhóm học tập của tổ", "Chỉ chơi với những bạn cũ quen biết từ lớp 1"],
+        correctIndex: 0, explanation: "Sự cởi mở, thân thiện giúp bạn mới nhanh chóng hòa nhập và yêu mến lớp học." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Xử lí tình huống trung thực",
+        question: "Trong giờ kiểm tra, bạn thân ngồi cạnh xin nhìn bài của em vì hôm qua bạn mải xem ti vi chưa ôn bài. Em nên ứng xử thế nào?",
+        options: ["Từ chối khéo léo để bạn tự làm bài và hứa giờ ra chơi sẽ giảng lại cho bạn", "Mở rộng vở cho bạn chép hết để giữ tình bạn thân thiết", "Làm hộ bài vào giấy nháp rồi ném sang bàn cho bạn chép", "Mắng bạn trước cả lớp làm ảnh hưởng đến giờ kiểm tra"],
+        correctIndex: 0, explanation: "Không tiếp tay cho gian lận trong thi cử mới là giúp bạn tiến bộ thực sự." },
+      { grade: 5, subject: "dao_duc", subjectName: "Đạo đức 5 (Đề 2)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Vượt khó trong cuộc sống",
+        question: "Khi tham gia cuộc thi “Đấu trường tri thức”, chẳng may trả lời sai một câu hỏi khiến điểm số bị giảm, thái độ nào giúp em tiến bộ nhất?",
+        options: ["Bình tĩnh đọc kĩ phần giải thích và ví dụ minh họa để rút kinh nghiệm", "Bực tức tắt ngay màn hình và không bao giờ ôn tập nữa", "Đổ lỗi do câu hỏi quá dài nên bấm bừa cho xong", "Chỉ chọn lại những câu đã thuộc lòng để không bao giờ bị sai"],
+        correctIndex: 0, explanation: "Biến sai lầm thành bài học kinh nghiệm chính là chìa khóa giúp học sinh ngày càng giỏi hơn." }
+    ];
+
+    // === KHO ĐỀ CHUẨN MA TRẬN KHỐI 4 ===
+    const matrixToan4Exam1 = [
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 3, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Số có nhiều chữ số",
+        question: "Số “năm trăm linh tư nghìn hai trăm mười lăm” được viết là:",
+        options: ["504 215", "540 215", "504 251", "500 4215"],
+        correctIndex: 0, explanation: "Lớp nghìn gồm 504 nghìn (504), lớp đơn vị gồm 215 đơn vị, viết là 504 215." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 6, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Đơn vị đo khối lượng",
+        question: "Số thích hợp điền vào chỗ chấm để 4 tạ 8 kg = ...... kg là:",
+        options: ["408", "48", "480", "4008"],
+        correctIndex: 0, explanation: "1 tạ = 100 kg nên 4 tạ = 400 kg. Cộng thêm 8 kg ta được 408 kg." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 8, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Góc nhọn, góc tù, góc bẹt",
+        question: "Lúc 3 giờ đúng, kim giờ và kim phút của đồng hồ tạo thành góc gì?",
+        options: ["Góc vuông (90 độ)", "Góc nhọn (bé hơn 90 độ)", "Góc tù (lớn hơn 90 độ)", "Góc bẹt (180 độ)"],
+        correctIndex: 0, explanation: "Lúc 3 giờ đúng, kim phút chỉ số 12 và kim giờ chỉ số 3 tạo thành một góc vuông 90°." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 10, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Đơn vị đo diện tích",
+        question: "Số thích hợp điền vào chỗ chấm để 5 m² 25 dm² = ...... dm² là:",
+        options: ["525", "5025", "5250", "75"],
+        correctIndex: 0, explanation: "1 m² = 100 dm² nên 5 m² = 500 dm². Cộng thêm 25 dm² được 525 dm²." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Hai đường thẳng song song, vuông góc",
+        question: "Hai cạnh đối diện của một mặt bảng hình chữ nhật có đặc điểm gì?",
+        options: ["Song song và có độ dài bằng nhau", "Cắt nhau tại một điểm ở giữa bảng", "Vuông góc với nhau tại tâm bảng", "Tạo thành một góc nhọn 45 độ"],
+        correctIndex: 0, explanation: "Hình chữ nhật có hai cặp cạnh đối diện song song và bằng nhau." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tính bằng cách thuận tiện",
+        question: "Tính bằng cách thuận tiện nhất: 36 × 74 + 36 × 26",
+        options: ["3 600", "360", "36 000", "720"],
+        correctIndex: 0, explanation: "Đặt 36 ra ngoài ngoặc: 36 × (74 + 26) = 36 × 100 = 3 600." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Phép chia cho số có hai chữ số",
+        question: "Thương của phép chia 1 440 : 12 là:",
+        options: ["120", "12", "102", "140"],
+        correctIndex: 0, explanation: "144 : 12 = 12, thêm một chữ số 0 được 120." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Tìm số trung bình cộng",
+        question: "Số trung bình cộng của bốn số 18, 22, 26 và 34 là:",
+        options: ["25", "24", "26", "50"],
+        correctIndex: 0, explanation: "(18 + 22 + 26 + 34) : 4 = 100 : 4 = 25." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Bài toán liên quan đến rút về đơn vị",
+        question: "Có 48 kg gạo chia đều vào 6 bao. Hỏi 9 bao gạo như thế có tất cả bao nhiêu ki-lô-gam gạo?",
+        options: ["72 kg", "64 kg", "80 kg", "54 kg"],
+        correctIndex: 0, explanation: "Mỗi bao có: 48 : 6 = 8 (kg). Vậy 9 bao có: 8 × 9 = 72 (kg)." },
+      { grade: 4, subject: "toan", subjectName: "Toán 4 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Diện tích hình chữ nhật",
+        question: "Một phòng học hình chữ nhật có chu vi 28 m, chiều dài hơn chiều rộng 2 m. Diện tích phòng học đó là:",
+        options: ["48 m²", "45 m²", "195 m²", "24 m²"],
+        correctIndex: 0, explanation: "Nửa chu vi = 28 : 2 = 14 (m). Chiều dài = (14 + 2) : 2 = 8 (m); chiều rộng = 6 (m). Diện tích = 8 × 6 = 48 (m²)." }
+    ];
+
+    const matrixTV4Exam1 = [
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 4, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Danh từ, Động từ, Tính từ",
+        question: "Dòng nào dưới đây chỉ gồm các tính từ miêu tả cảnh vật?",
+        options: ["Xanh biếc, cao vút, mênh mông", "Chạy nhảy, bay lượn, nô đùa", "Dòng sông, ngọn núi, cánh đồng", "Học sinh, thầy giáo, quyển vở"],
+        correctIndex: 0, explanation: "Xanh biếc, cao vút, mênh mông đều là từ miêu tả đặc điểm, tính chất nên là tính từ." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 7, week: "Tuần 1–9 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Quy tắc viết hoa",
+        question: "Cách viết hoa tên cơ quan, tổ chức nào dưới đây là ĐÚNG quy tắc?",
+        options: ["Trường Tiểu học Văn Phú", "Trường tiểu học văn phú", "trường Tiểu Học Văn Phú", "Trường Tiểu Học văn Phú"],
+        correctIndex: 0, explanation: "Viết hoa chữ cái đầu của mỗi bộ phận tạo thành tên cơ quan, tổ chức: Trường Tiểu học Văn Phú." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 9, week: "Tuần 1–9 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Biện pháp nhân hóa",
+        question: "Câu thơ “Ông trời mặc áo giáp đen / Ra trận” sử dụng biện pháp nghệ thuật nào?",
+        options: ["Nhân hóa", "So sánh", "Điệp ngữ", "Câu hỏi tu từ"],
+        correctIndex: 0, explanation: "Gọi trời bằng 'Ông' và dùng hoạt động của con người 'mặc áo giáp đen, ra trận' là nhân hóa." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 11, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Dấu ngoặc kép",
+        question: "Dấu ngoặc kép trong câu: Bác Hồ từng căn dặn: “Non sông Việt Nam có trở nên tươi đẹp hay không... chính là nhờ một phần lớn ở công học tập của các em.” có tác dụng gì?",
+        options: ["Đánh dấu lời nói trực tiếp được trích dẫn nguyên văn", "Báo hiệu kết thúc một câu hỏi cần trả lời", "Ngăn cách các bộ phận cùng chức vụ trong câu", "Tách phần trạng ngữ chỉ thời gian với chủ ngữ"],
+        correctIndex: 0, explanation: "Dấu ngoặc kép dùng để dẫn lời nói trực tiếp của nhân vật hoặc danh nhân." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 12, week: "Tuần 10–16 (Mức 1)", level: "Mức 1 – Nhận biết", topic: "Thành phần chính của câu",
+        question: "Chủ ngữ trong câu “Những chùm hoa phượng đỏ rực khoe sắc dưới nắng hè.” là:",
+        options: ["Những chùm hoa phượng đỏ rực", "Khoe sắc dưới nắng hè", "Dưới nắng hè", "Hoa phượng đỏ rực khoe sắc"],
+        correctIndex: 0, explanation: "'Những chùm hoa phượng đỏ rực' trả lời cho câu hỏi Cái gì? nên là Chủ ngữ." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 13, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Thành ngữ, tục ngữ",
+        question: "Câu tục ngữ “Có công mài sắt, có ngày nên kim” khuyên chúng ta điều gì?",
+        options: ["Kiên trì, nhẫn nại vượt khó thì nhất định sẽ thành công", "Nên chọn những công việc nhẹ nhàng để làm cho nhanh", "Chỉ cần học trong một ngày là có thể biết hết mọi điều", "Nên giữ gìn các đồ dùng bằng sắt cho khỏi bị gỉ"],
+        correctIndex: 0, explanation: "Câu tục ngữ ca ngợi đức tính kiên trì, bền bỉ rèn luyện sẽ đạt thành quả tốt đẹp." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 14, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Dấu gạch ngang",
+        question: "Dấu gạch ngang đặt ở đầu dòng trong đoạn đối thoại có tác dụng gì?",
+        options: ["Đánh dấu chỗ bắt đầu lời nói trực tiếp của nhân vật", "Nối các tiếng trong một từ mượn nước ngoài", "Thay thế cho dấu chấm hết câu kể", "Đánh dấu phần chú thích giải thích ở cuối trang"],
+        correctIndex: 0, explanation: "Dấu gạch ngang đầu dòng dùng để đánh dấu lời nói trực tiếp của nhân vật trong đối thoại." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 15, week: "Tuần 10–16 (Mức 2)", level: "Mức 2 – Thông hiểu", topic: "Cấu tạo bài văn kể chuyện",
+        question: "Một bài văn kể lại câu chuyện đã đọc, đã nghe gồm mấy phần chính theo thứ tự nào?",
+        options: ["3 phần: Mở bài, Thân bài và Kết bài", "2 phần: Phần mở đầu và phần chữ kí", "4 phần: Mục đích, Thời gian, Chuẩn bị, Tiến trình", "Chỉ gồm 1 đoạn văn duy nhất không tách phần"],
+        correctIndex: 0, explanation: "Bài văn kể chuyện gồm 3 phần: Mở bài (giới thiệu câu chuyện), Thân bài (diễn biến), Kết bài (ý nghĩa/cảm nghĩ)." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Mở bài gián tiếp",
+        question: "Cách mở bài nào dưới đây là Mở bài gián tiếp khi kể lại câu chuyện “Sự tích cây vú sữa”?",
+        options: ["Từ lời bài hát ngọt ngào về tình mẹ, em lại nhớ tới câu chuyện cảm động “Sự tích cây vú sữa”.", "Hôm nay em xin kể lại câu chuyện “Sự tích cây vú sữa” mà em đã được học ở lớp 4.", "Câu chuyện “Sự tích cây vú sữa” kể về một cậu bé ham chơi bỏ nhà đi.", "Trong sách Tiếng Việt 4 có câu chuyện rất hay mang tên “Sự tích cây vú sữa”."],
+        correctIndex: 0, explanation: "Mở bài gián tiếp dẫn dắt từ một đề tài liên quan (lời bài hát về mẹ) rồi mới giới thiệu vào câu chuyện." },
+      { grade: 4, subject: "tieng_viet", subjectName: "Tiếng Việt 4 (Đề 1)", weekNum: 16, week: "Tuần 10–16 (Mức 3)", level: "Mức 3 – Vận dụng", topic: "Viết thư thăm hỏi",
+        question: "Khi viết thư thăm hỏi ông bà ở quê, phần cuối thư em cần viết những nội dung gì?",
+        options: ["Lời chúc sức khỏe, lời chào, chữ kí và họ tên của người viết thư", "Địa điểm và ngày tháng năm bắt đầu viết bức thư", "Lời thưa gửi kính trọng đối với ông bà ở đầu thư", "Kể lại chi tiết kết quả học tập từng môn của cả học kì"],
+        correctIndex: 0, explanation: "Cuối thư gồm lời chúc, lời chào, chữ kí và tên người gửi." }
+    ];
+
+    function buildGrade4SubjectExamBank(subId, variant) {
+      if (subId === 'toan') return variant === 1 ? matrixToan4Exam1 : shuffleArray([...matrixToan4Exam1.slice(0, 6), ...generateDynamicMathGrade4ForWeek(6), ...generateDynamicMathGrade4ForWeek(14)]).slice(0, 10);
+      if (subId === 'tieng_viet') return variant === 1 ? matrixTV4Exam1 : shuffleArray([...matrixTV4Exam1]);
+      const g4Own = [
+        ...allSubjectsBank.filter((q) => q.grade === 4 && q.subject === subId),
+        ...generateDynamicNonMathQuestions(4, subId, new Set(Array.from({ length: 35 }, (_, i) => i + 1)))
+      ];
+      const fallbackMap = {
+        khoa_hoc: matrixKhoaHoc5Exam1,
+        lich_su_dia_li: matrixLichSuDiaLi5Exam1,
+        tin_hoc: matrixTinHoc5Exam1,
+        cong_nghe: matrixCongNghe5Exam1,
+        dao_duc: matrixDaoDuc5Exam1
+      };
+      const pool = [...g4Own, ...(fallbackMap[subId] || [])];
+      const seen = new Set();
+      const res = [];
+      for (const q of (variant === 2 ? shuffleArray(pool) : pool)) {
+        const sig = q.question.trim().toLowerCase();
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          res.push({ ...q, grade: 4 });
+        }
+        if (res.length >= 10) break;
+      }
+      return res;
+    }
+
+    function generateRandomMatrixExamForSubject(grade, subId) {
+      if (subId === 'toan') {
+        if (grade === 5) return generateRandomMatrixMathExam();
+        return shuffleArray([
+          ...generateDynamicMathGrade4ForWeek(3),
+          ...generateDynamicMathGrade4ForWeek(6),
+          ...generateDynamicMathGrade4ForWeek(12),
+          ...generateDynamicMathGrade4ForWeek(15),
+          ...matrixToan4Exam1
+        ]).slice(0, 10);
+      }
+      const pools5 = {
+        tieng_viet: [...matrixTV5HK1Bank, ...matrixTV5Exam2, ...matrixTV5Exam3],
+        khoa_hoc: [...matrixKhoaHoc5Exam1, ...matrixKhoaHoc5Exam2],
+        lich_su_dia_li: [...matrixLichSuDiaLi5Exam1, ...matrixLichSuDiaLi5Exam2],
+        tin_hoc: [...matrixTinHoc5Exam1, ...matrixTinHoc5Exam2],
+        cong_nghe: [...matrixCongNghe5Exam1, ...matrixCongNghe5Exam2],
+        dao_duc: [...matrixDaoDuc5Exam1, ...matrixDaoDuc5Exam2]
+      };
+      if (grade === 4) {
+        return shuffleArray(buildGrade4SubjectExamBank(subId, 2)).slice(0, 10);
+      }
+      const rawPool = pools5[subId] || matrixKhoaHoc5Exam1;
+      const p1 = shuffleArray(rawPool.filter((q) => (q.weekNum || 12) <= 9));
+      const p2 = shuffleArray(rawPool.filter((q) => (q.weekNum || 12) >= 10));
+      const chosen = [];
+      const seen = new Set();
+      for (const q of p1) {
+        if (!seen.has(q.question)) { seen.add(q.question); chosen.push(q); }
+        if (chosen.length >= 3) break;
+      }
+      for (const q of p2) {
+        if (!seen.has(q.question)) { seen.add(q.question); chosen.push(q); }
+        if (chosen.length >= 10) break;
+      }
+      for (const q of shuffleArray(rawPool)) {
+        if (chosen.length >= 10) break;
+        if (!seen.has(q.question)) { seen.add(q.question); chosen.push(q); }
+      }
+      return chosen.slice(0, 10);
+    }
+
+    function getMatrixExamsForGradeAndSubject(grade, subId) {
+      if (grade === 4) {
+        const meta = matrixSubjectMeta[subId] || matrixSubjectMeta.toan;
+        return [
+          { id: `g4_${subId}_de1`, title: `Đề ${meta.name} 4 – Số 1`, sub: `10 câu chuẩn Ma trận Lớp 4 (Tuần 1–16)`, bank: buildGrade4SubjectExamBank(subId, 1) },
+          { id: `g4_${subId}_de2`, title: `Đề ${meta.name} 4 – Số 2`, sub: `10 câu trộn chuẩn Ma trận Lớp 4`, bank: buildGrade4SubjectExamBank(subId, 2) },
+          { id: `g4_${subId}_rand`, title: `✨ Đề ${meta.name} 4 Ngẫu Nhiên`, sub: `Tự tạo đề mới chuẩn Ma trận Lớp 4`, isRandom: true }
+        ];
+      }
+      const catalog5 = {
+        toan: [
+          { id: "toan_de1", title: "Đề Toán số 1", sub: "10 câu chuẩn Sở (Tuần 1–16)", bank: matrixToan5HK1Bank.slice(0, 10) },
+          { id: "toan_de2", title: "Đề Toán số 2", sub: "10 câu mới 100% (Mức 1–2–3)", bank: matrixToan5Exam2 },
+          { id: "toan_de3", title: "Đề Toán số 3", sub: "10 câu mới 100% (Chu vi, chia STP)", bank: matrixToan5Exam3 },
+          { id: "toan_rand", title: "✨ Đề Toán Ngẫu Nhiên", sub: "Tự tạo đề mới không giới hạn!", isRandom: true }
+        ],
+        tieng_viet: [
+          { id: "tv_de1", title: "Đề TV số 1", sub: "Bài đọc: Ngọn đèn nhỏ bên bờ suối", bank: matrixTV5HK1Bank },
+          { id: "tv_de2", title: "Đề TV số 2", sub: "Bài đọc: Khu vườn nhỏ trên triền đồi", bank: matrixTV5Exam2 },
+          { id: "tv_de3", title: "Đề TV số 3", sub: "Bài đọc: Chiếc cặp cũ của anh Hai", bank: matrixTV5Exam3 }
+        ],
+        khoa_hoc: [
+          { id: "kh_de1", title: "Đề Khoa học số 1", sub: "10 câu chuẩn Ma trận (Đất, Biến đổi chất, Điện)", bank: matrixKhoaHoc5Exam1 },
+          { id: "kh_de2", title: "Đề Khoa học số 2", sub: "10 câu mới 100% (Mức 1–2–3)", bank: matrixKhoaHoc5Exam2 },
+          { id: "kh_rand", title: "✨ Đề Khoa học Ngẫu Nhiên", sub: "Tự tạo đề mới chuẩn Ma trận!", isRandom: true }
+        ],
+        lich_su_dia_li: [
+          { id: "lsdl_de1", title: "Đề LS & ĐL số 1", sub: "10 câu chuẩn Ma trận (Địa lí VN & Lịch sử)", bank: matrixLichSuDiaLi5Exam1 },
+          { id: "lsdl_de2", title: "Đề LS & ĐL số 2", sub: "10 câu mới 100% (Mức 1–2–3)", bank: matrixLichSuDiaLi5Exam2 },
+          { id: "lsdl_rand", title: "✨ Đề LS & ĐL Ngẫu Nhiên", sub: "Tự tạo đề mới chuẩn Ma trận!", isRandom: true }
+        ],
+        tin_hoc: [
+          { id: "th_de1", title: "Đề Tin học số 1", sub: "10 câu chuẩn Ma trận (Mạng, Bản quyền, Word)", bank: matrixTinHoc5Exam1 },
+          { id: "th_de2", title: "Đề Tin học số 2", sub: "10 câu mới 100% (Mức 1–2–3)", bank: matrixTinHoc5Exam2 },
+          { id: "th_rand", title: "✨ Đề Tin học Ngẫu Nhiên", sub: "Tự tạo đề mới chuẩn Ma trận!", isRandom: true }
+        ],
+        cong_nghe: [
+          { id: "cn_de1", title: "Đề Công nghệ số 1", sub: "10 câu chuẩn Ma trận (Đời sống, Thiết kế)", bank: matrixCongNghe5Exam1 },
+          { id: "cn_de2", title: "Đề Công nghệ số 2", sub: "10 câu mới 100% (Tủ lạnh, Điện thoại, An toàn)", bank: matrixCongNghe5Exam2 },
+          { id: "cn_rand", title: "✨ Đề Công nghệ Ngẫu Nhiên", sub: "Tự tạo đề mới chuẩn Ma trận!", isRandom: true }
+        ],
+        dao_duc: [
+          { id: "dd_de1", title: "Đề Đạo đức số 1", sub: "10 câu chuẩn Ma trận (Biết ơn, Vượt khó)", bank: matrixDaoDuc5Exam1 },
+          { id: "dd_de2", title: "Đề Đạo đức số 2", sub: "10 câu mới 100% (Tôn trọng, Bảo vệ cái đúng)", bank: matrixDaoDuc5Exam2 },
+          { id: "dd_rand", title: "✨ Đề Đạo đức Ngẫu Nhiên", sub: "Tự tạo đề mới chuẩn Ma trận!", isRandom: true }
+        ]
+      };
+      return catalog5[subId] || catalog5.toan;
+    }
 
     const EXAM_PROGRESS_KEY = "dau_truong_exam_progress_v1";
     let examProgressMap = {};
@@ -9924,7 +10714,7 @@
     }
 
     function saveExamProgress(examId, scoreVal, maxVal) {
-      if (!examId || examId === 'toan_rand') return;
+      if (!examId || examId.endsWith('_rand')) return;
       const prev = examProgressMap[examId];
       if (!prev || scoreVal >= prev.bestScore) {
         examProgressMap[examId] = {
@@ -9942,49 +10732,75 @@
       renderMatrixExamCards();
     }
 
-    function renderMatrixExamCards() {
-      const mathBox = document.getElementById('mathExamCards');
-      const tvBox = document.getElementById('tvExamCards');
-      if (!mathBox || !tvBox) return;
+    function switchMatrixSubjectTab(subId) {
+      activeMatrixTabSubject = subId;
+      renderMatrixExamCards();
+      playSoundClick();
+    }
 
-      let mathDone = 0;
-      mathBox.innerHTML = matrixExamCatalog.toan.map((ex) => {
+    function openCurrentMatrixSheet() {
+      openExamPrintModal(activeMatrixTabSubject);
+    }
+
+    function renderMatrixExamCards() {
+      const tabsRow = document.getElementById('matrixSubjectTabsRow');
+      const cardsBox = document.getElementById('activeSubjectExamCards');
+      if (!tabsRow || !cardsBox) return;
+
+      const headerTitle = document.getElementById('matrixPanelHeaderTitle');
+      if (headerTitle) {
+        headerTitle.textContent = `🎯 BỘ ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I CHUẨN MA TRẬN CÁC MÔN (LỚP ${selectedGrade} – NĂM HỌC 2026–2027)`;
+      }
+
+      const orderedSubIds = ['toan', 'tieng_viet', 'khoa_hoc', 'lich_su_dia_li', 'tin_hoc', 'cong_nghe', 'dao_duc'];
+      tabsRow.innerHTML = orderedSubIds.map((sid) => {
+        const meta = matrixSubjectMeta[sid];
+        const list = getMatrixExamsForGradeAndSubject(selectedGrade, sid);
+        const stdExams = list.filter((e) => !e.isRandom);
+        const doneCount = stdExams.filter((e) => !!examProgressMap[e.id]).length;
+        const isActive = activeMatrixTabSubject === sid;
+        return `<button type="button" class="matrix-sub-tab-btn${isActive ? ' active' : ''}" onclick="switchMatrixSubjectTab('${sid}')">
+          <span>${meta.icon} ${meta.name}</span>
+          <span class="matrix-tab-pill">${doneCount}/${stdExams.length}</span>
+        </button>`;
+      }).join('');
+
+      const activeMeta = matrixSubjectMeta[activeMatrixTabSubject] || matrixSubjectMeta.toan;
+      const activeList = getMatrixExamsForGradeAndSubject(selectedGrade, activeMatrixTabSubject);
+      const stdActive = activeList.filter((e) => !e.isRandom);
+      const doneActive = stdActive.filter((e) => !!examProgressMap[e.id]).length;
+
+      const lblEl = document.getElementById('activeMatrixSubjectLabel');
+      if (lblEl) {
+        lblEl.textContent = `${activeMeta.icon} BỘ ĐỀ MÔN ${activeMeta.name.toUpperCase()} LỚP ${selectedGrade} (${activeMeta.time})`;
+      }
+      const progEl = document.getElementById('activeMatrixProgressText');
+      if (progEl) {
+        progEl.textContent = `Đã hoàn thành: ${doneActive}/${stdActive.length} đề chuẩn`;
+      }
+      const specEl = document.getElementById('matrixSpecText');
+      if (specEl) {
+        specEl.innerHTML = `📊 <strong>Ma trận ${activeMeta.name}:</strong> ${activeMeta.summaryText}`;
+      }
+
+      const isTv = activeMatrixTabSubject === 'tieng_viet';
+      cardsBox.innerHTML = activeList.map((ex) => {
         const rec = examProgressMap[ex.id];
-        if (rec && !ex.isRandom) mathDone++;
-        const cls = ex.isRandom ? 'exam-pick-btn random-exam' : ('exam-pick-btn' + (rec ? ' done-exam' : ''));
+        const cls = ex.isRandom
+          ? 'exam-pick-btn random-exam'
+          : ('exam-pick-btn' + (isTv ? ' tv-exam' : '') + (rec ? ' done-exam' : ''));
         const badgeHtml = rec
           ? `<span class="exam-done-badge">✅ Cao nhất: ${rec.bestScore}/${rec.maxScore}đ</span>`
           : (ex.isRandom ? `<span class="exam-done-badge" style="background:#f59e0b;color:#0f172a;">🎲 Sinh đề mới</span>` : '');
-        return `<button type="button" class="${cls}" onclick="startSpecificMatrixExam('toan', '${ex.id}')">
-          <span>📐 ${ex.title}</span>
+        return `<button type="button" class="${cls}" onclick="startSpecificMatrixExam('${activeMatrixTabSubject}', '${ex.id}')">
+          <span>${activeMeta.icon} ${ex.title}</span>
           <span class="exam-pick-sub">${ex.sub}</span>
           ${badgeHtml}
         </button>`;
       }).join('');
-      const mp = document.getElementById('mathExamProgressText');
-      if (mp) mp.textContent = `Đã hoàn thành: ${mathDone}/3 đề chuẩn`;
-
-      let tvDone = 0;
-      tvBox.innerHTML = matrixExamCatalog.tieng_viet.map((ex) => {
-        const rec = examProgressMap[ex.id];
-        if (rec) tvDone++;
-        const cls = 'exam-pick-btn tv-exam' + (rec ? ' done-exam' : '');
-        const badgeHtml = rec
-          ? `<span class="exam-done-badge">✅ Cao nhất: ${rec.bestScore}/${rec.maxScore}đ</span>`
-          : '';
-        return `<button type="button" class="${cls}" onclick="startSpecificMatrixExam('tieng_viet', '${ex.id}')">
-          <span>📖 ${ex.title}</span>
-          <span class="exam-pick-sub">${ex.sub}</span>
-          ${badgeHtml}
-        </button>`;
-      }).join('');
-      const tp = document.getElementById('tvExamProgressText');
-      if (tp) tp.textContent = `Đã hoàn thành: ${tvDone}/3 đề chuẩn`;
     }
 
     function startSpecificMatrixExam(subId, examId) {
-      selectedGrade = 5;
-      selectGrade(5);
       selectedSubject = subId;
       renderSubjectGrid();
       applyWeekPreset('ck1');
@@ -9992,10 +10808,12 @@
       selectCount(10);
       isMatrixExamMode = true;
       matrixExamSubject = subId;
+      activeMatrixTabSubject = subId;
       currentMatrixExamId = examId;
-      const list = matrixExamCatalog[subId] || [];
+      const list = getMatrixExamsForGradeAndSubject(selectedGrade, subId);
       const found = list.find((e) => e.id === examId);
-      currentMatrixExamTitle = found ? found.title : (subId === 'toan' ? 'Đề Toán 5' : 'Đề Tiếng Việt 5');
+      const meta = matrixSubjectMeta[subId] || { name: subId };
+      currentMatrixExamTitle = found ? found.title : `Đề ${meta.name} Lớp ${selectedGrade}`;
       startNewRound(true);
     }
 
@@ -10041,7 +10859,7 @@
 
     function handleNextExamOrRound() {
       if (isMatrixExamMode && currentMatrixExamId) {
-        const list = matrixExamCatalog[matrixExamSubject] || [];
+        const list = getMatrixExamsForGradeAndSubject(selectedGrade, matrixExamSubject);
         const idx = list.findIndex((e) => e.id === currentMatrixExamId);
         if (idx !== -1 && idx < list.length - 1) {
           const nextEx = list[idx + 1];
@@ -10232,7 +11050,7 @@
 
     function openExamPrintModal(tabName) {
       stopSpeech();
-      currentExamPrintTab = tabName || 'math';
+      currentExamPrintTab = tabName || 'toan';
       document.getElementById('examPrintModal').classList.add('open');
       switchExamPrintTab(currentExamPrintTab);
       playSoundClick();
@@ -10245,19 +11063,73 @@
 
     function switchExamPrintTab(tabName) {
       currentExamPrintTab = tabName;
-      document.getElementById('tabPrintMathBtn').classList.toggle('active', tabName === 'math');
-      document.getElementById('tabPrintTvBtn').classList.toggle('active', tabName === 'tv');
+      const tabsBar = document.getElementById('examPrintTabsBar');
+      if (tabsBar) {
+        const orderedSubIds = ['toan', 'tieng_viet', 'khoa_hoc', 'lich_su_dia_li', 'tin_hoc', 'cong_nghe', 'dao_duc'];
+        tabsBar.innerHTML = orderedSubIds.map((sid) => {
+          const meta = matrixSubjectMeta[sid];
+          const activeCls = sid === tabName ? ' active' : '';
+          return `<button class="tab-btn${activeCls}" style="padding:7px 13px;font-size:0.86rem;" onclick="switchExamPrintTab('${sid}')">${meta.icon} ${meta.name} ${selectedGrade}</button>`;
+        }).join('');
+      }
       renderExamPrintSheet();
       playSoundClick();
+    }
+
+    function buildMatrixSpecificationHtml(subId, gradeNum) {
+      const meta = matrixSubjectMeta[subId] || matrixSubjectMeta.toan;
+      const rowsHtml = meta.domains.map((d, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td>${d.name}</td>
+          <td style="text-align:center;">${d.m1}</td>
+          <td style="text-align:center;">${d.m2}</td>
+          <td style="text-align:center;">${d.m3}</td>
+          <td style="text-align:center;"><strong>${d.total}</strong></td>
+        </tr>
+      `).join('');
+      return `
+        <div style="margin-bottom:14px;">
+          <div class="exam-section-title" style="text-align:center;color:#1e3a8a;margin-top:0;">
+            BẢNG MA TRẬN ĐỀ KIỂM TRA ĐỊNH KÌ CUỐI HỌC KÌ I – MÔN ${meta.name.toUpperCase()} LỚP ${gradeNum}
+          </div>
+          <div style="text-align:center;font-style:italic;font-size:0.94rem;margin-bottom:6px;">
+            Phân bổ thời lượng: <strong>25% Nửa đầu HK1 (Tuần 1–9)</strong> • <strong>75% Nửa sau HK1 (Tuần 10–16)</strong> | Tỉ lệ mức độ: <strong>Mức 1: 40% • Mức 2: 40% • Mức 3: 20%</strong>
+          </div>
+          <table>
+            <tr style="background:#f1f5f9;">
+              <th style="width:7%;">TT</th>
+              <th style="width:41%;">Mạch kiến thức / Chủ đề</th>
+              <th style="width:13%;">Mức 1<br/>(Nhận biết)</th>
+              <th style="width:13%;">Mức 2<br/>(Thông hiểu)</th>
+              <th style="width:13%;">Mức 3<br/>(Vận dụng)</th>
+              <th style="width:13%;">Tổng cộng</th>
+            </tr>
+            ${rowsHtml}
+            <tr style="background:#fefce8;font-weight:bold;">
+              <td colspan="2" style="text-align:center;">TỔNG CỘNG TOÀN ĐỀ (10,0 ĐIỂM)</td>
+              <td style="text-align:center;">40% (4,0đ)</td>
+              <td style="text-align:center;">40% (4,0đ)</td>
+              <td style="text-align:center;">20% (2,0đ)</td>
+              <td style="text-align:center;">100% (10,0đ)</td>
+            </tr>
+          </table>
+        </div>
+      `;
     }
 
     function renderExamPrintSheet() {
       const container = document.getElementById('examPrintBody');
       const showAns = document.getElementById('chkShowExamAnswers').checked;
+      const subId = currentExamPrintTab || 'toan';
+      const meta = matrixSubjectMeta[subId] || matrixSubjectMeta.toan;
+      const matrixTableHtml = buildMatrixSpecificationHtml(subId, selectedGrade);
 
-      if (currentExamPrintTab === 'math') {
+      if (subId === 'toan' && selectedGrade === 5) {
         container.innerHTML = `
           <div class="exam-sheet-paper">
+            ${matrixTableHtml}
+            <hr style="border:none;border-top:2px solid #000;margin:14px 0;"/>
             <table class="no-border">
               <tr>
                 <td style="width:42%;text-align:center;">
@@ -10337,9 +11209,14 @@
               </table>
             </div>` : ''}
           </div>`;
-      } else {
+        return;
+      }
+
+      if (subId === 'tieng_viet' && selectedGrade === 5) {
         container.innerHTML = `
           <div class="exam-sheet-paper">
+            ${matrixTableHtml}
+            <hr style="border:none;border-top:2px solid #000;margin:14px 0;"/>
             <table class="no-border">
               <tr>
                 <td style="width:42%;text-align:center;">
@@ -10383,7 +11260,7 @@
               d) Minh là cậu học trò lớp 5 đã trò chuyện với ông Páo về chiếc đèn. [ &nbsp; ]
             </div>
             <div class="exam-q"><strong>Câu 6 (1,0đ).</strong> Nối chi tiết ở cột A với ý nghĩa/biện pháp tu từ ở cột B: (1) Tiếng nước gầm vang như tiếng trống thúc; (2) Ngọn đèn như người bạn hiền lành lặng lẽ đứng chờ; (3) Hoàng hôn vừa buông xuống; (4) Chiếc cầu gỗ bắc qua con suối đá — với (a) Nhân hóa + so sánh; (b) So sánh gợi sức chảy dữ dội; (c) Địa điểm; (d) Thời gian.</div>
-            <div class="exam-q"><strong>Câu 7 (0,5đ).</strong> Trong câu “Nó như một người bạn hiền lành lặng lẽ đứng chờ...”, từ “Nó” thuộc từ loại ...................... và thay thế cho sự vật ...................... ở câu trước.</div>
+            <div class="exam-q"><strong>Câu 7 (0,5đ).</strong> Trong câu “Nó như một người bạn hiền lành lặng lẽ đứng chờ các em nhỏ...”, từ “Nó” thuộc từ loại ...................... và thay thế cho sự vật ...................... ở câu trước.</div>
             <div class="exam-q"><strong>Câu 8 (0,5đ).</strong> Nêu tác dụng của hai dấu gạch ngang trong câu: “Ông Páo – người thợ mộc già sống ngay đầu cầu – thấy vậy liền nảy ra một sáng kiến.”</div>
             <div class="exam-q"><strong>Câu 9 (1,0đ).</strong> Trong cụm từ “chân cầu” ở đoạn 3, từ “chân” dùng theo nghĩa gốc hay nghĩa chuyển? Đặt 1 câu có từ “chân” dùng theo nghĩa gốc.</div>
             <div class="exam-q"><strong>Câu 10 (1,0đ).</strong> Qua câu chuyện về ông Páo, em rút ra bài học gì cho bản thân và nêu 1 việc làm tốt em có thể thực hiện để giúp đỡ mọi người?</div>
@@ -10407,7 +11284,85 @@
               </table>
             </div>` : ''}
           </div>`;
+        return;
       }
+
+      // Render tự động Bảng Ma trận + Đề kiểm tra chuẩn A4 + Đáp án cho tất cả các môn còn lại (Khoa học, LS&ĐL, Tin học, Công nghệ, Đạo đức & Khối 4)
+      const examList = getMatrixExamsForGradeAndSubject(selectedGrade, subId);
+      const examObj = examList[0];
+      const questions = (examObj && examObj.bank ? examObj.bank : []).slice(0, 10);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const mcQuestions = questions.slice(0, 8);
+      const essayQuestions = questions.slice(8, 10);
+
+      const mcHtml = mcQuestions.map((q, idx) => `
+        <div class="exam-q">
+          <strong>Câu ${idx + 1} (1,0 điểm) [${q.level}].</strong> ${q.question}<br/>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:3px;padding-left:14px;">
+            ${q.options.map((opt, oi) => `<div><strong>${letters[oi]}.</strong> ${opt}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const essayHtml = essayQuestions.map((q, idx) => `
+        <div class="exam-q">
+          <strong>Câu ${idx + 9} (1,0 điểm) [${q.level}].</strong> ${q.question}<br/>
+          <div style="margin-top:4px;line-height:1.8;">
+            ........................................................................................................................................................................<br/>
+            ........................................................................................................................................................................
+          </div>
+        </div>
+      `).join('');
+
+      const ansRowsHtml = questions.map((q, idx) => `
+        <tr>
+          <td style="text-align:center;"><strong>Câu ${idx + 1}</strong></td>
+          <td><strong>${letters[q.correctIndex]}. ${q.options[q.correctIndex]}</strong> — <em>${q.explanation}</em></td>
+          <td style="text-align:center;">1,0đ</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="exam-sheet-paper">
+          ${matrixTableHtml}
+          <hr style="border:none;border-top:2px solid #000;margin:14px 0;"/>
+          <table class="no-border">
+            <tr>
+              <td style="width:42%;text-align:center;">
+                UBND XÃ HỒNG SƠN<br/><strong>TRƯỜNG TIỂU HỌC VĂN PHÚ</strong><br/>──────────
+              </td>
+              <td style="width:58%;text-align:center;">
+                <strong>ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</strong><br/>
+                <strong>MÔN: ${meta.name.toUpperCase()} – LỚP ${selectedGrade} (Chuẩn Ma trận)</strong><br/>
+                <em>Thời gian làm bài: ${meta.time} (không kể thời gian giao đề)</em>
+              </td>
+            </tr>
+          </table>
+          <table>
+            <tr><td colspan="2">Họ và tên học sinh: .................................................................................... Lớp: ${selectedGrade}A......</td></tr>
+            <tr>
+              <td style="width:24%;text-align:center;"><strong>Điểm</strong><br/><br/></td>
+              <td style="width:76%;"><em>Nhận xét của giáo viên:</em><br/>......................................................................................................................</td>
+            </tr>
+          </table>
+
+          <div class="exam-section-title">PHẦN I. TRẮC NGHIỆM (8,0 điểm)</div>
+          <div style="font-style:italic;margin-bottom:6px;">Khoanh vào chữ cái đặt trước câu trả lời đúng nhất:</div>
+          ${mcHtml}
+
+          <div class="exam-section-title">PHẦN II. TỰ LUẬN VẬN DỤNG (2,0 điểm)</div>
+          ${essayHtml}
+
+          ${showAns ? `
+          <div class="exam-answer-section">
+            <div class="exam-section-title" style="text-align:center;">ĐÁP ÁN & HƯỚNG DẪN CHẤM MÔN ${meta.name.toUpperCase()} LỚP ${selectedGrade}</div>
+            <table>
+              <tr style="background:#f1f5f9;"><th style="width:14%;">Câu</th><th>Đáp án & Giải thích chi tiết</th><th style="width:14%;">Điểm</th></tr>
+              ${ansRowsHtml}
+            </table>
+          </div>` : ''}
+        </div>`;
     }
 
     let selectedGrade = 5;
@@ -10446,6 +11401,7 @@
       document.getElementById('gradeBtn4').classList.toggle('selected', g === 4);
       document.getElementById('gradeBtn5').classList.toggle('selected', g === 5);
       updateConfigSummary();
+      if (typeof renderMatrixExamCards === 'function') renderMatrixExamCards();
       playSoundClick();
     }
 
@@ -12291,14 +13247,13 @@
 
     // 5. Xây dựng bộ câu hỏi MỚI HOÀN TOÀN (dù chọn chỉ 1 tuần hay cả mốc kiểm tra, mỗi lượt ôn đều không giống nhau)
     function buildFreshQuestionSet(count) {
-      if (isMatrixExamMode && selectedGrade === 5) {
+      if (isMatrixExamMode) {
         let picked = [];
-        const list = matrixExamCatalog[matrixExamSubject] || [];
+        const list = getMatrixExamsForGradeAndSubject(selectedGrade, matrixExamSubject);
         const found = list.find((e) => e.id === currentMatrixExamId);
         if (found && found.isRandom) {
-          picked = generateRandomMatrixMathExam();
-        } else if (matrixExamSubject === 'toan') {
-          // Trộn thứ tự câu hỏi + thay ngẫu nhiên 4 câu bằng câu Toán sinh số mới để mỗi học sinh có đề khác nhau
+          picked = generateRandomMatrixExamForSubject(selectedGrade, matrixExamSubject);
+        } else if (matrixExamSubject === 'toan' && selectedGrade === 5) {
           const baseBank = (found && found.bank ? found.bank : matrixToan5HK1Bank).slice(0, count);
           const dynPool = shuffleArray([
             ...generateDynamicMathForWeek(randInt(1, 9)),
@@ -12316,8 +13271,7 @@
           }
           picked = shuffleArray(mixed);
         } else {
-          // Môn Tiếng Việt: trộn ngẫu nhiên thứ tự 10 câu đọc hiểu để mỗi học sinh làm theo thứ tự khác nhau
-          const baseBank = (found && found.bank ? found.bank : matrixTV5HK1Bank).slice(0, count);
+          const baseBank = (found && found.bank ? found.bank : generateRandomMatrixExamForSubject(selectedGrade, matrixExamSubject)).slice(0, count);
           picked = shuffleArray(baseBank);
         }
         return picked.map((q) => {
@@ -12757,6 +13711,18 @@
       document.getElementById('statusBar').style.display = 'flex';
       document.getElementById('quizScreen').style.display = 'block';
 
+      const fsBadge = document.getElementById('badgeFullscreen');
+      if (isMatrixExamMode) {
+        if (fsBadge) {
+          fsBadge.style.display = 'inline-flex';
+          fsBadge.textContent = '🖥️ Toàn màn hình: BẬT';
+        }
+        requestExamFullscreen();
+      } else {
+        examFullscreenArmed = false;
+        if (fsBadge) fsBadge.style.display = 'none';
+      }
+
       loadQuestion();
     }
 
@@ -12766,6 +13732,7 @@
         if (!ok) return;
         triggerStudentRuleViolation('Bấm nút thoát giữa chừng khi chưa nộp bài', false);
       }
+      exitExamFullscreenSafely();
       toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
@@ -13521,6 +14488,7 @@ ${matchedFormula.poem}`;
     }
 
     function showSummary() {
+      exitExamFullscreenSafely();
       toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
@@ -13581,7 +14549,7 @@ ${matchedFormula.poem}`;
       lastCompletedAchievement = { subject: doneExamLabel, grade: selectedGrade, score: score, maxScore: maxScore, pct: pct, rank: rank, date: new Date().toLocaleDateString('vi-VN') };
       if (isMatrixExamMode && currentMatrixExamId) {
         saveExamProgress(currentMatrixExamId, score, maxScore);
-        const list = matrixExamCatalog[matrixExamSubject] || [];
+        const list = getMatrixExamsForGradeAndSubject(selectedGrade, matrixExamSubject);
         const idx = list.findIndex((e) => e.id === currentMatrixExamId);
         const nextBtn = document.getElementById('btnNextExamOrRound');
         if (nextBtn) {
@@ -13985,11 +14953,11 @@ ${matchedFormula.poem}`;
             <div class="guide-step-desc">
               • <strong>🧮 Máy tính bỏ túi (Môn Toán):</strong> Bấm nút xanh lá phía trên câu hỏi để tính nháp nhanh.<br/>
               • <strong>✂️ Loại bỏ 50/50:</strong> Có 3 lượt mỗi vòng giúp gạch bỏ 2 đáp án sai.<br/>
-              • <strong>🚨 Quy chế chống gian lận:</strong> Trong suốt lúc đang làm bài, <strong>không được chuyển sang tab khác, mở Google hay ẩn ứng dụng</strong>. Nếu rời màn hình làm bài, hệ thống tự động hủy bài (<strong>0 điểm – Phạm quy</strong>) và báo về máy Giáo viên.
+              • <strong>🖥️ Tự động Toàn màn hình &amp; Chống gian lận:</strong> Khi làm <em>Bộ đề kiểm tra thử</em>, màn hình tự động phóng <strong>Toàn màn hình</strong>. Trong suốt lúc làm bài, <strong>không được nhấn phím ESC, thoát toàn màn hình, chuyển sang tab khác hay mở Google</strong>; nếu vi phạm hệ thống tự động hủy bài (<strong>0 điểm – Phạm quy</strong>) và báo về máy Giáo viên.
               <div class="guide-example-box">
                 📌 <strong>Ví dụ cụ thể:</strong><br/>
                 – Gặp câu tính <code>14,75 + 8,6 + 5,25 + 1,4</code>: Bấm <strong>🧮 Máy tính</strong> → gõ <code>14,75 + 5,25 =</code> ra <code>20</code>, sau đó cộng tiếp <code>10</code> được <code>30</code>.<br/>
-                – Nếu đang làm <em>Câu 4/10</em> mà em bấm sang tab Google tìm đáp án: Khi quay lại màn hình sẽ hiện biên bản đỏ <strong>🚨 HỌC SINH PHẠM QUY</strong>, bài cũ bị hủy 0 điểm và em phải bấm <strong>🔄 Tạo đề mới khác để làm lại</strong>.
+                – Khi bấm vào <em>Đề Toán số 1</em>, trình duyệt tự bật Toàn màn hình. Nếu đang làm <em>Câu 4/10</em> mà em nhấn phím <code>ESC</code> thoát toàn màn hình hoặc bấm sang tab Google: Màn hình hiện ngay biên bản đỏ <strong>🚨 HỌC SINH PHẠM QUY</strong>, bài cũ bị hủy 0 điểm và em phải bấm <strong>🔄 Tạo đề mới khác để làm lại</strong>.
               </div>
             </div>
           </div>
@@ -16420,6 +17388,84 @@ ${matchedFormula.poem}`;
 
     let currentQuizViolated = false;
     let lastViolationTimestamp = 0;
+    let examFullscreenArmed = false;
+
+    function getFullscreenElement() {
+      return (
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement ||
+        null
+      );
+    }
+
+    function requestExamFullscreen() {
+      examFullscreenArmed = false;
+      const el = document.documentElement;
+      const req =
+        el.requestFullscreen ||
+        el.webkitRequestFullscreen ||
+        el.mozRequestFullScreen ||
+        el.msRequestFullscreen;
+      if (!req) return;
+      try {
+        const ret = req.call(el);
+        if (ret && typeof ret.then === 'function') {
+          ret.then(() => {
+            if (isQuizActiveNow() && isMatrixExamMode) {
+              examFullscreenArmed = true;
+            }
+          }).catch(() => {});
+        } else if (getFullscreenElement() && isQuizActiveNow() && isMatrixExamMode) {
+          examFullscreenArmed = true;
+        }
+      } catch (e) {}
+    }
+
+    function exitExamFullscreenSafely() {
+      examFullscreenArmed = false;
+      const fsBadge = document.getElementById('badgeFullscreen');
+      if (fsBadge) fsBadge.style.display = 'none';
+      if (!getFullscreenElement()) return;
+      const exitFn =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.mozCancelFullScreen ||
+        document.msExitFullscreen;
+      if (!exitFn) return;
+      try {
+        const ret = exitFn.call(document);
+        if (ret && typeof ret.catch === 'function') ret.catch(() => {});
+      } catch (e) {}
+    }
+
+    function handleExamFullscreenChange() {
+      const inFs = !!getFullscreenElement();
+      const fsBadge = document.getElementById('badgeFullscreen');
+      if (inFs) {
+        if (isQuizActiveNow() && isMatrixExamMode) {
+          examFullscreenArmed = true;
+        }
+        if (fsBadge) {
+          fsBadge.textContent = '🖥️ Toàn màn hình: BẬT';
+          fsBadge.style.background = '#7f1d1d';
+        }
+      } else {
+        if (fsBadge) {
+          fsBadge.textContent = '⚠️ Bấm bật Toàn màn hình';
+          fsBadge.style.background = '#b91c1c';
+        }
+        if (isQuizActiveNow() && isMatrixExamMode && examFullscreenArmed) {
+          examFullscreenArmed = false;
+          triggerStudentRuleViolation('Thoát khỏi chế độ Toàn màn hình (Fullscreen) khi đang làm đề kiểm tra thử', true);
+        }
+      }
+    }
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((evt) => {
+      document.addEventListener(evt, handleExamFullscreenChange);
+    });
 
     function isQuizActiveNow() {
       const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
@@ -16476,6 +17522,7 @@ ${matchedFormula.poem}`;
     }
 
     function closeViolationModalToHome() {
+      exitExamFullscreenSafely();
       const modal = document.getElementById('violationModal');
       if (modal) modal.classList.remove('open');
       currentQuizViolated = false;
@@ -16503,6 +17550,7 @@ ${matchedFormula.poem}`;
 
       currentQuizViolated = true;
       studentLeftMidQuizFlag = true;
+      exitExamFullscreenSafely();
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
       toggleMathCalc(false);
@@ -16649,6 +17697,10 @@ ${matchedFormula.poem}`;
     document.addEventListener('keydown', (e) => {
       if (!isQuizActiveNow()) return;
       const k = (e.key || '').toLowerCase();
+      if (isMatrixExamMode && k === 'f11') {
+        e.preventDefault();
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'u', 's', 'p', 'f', 'g'].includes(k)) {
         e.preventDefault();
         showExitAlertToast('🔒 KHÓA PHÍM TẮT!', 'Không được dùng phím tắt sao chép hoặc tìm kiếm khi đang làm bài!', 4000);
