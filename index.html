@@ -2864,6 +2864,340 @@
       padding: 4px 10px;
     }
 
+
+    /* ==================== BỐ CỤC 3 CỘT: THỐNG KÊ HỌC SINH 2 BÊN MÀN HÌNH ==================== */
+    .app-shell {
+      width: 100%;
+      max-width: 1860px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .app-shell > .container {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 1220px;
+    }
+
+    .app-shell.hide-side-stats .side-stats-panel {
+      display: none !important;
+    }
+
+    .app-shell.hide-side-stats > .container {
+      max-width: 1460px;
+    }
+
+    .side-stats-panel {
+      width: 265px;
+      flex: 0 0 265px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      border: 2.5px solid #60a5fa;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-stats-header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fde047;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 3px solid #f59e0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .side-stats-body {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-box.kpi-accent {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border-color: #f59e0b;
+    }
+
+    .kpi-num {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      line-height: 1.1;
+    }
+
+    .kpi-box.kpi-accent .kpi-num {
+      color: #b45309;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .side-section-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      margin: 10px 0 7px 0;
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .level-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+    }
+
+    .level-stat-row.lv-xs { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .level-stat-row.lv-htt { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .level-stat-row.lv-ht { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .level-stat-row.lv-ccg { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .level-stat-row.lv-active { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+
+    .level-count-badge {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .top-student-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .top-student-name {
+      font-weight: 800;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-student-score {
+      font-weight: 900;
+      color: #15803d;
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+
+    /* Right Panel: Student List */
+    .stats-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stats-sort-btn {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stats-sort-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .stats-search-input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .stats-search-input:focus {
+      border-color: #2563eb;
+    }
+
+    .student-stat-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #2563eb;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      transition: transform 0.15s;
+    }
+
+    .student-stat-item:hover {
+      transform: translateY(-1px);
+      background: #eff6ff;
+    }
+
+    .student-stat-item.rank-xs { border-left-color: #eab308; background: #fefce8; }
+    .student-stat-item.rank-htt { border-left-color: #16a34a; background: #f0fdf4; }
+    .student-stat-item.rank-ht { border-left-color: #0284c7; background: #f0f9ff; }
+    .student-stat-item.rank-ccg { border-left-color: #dc2626; background: #fef2f2; }
+    .student-stat-item.rank-doing { border-left-color: #9333ea; background: #faf5ff; }
+
+    .st-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .st-item-name {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .rank-pill.rank-xs { background: #facc15; color: #713f12; }
+    .rank-pill.rank-htt { background: #16a34a; color: #ffffff; }
+    .rank-pill.rank-ht { background: #0284c7; color: #ffffff; }
+    .rank-pill.rank-ccg { background: #dc2626; color: #ffffff; }
+    .rank-pill.rank-doing { background: #9333ea; color: #ffffff; }
+
+    .st-item-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .stats-empty-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+      padding: 16px 8px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    .side-stats-footer {
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-top: 1.5px solid #e2e8f0;
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+    }
+
+    .btn-mini-stat {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .btn-mini-copy { background: #0284c7; }
+    .btn-mini-clear { background: #dc2626; }
+
+    @media (max-width: 1240px) {
+      .app-shell {
+        flex-wrap: wrap;
+      }
+      .app-shell > .container {
+        order: 1;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      #statsLeftPanel {
+        order: 2;
+        flex: 1 1 320px;
+        width: auto;
+        position: static;
+        max-height: 460px;
+      }
+      #statsRightPanel {
+        order: 3;
+        flex: 1 1 320px;
+        width: auto;
+        position: static;
+        max-height: 460px;
+      }
+    }
+
+    body.device-mobile .side-stats-panel {
+      border-radius: 14px;
+      max-height: 420px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -3164,6 +3498,57 @@
     </div>
   </div>
 
+  <div id="appShell" class="app-shell">
+    <!-- BẢNG THỐNG KÊ BÊN TRÁI: TỔNG QUAN & PHÂN LOẠI MỨC ĐẠT ĐƯỢC -->
+    <aside id="statsLeftPanel" class="side-stats-panel" aria-label="Thống kê số học sinh tham gia">
+      <div class="side-stats-header">
+        <span>📊 THỐNG KÊ THAM GIA</span>
+      </div>
+      <div class="side-stats-body">
+        <div class="kpi-grid-2">
+          <div class="kpi-box">
+            <div id="statTotalStudents" class="kpi-num">0</div>
+            <div class="kpi-label">Học sinh tham gia</div>
+          </div>
+          <div class="kpi-box kpi-accent">
+            <div id="statTotalAttempts" class="kpi-num">0</div>
+            <div class="kpi-label">Tổng lượt làm bài</div>
+          </div>
+        </div>
+
+        <div class="side-section-title">
+          <span>🎯 Phân loại mức đạt được</span>
+        </div>
+        <div class="level-stat-row lv-xs">
+          <span>👑 Xuất sắc (≥ 90%)</span>
+          <span id="statCountXS" class="level-count-badge">0</span>
+        </div>
+        <div class="level-stat-row lv-htt">
+          <span>🌟 Hoàn thành tốt (70–89%)</span>
+          <span id="statCountHTT" class="level-count-badge">0</span>
+        </div>
+        <div class="level-stat-row lv-ht">
+          <span>⭐ Hoàn thành (50–69%)</span>
+          <span id="statCountHT" class="level-count-badge">0</span>
+        </div>
+        <div class="level-stat-row lv-ccg">
+          <span>📚 Cần cố gắng (&lt; 50%)</span>
+          <span id="statCountCCG" class="level-count-badge">0</span>
+        </div>
+        <div class="level-stat-row lv-active">
+          <span>⏳ Đang làm bài</span>
+          <span id="statCountDoing" class="level-count-badge">0</span>
+        </div>
+
+        <div class="side-section-title">
+          <span>🏆 Bảng vàng tiêu biểu</span>
+        </div>
+        <div id="topStudentsList">
+          <div class="stats-empty-note">Chưa có học sinh hoàn thành bài. Em hãy là người đầu tiên ghi danh nhé!</div>
+        </div>
+      </div>
+    </aside>
+
   <div id="appContainer" class="container spotlight-mode">
     <div class="header">
       <div class="header-title">
@@ -3173,6 +3558,7 @@
       <div class="controls-bar">
         <span id="deviceBadge" class="device-pill">💻 Máy tính</span>
         <span id="teacherUnlockedBadge" class="teacher-badge-pill">👨‍🏫 Chế độ GV đang mở</span>
+        <button id="btnToggleStatsPanels" class="btn-icon active" onclick="toggleSideStatsPanels()" title="Ẩn hoặc hiện 2 bảng thống kê học sinh hai bên màn hình">📊 Thống kê HS (<span id="headerTotalStudents">0</span>)</button>
         <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
@@ -3495,6 +3881,28 @@
       Học liệu điện tử Tổ chuyên môn 4–5 • Trường Tiểu học Văn Phú • Trọn bộ 35 tuần GDPT 2018 •
       <span id="teacherModeFooterBtn" onclick="openTeacherUnlockModal()" style="cursor:pointer;text-decoration:underline;font-weight:700;color:#1e3a8a;">🔐 Chế độ Giáo viên</span>
     </div>
+  </div>
+    <!-- BẢNG THỐNG KÊ BÊN PHẢI: DANH SÁCH TÊN HỌC SINH & MỨC ĐẠT ĐƯỢC -->
+    <aside id="statsRightPanel" class="side-stats-panel" aria-label="Danh sách học sinh và mức đạt được">
+      <div class="side-stats-header">
+        <span>👥 DANH SÁCH HỌC SINH</span>
+        <span id="rightPanelCountPill" style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;font-size:0.78rem;color:#fff;">0 HS</span>
+      </div>
+      <div class="side-stats-body">
+        <input type="text" id="statsSearchInput" class="stats-search-input" placeholder="🔍 Tìm tên học sinh..." oninput="renderStudentStatsPanels()" />
+        <div class="stats-toolbar">
+          <button type="button" id="btnSortNewest" class="stats-sort-btn active" onclick="setStatsSortMode('newest')">🕒 Mới nhất</button>
+          <button type="button" id="btnSortScore" class="stats-sort-btn" onclick="setStatsSortMode('score')">🏆 Điểm cao</button>
+        </div>
+        <div id="studentParticipantsList">
+          <div class="stats-empty-note">Nhập họ tên và bắt đầu làm bài để hiển thị tên học sinh và mức đạt được tại đây!</div>
+        </div>
+      </div>
+      <div class="side-stats-footer">
+        <button type="button" class="btn-mini-stat btn-mini-copy" onclick="copyAllStudentStats()" title="Sao chép bảng thống kê để gửi Zalo">📋 Copy thống kê</button>
+        <button type="button" class="btn-mini-stat btn-mini-clear teacher-only-ui" onclick="clearAllStudentStats()" title="Xóa danh sách thống kê (Chỉ Giáo viên)">🗑️ Xóa TK</button>
+      </div>
+    </aside>
   </div>
 
   <script>
@@ -10140,6 +10548,8 @@
       lifelinesLeft = 3;
 
       const subMeta = getSubjectMeta();
+      const startExamLabel = isMatrixExamMode && currentMatrixExamTitle ? currentMatrixExamTitle : subMeta.name;
+      recordStudentStart(studentFullName, selectedGrade, startExamLabel);
       document.getElementById('badgeStudent').textContent = `👤 ${studentFullName}`;
       document.getElementById('badgeGrade').textContent = `🎒 Khối ${selectedGrade}`;
       document.getElementById('badgeSubject').textContent = `${subMeta.icon} ${subMeta.name}`;
@@ -10696,6 +11106,8 @@
       }
 
       document.getElementById('finalRank').textContent = rank;
+      const doneExamLabel = isMatrixExamMode && currentMatrixExamTitle ? currentMatrixExamTitle : subMeta.name;
+      recordStudentCompletion(studentFullName || 'Học sinh', selectedGrade, doneExamLabel, score, maxScore, pct, rank);
       if (isMatrixExamMode && currentMatrixExamId) {
         saveExamProgress(currentMatrixExamId, score, maxScore);
         const list = matrixExamCatalog[matrixExamSubject] || [];
@@ -11137,6 +11549,270 @@
 
     // Khởi chạy hiển thị thông tin tác giả ngay khi tải trang
     renderAuthorInfo();
+
+  
+    // ==================== HỆ THỐNG THỐNG KÊ HỌC SINH THAM GIA (HIỂN THỊ 2 BÊN MÀN HÌNH) ====================
+    const STUDENT_STATS_KEY = "dau_truong_student_stats_v1";
+    let studentStatsData = { totalAttempts: 0, students: {} };
+    let statsSortMode = "newest";
+    let sideStatsVisible = true;
+
+    function loadStudentStatsData() {
+      try {
+        const raw = localStorage.getItem(STUDENT_STATS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.students) {
+            studentStatsData = parsed;
+          }
+        }
+      } catch (e) {
+        studentStatsData = { totalAttempts: 0, students: {} };
+      }
+    }
+
+    function saveStudentStatsData() {
+      try {
+        localStorage.setItem(STUDENT_STATS_KEY, JSON.stringify(studentStatsData));
+      } catch (e) {}
+    }
+
+    function normalizeStudentKey(name) {
+      return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getRankClass(rankText) {
+      if (rankText === 'Xuất sắc') return 'rank-xs';
+      if (rankText === 'Hoàn thành tốt') return 'rank-htt';
+      if (rankText === 'Hoàn thành') return 'rank-ht';
+      if (rankText === 'Cần cố gắng') return 'rank-ccg';
+      return 'rank-doing';
+    }
+
+    function getRankIcon(rankText) {
+      if (rankText === 'Xuất sắc') return '👑';
+      if (rankText === 'Hoàn thành tốt') return '🌟';
+      if (rankText === 'Hoàn thành') return '⭐';
+      if (rankText === 'Cần cố gắng') return '📚';
+      return '⏳';
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .split('&').join('&amp;')
+        .split('<').join('&lt;')
+        .split('>').join('&gt;')
+        .split('"').join('&quot;');
+    }
+
+    function recordStudentStart(fullName, grade, subjectLabel) {
+      const key = normalizeStudentKey(fullName);
+      if (!key) return;
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const prev = studentStatsData.students[key];
+      if (!prev) {
+        studentStatsData.students[key] = {
+          name: fullName.trim(),
+          grade: grade,
+          subject: subjectLabel,
+          score: 0,
+          maxScore: 0,
+          pct: -1,
+          rank: 'Đang làm bài',
+          attempts: 0,
+          updatedAt: now,
+          timeStr: timeStr
+        };
+      } else {
+        prev.name = fullName.trim();
+        prev.grade = grade;
+        prev.subject = subjectLabel;
+        prev.updatedAt = now;
+        prev.timeStr = timeStr;
+        if (prev.attempts === 0) {
+          prev.rank = 'Đang làm bài';
+        }
+      }
+      saveStudentStatsData();
+      renderStudentStatsPanels();
+    }
+
+    function recordStudentCompletion(fullName, grade, subjectLabel, scoreVal, maxVal, pctVal, rankText) {
+      const key = normalizeStudentKey(fullName);
+      if (!key) return;
+      const now = Date.now();
+      const timeStr = new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const prev = studentStatsData.students[key];
+      studentStatsData.totalAttempts = (studentStatsData.totalAttempts || 0) + 1;
+
+      if (!prev) {
+        studentStatsData.students[key] = {
+          name: fullName.trim(),
+          grade: grade,
+          subject: subjectLabel,
+          score: scoreVal,
+          maxScore: maxVal,
+          pct: pctVal,
+          rank: rankText,
+          attempts: 1,
+          updatedAt: now,
+          timeStr: timeStr
+        };
+      } else {
+        prev.name = fullName.trim();
+        prev.grade = grade;
+        prev.subject = subjectLabel;
+        prev.score = scoreVal;
+        prev.maxScore = maxVal;
+        prev.pct = pctVal;
+        prev.rank = rankText;
+        prev.attempts = (prev.attempts || 0) + 1;
+        prev.updatedAt = now;
+        prev.timeStr = timeStr;
+      }
+      saveStudentStatsData();
+      renderStudentStatsPanels();
+    }
+
+    function setStatsSortMode(mode) {
+      statsSortMode = mode;
+      const bNew = document.getElementById('btnSortNewest');
+      const bScore = document.getElementById('btnSortScore');
+      if (bNew) bNew.classList.toggle('active', mode === 'newest');
+      if (bScore) bScore.classList.toggle('active', mode === 'score');
+      renderStudentStatsPanels();
+      playSoundClick();
+    }
+
+    function toggleSideStatsPanels() {
+      sideStatsVisible = !sideStatsVisible;
+      const shell = document.getElementById('appShell');
+      const btn = document.getElementById('btnToggleStatsPanels');
+      if (shell) shell.classList.toggle('hide-side-stats', !sideStatsVisible);
+      if (btn) btn.classList.toggle('active', sideStatsVisible);
+      playSoundClick();
+    }
+
+    function renderStudentStatsPanels() {
+      const list = Object.values(studentStatsData.students || {});
+      const totalStudents = list.length;
+      const totalAttempts = studentStatsData.totalAttempts || 0;
+
+      let cXS = 0, cHTT = 0, cHT = 0, cCCG = 0, cDoing = 0;
+      list.forEach((st) => {
+        if (st.rank === 'Xuất sắc') cXS++;
+        else if (st.rank === 'Hoàn thành tốt') cHTT++;
+        else if (st.rank === 'Hoàn thành') cHT++;
+        else if (st.rank === 'Cần cố gắng') cCCG++;
+        else cDoing++;
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('statTotalStudents', totalStudents);
+      setTxt('headerTotalStudents', totalStudents);
+      setTxt('rightPanelCountPill', totalStudents + ' HS');
+      setTxt('statTotalAttempts', totalAttempts);
+      setTxt('statCountXS', cXS);
+      setTxt('statCountHTT', cHTT);
+      setTxt('statCountHT', cHT);
+      setTxt('statCountCCG', cCCG);
+      setTxt('statCountDoing', cDoing);
+
+      // Bảng vàng Top 5 (bên trái)
+      const topBox = document.getElementById('topStudentsList');
+      if (topBox) {
+        const completed = list.filter((s) => s.pct >= 0).sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (b.updatedAt - a.updatedAt));
+        if (completed.length === 0) {
+          topBox.innerHTML = '<div class="stats-empty-note">Chưa có học sinh hoàn thành bài. Em hãy là người đầu tiên ghi danh nhé!</div>';
+        } else {
+          const medals = ['🥇', '🥈', '🥉', '🏅', '🏅'];
+          topBox.innerHTML = completed.slice(0, 5).map((st, idx) => `
+            <div class="top-student-row">
+              <span class="top-student-name" title="${escapeHtmlSafe(st.name)}">${medals[idx] || '⭐'} ${escapeHtmlSafe(st.name)}</span>
+              <span class="top-student-score">${st.pct}% (${st.score}đ)</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Danh sách chi tiết học sinh (bên phải)
+      const listBox = document.getElementById('studentParticipantsList');
+      if (listBox) {
+        const qInput = document.getElementById('statsSearchInput');
+        const query = qInput ? qInput.value.trim().toLowerCase() : '';
+        let filtered = list.filter((s) => !query || s.name.toLowerCase().includes(query));
+
+        if (statsSortMode === 'score') {
+          filtered.sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (b.updatedAt - a.updatedAt));
+        } else {
+          filtered.sort((a, b) => (b.updatedAt - a.updatedAt));
+        }
+
+        if (filtered.length === 0) {
+          listBox.innerHTML = query
+            ? '<div class="stats-empty-note">Không tìm thấy học sinh nào khớp với từ khóa.</div>'
+            : '<div class="stats-empty-note">Nhập họ tên và bắt đầu làm bài để hiển thị tên học sinh và mức đạt được tại đây!</div>';
+        } else {
+          listBox.innerHTML = filtered.map((st, i) => {
+            const rCls = getRankClass(st.rank);
+            const rIcon = getRankIcon(st.rank);
+            const scoreInfo = st.pct >= 0
+              ? `⭐ ${st.score}/${st.maxScore}đ (${st.pct}%) • ${st.attempts} lượt`
+              : `⏳ Đang làm bài...`;
+            return `
+              <div class="student-stat-item ${rCls}">
+                <div class="st-item-top">
+                  <span class="st-item-name">${i + 1}. ${escapeHtmlSafe(st.name)}</span>
+                  <span class="rank-pill ${rCls}">${rIcon} ${escapeHtmlSafe(st.rank)}</span>
+                </div>
+                <div class="st-item-meta">
+                  <span>Khối ${st.grade} • ${escapeHtmlSafe(st.subject)}</span>
+                  <span>${scoreInfo}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function copyAllStudentStats() {
+      const list = Object.values(studentStatsData.students || {});
+      if (list.length === 0) {
+        alert('Chưa có học sinh nào tham gia để sao chép thống kê!');
+        return;
+      }
+      const sorted = [...list].sort((a, b) => (b.pct - a.pct) || (b.updatedAt - a.updatedAt));
+      let lines = [
+        `📊 THỐNG KÊ HỌC SINH THAM GIA ĐẤU TRƯỜNG TRI THỨC`,
+        `👥 Tổng số học sinh: ${list.length} HS | Tổng lượt làm bài: ${studentStatsData.totalAttempts || 0} lượt`,
+        `--------------------------------`
+      ];
+      sorted.forEach((st, idx) => {
+        const detail = st.pct >= 0 ? `${st.score}/${st.maxScore}đ (${st.pct}%) - ${st.rank}` : 'Đang làm bài';
+        lines.push(`${idx + 1}. ${st.name} (Khối ${st.grade} - ${st.subject}): ${detail}`);
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert('✅ Đã sao chép bảng thống kê học sinh! Thầy/cô có thể dán (Ctrl+V) vào Zalo ngay.')).catch(() => { fallbackCopyText(text); alert('✅ Đã sao chép bảng thống kê học sinh!'); });
+      } else {
+        fallbackCopyText(text);
+        alert('✅ Đã sao chép bảng thống kê học sinh!');
+      }
+      playSoundClick();
+    }
+
+    function clearAllStudentStats() {
+      if (!confirm('Thầy/cô có chắc muốn xóa toàn bộ danh sách thống kê học sinh tham gia để bắt đầu buổi ôn mới không?')) return;
+      studentStatsData = { totalAttempts: 0, students: {} };
+      saveStudentStatsData();
+      renderStudentStatsPanels();
+      playSoundClick();
+    }
+
+    loadStudentStatsData();
+    renderStudentStatsPanels();
 
   </script>
 </body>
