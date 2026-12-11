@@ -3771,6 +3771,453 @@
       padding: 6px 10px;
     }
 
+
+    /* ==================== HỆ SINH THÁI TÀI KHOẢN & GÓC KHOE THÀNH TÍCH HỌC SINH ==================== */
+    .btn-eco-feed {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .btn-eco-account {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: #bae6fd;
+      color: #ffffff;
+    }
+
+    .btn-share-wall {
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #ffffff;
+      border: none;
+      padding: 15px 26px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-share-wall:hover {
+      transform: scale(1.04);
+    }
+
+    .btn-quick-login-inline {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-quick-login-inline:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .avatar-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .avatar-pick-btn {
+      font-size: 1.45rem;
+      padding: 6px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .avatar-pick-btn:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .avatar-pick-btn.selected {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      transform: scale(1.08);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .profile-card-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border: 2.5px solid #3b82f6;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .profile-avatar-big {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .profile-name-big {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+
+    .profile-meta-line {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #475569;
+      margin: 4px 0 12px 0;
+    }
+
+    /* Social Feed Modal */
+    .eco-composer-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .eco-composer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eco-composer-user {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eco-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #0f172a;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .eco-textarea:focus {
+      border-color: #f59e0b;
+    }
+
+    .eco-attach-preview {
+      display: none;
+      margin-bottom: 8px;
+      position: relative;
+      width: fit-content;
+    }
+
+    .eco-attach-preview.show {
+      display: block;
+    }
+
+    .eco-attach-preview img {
+      max-height: 180px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      display: block;
+    }
+
+    .eco-remove-img-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .eco-ach-chip {
+      background: linear-gradient(90deg, #fef3c7, #dcfce7);
+      border: 1.5px solid #16a34a;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eco-ach-chip.show {
+      display: flex;
+    }
+
+    .eco-composer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .eco-tool-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-eco-tool {
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-eco-tool:hover {
+      background: #eff6ff;
+    }
+
+    .btn-eco-publish {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-eco-publish:hover {
+      transform: translateY(-1px);
+    }
+
+    .eco-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .eco-post-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .eco-post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .eco-post-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .eco-post-avatar {
+      font-size: 1.9rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .eco-post-name {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: #0f172a;
+    }
+
+    .eco-post-time {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .eco-post-ach-banner {
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #14532d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .eco-post-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .eco-post-img-wrap {
+      margin-bottom: 10px;
+      text-align: center;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .eco-post-img-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .eco-post-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      border-top: 1.5px dashed #e2e8f0;
+      border-bottom: 1.5px dashed #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .btn-react {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-react:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .btn-react.reacted {
+      background: #fdf2f8;
+      border-color: #ec4899;
+      color: #be185d;
+    }
+
+    .btn-react.reacted-clap {
+      background: #fefce8;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+
+    .eco-comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .eco-comment-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .eco-comment-author {
+      font-weight: 900;
+      color: #1e3a8a;
+      margin-right: 5px;
+    }
+
+    .eco-comment-time {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .eco-comment-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .eco-comment-input {
+      flex: 1;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .eco-comment-input:focus {
+      border-color: #2563eb;
+    }
+
+    .btn-comment-send {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -3916,6 +4363,135 @@
           <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeChatServerModal()">Đóng</button>
           <button type="button" class="btn-song-ctrl btn-song-play" onclick="saveChatServerConfig()">💾 Lưu kết nối Online</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tài Khoản Học Sinh (Đăng nhập / Tạo tài khoản / Hồ sơ) -->
+  <div id="studentAccountModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:520px;border-color:#2563eb;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #1e3a8a, #0284c7);">
+        <h3>👤 TÀI KHOẢN HỌC SINH (ĐẤU TRƯỜNG TRI THỨC)</h3>
+        <button class="btn-close-modal" onclick="closeStudentAccountModal()">✖ Đóng</button>
+      </div>
+      <div id="accountAuthTabs" class="modal-tabs">
+        <button class="tab-btn active" id="tabAccLoginBtn" onclick="switchAccountTab('login')">🔑 Đăng nhập</button>
+        <button class="tab-btn" id="tabAccRegBtn" onclick="switchAccountTab('register')">✨ Tạo tài khoản mới</button>
+      </div>
+      <div class="modal-body" style="text-align:left;">
+        <!-- Form Đăng nhập -->
+        <div id="accountLoginView">
+          <div class="voice-setting-group" style="margin-bottom:10px;">
+            <div class="voice-setting-label"><span>👤 Tên đăng nhập (viết liền, không dấu):</span></div>
+            <input type="text" id="loginUsernameInput" class="voice-select-box" placeholder="Ví dụ: khoi5a3" maxlength="25" />
+          </div>
+          <div class="voice-setting-group" style="margin-bottom:10px;">
+            <div class="voice-setting-label"><span>🔒 Mật khẩu:</span></div>
+            <input type="password" id="loginPasswordInput" class="voice-select-box" placeholder="Nhập mật khẩu..." maxlength="25" onkeydown="if(event.key==='Enter') handleStudentLogin()" />
+          </div>
+          <div id="loginErrorMsg" class="student-name-error" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn-eco-publish" style="width:100%;padding:11px;font-size:0.98rem;background:linear-gradient(135deg,#2563eb,#1d4ed8);" onclick="handleStudentLogin()">✅ Đăng nhập ngay</button>
+        </div>
+
+        <!-- Form Tạo tài khoản -->
+        <div id="accountRegisterView" style="display:none;">
+          <div class="voice-setting-group" style="margin-bottom:8px;">
+            <div class="voice-setting-label"><span>👤 Tên đăng nhập (không dấu, viết liền):</span></div>
+            <input type="text" id="regUsernameInput" class="voice-select-box" placeholder="Ví dụ: khoi5a3 hoặc nam4a1" maxlength="25" />
+          </div>
+          <div class="voice-setting-group" style="margin-bottom:8px;">
+            <div class="voice-setting-label"><span>🔒 Mật khẩu (từ 4 kí tự trở lên):</span></div>
+            <input type="password" id="regPasswordInput" class="voice-select-box" placeholder="Nhập mật khẩu dễ nhớ..." maxlength="25" />
+          </div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px;">
+            <div class="voice-setting-group" style="margin-bottom:0;">
+              <div class="voice-setting-label"><span>📝 Họ và tên:</span></div>
+              <input type="text" id="regFullNameInput" class="voice-select-box" placeholder="VD: Nguyễn Minh Khôi" maxlength="45" />
+            </div>
+            <div class="voice-setting-group" style="margin-bottom:0;">
+              <div class="voice-setting-label"><span>🏫 Lớp:</span></div>
+              <input type="text" id="regClassInput" class="voice-select-box" placeholder="VD: 5A3" maxlength="10" />
+            </div>
+          </div>
+          <div class="voice-setting-group" style="margin-bottom:10px;">
+            <div class="voice-setting-label"><span>🎭 Chọn hình đại diện (Avatar):</span></div>
+            <div id="avatarPickerGrid" class="avatar-picker-grid"></div>
+          </div>
+          <div id="regErrorMsg" class="student-name-error" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn-eco-publish" style="width:100%;padding:11px;font-size:0.98rem;" onclick="handleStudentRegister()">🎉 Tạo tài khoản &amp; Tham gia ngay</button>
+        </div>
+
+        <!-- Giao diện Hồ sơ khi đã đăng nhập -->
+        <div id="accountProfileView" style="display:none;">
+          <div class="profile-card-box">
+            <div id="profileAvatarBig" class="profile-avatar-big">🦁</div>
+            <div id="profileNameBig" class="profile-name-big">Học sinh</div>
+            <div id="profileMetaLine" class="profile-meta-line">@username • Lớp 5A3</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn-eco-publish" onclick="closeStudentAccountModal(); openSocialFeedModal();">🌟 Vào Góc Khoe Thành Tích</button>
+              <button type="button" class="btn-song-ctrl" style="background:#dc2626;" onclick="handleStudentLogout()">🚪 Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hệ Sinh Thái: Góc Khoe Thành Tích (Đăng ảnh, Khoe điểm, Thả tim & Bình luận) -->
+  <div id="socialFeedModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:860px;border-color:#f59e0b;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #b45309, #ea580c, #ec4899);">
+        <h3>🌟 GÓC KHOE THÀNH TÍCH &amp; GIAO LƯU HỌC SINH</h3>
+        <button class="btn-close-modal" onclick="closeSocialFeedModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" style="background:#f8fafc;">
+        <!-- Khung Đăng bài -->
+        <div id="ecoComposerLoggedOut" class="eco-composer-card" style="text-align:center;">
+          <p style="font-weight:800;color:#92400e;margin-bottom:10px;font-size:0.98rem;">
+            🔐 Em hãy <strong>Tạo tài khoản hoặc Đăng nhập</strong> để đăng ảnh, khoe thành tích điểm cao và thả tim, bình luận cùng các bạn nhé!
+          </p>
+          <button type="button" class="btn-eco-publish" onclick="openStudentAccountModal('register')">✨ Tạo tài khoản / Đăng nhập ngay</button>
+        </div>
+
+        <div id="ecoComposerLoggedIn" class="eco-composer-card" style="display:none;">
+          <div class="eco-composer-head">
+            <div id="composerUserLabel" class="eco-composer-user">🦁 Nguyễn Minh Khôi (Lớp 5A3)</div>
+            <button type="button" class="btn-eco-tool" style="padding:4px 9px;font-size:0.76rem;" onclick="openStudentAccountModal()">👤 Hồ sơ</button>
+          </div>
+          <textarea id="ecoPostCaptionInput" class="eco-textarea" maxlength="400" placeholder="Khoe điểm cao, chia sẻ góc học tập hoặc lời chúc tới các bạn trong lớp..."></textarea>
+
+          <div id="ecoAchChip" class="eco-ach-chip">
+            <span id="ecoAchChipText">🏆 Thành tích đính kèm</span>
+            <button type="button" style="background:none;border:none;color:#991b1b;font-weight:900;cursor:pointer;" onclick="toggleAttachLatestAchievement(false)">✖ Gỡ</button>
+          </div>
+
+          <div id="ecoImgPreviewWrap" class="eco-attach-preview">
+            <img id="ecoImgPreview" src="" alt="Ảnh xem trước" />
+            <button type="button" class="eco-remove-img-btn" onclick="clearSelectedPostImage()">✖ Bỏ ảnh</button>
+          </div>
+
+          <div class="eco-composer-actions">
+            <div class="eco-tool-group">
+              <label class="btn-eco-tool" style="cursor:pointer;">
+                <span>📷 Chọn ảnh</span>
+                <input type="file" id="ecoPhotoFileInput" accept="image/*" style="display:none;" onchange="handlePostPhotoSelected(this)" />
+              </label>
+              <button type="button" id="btnAttachAch" class="btn-eco-tool" onclick="toggleAttachLatestAchievement(true)">🏆 Kèm thành tích vừa đạt</button>
+            </div>
+            <button type="button" id="btnPublishPost" class="btn-eco-publish" onclick="publishStudentPost()">🚀 Đăng bài khoe ngay</button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc bài đăng -->
+        <div class="eco-filter-bar">
+          <button type="button" id="btnFeedFilterAll" class="essay-cat-btn active" onclick="setFeedFilter('all')">🌈 Tất cả bài đăng</button>
+          <button type="button" id="btnFeedFilterAch" class="essay-cat-btn" onclick="setFeedFilter('ach')">🏆 Có huy hiệu thành tích</button>
+          <button type="button" id="btnFeedFilterMine" class="essay-cat-btn" onclick="setFeedFilter('mine')">👤 Bài đăng của em</button>
+          <button type="button" class="essay-cat-btn" style="margin-left:auto;" onclick="fetchOnlinePosts(true)">🔄 Làm mới</button>
+        </div>
+
+        <!-- Danh sách bài đăng -->
+        <div id="ecoPostsStream"></div>
       </div>
     </div>
   </div>
@@ -4221,6 +4797,8 @@
         <span id="teacherUnlockedBadge" class="teacher-badge-pill">👨‍🏫 Chế độ GV đang mở</span>
         <button id="btnToggleStatsPanels" class="btn-icon active" onclick="toggleSideStatsPanels()" title="Ẩn hoặc hiện 2 bảng thống kê học sinh hai bên màn hình">📊 Thống kê HS (<span id="headerTotalStudents">0</span>)</button>
         <button id="btnHeaderChat" class="btn-icon btn-chat-top" onclick="toggleClassChat()" title="Mở phòng chat để học sinh trò chuyện và trao đổi bài">💬 Phòng Chat HS <span id="headerChatBadge" class="chat-unread-badge">0</span></button>
+        <button id="btnHeaderFeed" class="btn-icon btn-eco-feed" onclick="openSocialFeedModal()" title="Đăng ảnh, khoe thành tích và bình luận cùng bạn bè">🌟 Góc Khoe Thành Tích (<span id="headerFeedCount">0</span>)</button>
+        <button id="btnHeaderAccount" class="btn-icon btn-eco-account" onclick="openStudentAccountModal()" title="Tạo tài khoản hoặc đăng nhập học sinh">👤 Tài khoản HS</button>
         <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
@@ -4303,6 +4881,7 @@
             maxlength="50"
             oninput="clearStudentNameError()"
           />
+          <button type="button" id="btnInlineAccount" class="btn-quick-login-inline" onclick="openStudentAccountModal()">🔐 Đăng nhập / Tạo TK</button>
         </div>
         <div id="studentNameError" class="student-name-error">
           ⚠️ Em hãy nhập họ và tên của mình trước khi bấm Bắt đầu nhé!
@@ -4532,6 +5111,7 @@
       </div>
 
       <div class="summary-actions">
+        <button type="button" class="btn-share-wall" onclick="shareLatestResultToFeed()">🌟 KHOE THÀNH TÍCH LÊN BẢNG TIN</button>
         <button type="button" class="btn-copy-zalo" onclick="sendResultToZaloGroup()">📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</button>
         <button id="btnNextExamOrRound" class="btn-secondary-start" onclick="handleNextExamOrRound()">✨ LÀM ĐỀ MỚI TIẾP THEO</button>
         <button class="btn-start" onclick="resetGame()">📚 CHỌN ĐỀ / MÔN KHÁC</button>
@@ -11818,6 +12398,7 @@
       document.getElementById('finalRank').textContent = rank;
       const doneExamLabel = isMatrixExamMode && currentMatrixExamTitle ? currentMatrixExamTitle : subMeta.name;
       recordStudentCompletion(studentFullName || 'Học sinh', selectedGrade, doneExamLabel, score, maxScore, pct, rank);
+      lastCompletedAchievement = { subject: doneExamLabel, grade: selectedGrade, score: score, maxScore: maxScore, pct: pct, rank: rank, date: new Date().toLocaleDateString('vi-VN') };
       if (isMatrixExamMode && currentMatrixExamId) {
         saveExamProgress(currentMatrixExamId, score, maxScore);
         const list = matrixExamCatalog[matrixExamSubject] || [];
@@ -12957,6 +13538,7 @@
         chatPollTimer = setInterval(() => {
           fetchOnlineChatMessages();
           fetchOnlineStudentStats();
+          if (socialFeedOpen) fetchOnlinePosts(false);
         }, 4000);
       }
     }
@@ -12981,6 +13563,693 @@
     updateChatStatusUI();
     renderClassChatMessages(true);
     startOnlineChatPolling();
+
+  
+    // ==================== HỆ SINH THÁI TÀI KHOẢN & GÓC KHOE THÀNH TÍCH HỌC SINH ====================
+    const ECO_CURRENT_USER_KEY = "dau_truong_current_user_v1";
+    const ECO_ACCOUNTS_LOCAL_KEY = "dau_truong_local_accounts_v1";
+    const ECO_POSTS_LOCAL_KEY = "dau_truong_local_posts_v1";
+    const AVATAR_CHOICES = ['🦁', '🐯', '🐼', '🦊', '🐰', '🦄', '🐸', '🐱', '🐶', '🚀', '🦸', '👑'];
+
+    let currentStudentAccount = null;
+    let selectedRegAvatar = '🦁';
+    let socialFeedOpen = false;
+    let socialFeedPosts = [];
+    let socialFeedFilter = 'all';
+    let pendingPostImageDataUrl = "";
+    let attachedAchievementObj = null;
+    let lastCompletedAchievement = null;
+
+    function loadLocalAccountsMap() {
+      try {
+        const raw = localStorage.getItem(ECO_ACCOUNTS_LOCAL_KEY);
+        if (raw) return JSON.parse(raw) || {};
+      } catch (e) {}
+      return {};
+    }
+
+    function saveLocalAccountsMap(map) {
+      try {
+        localStorage.setItem(ECO_ACCOUNTS_LOCAL_KEY, JSON.stringify(map || {}));
+      } catch (e) {}
+    }
+
+    function loadCurrentStudentAccount() {
+      try {
+        const raw = localStorage.getItem(ECO_CURRENT_USER_KEY);
+        if (raw) {
+          const acc = JSON.parse(raw);
+          if (acc && acc.username && acc.fullName) {
+            currentStudentAccount = acc;
+          }
+        }
+      } catch (e) {}
+      applyLoggedInAccountToUI();
+    }
+
+    function saveCurrentStudentAccount(acc) {
+      currentStudentAccount = acc;
+      try {
+        if (acc) localStorage.setItem(ECO_CURRENT_USER_KEY, JSON.stringify(acc));
+        else localStorage.removeItem(ECO_CURRENT_USER_KEY);
+      } catch (e) {}
+      applyLoggedInAccountToUI();
+    }
+
+    function applyLoggedInAccountToUI() {
+      const headerBtn = document.getElementById('btnHeaderAccount');
+      const inlineBtn = document.getElementById('btnInlineAccount');
+      const mainInp = document.getElementById('studentNameInput');
+      const chatInp = document.getElementById('chatStudentNameInput');
+
+      if (currentStudentAccount) {
+        const shortLabel = `${currentStudentAccount.avatar || '🦁'} ${currentStudentAccount.fullName}`;
+        if (headerBtn) headerBtn.textContent = shortLabel;
+        if (inlineBtn) inlineBtn.textContent = `${currentStudentAccount.avatar || '🦁'} Hồ sơ (${currentStudentAccount.className || 'HS'})`;
+        if (mainInp) {
+          mainInp.value = currentStudentAccount.fullName;
+          clearStudentNameError();
+        }
+        studentFullName = currentStudentAccount.fullName;
+        studentCallName = getStudentCallName(studentFullName);
+        if (chatInp) chatInp.value = currentStudentAccount.fullName;
+      } else {
+        if (headerBtn) headerBtn.textContent = '👤 Tài khoản HS';
+        if (inlineBtn) inlineBtn.textContent = '🔐 Đăng nhập / Tạo TK';
+      }
+      updateAccountModalView();
+      updateFeedComposerAuthUI();
+    }
+
+    function renderAvatarPicker() {
+      const grid = document.getElementById('avatarPickerGrid');
+      if (!grid) return;
+      grid.innerHTML = AVATAR_CHOICES.map((av) => `
+        <button type="button" class="avatar-pick-btn ${av === selectedRegAvatar ? 'selected' : ''}" onclick="pickRegAvatar('${av}')">${av}</button>
+      `).join('');
+    }
+
+    function pickRegAvatar(av) {
+      selectedRegAvatar = av;
+      renderAvatarPicker();
+      playSoundClick();
+    }
+
+    function switchAccountTab(tab) {
+      const lView = document.getElementById('accountLoginView');
+      const rView = document.getElementById('accountRegisterView');
+      const bL = document.getElementById('tabAccLoginBtn');
+      const bR = document.getElementById('tabAccRegBtn');
+      if (lView) lView.style.display = tab === 'login' ? 'block' : 'none';
+      if (rView) rView.style.display = tab === 'register' ? 'block' : 'none';
+      if (bL) bL.classList.toggle('active', tab === 'login');
+      if (bR) bR.classList.toggle('active', tab === 'register');
+      playSoundClick();
+    }
+
+    function updateAccountModalView() {
+      const tabs = document.getElementById('accountAuthTabs');
+      const lView = document.getElementById('accountLoginView');
+      const rView = document.getElementById('accountRegisterView');
+      const pView = document.getElementById('accountProfileView');
+      if (!pView) return;
+
+      if (currentStudentAccount) {
+        if (tabs) tabs.style.display = 'none';
+        if (lView) lView.style.display = 'none';
+        if (rView) rView.style.display = 'none';
+        pView.style.display = 'block';
+        const avEl = document.getElementById('profileAvatarBig');
+        const nmEl = document.getElementById('profileNameBig');
+        const mtEl = document.getElementById('profileMetaLine');
+        if (avEl) avEl.textContent = currentStudentAccount.avatar || '🦁';
+        if (nmEl) nmEl.textContent = currentStudentAccount.fullName;
+        if (mtEl) mtEl.textContent = `@${currentStudentAccount.username} • Lớp ${currentStudentAccount.className || 'Tiểu học'}`;
+      } else {
+        if (tabs) tabs.style.display = 'flex';
+        pView.style.display = 'none';
+        const isRegActive = document.getElementById('tabAccRegBtn')?.classList.contains('active');
+        if (lView) lView.style.display = isRegActive ? 'none' : 'block';
+        if (rView) rView.style.display = isRegActive ? 'block' : 'none';
+      }
+    }
+
+    function openStudentAccountModal(defaultTab) {
+      renderAvatarPicker();
+      if (!currentStudentAccount && defaultTab) {
+        switchAccountTab(defaultTab);
+      }
+      updateAccountModalView();
+      const mainName = document.getElementById('studentNameInput')?.value.trim();
+      const regNameInp = document.getElementById('regFullNameInput');
+      if (mainName && regNameInp && !regNameInp.value.trim()) {
+        regNameInp.value = mainName;
+      }
+      document.getElementById('studentAccountModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeStudentAccountModal() {
+      document.getElementById('studentAccountModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function normalizeUsername(u) {
+      return String(u || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    }
+
+    function showAccountErr(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('show', !!msg);
+    }
+
+    async function handleStudentRegister() {
+      const rawUser = document.getElementById('regUsernameInput')?.value || '';
+      const username = normalizeUsername(rawUser);
+      const password = (document.getElementById('regPasswordInput')?.value || '').trim();
+      const fullName = (document.getElementById('regFullNameInput')?.value || '').trim();
+      const className = (document.getElementById('regClassInput')?.value || '').trim().toUpperCase() || `Khối ${selectedGrade || 5}`;
+
+      showAccountErr('regErrorMsg', '');
+      if (username.length < 3) {
+        showAccountErr('regErrorMsg', '⚠️ Tên đăng nhập phải có ít nhất 3 kí tự (chữ không dấu hoặc số).');
+        return;
+      }
+      if (password.length < 4) {
+        showAccountErr('regErrorMsg', '⚠️ Mật khẩu phải có ít nhất 4 kí tự.');
+        return;
+      }
+      if (fullName.length < 2) {
+        showAccountErr('regErrorMsg', '⚠️ Em hãy nhập đầy đủ họ và tên nhé.');
+        return;
+      }
+
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          const checkRes = await fetch(`${fbUrl}/student_accounts/${encodeURIComponent(username)}.json`);
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            if (existing && existing.username) {
+              showAccountErr('regErrorMsg', '⚠️ Tên đăng nhập này đã có bạn dùng rồi. Em hãy chọn tên khác (ví dụ thêm số vào cuối) nhé!');
+              return;
+            }
+          }
+        } catch (e) {}
+      } else {
+        const localMap = loadLocalAccountsMap();
+        if (localMap[username]) {
+          showAccountErr('regErrorMsg', '⚠️ Tên đăng nhập này đã tồn tại trên máy. Em hãy chọn tên khác nhé!');
+          return;
+        }
+      }
+
+      const newAcc = {
+        username: username,
+        password: password,
+        fullName: fullName,
+        className: className,
+        avatar: selectedRegAvatar || '🦁',
+        createdAt: Date.now()
+      };
+
+      const localMap = loadLocalAccountsMap();
+      localMap[username] = newAcc;
+      saveLocalAccountsMap(localMap);
+
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_accounts/${encodeURIComponent(username)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newAcc)
+          });
+        } catch (e) {}
+      }
+
+      saveCurrentStudentAccount(newAcc);
+      playSoundCorrect();
+      alert(`🎉 Chúc mừng ${fullName} đã tạo tài khoản thành công! Giờ em có thể đăng ảnh, khoe thành tích và bình luận cùng các bạn rồi nhé!`);
+      closeStudentAccountModal();
+    }
+
+    async function handleStudentLogin() {
+      const username = normalizeUsername(document.getElementById('loginUsernameInput')?.value || '');
+      const password = (document.getElementById('loginPasswordInput')?.value || '').trim();
+      showAccountErr('loginErrorMsg', '');
+
+      if (!username || !password) {
+        showAccountErr('loginErrorMsg', '⚠️ Em hãy nhập đầy đủ Tên đăng nhập và Mật khẩu.');
+        return;
+      }
+
+      let foundAcc = null;
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          const res = await fetch(`${fbUrl}/student_accounts/${encodeURIComponent(username)}.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.username) foundAcc = data;
+          }
+        } catch (e) {}
+      }
+
+      if (!foundAcc) {
+        const localMap = loadLocalAccountsMap();
+        if (localMap[username]) foundAcc = localMap[username];
+      }
+
+      if (!foundAcc) {
+        showAccountErr('loginErrorMsg', '⚠️ Không tìm thấy tài khoản này. Em hãy bấm sang thẻ "Tạo tài khoản mới" nhé!');
+        return;
+      }
+      if (foundAcc.password !== password) {
+        showAccountErr('loginErrorMsg', '⚠️ Mật khẩu chưa đúng. Em hãy kiểm tra lại nhé!');
+        return;
+      }
+
+      saveCurrentStudentAccount(foundAcc);
+      playSoundCorrect();
+      closeStudentAccountModal();
+    }
+
+    function handleStudentLogout() {
+      if (!confirm('Em có chắc muốn đăng xuất tài khoản này không?')) return;
+      saveCurrentStudentAccount(null);
+      playSoundClick();
+    }
+
+    // ==================== BẢNG TIN KHOE THÀNH TÍCH, ĐĂNG ẢNH & BÌNH LUẬN ====================
+    function loadLocalPosts() {
+      try {
+        const raw = localStorage.getItem(ECO_POSTS_LOCAL_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) socialFeedPosts = arr;
+        }
+      } catch (e) {}
+      updateFeedHeaderCount();
+    }
+
+    function saveLocalPosts() {
+      try {
+        socialFeedPosts = socialFeedPosts.slice(0, 60);
+        localStorage.setItem(ECO_POSTS_LOCAL_KEY, JSON.stringify(socialFeedPosts));
+      } catch (e) {}
+      updateFeedHeaderCount();
+    }
+
+    function updateFeedHeaderCount() {
+      const el = document.getElementById('headerFeedCount');
+      if (el) el.textContent = socialFeedPosts.length;
+    }
+
+    function updateFeedComposerAuthUI() {
+      const outBox = document.getElementById('ecoComposerLoggedOut');
+      const inBox = document.getElementById('ecoComposerLoggedIn');
+      const lbl = document.getElementById('composerUserLabel');
+      if (!outBox || !inBox) return;
+
+      if (currentStudentAccount) {
+        outBox.style.display = 'none';
+        inBox.style.display = 'block';
+        if (lbl) lbl.textContent = `${currentStudentAccount.avatar || '🦁'} ${currentStudentAccount.fullName} (Lớp ${currentStudentAccount.className || 'HS'})`;
+      } else {
+        outBox.style.display = 'block';
+        inBox.style.display = 'none';
+      }
+    }
+
+    function openSocialFeedModal() {
+      socialFeedOpen = true;
+      updateFeedComposerAuthUI();
+      renderSocialFeedPosts();
+      document.getElementById('socialFeedModal').classList.add('open');
+      fetchOnlinePosts(false);
+      playSoundClick();
+    }
+
+    function closeSocialFeedModal() {
+      socialFeedOpen = false;
+      document.getElementById('socialFeedModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function shareLatestResultToFeed() {
+      openSocialFeedModal();
+      if (!currentStudentAccount) {
+        openStudentAccountModal('register');
+        return;
+      }
+      if (lastCompletedAchievement) {
+        toggleAttachLatestAchievement(true);
+        const capInp = document.getElementById('ecoPostCaptionInput');
+        if (capInp && !capInp.value.trim()) {
+          capInp.value = `Em vừa hoàn thành bài ${lastCompletedAchievement.subject} đạt ${lastCompletedAchievement.pct}% (${lastCompletedAchievement.rank})! Các bạn cùng thi đua nhé! 🎉🔥`;
+        }
+        capInp?.focus();
+      }
+    }
+
+    function toggleAttachLatestAchievement(show) {
+      const chip = document.getElementById('ecoAchChip');
+      const chipTxt = document.getElementById('ecoAchChipText');
+      if (!show) {
+        attachedAchievementObj = null;
+        if (chip) chip.classList.remove('show');
+        return;
+      }
+      if (!lastCompletedAchievement) {
+        alert('Em hãy hoàn thành ít nhất 1 lượt làm bài để hệ thống tự gắn huy hiệu thành tích nhé!');
+        return;
+      }
+      attachedAchievementObj = { ...lastCompletedAchievement };
+      if (chipTxt) {
+        chipTxt.textContent = `🏆 ${attachedAchievementObj.subject} • ${attachedAchievementObj.score}/${attachedAchievementObj.maxScore}đ (${attachedAchievementObj.pct}%) • ${attachedAchievementObj.rank}`;
+      }
+      if (chip) chip.classList.add('show');
+      playSoundClick();
+    }
+
+    function handlePostPhotoSelected(fileInput) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Em hãy chọn đúng tệp hình ảnh (JPG, PNG...) nhé!');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          // Tự động nén ảnh gọn nhẹ (tối đa 720px) để tải nhanh trên Firebase & điện thoại
+          const maxDim = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          pendingPostImageDataUrl = canvas.toDataURL('image/jpeg', 0.68);
+          const prevImg = document.getElementById('ecoImgPreview');
+          const prevWrap = document.getElementById('ecoImgPreviewWrap');
+          if (prevImg) prevImg.src = pendingPostImageDataUrl;
+          if (prevWrap) prevWrap.classList.add('show');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSelectedPostImage() {
+      pendingPostImageDataUrl = "";
+      const fileInp = document.getElementById('ecoPhotoFileInput');
+      const prevWrap = document.getElementById('ecoImgPreviewWrap');
+      if (fileInp) fileInp.value = '';
+      if (prevWrap) prevWrap.classList.remove('show');
+    }
+
+    async function publishStudentPost() {
+      if (!currentStudentAccount) {
+        openStudentAccountModal('login');
+        return;
+      }
+      const capEl = document.getElementById('ecoPostCaptionInput');
+      const rawText = (capEl ? capEl.value : '').trim();
+      if (!rawText && !pendingPostImageDataUrl && !attachedAchievementObj) {
+        alert('⚠️ Em hãy viết đôi dòng chia sẻ, chọn ảnh hoặc đính kèm thành tích trước khi đăng nhé!');
+        return;
+      }
+
+      const now = Date.now();
+      const postObj = {
+        id: 'p_' + now + '_' + Math.floor(Math.random() * 10000),
+        authorUsername: currentStudentAccount.username,
+        authorName: currentStudentAccount.fullName,
+        authorClass: currentStudentAccount.className || `Khối ${selectedGrade || 5}`,
+        authorAvatar: currentStudentAccount.avatar || '🦁',
+        text: filterKidSafeText(rawText),
+        imageData: pendingPostImageDataUrl || '',
+        achievement: attachedAchievementObj ? { ...attachedAchievementObj } : null,
+        likes: {},
+        claps: {},
+        comments: {},
+        ts: now,
+        timeStr: new Date(now).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+      };
+
+      socialFeedPosts.unshift(postObj);
+      saveLocalPosts();
+      if (capEl) capEl.value = '';
+      clearSelectedPostImage();
+      toggleAttachLatestAchievement(false);
+      renderSocialFeedPosts();
+      playSoundCorrect();
+      spawnEmojiBurst(['🌟', '🎉', '❤️', '👏'], 10);
+
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_posts/${postObj.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(postObj)
+          });
+        } catch (e) {}
+      }
+    }
+
+    function setFeedFilter(mode) {
+      socialFeedFilter = mode;
+      document.getElementById('btnFeedFilterAll')?.classList.toggle('active', mode === 'all');
+      document.getElementById('btnFeedFilterAch')?.classList.toggle('active', mode === 'ach');
+      document.getElementById('btnFeedFilterMine')?.classList.toggle('active', mode === 'mine');
+      renderSocialFeedPosts();
+      playSoundClick();
+    }
+
+    function renderSocialFeedPosts() {
+      const box = document.getElementById('ecoPostsStream');
+      if (!box) return;
+
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      const myUser = currentStudentAccount ? currentStudentAccount.username : '';
+
+      let list = [...socialFeedPosts].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (socialFeedFilter === 'ach') {
+        list = list.filter((p) => !!p.achievement);
+      } else if (socialFeedFilter === 'mine') {
+        list = myUser ? list.filter((p) => p.authorUsername === myUser) : [];
+      }
+
+      if (list.length === 0) {
+        box.innerHTML =
+          '<div class="stats-empty-note" style="padding:26px 14px;">🌟 Chưa có bài đăng nào ở mục này.<br/>Em hãy là người đầu tiên đăng ảnh hoặc khoe thành tích học tập nhé!</div>';
+        return;
+      }
+
+      box.innerHTML = list.map((p) => {
+        const likesMap = p.likes && typeof p.likes === 'object' ? p.likes : {};
+        const clapsMap = p.claps && typeof p.claps === 'object' ? p.claps : {};
+        const likeCount = Object.keys(likesMap).length;
+        const clapCount = Object.keys(clapsMap).length;
+        const likedByMe = myUser && !!likesMap[myUser];
+        const clappedByMe = myUser && !!clapsMap[myUser];
+        const canDelPost = isTeacher || (myUser && p.authorUsername === myUser);
+
+        const achHtml = p.achievement
+          ? `<div class="eco-post-ach-banner">
+               <span>🏆 Thành tích: <strong>${escapeHtmlSafe(p.achievement.subject)}</strong> • <strong>${p.achievement.score}/${p.achievement.maxScore}đ (${p.achievement.pct}%)</strong></span>
+               <span class="rank-pill ${getRankClass(p.achievement.rank)}">${getRankIcon(p.achievement.rank)} ${escapeHtmlSafe(p.achievement.rank)}</span>
+             </div>`
+          : '';
+
+        const imgHtml = p.imageData
+          ? `<div class="eco-post-img-wrap"><img src="${p.imageData}" alt="Ảnh bài đăng" onclick="window.open(this.src,'_blank')" /></div>`
+          : '';
+
+        const commentsObj = p.comments && typeof p.comments === 'object' ? p.comments : {};
+        const commentsArr = Object.values(commentsObj).filter((c) => c && c.text).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+        const commentsHtml = commentsArr.map((c) => {
+          const canDelCmt = isTeacher || (myUser && c.authorUsername === myUser);
+          return `
+            <div class="eco-comment-item">
+              <span class="eco-comment-author">${escapeHtmlSafe(c.authorAvatar || '😊')} ${escapeHtmlSafe(c.authorName)} (${escapeHtmlSafe(c.authorClass || 'HS')}):</span>
+              <span>${escapeHtmlSafe(c.text)}</span>
+              <span class="eco-comment-time">• ${escapeHtmlSafe(c.timeStr || '')}</span>
+              ${canDelCmt ? `<button type="button" class="chat-del-msg-btn" style="margin-left:5px;" onclick="deletePostComment('${p.id}','${c.id}')">×</button>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="eco-post-card">
+            <div class="eco-post-header">
+              <div class="eco-post-author">
+                <div class="eco-post-avatar">${escapeHtmlSafe(p.authorAvatar || '🦁')}</div>
+                <div>
+                  <div class="eco-post-name">${escapeHtmlSafe(p.authorName)} <span style="font-size:0.78rem;color:#2563eb;font-weight:800;">(${escapeHtmlSafe(p.authorClass || 'HS')})</span></div>
+                  <div class="eco-post-time">🕒 ${escapeHtmlSafe(p.timeStr || '')}</div>
+                </div>
+              </div>
+              ${canDelPost ? `<button type="button" class="chat-del-msg-btn" style="padding:4px 8px;font-size:0.74rem;" onclick="deleteStudentPost('${p.id}')">🗑️ Xóa bài</button>` : ''}
+            </div>
+            ${achHtml}
+            ${p.text ? `<div class="eco-post-text">${escapeHtmlSafe(p.text)}</div>` : ''}
+            ${imgHtml}
+            <div class="eco-post-actions">
+              <button type="button" class="btn-react ${likedByMe ? 'reacted' : ''}" onclick="togglePostReaction('${p.id}', 'likes')">❤️ Thả tim (${likeCount})</button>
+              <button type="button" class="btn-react ${clappedByMe ? 'reacted-clap' : ''}" onclick="togglePostReaction('${p.id}', 'claps')">👏 Vỗ tay (${clapCount})</button>
+              <button type="button" class="btn-react" onclick="document.getElementById('cmtInp_${p.id}')?.focus()">💬 Bình luận (${commentsArr.length})</button>
+            </div>
+            <div class="eco-comments-list">${commentsHtml}</div>
+            <div class="eco-comment-form">
+              <input type="text" id="cmtInp_${p.id}" class="eco-comment-input" maxlength="200" placeholder="Viết bình luận khen ngợi hoặc trao đổi cùng bạn..." onkeydown="if(event.key==='Enter') submitPostComment('${p.id}')" />
+              <button type="button" class="btn-comment-send" onclick="submitPostComment('${p.id}')">Gửi</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function togglePostReaction(postId, field) {
+      if (!currentStudentAccount) {
+        alert('Em hãy đăng nhập hoặc tạo tài khoản để thả tim / vỗ tay cho bạn nhé!');
+        openStudentAccountModal('login');
+        return;
+      }
+      const post = socialFeedPosts.find((x) => x.id === postId);
+      if (!post) return;
+      if (!post[field] || typeof post[field] !== 'object') post[field] = {};
+      const u = currentStudentAccount.username;
+      const isAdding = !post[field][u];
+      if (isAdding) post[field][u] = true;
+      else delete post[field][u];
+
+      saveLocalPosts();
+      renderSocialFeedPosts();
+      playSoundClick();
+
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_posts/${postId}/${field}/${encodeURIComponent(u)}.json`, {
+            method: isAdding ? 'PUT' : 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: isAdding ? 'true' : undefined
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function submitPostComment(postId) {
+      if (!currentStudentAccount) {
+        alert('Em hãy đăng nhập hoặc tạo tài khoản để bình luận bài của bạn nhé!');
+        openStudentAccountModal('login');
+        return;
+      }
+      const inp = document.getElementById('cmtInp_' + postId);
+      const raw = (inp ? inp.value : '').trim();
+      if (!raw) return;
+
+      const post = socialFeedPosts.find((x) => x.id === postId);
+      if (!post) return;
+      if (!post.comments || typeof post.comments !== 'object') post.comments = {};
+
+      const now = Date.now();
+      const cmtObj = {
+        id: 'c_' + now + '_' + Math.floor(Math.random() * 10000),
+        authorUsername: currentStudentAccount.username,
+        authorName: currentStudentAccount.fullName,
+        authorClass: currentStudentAccount.className || 'HS',
+        authorAvatar: currentStudentAccount.avatar || '😊',
+        text: filterKidSafeText(raw),
+        ts: now,
+        timeStr: new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      post.comments[cmtObj.id] = cmtObj;
+      if (inp) inp.value = '';
+      saveLocalPosts();
+      renderSocialFeedPosts();
+      playSoundClick();
+
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_posts/${postId}/comments/${cmtObj.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cmtObj)
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function deleteStudentPost(postId) {
+      if (!confirm('Bạn có chắc muốn xóa bài đăng này không?')) return;
+      socialFeedPosts = socialFeedPosts.filter((p) => p.id !== postId);
+      saveLocalPosts();
+      renderSocialFeedPosts();
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_posts/${postId}.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    async function deletePostComment(postId, cmtId) {
+      const post = socialFeedPosts.find((p) => p.id === postId);
+      if (post && post.comments && post.comments[cmtId]) {
+        delete post.comments[cmtId];
+        saveLocalPosts();
+        renderSocialFeedPosts();
+      }
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_posts/${postId}/comments/${cmtId}.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    async function fetchOnlinePosts(showToast) {
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/student_posts.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          const arr = Object.values(data).filter((p) => p && p.id).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 60);
+          socialFeedPosts = arr;
+          saveLocalPosts();
+          if (socialFeedOpen) renderSocialFeedPosts();
+        } else if (data === null) {
+          socialFeedPosts = [];
+          saveLocalPosts();
+          if (socialFeedOpen) renderSocialFeedPosts();
+        }
+        if (showToast) playSoundClick();
+      } catch (e) {}
+    }
+
+    // Khởi tạo hệ sinh thái tài khoản & bảng tin thành tích
+    loadLocalPosts();
+    loadCurrentStudentAccount();
+    fetchOnlinePosts(false);
 
   </script>
 </body>
