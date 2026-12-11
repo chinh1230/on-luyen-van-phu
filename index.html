@@ -5459,41 +5459,7 @@
         </div>
       </div>
 
-            <!-- Bộ Nhiều Đề Kiểm Tra Thử Cuối HK1 Chuẩn Ma trận Sở GDĐT (Dành cho học sinh tự luyện qua link) -->
-      <div class="matrix-mode-panel">
-        <div class="matrix-mode-title">
-          <span>🎯 BỘ ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I CHUẨN MA TRẬN SỞ GDĐT (LỚP 5 – NĂM HỌC 2026–2027)</span>
-        </div>
-        <div class="matrix-mode-desc">
-          Em hãy nhập họ tên phía trên rồi chọn từng đề để làm lần lượt. Hệ thống tự động <strong>lưu điểm cao nhất của từng đề</strong> ngay trên máy để em theo dõi tiến độ ôn tập!
-        </div>
-
-        <div class="exam-subject-group">
-          <div class="exam-subject-label">
-            <span>📐 BỘ ĐỀ MÔN TOÁN LỚP 5 (Chuẩn 25% Tuần 1–9 • 75% Tuần 10–16)</span>
-            <span id="mathExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
-          </div>
-          <div id="mathExamCards" class="exam-cards-row"></div>
-        </div>
-
-        <div class="exam-subject-group">
-          <div class="exam-subject-label" style="color:#065f46;">
-            <span>📖 BỘ ĐỀ MÔN TIẾNG VIỆT LỚP 5 (Đọc hiểu 10 câu + Ngữ liệu mới)</span>
-            <span id="tvExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
-          </div>
-          <div id="tvExamCards" class="exam-cards-row"></div>
-        </div>
-
-        <div class="matrix-btn-row" style="margin-top:8px;">
-          <button type="button" class="btn-matrix-launch essay-btn" onclick="openHk1MatrixEssays()">
-            ✍️ Xem 6 Dạng Văn Mẫu HK1 Chuẩn Sở
-          </button>
-          <button type="button" class="btn-matrix-launch print-btn" onclick="openExamPrintModal('math')">
-            🖨️ Xem & In Bộ Đề Thi Thử A4 (Toán + TV)
-          </button>
-        </div>
-      </div>
-
+      <!-- PHẦN 1 (Ở TRÊN): ÔN TẬP TRỌN NĂM TỪ TUẦN 1 ĐẾN TUẦN 35 -->
       <!-- Bước 0: Chọn Khối lớp -->
       <div class="grade-selector-row">
         <button type="button" class="grade-btn" id="gradeBtn4" onclick="selectGrade(4)">📘 KHỐI LỚP 4 (4A1, 4A2, 4A3...)</button>
@@ -5552,7 +5518,42 @@
         </label>
       </div>
 
-      <button class="btn-start" onclick="isMatrixExamMode=false; startNewRound(true)">▶️ BẮT ĐẦU TRẬN ĐẤU</button>
+      <button class="btn-start" onclick="isMatrixExamMode=false; startNewRound(true)">▶️ BẮT ĐẦU ÔN TẬP (TUẦN 1 – 35)</button>
+
+      <!-- PHẦN 2 (Ở DƯỚI): BỘ ĐỀ KIỂM TRA THỬ CUỐI HK1 CHUẨN MA TRẬN SỞ GDĐT -->
+      <div class="matrix-mode-panel" style="margin-top:18px;">
+        <div class="matrix-mode-title">
+          <span>🎯 BỘ ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I CHUẨN MA TRẬN SỞ GDĐT (LỚP 5 – NĂM HỌC 2026–2027)</span>
+        </div>
+        <div class="matrix-mode-desc">
+          Sau khi ôn tập xong các tuần ở trên, em chọn từng đề kiểm tra thử bên dưới để làm bài. Hệ thống tự động <strong>lưu điểm cao nhất của từng đề</strong> ngay trên máy để em theo dõi tiến độ!
+        </div>
+
+        <div class="exam-subject-group">
+          <div class="exam-subject-label">
+            <span>📐 BỘ ĐỀ MÔN TOÁN LỚP 5 (Chuẩn 25% Tuần 1–9 • 75% Tuần 10–16)</span>
+            <span id="mathExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
+          </div>
+          <div id="mathExamCards" class="exam-cards-row"></div>
+        </div>
+
+        <div class="exam-subject-group">
+          <div class="exam-subject-label" style="color:#065f46;">
+            <span>📖 BỘ ĐỀ MÔN TIẾNG VIỆT LỚP 5 (Đọc hiểu 10 câu + Ngữ liệu mới)</span>
+            <span id="tvExamProgressText" style="font-size:0.8rem;color:#15803d;">Đã làm: 0/3 đề chuẩn</span>
+          </div>
+          <div id="tvExamCards" class="exam-cards-row"></div>
+        </div>
+
+        <div class="matrix-btn-row" style="margin-top:8px;">
+          <button type="button" class="btn-matrix-launch essay-btn" onclick="openHk1MatrixEssays()">
+            ✍️ Xem 6 Dạng Văn Mẫu HK1 Chuẩn Sở
+          </button>
+          <button type="button" class="btn-matrix-launch print-btn" onclick="openExamPrintModal('math')">
+            🖨️ Xem & In Bộ Đề Thi Thử A4 (Toán + TV)
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Màn hình câu hỏi -->
