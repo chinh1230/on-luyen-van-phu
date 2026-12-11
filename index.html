@@ -4592,6 +4592,74 @@
       background: #94a3b8;
     }
 
+
+    /* Cảnh báo khi học sinh thoát giữa chừng (Phía Giáo viên & Học sinh) */
+    .exit-alert-stack {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1450;
+      width: 440px;
+      max-width: calc(100vw - 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .exit-alert-card {
+      pointer-events: auto;
+      background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+      color: #ffffff;
+      border: 3px solid #fde047;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px rgba(127, 29, 29, 0.55);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      animation: memePopIn 0.3s ease;
+    }
+
+    .exit-alert-title {
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #fde047;
+      margin-bottom: 3px;
+    }
+
+    .exit-alert-msg {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff1f2;
+      line-height: 1.4;
+    }
+
+    .exit-alert-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      font-weight: 900;
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .exit-count-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.7rem;
+      font-weight: 900;
+      border: 1px solid #fca5a5;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -4605,6 +4673,9 @@
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
+
+  <!-- Khung Cảnh Báo Học Sinh Thoát Giữa Chừng -->
+  <div id="exitAlertStack" class="exit-alert-stack" aria-live="assertive"></div>
 
   <!-- Meme Popup Vui Nhộn -->
   <div id="memeToast" class="meme-toast">
@@ -12576,6 +12647,12 @@
     }
 
     function resetGame() {
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      if (quizVisible && activeQuestions && activeQuestions.length > 0 && currentIndex < activeQuestions.length) {
+        const ok = confirm('⚠️ CẢNH BÁO: Em đang làm bài dở! Nếu thoát ra lúc này, hệ thống sẽ báo về máy Giáo viên và kết quả bài đang làm sẽ bị hủy. Em có chắc muốn thoát không?');
+        if (!ok) return;
+        recordStudentExitWarning('Bấm nút thoát giữa chừng');
+      }
       toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
@@ -13784,6 +13861,8 @@
         }
       }
 
+      checkAndAlertTeacherOnStudentExit(list);
+
       // Danh sách chi tiết học sinh (bên phải)
       const listBox = document.getElementById('studentParticipantsList');
       if (listBox) {
@@ -13820,7 +13899,7 @@
             return `
               <div class="student-stat-item ${rCls}">
                 <div class="st-item-top">
-                  <span class="st-item-name">${dotHtml}${i + 1}. ${escapeHtmlSafe(st.name)}</span>
+                  <span class="st-item-name">${dotHtml}${i + 1}. ${escapeHtmlSafe(st.name)}${(st.exitCount || 0) > 0 ? ` <span class="exit-count-tag" title="Số lần thoát/chuyển tab khi đang làm bài">⚠️ Thoát ${st.exitCount} lần</span>` : ''}</span>
                   <span class="rank-pill ${rCls}">${rIcon} ${escapeHtmlSafe(displayRank)}</span>
                 </div>
                 <div class="st-item-meta">
@@ -15795,14 +15874,161 @@
       renderStudentStatsPanels();
     }, 15000);
 
-    // Đánh dấu Offline ngay lập tức khi học sinh đóng tab, thoát trình duyệt hoặc ẩn app trên điện thoại
-    window.addEventListener('pagehide', () => sendStudentPresencePing(false));
-    window.addEventListener('beforeunload', () => sendStudentPresencePing(false));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
+    // ==================== CẢNH BÁO KHI HỌC SINH THOÁT (PHÍA HỌC SINH & GIÁO VIÊN) ====================
+    const prevDoingStudentsMap = new Map();
+    let studentLeftMidQuizFlag = false;
+
+    function playExitWarningBeep() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        [880, 660, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.18, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.13);
+        });
+      } catch (e) {}
+    }
+
+    function showExitAlertToast(title, message, durationMs) {
+      const stack = document.getElementById('exitAlertStack');
+      if (!stack) return;
+      const card = document.createElement('div');
+      card.className = 'exit-alert-card';
+      card.innerHTML = `
+        <div>
+          <div class="exit-alert-title">${escapeHtmlSafe(title)}</div>
+          <div class="exit-alert-msg">${escapeHtmlSafe(message)}</div>
+        </div>
+        <button type="button" class="exit-alert-close" onclick="this.parentElement.remove()">✖</button>
+      `;
+      stack.appendChild(card);
+      playExitWarningBeep();
+      setTimeout(() => {
+        if (card.parentElement) card.remove();
+      }, durationMs || 9000);
+    }
+
+    function recordStudentExitWarning(reasonText) {
+      const key = getActiveStudentStatKey();
+      if (!key) return;
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      if (!quizVisible) return;
+
+      const now = Date.now();
+      const qProg = (activeQuestions && activeQuestions.length)
+        ? `Câu ${Math.min(currentIndex + 1, activeQuestions.length)}/${activeQuestions.length}`
+        : '';
+
+      let newExitCount = 1;
+      if (studentStatsData.students[key]) {
+        newExitCount = (studentStatsData.students[key].exitCount || 0) + 1;
+        studentStatsData.students[key].exitCount = newExitCount;
+        studentStatsData.students[key].lastExitAt = now;
+        studentStatsData.students[key].lastExitReason = reasonText || 'Thoát khỏi màn hình làm bài';
+        studentStatsData.students[key].isOnline = false;
+        studentStatsData.students[key].isDoingQuiz = false;
+        if (qProg) studentStatsData.students[key].qProgress = qProg;
+        saveStudentStatsData();
+      }
+
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      const safeKey = encodeURIComponent(key.replace(/[.#$\[\]\/]/g, '_'));
+      try {
+        fetch(`${fbUrl}/student_stats/${safeKey}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            isOnline: false,
+            isDoingQuiz: false,
+            lastActiveAt: now,
+            lastExitAt: now,
+            lastExitReason: reasonText || 'Thoát khỏi màn hình làm bài',
+            exitCount: newExitCount,
+            qProgress: qProg
+          }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function checkAndAlertTeacherOnStudentExit(studentsList) {
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      const myKey = getActiveStudentStatKey();
+
+      studentsList.forEach((st) => {
+        const key = normalizeStudentKey(st.name);
+        if (!key || key === myKey) return;
+        const doingNow = isStudentActuallyDoing(st);
+        const prev = prevDoingStudentsMap.get(key);
+
+        if (prev && prev.wasDoing && !doingNow && (st.attempts || 0) === prev.attempts) {
+          if (isTeacher) {
+            const progTxt = st.qProgress ? ` tại ${st.qProgress}` : '';
+            const reasonTxt = st.lastExitReason ? ` (${st.lastExitReason})` : '';
+            showExitAlertToast(
+              '⚠️ CẢNH BÁO HỌC SINH THOÁT BÀI!',
+              `Học sinh ${st.name} (Khối ${st.grade || 5}) vừa thoát ra ngoài${progTxt}${reasonTxt} khi chưa nộp bài!`,
+              10000
+            );
+          }
+        }
+
+        prevDoingStudentsMap.set(key, {
+          wasDoing: doingNow,
+          attempts: st.attempts || 0
+        });
+      });
+    }
+
+    // Cảnh báo trình duyệt khi học sinh cố đóng tab / tải lại trang trong lúc đang làm bài
+    window.addEventListener('beforeunload', (e) => {
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      if (quizVisible) {
+        recordStudentExitWarning('Đóng tab / Tải lại trang');
+        e.preventDefault();
+        e.returnValue = 'Em đang làm bài dở, nếu thoát bây giờ sẽ mất kết quả và báo về máy Giáo viên!';
+        return e.returnValue;
+      } else {
         sendStudentPresencePing(false);
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      if (quizVisible) recordStudentExitWarning('Thoát trình duyệt / Ứng dụng');
+      else sendStudentPresencePing(false);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      if (document.hidden) {
+        if (quizVisible) {
+          studentLeftMidQuizFlag = true;
+          recordStudentExitWarning('Chuyển tab / Ẩn ứng dụng');
+        } else {
+          sendStudentPresencePing(false);
+        }
       } else if (getActiveStudentStatKey()) {
         sendStudentPresencePing(true);
+        if (studentLeftMidQuizFlag && quizVisible) {
+          studentLeftMidQuizFlag = false;
+          showExitAlertToast(
+            '⚠️ CẢNH BÁO RỜI MÀN HÌNH LÀM BÀI!',
+            'Hệ thống đã ghi nhận em vừa thoát hoặc chuyển sang ứng dụng khác khi đang làm bài và báo về bảng theo dõi của Giáo viên. Em hãy tập trung làm bài nhé!',
+            8000
+          );
+        }
       }
     });
 
