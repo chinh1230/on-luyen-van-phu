@@ -11825,6 +11825,11 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
+    function getAudioCtx() {
+      initAudio();
+      return audioCtx;
+    }
+
     function playTone(freq, type, duration, startTime = 0, vol = 0.3) {
       if (!soundEnabled) return;
       initAudio();
@@ -12648,7 +12653,7 @@
 
     function resetGame() {
       const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (quizVisible && activeQuestions && activeQuestions.length > 0 && currentIndex < activeQuestions.length) {
+      if (quizVisible && activeQuestions && activeQuestions.length > 0 && currentIdx < activeQuestions.length) {
         const ok = confirm('⚠️ CẢNH BÁO: Em đang làm bài dở! Nếu thoát ra lúc này, hệ thống sẽ báo về máy Giáo viên và kết quả bài đang làm sẽ bị hủy. Em có chắc muốn thoát không?');
         if (!ok) return;
         recordStudentExitWarning('Bấm nút thoát giữa chừng');
@@ -13653,6 +13658,8 @@
     // ==================== HỆ THỐNG THỐNG KÊ HỌC SINH THAM GIA (HIỂN THỊ 2 BÊN MÀN HÌNH) ====================
     const STUDENT_STATS_KEY = "dau_truong_student_stats_v1";
     let studentStatsData = { totalAttempts: 0, students: {} };
+    const prevDoingStudentsMap = new Map();
+    let studentLeftMidQuizFlag = false;
     let statsSortMode = "newest";
     let sideStatsVisible = true;
 
@@ -15836,7 +15843,7 @@
       const isDoing = !!isOnlineFlag && quizVisible;
       const now = Date.now();
       const qProg = (isDoing && activeQuestions && activeQuestions.length)
-        ? `Câu ${Math.min(currentIndex + 1, activeQuestions.length)}/${activeQuestions.length}`
+        ? `Câu ${Math.min(currentIdx + 1, activeQuestions.length)}/${activeQuestions.length}`
         : '';
 
       if (studentStatsData.students[key]) {
@@ -15875,8 +15882,7 @@
     }, 15000);
 
     // ==================== CẢNH BÁO KHI HỌC SINH THOÁT (PHÍA HỌC SINH & GIÁO VIÊN) ====================
-    const prevDoingStudentsMap = new Map();
-    let studentLeftMidQuizFlag = false;
+
 
     function playExitWarningBeep() {
       if (!soundEnabled) return;
@@ -15926,7 +15932,7 @@
 
       const now = Date.now();
       const qProg = (activeQuestions && activeQuestions.length)
-        ? `Câu ${Math.min(currentIndex + 1, activeQuestions.length)}/${activeQuestions.length}`
+        ? `Câu ${Math.min(currentIdx + 1, activeQuestions.length)}/${activeQuestions.length}`
         : '';
 
       let newExitCount = 1;
