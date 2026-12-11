@@ -4506,6 +4506,70 @@
       background: #dc2626;
     }
 
+
+    /* Thẻ lời mời gọi nhóm có nút Tham gia / Từ chối trong Phòng Chat */
+    .chat-call-invite-card {
+      margin-top: 6px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid #10b981;
+      border-radius: 12px;
+      padding: 8px 10px;
+      color: #0f172a;
+      text-align: left;
+    }
+
+    .chat-call-invite-title {
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .chat-call-invite-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chat-join-call {
+      flex: 1;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-chat-join-call:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-chat-decline-call {
+      flex: 1;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-chat-decline-call:hover {
+      background: #fecaca;
+    }
+
+    .chat-call-declined-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #64748b;
+      font-style: italic;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -13751,7 +13815,20 @@
               <span>• ${escapeHtmlSafe(msg.timeStr || '')}</span>
               ${delBtn}
             </div>
-            <div class="chat-msg-bubble">${escapeHtmlSafe(msg.text)}</div>
+            <div class="chat-msg-bubble">
+              <div>${escapeHtmlSafe(msg.text)}</div>
+              ${msg.callInvite ? (
+                declinedChatCallIds.has(msg.id)
+                  ? `<div class="chat-call-invite-card"><div class="chat-call-declined-tag">❌ Em đã từ chối lời mời vào ${escapeHtmlSafe(msg.callInvite.roomLabel || 'phòng gọi')}</div></div>`
+                  : `<div class="chat-call-invite-card">
+                       <div class="chat-call-invite-title">🎥 ${escapeHtmlSafe(msg.callInvite.roomLabel || 'Phòng học nhóm')}</div>
+                       <div class="chat-call-invite-actions">
+                         <button type="button" class="btn-chat-join-call" onclick="acceptChatCallInvite('${escapeHtmlSafe(msg.callInvite.roomSlug || 'Lop5A3_HocNhom')}','${escapeHtmlSafe(msg.callInvite.roomLabel || 'Phòng học nhóm')}')">✅ Tham gia</button>
+                         <button type="button" class="btn-chat-decline-call" onclick="declineChatCallInvite('${escapeHtmlSafe(msg.id)}')">❌ Từ chối</button>
+                       </div>
+                     </div>`
+              ) : ''}
+            </div>
           </div>
         `;
       }).join('');
@@ -13776,7 +13853,22 @@
       sendClassChatMessage();
     }
 
-    async function sendClassChatMessage() {
+    const declinedChatCallIds = new Set();
+
+    function acceptChatCallInvite(roomSlug, roomLabel) {
+      if (!canStudentUseCallFeature()) return;
+      toggleClassChat(false);
+      openCallCenterModal('group');
+      joinJitsiStudyRoom(roomSlug, roomLabel);
+    }
+
+    function declineChatCallInvite(msgId) {
+      declinedChatCallIds.add(msgId);
+      renderClassChatMessages(false);
+      playSoundClick();
+    }
+
+    async function sendClassChatMessage(customText, extraData) {
       const isTeacher = document.body.classList.contains('teacher-unlocked');
       if (classChatLocked && !isTeacher) {
         alert('Phòng chat đang được giáo viên tạm khóa để làm bài!');
@@ -13792,7 +13884,7 @@
       }
 
       const inp = document.getElementById('chatTextInput');
-      const rawText = inp ? inp.value.trim() : '';
+      const rawText = (typeof customText === 'string' ? customText : (inp ? inp.value : '')).trim();
       if (!rawText) return;
 
       const now = Date.now();
@@ -13808,6 +13900,7 @@
         id: 'm_' + now + '_' + Math.floor(Math.random() * 10000),
         sender: sender,
         grade: selectedGrade || 5,
+        ...(extraData && typeof extraData === 'object' ? extraData : {}),
         isTeacher: isTeacher,
         text: safeText,
         ts: now,
@@ -14931,12 +15024,18 @@
       if (!currentJitsiRoomId) {
         const raw = (document.getElementById('customJitsiRoomInput')?.value || '').trim();
         const slug = sanitizeJitsiRoomSlug(raw) || 'Lop5A3_HocNhom';
+        currentJitsiRoomSlug = slug;
         currentJitsiRoomId = 'DauTruongTriThuc_VanPhu_' + slug;
         currentJitsiRoomLabel = raw ? ('Phòng ' + raw) : 'Phòng Học Nhóm Lớp 5A3';
       }
-      const msg = `🎥 Mời các bạn vào ${currentJitsiRoomLabel} để học nhóm cùng nhau nhé! (Bấm nút "📞 Gọi thoại / Video" → thẻ "👥 Phòng Gọi Nhóm" → chọn ${currentJitsiRoomLabel})`;
-      sendQuickChatPhrase(msg);
-      alert('✅ Đã gửi lời mời vào Phòng Chat HS rồi nhé!');
+      const msg = `📞 Mời các bạn tham gia cuộc gọi học nhóm ngay nhé!`;
+      sendClassChatMessage(msg, {
+        callInvite: {
+          roomSlug: currentJitsiRoomSlug || 'Lop5A3_HocNhom',
+          roomLabel: currentJitsiRoomLabel || 'Phòng Học Nhóm Lớp 5A3'
+        }
+      });
+      alert('✅ Đã gửi thẻ mời gọi (có nút Tham gia / Từ chối) vào Phòng Chat HS rồi nhé!');
     }
 
     // ==================== CÁCH 1: GỌI 1-1 TRỰC TIẾP BẰNG WEBRTC + FIREBASE ====================
