@@ -3726,6 +3726,51 @@
       border-radius: 16px;
     }
 
+
+    /* Khuyến khích sử dụng trình duyệt Microsoft Edge */
+    .edge-tip-bar {
+      max-width: 1020px;
+      margin: 0 auto 10px auto;
+      background: linear-gradient(90deg, #ecfeff 0%, #e0f2fe 100%);
+      border: 1.5px solid #38bdf8;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .edge-tip-bar strong {
+      color: #0369a1;
+    }
+
+    .edge-tip-close {
+      background: transparent;
+      border: none;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .edge-tip-close:hover {
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    body.device-mobile .edge-tip-bar {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -4236,6 +4281,12 @@
         <div class="notice-marquee-track">
           📢 THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH &amp; HỌC SINH: TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO TRỰC TIẾP RA ĐỀ CHUNG! — Kính mong quý phụ huynh nhắc nhở các em ôn tập đều đặn theo chương trình GDPT 2018 (Kết nối tri thức với cuộc sống) để nắm chắc kiến thức và đạt kết quả tốt nhất!
         </div>
+      </div>
+
+      <!-- Khuyến nghị sử dụng Microsoft Edge -->
+      <div id="edgeTipBar" class="edge-tip-bar">
+        <span>🌐 <strong>Khuyến khích:</strong> Sử dụng trình duyệt <strong>Microsoft Edge</strong> (trên máy tính hoặc điện thoại) để có giọng đọc tiếng Việt tự nhiên và trải nghiệm mượt mà nhất!</span>
+        <button type="button" class="edge-tip-close" onclick="document.getElementById('edgeTipBar').style.display='none'" title="Ẩn thông báo này">✖</button>
       </div>
 
             <!-- Nhập tên học sinh trước khi làm bài -->
