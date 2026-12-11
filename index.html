@@ -12253,6 +12253,7 @@
       }
       saveStudentStatsData();
       renderStudentStatsPanels();
+      pushStudentStatOnline(key, studentStatsData.students[key]);
     }
 
     function recordStudentCompletion(fullName, grade, subjectLabel, scoreVal, maxVal, pctVal, rankText) {
@@ -12290,6 +12291,7 @@
       }
       saveStudentStatsData();
       renderStudentStatsPanels();
+      pushStudentStatOnline(key, studentStatsData.students[key]);
     }
 
     function setStatsSortMode(mode) {
@@ -12420,12 +12422,72 @@
       playSoundClick();
     }
 
-    function clearAllStudentStats() {
+    async function clearAllStudentStats() {
       if (!confirm('Thầy/cô có chắc muốn xóa toàn bộ danh sách thống kê học sinh tham gia để bắt đầu buổi ôn mới không?')) return;
       studentStatsData = { totalAttempts: 0, students: {} };
       saveStudentStatsData();
       renderStudentStatsPanels();
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_stats.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
       playSoundClick();
+    }
+
+    function toFirebaseSafeKey(rawKey) {
+      return String(rawKey || 'hs')
+        .replace(/[.#$\[\]\/]/g, '_')
+        .replace(/\s+/g, '_')
+        .slice(0, 80);
+    }
+
+    async function pushStudentStatOnline(rawKey, studentObj) {
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl || !studentObj) return;
+      const safeKey = toFirebaseSafeKey(rawKey);
+      try {
+        await fetch(`${fbUrl}/student_stats/students/${encodeURIComponent(safeKey)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(studentObj)
+        });
+      } catch (e) {}
+    }
+
+    async function fetchOnlineStudentStats() {
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/student_stats/students.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          const merged = {};
+          let sumAttempts = 0;
+          Object.values(data).forEach((st) => {
+            if (!st || !st.name) return;
+            const k = normalizeStudentKey(st.name);
+            if (!merged[k] || (st.updatedAt || 0) >= (merged[k].updatedAt || 0)) {
+              merged[k] = st;
+            }
+          });
+          Object.values(merged).forEach((st) => {
+            sumAttempts += (st.attempts || 0);
+          });
+          studentStatsData.students = merged;
+          studentStatsData.totalAttempts = sumAttempts;
+          saveStudentStatsData();
+          renderStudentStatsPanels();
+        } else if (data === null) {
+          if (Object.keys(studentStatsData.students || {}).length > 0) {
+            studentStatsData = { totalAttempts: 0, students: {} };
+            saveStudentStatsData();
+            renderStudentStatsPanels();
+          }
+        }
+      } catch (e) {}
     }
 
     loadStudentStatsData();
@@ -12434,7 +12496,7 @@
   
     // ==================== HỆ THỐNG PHÒNG CHAT HỌC SINH (CỤC BỘ & ONLINE FIREBASE) ====================
     // Thầy/cô có thể dán link Firebase Realtime Database vào đây để mọi điện thoại chat trực tuyến với nhau:
-    const DEFAULT_CHAT_FIREBASE_URL = "";
+    const DEFAULT_CHAT_FIREBASE_URL = "https://dau-truong-tri-thuc-aef3e-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CHAT_STORAGE_KEY = "dau_truong_class_chat_msgs_v1";
     const CHAT_META_KEY = "dau_truong_class_chat_meta_v1";
     const CHAT_SERVER_URL_KEY = "dau_truong_chat_firebase_url_v1";
@@ -12798,7 +12860,11 @@
       if (chatPollTimer) clearInterval(chatPollTimer);
       if (getChatFirebaseUrl()) {
         fetchOnlineChatMessages();
-        chatPollTimer = setInterval(fetchOnlineChatMessages, 3500);
+        fetchOnlineStudentStats();
+        chatPollTimer = setInterval(() => {
+          fetchOnlineChatMessages();
+          fetchOnlineStudentStats();
+        }, 4000);
       }
     }
 
