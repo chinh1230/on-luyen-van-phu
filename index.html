@@ -10616,6 +10616,11 @@
 
         clearReadingHighlights();
 
+        if (stepIdx === 1 && shouldStartTimer && !answered && !timerStartedForCurrentQuestion && timerEnabled) {
+          // Đọc xong câu hỏi, bắt đầu sang phần đáp án là bấm giờ ngay
+          startTimer();
+        }
+
         if (stepIdx < steps.length) {
           const currentStep = steps[stepIdx];
           if (currentStep.highlightEl && !currentStep.highlightEl.classList.contains('eliminated')) {
@@ -10624,7 +10629,6 @@
           stepIdx++;
           speakUtterance(currentStep.text, null, runNextStep, 1.04);
         } else {
-          // Đọc xong đề và 4 phương án mới bắt đầu tính giờ làm bài
           if (shouldStartTimer && !answered && !timerStartedForCurrentQuestion && timerEnabled) {
             startTimer();
           }
