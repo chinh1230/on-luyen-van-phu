@@ -4570,6 +4570,28 @@
       font-style: italic;
     }
 
+
+    /* Trạng thái Online / Đang làm bài / Offline */
+    .student-stat-item.rank-offline { border-left-color: #94a3b8; background: #f8fafc; opacity: 0.85; }
+    .rank-pill.rank-offline { background: #64748b; color: #ffffff; }
+
+    .presence-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .presence-dot.online {
+      background: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+      animation: pulse 1.4s infinite;
+    }
+    .presence-dot.offline {
+      background: #94a3b8;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -13581,11 +13603,22 @@
       return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
+    function isStudentActuallyOnline(st) {
+      if (!st) return false;
+      const lastBeat = st.lastActiveAt || st.updatedAt || 0;
+      return st.isOnline === true && (Date.now() - lastBeat < 45000);
+    }
+
+    function isStudentActuallyDoing(st) {
+      return isStudentActuallyOnline(st) && st.isDoingQuiz === true;
+    }
+
     function getRankClass(rankText) {
       if (rankText === 'Xuất sắc') return 'rank-xs';
       if (rankText === 'Hoàn thành tốt') return 'rank-htt';
       if (rankText === 'Hoàn thành') return 'rank-ht';
       if (rankText === 'Cần cố gắng') return 'rank-ccg';
+      if (rankText === 'Offline') return 'rank-offline';
       return 'rank-doing';
     }
 
@@ -13594,7 +13627,8 @@
       if (rankText === 'Hoàn thành tốt') return '🌟';
       if (rankText === 'Hoàn thành') return '⭐';
       if (rankText === 'Cần cố gắng') return '📚';
-      return '⏳';
+      if (rankText === 'Offline') return '⚫';
+      return '🟢';
     }
 
     function escapeHtmlSafe(str) {
@@ -13621,6 +13655,9 @@
           pct: -1,
           rank: 'Đang làm bài',
           attempts: 0,
+          isOnline: true,
+          isDoingQuiz: true,
+          lastActiveAt: now,
           updatedAt: now,
           timeStr: timeStr
         };
@@ -13628,6 +13665,9 @@
         prev.name = fullName.trim();
         prev.grade = grade;
         prev.subject = subjectLabel;
+        prev.isOnline = true;
+        prev.isDoingQuiz = true;
+        prev.lastActiveAt = now;
         prev.updatedAt = now;
         prev.timeStr = timeStr;
         if (prev.attempts === 0) {
@@ -13657,6 +13697,9 @@
           pct: pctVal,
           rank: rankText,
           attempts: 1,
+          isOnline: true,
+          isDoingQuiz: false,
+          lastActiveAt: now,
           updatedAt: now,
           timeStr: timeStr
         };
@@ -13669,6 +13712,9 @@
         prev.pct = pctVal;
         prev.rank = rankText;
         prev.attempts = (prev.attempts || 0) + 1;
+        prev.isOnline = true;
+        prev.isDoingQuiz = false;
+        prev.lastActiveAt = now;
         prev.updatedAt = now;
         prev.timeStr = timeStr;
       }
@@ -13703,11 +13749,11 @@
 
       let cXS = 0, cHTT = 0, cHT = 0, cCCG = 0, cDoing = 0;
       list.forEach((st) => {
+        if (isStudentActuallyDoing(st)) cDoing++;
         if (st.rank === 'Xuất sắc') cXS++;
         else if (st.rank === 'Hoàn thành tốt') cHTT++;
         else if (st.rank === 'Hoàn thành') cHT++;
         else if (st.rank === 'Cần cố gắng') cCCG++;
-        else cDoing++;
       });
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -13757,16 +13803,25 @@
             : '<div class="stats-empty-note">Nhập họ tên và bắt đầu làm bài để hiển thị tên học sinh và mức đạt được tại đây!</div>';
         } else {
           listBox.innerHTML = filtered.map((st, i) => {
-            const rCls = getRankClass(st.rank);
-            const rIcon = getRankIcon(st.rank);
-            const scoreInfo = st.pct >= 0
-              ? `⭐ ${st.score}/${st.maxScore}đ (${st.pct}%) • ${st.attempts} lượt`
-              : `⏳ Đang làm bài...`;
+            const onlineNow = isStudentActuallyOnline(st);
+            const doingNow = isStudentActuallyDoing(st);
+            const displayRank = doingNow
+              ? 'Đang làm bài'
+              : (st.pct >= 0 ? st.rank : 'Offline');
+            const rCls = getRankClass(displayRank);
+            const rIcon = getRankIcon(displayRank);
+            const dotHtml = `<span class="presence-dot ${onlineNow ? 'online' : 'offline'}" title="${onlineNow ? 'Đang Online' : 'Đã thoát (Offline)'}"></span>`;
+            const statusSuffix = onlineNow ? (doingNow ? ' • 🟢 Online' : ' • 🟢 Online') : ' • ⚫ Offline';
+            const scoreInfo = doingNow
+              ? `🟢 Đang làm bài${st.qProgress ? ' (' + escapeHtmlSafe(st.qProgress) + ')' : ''}${st.pct >= 0 ? ' • Điểm trước: ' + st.pct + '%' : ''}`
+              : (st.pct >= 0
+                  ? `⭐ ${st.score}/${st.maxScore}đ (${st.pct}%) • ${st.attempts} lượt${statusSuffix}`
+                  : `⚫ Đã thoát (Offline - Chưa nộp bài)`);
             return `
               <div class="student-stat-item ${rCls}">
                 <div class="st-item-top">
-                  <span class="st-item-name">${i + 1}. ${escapeHtmlSafe(st.name)}</span>
-                  <span class="rank-pill ${rCls}">${rIcon} ${escapeHtmlSafe(st.rank)}</span>
+                  <span class="st-item-name">${dotHtml}${i + 1}. ${escapeHtmlSafe(st.name)}</span>
+                  <span class="rank-pill ${rCls}">${rIcon} ${escapeHtmlSafe(displayRank)}</span>
                 </div>
                 <div class="st-item-meta">
                   <span>Khối ${st.grade} • ${escapeHtmlSafe(st.subject)}</span>
@@ -15687,6 +15742,69 @@
         );
       }
     }
+
+  
+    // ==================== NHỊP TIM ONLINE & TỰ ĐỘNG OFFLINE KHI HỌC SINH THOÁT ====================
+    function getActiveStudentStatKey() {
+      const nm = (studentFullName || (currentStudentAccount && currentStudentAccount.fullName) || '').trim();
+      return normalizeStudentKey(nm);
+    }
+
+    function sendStudentPresencePing(isOnlineFlag) {
+      const key = getActiveStudentStatKey();
+      if (!key) return;
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      const isDoing = !!isOnlineFlag && quizVisible;
+      const now = Date.now();
+      const qProg = (isDoing && activeQuestions && activeQuestions.length)
+        ? `Câu ${Math.min(currentIndex + 1, activeQuestions.length)}/${activeQuestions.length}`
+        : '';
+
+      if (studentStatsData.students[key]) {
+        studentStatsData.students[key].isOnline = !!isOnlineFlag;
+        studentStatsData.students[key].isDoingQuiz = isDoing;
+        studentStatsData.students[key].lastActiveAt = now;
+        if (qProg) studentStatsData.students[key].qProgress = qProg;
+        saveStudentStatsData();
+      }
+
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      const safeKey = encodeURIComponent(key.replace(/[.#$\[\]\/]/g, '_'));
+      const payload = {
+        isOnline: !!isOnlineFlag,
+        isDoingQuiz: isDoing,
+        lastActiveAt: now,
+        qProgress: qProg
+      };
+      try {
+        fetch(`${fbUrl}/student_stats/${safeKey}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    // Gửi nhịp tim mỗi 15 giây để báo Online / tiến độ câu hỏi, đồng thời tự làm mới trạng thái Offline trên máy GV
+    setInterval(() => {
+      if (!document.hidden && getActiveStudentStatKey()) {
+        sendStudentPresencePing(true);
+      }
+      renderStudentStatsPanels();
+    }, 15000);
+
+    // Đánh dấu Offline ngay lập tức khi học sinh đóng tab, thoát trình duyệt hoặc ẩn app trên điện thoại
+    window.addEventListener('pagehide', () => sendStudentPresencePing(false));
+    window.addEventListener('beforeunload', () => sendStudentPresencePing(false));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        sendStudentPresencePing(false);
+      } else if (getActiveStudentStatKey()) {
+        sendStudentPresencePing(true);
+      }
+    });
 
   </script>
 </body>
