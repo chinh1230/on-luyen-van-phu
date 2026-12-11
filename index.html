@@ -4862,8 +4862,9 @@
 
           <div id="callDirectLoggedInArea">
             <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-              <input type="text" id="callSearchUserInp" class="stats-search-input" style="flex:1;margin-bottom:0;" placeholder="🔍 Tìm tên hoặc lớp bạn cần gọi..." oninput="renderCallDirectory()" />
-              <button type="button" class="essay-cat-btn" onclick="fetchCallDirectory(true)">🔄 Làm mới danh bạ</button>
+              <input type="text" id="callSearchUserInp" class="stats-search-input" style="flex:1;min-width:160px;margin-bottom:0;" placeholder="🔍 Tìm tên hoặc lớp bạn cần gọi..." oninput="renderCallDirectory()" />
+              <button type="button" id="btnCallFilterOnline" class="essay-cat-btn active" onclick="toggleCallOnlineFilter()" title="Lọc người đang Online">🟢 Đang Online (0)</button>
+              <button type="button" class="essay-cat-btn" onclick="fetchCallDirectory(true)">🔄 Làm mới</button>
             </div>
             <div id="callDirectoryList" class="call-directory-list">
               <div class="stats-empty-note">Đang tải danh bạ tài khoản học sinh...</div>
@@ -14713,6 +14714,7 @@
 
     function handleStudentLogout() {
       if (!confirm('Em có chắc muốn đăng xuất tài khoản này không?')) return;
+      sendAccountPresencePing(false);
       saveCurrentStudentAccount(null);
       playSoundClick();
     }
@@ -15273,14 +15275,39 @@
       if (showClick) playSoundClick();
     }
 
+    let callDirectoryOnlyOnline = true;
+
+    function isAccountActuallyOnline(acc) {
+      if (!acc) return false;
+      const lastBeat = acc.lastActiveAt || 0;
+      return acc.isOnline === true && (Date.now() - lastBeat < 45000);
+    }
+
+    function toggleCallOnlineFilter() {
+      callDirectoryOnlyOnline = !callDirectoryOnlyOnline;
+      renderCallDirectory();
+      playSoundClick();
+    }
+
     function renderCallDirectory() {
       const box = document.getElementById('callDirectoryList');
       if (!box) return;
       const q = (document.getElementById('callSearchUserInp')?.value || '').trim().toLowerCase();
       const myUser = currentStudentAccount ? currentStudentAccount.username : '';
 
-      const list = callDirectoryAccounts.filter((acc) => {
-        if (acc.username === myUser) return false;
+      const others = callDirectoryAccounts.filter((acc) => acc && acc.username && acc.username !== myUser);
+      const onlineCount = others.filter((acc) => isAccountActuallyOnline(acc)).length;
+
+      const filterBtn = document.getElementById('btnCallFilterOnline');
+      if (filterBtn) {
+        filterBtn.classList.toggle('active', callDirectoryOnlyOnline);
+        filterBtn.textContent = callDirectoryOnlyOnline
+          ? `🟢 Đang Online (${onlineCount})`
+          : `👥 Tất cả (${others.length})`;
+      }
+
+      let list = others.filter((acc) => {
+        if (callDirectoryOnlyOnline && !isAccountActuallyOnline(acc)) return false;
         if (!q) return true;
         return (
           (acc.fullName || '').toLowerCase().includes(q) ||
@@ -15289,27 +15316,43 @@
         );
       });
 
+      list.sort((a, b) => {
+        const oa = isAccountActuallyOnline(a) ? 1 : 0;
+        const ob = isAccountActuallyOnline(b) ? 1 : 0;
+        if (ob !== oa) return ob - oa;
+        return (b.lastActiveAt || b.createdAt || 0) - (a.lastActiveAt || a.createdAt || 0);
+      });
+
       if (list.length === 0) {
-        box.innerHTML =
-          '<div class="stats-empty-note">Chưa thấy tài khoản bạn học nào khác.<br/>Hãy nhắc các bạn tạo tài khoản ở nút <strong>👤 Tài khoản HS</strong> hoặc dùng thẻ <strong>👥 Phòng Gọi Nhóm</strong> nhé!</div>';
+        box.innerHTML = callDirectoryOnlyOnline
+          ? '<div class="stats-empty-note">Hiện chưa có bạn nào khác đang <strong>🟢 Online</strong> trong danh bạ.<br/>Em có thể bấm nút <strong>🟢 Đang Online</strong> ở trên để xem tất cả tài khoản, hoặc sang thẻ <strong>👥 Phòng Gọi Nhóm</strong> nhé!</div>'
+          : '<div class="stats-empty-note">Chưa thấy tài khoản bạn học nào khác.<br/>Hãy nhắc các bạn tạo tài khoản ở nút <strong>👤 Tài khoản HS</strong> hoặc dùng thẻ <strong>👥 Phòng Gọi Nhóm</strong> nhé!</div>';
         return;
       }
 
-      box.innerHTML = list.map((acc) => `
-        <div class="call-user-row">
+      box.innerHTML = list.map((acc) => {
+        const isOn = isAccountActuallyOnline(acc);
+        const dotHtml = `<span class="presence-dot ${isOn ? 'online' : 'offline'}"></span>`;
+        const statusTxt = isOn
+          ? '<span style="color:#15803d;font-weight:900;">• Đang Online</span>'
+          : '<span style="color:#64748b;font-weight:700;">• Offline</span>';
+        const disAttr = isOn ? '' : 'disabled title="Bạn này hiện đang Offline"';
+        return `
+        <div class="call-user-row" style="${isOn ? 'border-color:#22c55e;background:#f0fdf4;' : 'opacity:0.75;'}">
           <div class="call-user-info">
             <div class="eco-post-avatar">${escapeHtmlSafe(acc.avatar || '🦁')}</div>
             <div>
-              <div class="eco-post-name">${escapeHtmlSafe(acc.fullName)}</div>
-              <div class="eco-post-time">@${escapeHtmlSafe(acc.username)} • Lớp ${escapeHtmlSafe(acc.className || 'HS')}</div>
+              <div class="eco-post-name">${dotHtml}${escapeHtmlSafe(acc.fullName)}</div>
+              <div class="eco-post-time">@${escapeHtmlSafe(acc.username)} • Lớp ${escapeHtmlSafe(acc.className || 'HS')} ${statusTxt}</div>
             </div>
           </div>
           <div class="call-user-actions">
-            <button type="button" class="btn-call-audio" onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','audio')">📞 Gọi thoại</button>
-            <button type="button" class="btn-call-video" onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','video')">🎥 Gọi video</button>
+            <button type="button" class="btn-call-audio" ${disAttr} onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','audio')">📞 Gọi thoại</button>
+            <button type="button" class="btn-call-video" ${disAttr} onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','video')">🎥 Gọi video</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // ==================== CÁCH 2: PHÒNG GỌI NHÓM JITSI MEET ====================
@@ -15826,7 +15869,27 @@
       return normalizeStudentKey(nm);
     }
 
+    function sendAccountPresencePing(isOnlineFlag) {
+      if (!currentStudentAccount || !currentStudentAccount.username) return;
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      const now = Date.now();
+      const uKey = encodeURIComponent(currentStudentAccount.username);
+      try {
+        fetch(`${fbUrl}/student_accounts/${uKey}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            isOnline: !!isOnlineFlag,
+            lastActiveAt: now
+          }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
     function sendStudentPresencePing(isOnlineFlag) {
+      sendAccountPresencePing(isOnlineFlag);
       const key = getActiveStudentStatKey();
       if (!key) return;
       const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
@@ -15863,12 +15926,17 @@
       } catch (e) {}
     }
 
-    // Gửi nhịp tim mỗi 15 giây để báo Online / tiến độ câu hỏi, đồng thời tự làm mới trạng thái Offline trên máy GV
+    // Gửi nhịp tim mỗi 15 giây để báo Online (cả Bảng thống kê & Danh bạ cuộc gọi), tự làm mới trạng thái Offline
     setInterval(() => {
-      if (!document.hidden && getActiveStudentStatKey()) {
-        sendStudentPresencePing(true);
+      if (!document.hidden) {
+        if (getActiveStudentStatKey()) sendStudentPresencePing(true);
+        else sendAccountPresencePing(true);
       }
       renderStudentStatsPanels();
+      const callModal = document.getElementById('callCenterModal');
+      if (callModal && callModal.classList.contains('open')) {
+        fetchCallDirectory(false);
+      }
     }, 15000);
 
     // ==================== CẢNH BÁO KHI HỌC SINH THOÁT (PHÍA HỌC SINH & GIÁO VIÊN) ====================
@@ -16043,6 +16111,7 @@
         ['Tài khoản & Bảng tin', () => {
           loadLocalPosts();
           loadCurrentStudentAccount();
+          sendAccountPresencePing(true);
           fetchOnlinePosts(false);
         }],
         ['Gọi thoại / Video', () => {
