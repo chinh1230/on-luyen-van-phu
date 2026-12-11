@@ -11775,10 +11775,242 @@
       playTone(1046.5, 'triangle', 0.38, 0.34, 0.42);
     }
 
+    // ==================== KHO 7 ÂM THANH TẤU HÀI KHI HỌC SINH LÀM SAI (WEB AUDIO API) ====================
+    let wrongSoundBag = [];
+
+    function playComedySadTrombone(ctx, now) {
+      // 🎺 "Womp - Womp - Womp - Wooooomp" huyền thoại
+      const notes = [
+        { f1: 311.13, f2: 300, t: 0.00, d: 0.22 },
+        { f1: 293.66, f2: 282, t: 0.24, d: 0.22 },
+        { f1: 277.18, f2: 266, t: 0.48, d: 0.22 },
+        { f1: 261.63, f2: 218, t: 0.72, d: 0.65, vib: true }
+      ];
+      notes.forEach((n) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now + n.t);
+        osc.frequency.setValueAtTime(n.f1, now + n.t);
+        osc.frequency.linearRampToValueAtTime(n.f2, now + n.t + n.d);
+
+        if (n.vib) {
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.setValueAtTime(6.5, now + n.t);
+          lfoGain.gain.setValueAtTime(9, now + n.t);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+          lfo.start(now + n.t);
+          lfo.stop(now + n.t + n.d + 0.05);
+        }
+
+        gain.gain.setValueAtTime(0.001, now + n.t);
+        gain.gain.linearRampToValueAtTime(0.36, now + n.t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.04);
+      });
+    }
+
+    function playComedySlideFall(ctx, now) {
+      // 📉 Còi trượt tụt dốc hoạt hình + tiếng "bộp" chạm đất
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1380, now);
+      osc.frequency.exponentialRampToValueAtTime(175, now + 0.58);
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.60);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.62);
+
+      // Tiếng "bộp"
+      const thud = ctx.createOscillator();
+      const tGain = ctx.createGain();
+      thud.type = 'triangle';
+      thud.frequency.setValueAtTime(140, now + 0.60);
+      thud.frequency.exponentialRampToValueAtTime(42, now + 0.78);
+      tGain.gain.setValueAtTime(0.5, now + 0.60);
+      tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.80);
+      thud.connect(tGain);
+      tGain.connect(ctx.destination);
+      thud.start(now + 0.60);
+      thud.stop(now + 0.82);
+    }
+
+    function playComedyDuckQuack(ctx, now) {
+      // 🦆 Tiếng vịt kêu / kèn hề "Quạc - Quạc - Quạccc!"
+      const quacks = [
+        { t: 0.00, d: 0.14, fStart: 540, fEnd: 340 },
+        { t: 0.18, d: 0.14, fStart: 580, fEnd: 350 },
+        { t: 0.36, d: 0.30, fStart: 520, fEnd: 240 }
+      ];
+      quacks.forEach((q) => {
+        const osc = ctx.createOscillator();
+        const bp = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(q.fStart, now + q.t);
+        osc.frequency.exponentialRampToValueAtTime(q.fEnd, now + q.t + q.d);
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1150, now + q.t);
+        bp.Q.setValueAtTime(3.2, now + q.t);
+        gain.gain.setValueAtTime(0.01, now + q.t);
+        gain.gain.linearRampToValueAtTime(0.45, now + q.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + q.t + q.d);
+        osc.connect(bp);
+        bp.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + q.t);
+        osc.stop(now + q.t + q.d + 0.03);
+      });
+    }
+
+    function playComedySpringBoing(ctx, now) {
+      // 🌀 Lò xo bật tưng hoạt hình "Boinggg!"
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.65);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(18, now);
+      lfoGain.gain.setValueAtTime(75, now);
+      lfoGain.gain.exponentialRampToValueAtTime(8, now + 0.65);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.42, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 0.70);
+      lfo.stop(now + 0.70);
+    }
+
+    function playComedyBaDumTss(ctx, now) {
+      // 🥁 Trống tấu hài "Ba - dum - tss!"
+      // Ba
+      const o1 = ctx.createOscillator();
+      const g1 = ctx.createGain();
+      o1.type = 'sine';
+      o1.frequency.setValueAtTime(190, now);
+      o1.frequency.exponentialRampToValueAtTime(110, now + 0.11);
+      g1.gain.setValueAtTime(0.48, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      o1.connect(g1); g1.connect(ctx.destination);
+      o1.start(now); o1.stop(now + 0.13);
+
+      // Dum
+      const o2 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      o2.type = 'sine';
+      o2.frequency.setValueAtTime(140, now + 0.15);
+      o2.frequency.exponentialRampToValueAtTime(65, now + 0.32);
+      g2.gain.setValueAtTime(0.52, now + 0.15);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      o2.connect(g2); g2.connect(ctx.destination);
+      o2.start(now + 0.15); o2.stop(now + 0.35);
+
+      // Tss (chũm chọe white noise)
+      const bufSize = Math.floor(ctx.sampleRate * 0.42);
+      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(5200, now + 0.34);
+      const gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.32, now + 0.34);
+      gn.gain.exponentialRampToValueAtTime(0.001, now + 0.74);
+      noise.connect(hp); hp.connect(gn); gn.connect(ctx.destination);
+      noise.start(now + 0.34);
+    }
+
+    function playComedyRubberChicken(ctx, now) {
+      // 🐣 Tiếng gà cao su bóp kêu "Oéc... oéccccc!"
+      const osc = ctx.createOscillator();
+      const bp = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.linearRampToValueAtTime(980, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(410, now + 0.56);
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1500, now);
+      bp.Q.setValueAtTime(4.5, now);
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.42, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+      osc.connect(bp); bp.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.60);
+    }
+
+    function playComedyGameShowBuzz(ctx, now) {
+      // 🚨 Còi game show "È... èèèè!"
+      [0, 0.22].forEach((offset, idx) => {
+        const dur = idx === 0 ? 0.16 : 0.42;
+        [150, 158].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + offset);
+          gain.gain.setValueAtTime(0.24, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + offset); osc.stop(now + offset + dur + 0.02);
+        });
+      });
+    }
+
     function playSoundWrong() {
-      playTone(320, 'sawtooth', 0.18, 0, 0.45);
-      playTone(240, 'square', 0.22, 0.14, 0.45);
-      playTone(165, 'sawtooth', 0.38, 0.30, 0.48);
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const effects = [
+          playComedySadTrombone,
+          playComedySlideFall,
+          playComedyDuckQuack,
+          playComedySpringBoing,
+          playComedyBaDumTss,
+          playComedyRubberChicken,
+          playComedyGameShowBuzz
+        ];
+        if (wrongSoundBag.length === 0) {
+          for (let i = 0; i < effects.length; i++) wrongSoundBag.push(i);
+          for (let i = wrongSoundBag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [wrongSoundBag[i], wrongSoundBag[j]] = [wrongSoundBag[j], wrongSoundBag[i]];
+          }
+        }
+        const pick = wrongSoundBag.pop();
+        effects[pick](ctx, now);
+      } catch (e) {
+        playTone(320, 'sawtooth', 0.18, 0, 0.45);
+        playTone(240, 'square', 0.22, 0.14, 0.45);
+        playTone(165, 'sawtooth', 0.38, 0.30, 0.48);
+      }
     }
 
     function playSoundTickNormal() {
