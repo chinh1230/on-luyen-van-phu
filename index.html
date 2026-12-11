@@ -3371,6 +3371,361 @@
       border-radius: 14px;
     }
 
+
+    /* ==================== PHÒNG CHAT HỌC SINH (TRÒ CHUYỆN & TRAO ĐỔI BÀI) ==================== */
+    .btn-chat-top {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      border-color: #fbcfe8;
+      color: #ffffff;
+    }
+
+    .chat-fab-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1140;
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #ffffff;
+      border: 3px solid #fde047;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(219, 39, 119, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-fab-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(219, 39, 119, 0.55);
+    }
+
+    .chat-unread-badge {
+      background: #fde047;
+      color: #9d174d;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .chat-unread-badge.show {
+      display: inline-block;
+      animation: pulse 1.2s infinite;
+    }
+
+    .class-chat-panel {
+      position: fixed;
+      bottom: 78px;
+      left: 20px;
+      width: 370px;
+      height: 510px;
+      max-height: calc(100vh - 100px);
+      background: #ffffff;
+      border: 3px solid #ec4899;
+      border-radius: 22px;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.48);
+      z-index: 1160;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: memePopIn 0.25s ease;
+    }
+
+    .class-chat-panel.open {
+      display: flex;
+    }
+
+    .chat-panel-header {
+      background: linear-gradient(90deg, #9d174d 0%, #db2777 60%, #ec4899 100%);
+      color: #ffffff;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #fbcfe8;
+    }
+
+    .chat-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-header-title {
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fce7f3;
+      opacity: 0.95;
+    }
+
+    .chat-close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .chat-teacher-bar {
+      background: #fdf2f8;
+      border-bottom: 1.5px solid #fbcfe8;
+      padding: 6px 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chat-mod-btn {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #f472b6;
+      background: #ffffff;
+      color: #9d174d;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chat-mod-btn:hover {
+      background: #fce7f3;
+    }
+
+    .chat-mod-btn.locked {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .chat-name-strip {
+      background: #eff6ff;
+      border-bottom: 1.5px solid #bfdbfe;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .chat-name-mini-input {
+      flex: 1;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chat-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+      align-self: flex-start;
+    }
+
+    .chat-msg-row.is-me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-msg-meta {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chat-msg-bubble {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      padding: 8px 11px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: break-word;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      position: relative;
+    }
+
+    .chat-msg-row.is-me .chat-msg-bubble {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      border-radius: 14px 14px 4px 14px;
+    }
+
+    .chat-msg-row.is-teacher .chat-msg-bubble {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #78350f;
+      border-color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .chat-del-msg-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .chat-quick-bar {
+      background: #ffffff;
+      border-top: 1.5px solid #e2e8f0;
+      padding: 6px 8px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .chat-emoji-row, .chat-phrases-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chat-emoji-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-emoji-btn:hover {
+      background: #fde68a;
+    }
+
+    .chat-phrase-btn {
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      color: #9d174d;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chat-phrase-btn:hover {
+      background: #fce7f3;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border-top: 1.5px solid #e2e8f0;
+    }
+
+    .chat-text-input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .chat-text-input:focus {
+      border-color: #ec4899;
+    }
+
+    .chat-send-btn {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chat-send-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .chat-locked-notice {
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px 10px;
+      display: none;
+    }
+
+    .chat-locked-notice.show {
+      display: block;
+    }
+
+    body.device-mobile .chat-fab-btn {
+      bottom: 12px;
+      left: 12px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+
+    body.device-mobile .class-chat-panel {
+      left: 8px;
+      right: 8px;
+      bottom: 62px;
+      width: auto;
+      height: 70vh;
+      border-radius: 16px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -3429,6 +3784,94 @@
       <button type="button" class="calc-key" onclick="calcAppend(',')">,</button>
       <button type="button" class="calc-key op" onclick="calcAppend(')')">)</button>
       <button type="button" class="calc-key eq" style="grid-column:span 1;" onclick="calcEvaluate()">=</button>
+    </div>
+  </div>
+
+  <!-- Nút Mở Nhanh Phòng Chat Học Sinh (Góc dưới bên trái) -->
+  <button type="button" id="chatFabBtn" class="chat-fab-btn" onclick="toggleClassChat()" title="Mở phòng chat lớp học">
+    <span>💬 Phòng Chat HS</span>
+    <span id="fabChatBadge" class="chat-unread-badge">0</span>
+  </button>
+
+  <!-- Khung Phòng Chat Lớp Học -->
+  <div id="classChatPanel" class="class-chat-panel" role="dialog" aria-label="Phòng chat học sinh">
+    <div class="chat-panel-header">
+      <div class="chat-header-left">
+        <div class="chat-header-title">💬 PHÒNG CHAT LỚP HỌC (KHỐI 4–5)</div>
+        <div id="chatStatusPill" class="chat-status-pill">💻 Chế độ cục bộ (Cùng thiết bị / Tab)</div>
+      </div>
+      <button type="button" class="chat-close-btn" onclick="toggleClassChat(false)">✖</button>
+    </div>
+
+    <!-- Thanh Quản Trị Giáo Viên (Chỉ hiện khi mở Chế độ Giáo viên) -->
+    <div class="chat-teacher-bar teacher-only-ui">
+      <button type="button" id="btnLockChat" class="chat-mod-btn" onclick="toggleChatLock()">🔒 Khóa chat</button>
+      <button type="button" class="chat-mod-btn" onclick="openChatServerModal()">🌐 Kết nối Online</button>
+      <button type="button" class="chat-mod-btn" onclick="clearAllChatMessages()">🗑️ Xóa hết</button>
+    </div>
+
+    <!-- Thanh hiển thị/nhập tên học sinh trong phòng chat -->
+    <div class="chat-name-strip">
+      <span>👤 Tên của em:</span>
+      <input type="text" id="chatStudentNameInput" class="chat-name-mini-input" placeholder="Nhập họ tên để trò chuyện..." maxlength="40" oninput="syncChatNameToMain()" />
+    </div>
+
+    <div id="chatLockedNotice" class="chat-locked-notice">🔒 Giáo viên đang tạm khóa phòng chat để các em tập trung làm bài!</div>
+
+    <!-- Danh sách tin nhắn -->
+    <div id="chatMessagesArea" class="chat-messages-area"></div>
+
+    <!-- Thanh Biểu cảm & Tin nhắn nhanh -->
+    <div class="chat-quick-bar">
+      <div class="chat-emoji-row">
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👋')">👋</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😊')">😊</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👍')">👍</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🎉')">🎉</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👏')">👏</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('💡')">💡</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('❓')">❓</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🔥')">🔥</button>
+        <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('❤️')">❤️</button>
+      </div>
+      <div class="chat-phrases-row">
+        <button type="button" class="chat-phrase-btn" onclick="sendQuickChatPhrase('Chào cả lớp nhé! 👋')">Chào cả lớp! 👋</button>
+        <button type="button" class="chat-phrase-btn" onclick="sendQuickChatPhrase('Câu này làm thế nào thế các bạn? 🤔')">Hỏi bài 🤔 </button>
+        <button type="button" class="chat-phrase-btn" onclick="sendQuickChatPhrase('Cố lên các bạn ơi! 💪🔥')">Cố lên! 💪</button>
+        <button type="button" class="chat-phrase-btn" onclick="sendQuickChatPhrase('Chúc mừng bạn giỏi quá! 🎉👏')">Chúc mừng! 🎉</button>
+      </div>
+    </div>
+
+    <!-- Ô nhập tin nhắn -->
+    <div class="chat-input-bar">
+      <input type="text" id="chatTextInput" class="chat-text-input" placeholder="Nhập tin nhắn lịch sự để trò chuyện..." maxlength="250" onkeydown="if(event.key==='Enter') sendClassChatMessage()" />
+      <button type="button" id="chatSendBtn" class="chat-send-btn" onclick="sendClassChatMessage()">Gửi ➤</button>
+    </div>
+  </div>
+
+  <!-- Modal Cài Đặt Kết Nối Chat Online Nhiều Thiết Bị (Firebase Realtime DB) -->
+  <div id="chatServerModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:540px;border-color:#ec4899;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #9d174d, #db2777);">
+        <h3>🌐 KẾT NỐI PHÒNG CHAT ONLINE NHIỀU ĐIỆN THOẠI</h3>
+        <button class="btn-close-modal" onclick="closeChatServerModal()">✖ Đóng</button>
+      </div>
+      <div class="modal-body" style="text-align:left;">
+        <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;line-height:1.55;">
+          Mặc định phòng chat hoạt động ngay lập tức trên cùng thiết bị/trình duyệt. Để <strong>nhiều học sinh ở nhà dùng các điện thoại khác nhau</strong> có thể nhắn tin trực tiếp với nhau theo thời gian thực, thầy/cô dán đường link <strong>Firebase Realtime Database</strong> (ví dụ: <code>https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app</code>) vào ô bên dưới:
+        </p>
+        <div class="voice-setting-group" style="margin-bottom:10px;">
+          <div class="voice-setting-label"><span>🔗 Đường link Firebase Realtime Database URL:</span></div>
+          <input type="url" id="chatServerUrlInput" class="voice-select-box" placeholder="https://...-default-rtdb.firebaseio.com" />
+        </div>
+        <p style="font-size:0.82rem;color:#64748b;margin-bottom:12px;line-height:1.45;">
+          💡 <em>Mẹo cố định cho cả lớp:</em> Thầy/cô cũng có thể dán trực tiếp link này vào dòng <code>DEFAULT_CHAT_FIREBASE_URL</code> trong tệp HTML trước khi tải lên GitHub để mọi học sinh mở link là chat trực tuyến được ngay.
+        </p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeChatServerModal()">Đóng</button>
+          <button type="button" class="btn-song-ctrl btn-song-play" onclick="saveChatServerConfig()">💾 Lưu kết nối Online</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3732,6 +4175,7 @@
         <span id="deviceBadge" class="device-pill">💻 Máy tính</span>
         <span id="teacherUnlockedBadge" class="teacher-badge-pill">👨‍🏫 Chế độ GV đang mở</span>
         <button id="btnToggleStatsPanels" class="btn-icon active" onclick="toggleSideStatsPanels()" title="Ẩn hoặc hiện 2 bảng thống kê học sinh hai bên màn hình">📊 Thống kê HS (<span id="headerTotalStudents">0</span>)</button>
+        <button id="btnHeaderChat" class="btn-icon btn-chat-top" onclick="toggleClassChat()" title="Mở phòng chat để học sinh trò chuyện và trao đổi bài">💬 Phòng Chat HS <span id="headerChatBadge" class="chat-unread-badge">0</span></button>
         <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
@@ -11986,6 +12430,398 @@
 
     loadStudentStatsData();
     renderStudentStatsPanels();
+
+  
+    // ==================== HỆ THỐNG PHÒNG CHAT HỌC SINH (CỤC BỘ & ONLINE FIREBASE) ====================
+    // Thầy/cô có thể dán link Firebase Realtime Database vào đây để mọi điện thoại chat trực tuyến với nhau:
+    const DEFAULT_CHAT_FIREBASE_URL = "";
+    const CHAT_STORAGE_KEY = "dau_truong_class_chat_msgs_v1";
+    const CHAT_META_KEY = "dau_truong_class_chat_meta_v1";
+    const CHAT_SERVER_URL_KEY = "dau_truong_chat_firebase_url_v1";
+
+    let classChatOpen = false;
+    let classChatMessages = [];
+    let classChatLocked = false;
+    let unreadChatCount = 0;
+    let lastChatSendTime = 0;
+    let chatPollTimer = null;
+
+    const BAD_WORDS_LIST = [
+      'đm', 'dm', 'đkm', 'dkm', 'vcl', 'vl', 'đéo', 'deo', 'ngu si', 'óc chó', 'oc cho',
+      'mất dạy', 'mat day', 'chửi thề', 'cút đi', 'cut di', 'đồ ngu', 'do ngu', 'con điên', 'thằng điên'
+    ];
+
+    function getChatFirebaseUrl() {
+      try {
+        const saved = localStorage.getItem(CHAT_SERVER_URL_KEY);
+        if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
+      } catch (e) {}
+      return DEFAULT_CHAT_FIREBASE_URL.trim().replace(/\/+$/, '');
+    }
+
+    function filterKidSafeText(text) {
+      let cleaned = String(text || '').trim();
+      BAD_WORDS_LIST.forEach((w) => {
+        const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        cleaned = cleaned.replace(re, '***');
+      });
+      return cleaned;
+    }
+
+    function loadLocalChatData() {
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) classChatMessages = arr;
+        }
+        const metaRaw = localStorage.getItem(CHAT_META_KEY);
+        if (metaRaw) {
+          const meta = JSON.parse(metaRaw);
+          classChatLocked = !!(meta && meta.locked);
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalChatData() {
+      try {
+        const trimmed = classChatMessages.slice(-120);
+        classChatMessages = trimmed;
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(trimmed));
+        localStorage.setItem(CHAT_META_KEY, JSON.stringify({ locked: classChatLocked }));
+      } catch (e) {}
+    }
+
+    function updateChatStatusUI() {
+      const pill = document.getElementById('chatStatusPill');
+      const url = getChatFirebaseUrl();
+      if (pill) {
+        pill.textContent = url
+          ? '🟢 Đang kết nối Online (Nhiều điện thoại cùng chat)'
+          : '💻 Chế độ cục bộ (Cùng máy / Nhiều tab)';
+      }
+
+      const lockedBanner = document.getElementById('chatLockedNotice');
+      const inputEl = document.getElementById('chatTextInput');
+      const sendBtn = document.getElementById('chatSendBtn');
+      const lockBtn = document.getElementById('btnLockChat');
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+
+      if (lockedBanner) lockedBanner.classList.toggle('show', classChatLocked);
+      if (lockBtn) {
+        lockBtn.textContent = classChatLocked ? '🔓 Mở khóa chat' : '🔒 Khóa chat';
+        lockBtn.classList.toggle('locked', classChatLocked);
+      }
+      const disableForStudent = classChatLocked && !isTeacher;
+      if (inputEl) {
+        inputEl.disabled = disableForStudent;
+        inputEl.placeholder = disableForStudent
+          ? 'Phòng chat đang tạm khóa...'
+          : 'Nhập tin nhắn lịch sự để trò chuyện...';
+      }
+      if (sendBtn) sendBtn.disabled = disableForStudent;
+    }
+
+    function updateUnreadBadges() {
+      const b1 = document.getElementById('headerChatBadge');
+      const b2 = document.getElementById('fabChatBadge');
+      [b1, b2].forEach((el) => {
+        if (!el) return;
+        el.textContent = unreadChatCount > 99 ? '99+' : String(unreadChatCount);
+        el.classList.toggle('show', unreadChatCount > 0 && !classChatOpen);
+      });
+    }
+
+    function syncMainNameToChat() {
+      const mainInp = document.getElementById('studentNameInput');
+      const chatInp = document.getElementById('chatStudentNameInput');
+      if (!chatInp) return;
+      const val = (studentFullName || (mainInp ? mainInp.value.trim() : '') || '').trim();
+      if (val && !chatInp.value.trim()) {
+        chatInp.value = val;
+      }
+    }
+
+    function syncChatNameToMain() {
+      const mainInp = document.getElementById('studentNameInput');
+      const chatInp = document.getElementById('chatStudentNameInput');
+      if (!chatInp) return;
+      const val = chatInp.value.trim();
+      if (val && mainInp && !mainInp.value.trim()) {
+        mainInp.value = val;
+      }
+    }
+
+    function getCurrentChatSenderName() {
+      const chatInp = document.getElementById('chatStudentNameInput');
+      const mainInp = document.getElementById('studentNameInput');
+      const name = (chatInp ? chatInp.value.trim() : '') || studentFullName || (mainInp ? mainInp.value.trim() : '');
+      return name.trim();
+    }
+
+    function toggleClassChat(forceState) {
+      classChatOpen = typeof forceState === 'boolean' ? forceState : !classChatOpen;
+      const panel = document.getElementById('classChatPanel');
+      if (panel) panel.classList.toggle('open', classChatOpen);
+      if (classChatOpen) {
+        unreadChatCount = 0;
+        updateUnreadBadges();
+        syncMainNameToChat();
+        updateChatStatusUI();
+        renderClassChatMessages(true);
+        fetchOnlineChatMessages();
+      }
+      playSoundClick();
+    }
+
+    function renderClassChatMessages(scrollBottom) {
+      const area = document.getElementById('chatMessagesArea');
+      if (!area) return;
+      const myName = getCurrentChatSenderName().toLowerCase();
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+
+      if (classChatMessages.length === 0) {
+        area.innerHTML =
+          '<div class="stats-empty-note" style="margin:auto;">👋 Chào mừng các em đến với <strong>Phòng Chat Lớp Học</strong>!<br/>Hãy nhắn lời chào hoặc trao đổi những câu hỏi khó một cách lịch sự, thân thiện nhé!</div>';
+        return;
+      }
+
+      area.innerHTML = classChatMessages.map((msg) => {
+        const isMe = myName && (msg.sender || '').trim().toLowerCase() === myName;
+        const rowCls = 'chat-msg-row' + (isMe ? ' is-me' : '') + (msg.isTeacher ? ' is-teacher' : '');
+        const senderLabel = msg.isTeacher
+          ? `👨‍🏫 ${escapeHtmlSafe(msg.sender)} (GV)`
+          : `${escapeHtmlSafe(msg.sender)} (K${msg.grade || 5})`;
+        const delBtn = isTeacher
+          ? `<button type="button" class="chat-del-msg-btn" onclick="deleteSingleChatMsg('${escapeHtmlSafe(msg.id)}')" title="Xóa tin nhắn này">×</button>`
+          : '';
+        return `
+          <div class="${rowCls}">
+            <div class="chat-msg-meta">
+              <span>${senderLabel}</span>
+              <span>• ${escapeHtmlSafe(msg.timeStr || '')}</span>
+              ${delBtn}
+            </div>
+            <div class="chat-msg-bubble">${escapeHtmlSafe(msg.text)}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (scrollBottom) {
+        area.scrollTop = area.scrollHeight;
+      }
+    }
+
+    function insertChatEmoji(emoji) {
+      const inp = document.getElementById('chatTextInput');
+      if (!inp || inp.disabled) return;
+      inp.value = (inp.value + emoji).slice(0, 250);
+      inp.focus();
+      playSoundClick();
+    }
+
+    function sendQuickChatPhrase(phrase) {
+      const inp = document.getElementById('chatTextInput');
+      if (!inp || inp.disabled) return;
+      inp.value = phrase;
+      sendClassChatMessage();
+    }
+
+    async function sendClassChatMessage() {
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      if (classChatLocked && !isTeacher) {
+        alert('Phòng chat đang được giáo viên tạm khóa để làm bài!');
+        return;
+      }
+
+      const sender = getCurrentChatSenderName();
+      if (!sender) {
+        const chatInp = document.getElementById('chatStudentNameInput');
+        if (chatInp) chatInp.focus();
+        alert('⚠️ Em hãy nhập họ tên của mình trước khi gửi tin nhắn nhé!');
+        return;
+      }
+
+      const inp = document.getElementById('chatTextInput');
+      const rawText = inp ? inp.value.trim() : '';
+      if (!rawText) return;
+
+      const now = Date.now();
+      if (!isTeacher && now - lastChatSendTime < 2000) {
+        alert('⏳ Em gửi chậm lại một chút nhé (mỗi 2 giây gửi 1 tin)!');
+        return;
+      }
+      lastChatSendTime = now;
+
+      const safeText = filterKidSafeText(rawText);
+      const timeStr = new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const msgObj = {
+        id: 'm_' + now + '_' + Math.floor(Math.random() * 10000),
+        sender: sender,
+        grade: selectedGrade || 5,
+        isTeacher: isTeacher,
+        text: safeText,
+        ts: now,
+        timeStr: timeStr
+      };
+
+      if (inp) inp.value = '';
+      classChatMessages.push(msgObj);
+      saveLocalChatData();
+      renderClassChatMessages(true);
+      playSoundClick();
+
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/class_chat_messages/${msgObj.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(msgObj)
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function deleteSingleChatMsg(msgId) {
+      if (!document.body.classList.contains('teacher-unlocked')) return;
+      classChatMessages = classChatMessages.filter((m) => m.id !== msgId);
+      saveLocalChatData();
+      renderClassChatMessages(false);
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/class_chat_messages/${msgId}.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    async function clearAllChatMessages() {
+      if (!document.body.classList.contains('teacher-unlocked')) return;
+      if (!confirm('Thầy/cô có chắc muốn xóa toàn bộ tin nhắn trong phòng chat lớp không?')) return;
+      classChatMessages = [];
+      saveLocalChatData();
+      renderClassChatMessages(true);
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/class_chat_messages.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    async function toggleChatLock() {
+      if (!document.body.classList.contains('teacher-unlocked')) return;
+      classChatLocked = !classChatLocked;
+      saveLocalChatData();
+      updateChatStatusUI();
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/class_chat_meta.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ locked: classChatLocked })
+          });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    function openChatServerModal() {
+      const inp = document.getElementById('chatServerUrlInput');
+      if (inp) inp.value = getChatFirebaseUrl();
+      document.getElementById('chatServerModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeChatServerModal() {
+      document.getElementById('chatServerModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function saveChatServerConfig() {
+      const inp = document.getElementById('chatServerUrlInput');
+      const val = inp ? inp.value.trim().replace(/\/+$/, '') : '';
+      try {
+        if (val) localStorage.setItem(CHAT_SERVER_URL_KEY, val);
+        else localStorage.removeItem(CHAT_SERVER_URL_KEY);
+      } catch (e) {}
+      updateChatStatusUI();
+      closeChatServerModal();
+      startOnlineChatPolling();
+      alert(val ? '✅ Đã kết nối phòng chat Online qua Firebase! Các em có thể nhắn tin trực tiếp với nhau từ nhiều điện thoại.' : 'Đã chuyển về chế độ chat cục bộ.');
+    }
+
+    async function fetchOnlineChatMessages() {
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const [msgRes, metaRes] = await Promise.all([
+          fetch(`${fbUrl}/class_chat_messages.json`),
+          fetch(`${fbUrl}/class_chat_meta.json`)
+        ]);
+        if (metaRes.ok) {
+          const meta = await metaRes.json();
+          if (meta && typeof meta.locked === 'boolean') {
+            classChatLocked = meta.locked;
+            updateChatStatusUI();
+          }
+        }
+        if (msgRes.ok) {
+          const data = await msgRes.json();
+          const prevCount = classChatMessages.length;
+          if (data && typeof data === 'object') {
+            const arr = Object.values(data).filter((m) => m && m.text).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+            const nextList = arr.slice(-120);
+            if (nextList.length > prevCount && !classChatOpen) {
+              unreadChatCount += (nextList.length - prevCount);
+              updateUnreadBadges();
+            }
+            if (JSON.stringify(nextList.map((x) => x.id)) !== JSON.stringify(classChatMessages.map((x) => x.id))) {
+              classChatMessages = nextList;
+              saveLocalChatData();
+              renderClassChatMessages(true);
+            }
+          } else if (data === null && classChatMessages.length > 0) {
+            classChatMessages = [];
+            saveLocalChatData();
+            renderClassChatMessages(true);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function startOnlineChatPolling() {
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      if (getChatFirebaseUrl()) {
+        fetchOnlineChatMessages();
+        chatPollTimer = setInterval(fetchOnlineChatMessages, 3500);
+      }
+    }
+
+    // Đồng bộ tức thì khi mở nhiều tab trên cùng trình duyệt
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === CHAT_STORAGE_KEY || ev.key === CHAT_META_KEY) {
+        const oldLen = classChatMessages.length;
+        loadLocalChatData();
+        if (classChatMessages.length > oldLen && !classChatOpen) {
+          unreadChatCount += (classChatMessages.length - oldLen);
+          updateUnreadBadges();
+        }
+        updateChatStatusUI();
+        renderClassChatMessages(true);
+      }
+    });
+
+    // Khởi tạo phòng chat ngay khi tải trang
+    loadLocalChatData();
+    syncMainNameToChat();
+    updateChatStatusUI();
+    renderClassChatMessages(true);
+    startOnlineChatPolling();
 
   </script>
 </body>
