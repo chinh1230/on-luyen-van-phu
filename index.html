@@ -14014,8 +14014,7 @@
       } catch (e) {}
     }
 
-    loadStudentStatsData();
-    renderStudentStatsPanels();
+
 
   
     // ==================== HỆ THỐNG PHÒNG CHAT HỌC SINH (CỤC BỘ & ONLINE FIREBASE) ====================
@@ -14438,12 +14437,7 @@
       }
     });
 
-    // Khởi tạo phòng chat ngay khi tải trang
-    loadLocalChatData();
-    syncMainNameToChat();
-    updateChatStatusUI();
-    renderClassChatMessages(true);
-    startOnlineChatPolling();
+
 
   
     // ==================== HỆ SINH THÁI TÀI KHOẢN & GÓC KHOE THÀNH TÍCH HỌC SINH ====================
@@ -15127,10 +15121,7 @@
       } catch (e) {}
     }
 
-    // Khởi tạo hệ sinh thái tài khoản & bảng tin thành tích
-    loadLocalPosts();
-    loadCurrentStudentAccount();
-    fetchOnlinePosts(false);
+
 
   
     // ==================== HỆ THỐNG GỌI THOẠI & VIDEO (CÁCH 1: 1-1 WEBRTC + CÁCH 2: PHÒNG NHÓM JITSI) ====================
@@ -15772,8 +15763,7 @@
       }
     }
 
-    loadCallLockStateLocal();
-    fetchCallFeatureLockState();
+
 
   
     // ==================== CÀI ĐẶT ỨNG DỤNG TRỰC TIẾP TỪ WEB (PWA) ====================
@@ -16037,6 +16027,37 @@
         }
       }
     });
+
+  
+    // ==================== KHỞI CHẠY TẬP TRUNG TOÀN BỘ CHỨC NĂNG (SAU KHI ĐÃ KHAI BÁO ĐỦ BIẾN) ====================
+    (function bootstrapAllModules() {
+      const steps = [
+        ['Thống kê HS', () => { loadStudentStatsData(); renderStudentStatsPanels(); }],
+        ['Phòng Chat HS', () => {
+          loadLocalChatData();
+          syncMainNameToChat();
+          updateChatStatusUI();
+          renderClassChatMessages(true);
+          startOnlineChatPolling();
+        }],
+        ['Tài khoản & Bảng tin', () => {
+          loadLocalPosts();
+          loadCurrentStudentAccount();
+          fetchOnlinePosts(false);
+        }],
+        ['Gọi thoại / Video', () => {
+          loadCallLockStateLocal();
+          fetchCallFeatureLockState();
+        }]
+      ];
+      steps.forEach(([label, fn]) => {
+        try {
+          fn();
+        } catch (err) {
+          console.error('[Đấu Trường] Lỗi khởi chạy ' + label + ':', err);
+        }
+      });
+    })();
 
   </script>
 </body>
