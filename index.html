@@ -2798,6 +2798,42 @@
       line-height: 1.55;
     }
 
+    .guide-example-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      color: #1e3a8a;
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    .guide-example-box strong {
+      color: #0369a1;
+    }
+
+    .feedback-example-box {
+      margin-top: 10px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px dashed #0284c7;
+      border-left: 5px solid #0284c7;
+      color: #0f172a;
+      font-size: calc(0.98rem * var(--q-scale));
+      line-height: 1.55;
+    }
+
+    .feedback-example-title {
+      font-weight: 900;
+      color: #0369a1;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* Author Information Card in Footer */
     .author-info-card {
       background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
@@ -3000,6 +3036,7 @@
     .level-stat-row.lv-ht { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
     .level-stat-row.lv-ccg { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
     .level-stat-row.lv-active { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .level-stat-row.lv-violation { background: #7f1d1d; color: #fef08a; border-color: #ef4444; font-weight: 900; }
 
     .level-count-badge {
       background: rgba(255, 255, 255, 0.85);
@@ -3099,6 +3136,7 @@
     .student-stat-item.rank-ht { border-left-color: #0284c7; background: #f0f9ff; }
     .student-stat-item.rank-ccg { border-left-color: #dc2626; background: #fef2f2; }
     .student-stat-item.rank-doing { border-left-color: #9333ea; background: #faf5ff; }
+    .student-stat-item.rank-violation { border-left-color: #991b1b; background: #fef2f2; border-color: #f87171; }
 
     .st-item-top {
       display: flex;
@@ -3129,6 +3167,15 @@
     .rank-pill.rank-ht { background: #0284c7; color: #ffffff; }
     .rank-pill.rank-ccg { background: #dc2626; color: #ffffff; }
     .rank-pill.rank-doing { background: #9333ea; color: #ffffff; }
+    .rank-pill.rank-violation { background: #991b1b; color: #fef08a; border: 1px solid #ef4444; }
+
+    /* Chống bôi đen sao chép câu hỏi khi đang làm bài */
+    #quizScreen .question-box,
+    #quizScreen .options-grid,
+    #quizScreen .reading-passage-body {
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
     .st-item-meta {
       font-size: 0.74rem;
@@ -4677,6 +4724,35 @@
   <!-- Khung Cảnh Báo Học Sinh Thoát Giữa Chừng -->
   <div id="exitAlertStack" class="exit-alert-stack" aria-live="assertive"></div>
 
+  <!-- Modal Biên Bản Phạm Quy (Khi học sinh thoát / mở trang khác lúc đang làm bài) -->
+  <div id="violationModal" class="modal-overlay" style="z-index:1500;background:rgba(15,23,42,0.86);">
+    <div class="modal-box" style="max-width:560px;border:4px solid #ef4444;box-shadow:0 25px 65px rgba(220,38,38,0.55);">
+      <div class="modal-header" style="background:linear-gradient(90deg, #7f1d1d, #dc2626);">
+        <h3>🚨 VI PHẠM QUY CHẾ: HỌC SINH PHẠM QUY!</h3>
+      </div>
+      <div class="modal-body" style="text-align:center;background:#fef2f2;">
+        <div style="font-size:3.6rem;line-height:1.1;margin-bottom:8px;">🚫</div>
+        <div id="violationStudentTitle" style="font-size:1.22rem;font-weight:900;color:#991b1b;margin-bottom:8px;">
+          Học sinh đã bị đánh dấu PHẠM QUY!
+        </div>
+        <div id="violationDetailBox" style="background:#ffffff;border:2px solid #fca5a5;border-radius:14px;padding:12px 14px;text-align:left;font-size:0.94rem;color:#1e293b;line-height:1.55;margin-bottom:14px;">
+          Hệ thống phát hiện em đã rời khỏi màn hình làm bài / mở trang khác khi chưa nộp bài.
+        </div>
+        <div style="font-size:0.88rem;font-weight:800;color:#7f1d1d;margin-bottom:16px;">
+          ⚠️ Bài làm hiện tại đã bị <strong>HỦY KẾT QUẢ (0 điểm – Phạm quy)</strong> và gửi báo cáo trực tiếp về bảng theo dõi của Giáo viên. Để làm lại, em bắt buộc phải tạo một bộ đề mới khác!
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-eco-publish" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:12px 20px;font-size:0.96rem;" onclick="restartAfterViolation()">
+            🔄 Tạo đề mới khác để làm lại
+          </button>
+          <button type="button" class="btn-song-ctrl" style="background:#64748b;padding:12px 18px;font-size:0.94rem;" onclick="closeViolationModalToHome()">
+            🏠 Về màn hình chính
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Meme Popup Vui Nhộn -->
   <div id="memeToast" class="meme-toast">
     <div id="memeAvatar" class="meme-avatar">😎</div>
@@ -5345,6 +5421,10 @@
           <span>⏳ Đang làm bài</span>
           <span id="statCountDoing" class="level-count-badge">0</span>
         </div>
+        <div class="level-stat-row lv-violation">
+          <span>🚨 Phạm quy (Rời bài)</span>
+          <span id="statCountViolation" class="level-count-badge" style="color:#991b1b;">0</span>
+        </div>
 
         <div class="side-section-title">
           <span>🏆 Bảng vàng tiêu biểu</span>
@@ -5616,6 +5696,10 @@
           <div id="chantBody" class="chant-body"></div>
         </div>
         <div id="feedbackText" class="feedback-text"></div>
+        <div id="feedbackExampleBox" class="feedback-example-box" style="display:none;">
+          <div class="feedback-example-title">📌 Ví dụ cụ thể minh họa:</div>
+          <div id="feedbackExampleText"></div>
+        </div>
 
         <!-- Khung mở rộng kiến thức: Bài văn mẫu / Mốc thời gian lịch sử -->
         <div id="knowledgeCard" class="knowledge-card">
@@ -8559,6 +8643,10 @@
     }
 
     function openPoemModal() {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này! Nếu thoát ra ngoài hệ thống sẽ tính là PHẠM QUY.');
+        return;
+      }
       stopSpeech();
       playSoundClick();
       const body = document.getElementById('poemModalBody');
@@ -10497,6 +10585,10 @@
 
     // 2. Modal Thư viện Văn mẫu & Mốc Lịch sử
     function openLibraryModal(tabName) {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này! Nếu thoát ra ngoài hệ thống sẽ tính là PHẠM QUY.');
+        return;
+      }
       document.getElementById('libraryModal').classList.add('open');
       switchLibraryTab(tabName);
       playSoundClick();
@@ -12631,6 +12723,21 @@
         playSoundNewRound();
       }
 
+      currentQuizViolated = false;
+      studentLeftMidQuizFlag = false;
+      const violModal = document.getElementById('violationModal');
+      if (violModal) violModal.classList.remove('open');
+      // Đóng toàn bộ cửa sổ phụ (Thư viện, Phòng chat, Bảng tin, Gọi) khi bắt đầu làm bài
+      ['libraryModal', 'poemModal', 'socialFeedModal', 'callCenterModal'].forEach((mid) => {
+        const mEl = document.getElementById(mid);
+        if (mEl) mEl.classList.remove('open');
+      });
+      if (typeof classChatOpen !== 'undefined' && classChatOpen) {
+        classChatOpen = false;
+        const cPanel = document.getElementById('classChatPanel');
+        if (cPanel) cPanel.classList.remove('open');
+      }
+
       activeQuestions = buildFreshQuestionSet(selectedQuestionCount);
       currentIdx = 0;
       score = 0;
@@ -12654,11 +12761,10 @@
     }
 
     function resetGame() {
-      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (quizVisible && activeQuestions && activeQuestions.length > 0 && currentIdx < activeQuestions.length) {
-        const ok = confirm('⚠️ CẢNH BÁO: Em đang làm bài dở! Nếu thoát ra lúc này, hệ thống sẽ báo về máy Giáo viên và kết quả bài đang làm sẽ bị hủy. Em có chắc muốn thoát không?');
+      if (isQuizActiveNow()) {
+        const ok = confirm('🚨 CẢNH BÁO PHẠM QUY: Em đang làm bài kiểm tra! Nếu thoát ra lúc này, hệ thống sẽ đánh dấu em PHẠM QUY (0 điểm) và báo ngay về máy Giáo viên. Em có chắc muốn thoát không?');
         if (!ok) return;
-        recordStudentExitWarning('Bấm nút thoát giữa chừng');
+        triggerStudentRuleViolation('Bấm nút thoát giữa chừng khi chưa nộp bài', false);
       }
       toggleMathCalc(false);
       clearInterval(timerInterval);
@@ -12931,17 +13037,274 @@
       document.getElementById('btnNext').classList.add('show');
     }
 
+    function enrichStepByStepExplanation(rawExp, qObj) {
+      const exp = (rawExp || '').trim();
+      if (!qObj) return exp;
+      const ansText = (qObj.options && typeof qObj.correctIndex === 'number') ? qObj.options[qObj.correctIndex] : '';
+      // Nếu lời giải đang quá ngắn (chỉ ghi phép tính tắt), tự động bổ sung lời dẫn từng bước rõ ràng
+      if (exp.length < 48 && qObj.subject === 'toan') {
+        const t = (qObj.topic || '').toLowerCase();
+        if (t.includes('hình thang')) {
+          return `Bước 1: Áp dụng công thức tính diện tích hình thang S = (đáy lớn + đáy bé) × chiều cao : 2.\nBước 2: Thay số và tính: ${exp}\nVậy đáp án đúng là ${ansText}.`;
+        }
+        if (t.includes('hình tròn')) {
+          return `Bước 1: Áp dụng công thức tính diện tích hình tròn S = r × r × 3,14 (hoặc chu vi C = d × 3,14 = r × 2 × 3,14).\nBước 2: Tính toán: ${exp}\nVậy đáp án đúng là ${ansText}.`;
+        }
+        if (t.includes('vận tốc') || t.includes('quãng đường') || t.includes('thời gian')) {
+          return `Bước 1: Nhớ quy tắc chuyển động đều (v = s : t ; s = v × t ; t = s : v).\nBước 2: Thay số tính: ${exp}\nVậy đáp án đúng là ${ansText}.`;
+        }
+        if (t.includes('phần trăm') || t.includes('biểu đồ')) {
+          return `Bước 1: Xác định tổng tỉ số phần trăm là 100% hoặc công thức tìm tỉ số phần trăm.\nBước 2: Tính toán: ${exp}\nVậy đáp án đúng là ${ansText}.`;
+        }
+        return `Các bước thực hiện: ${exp} (Đối chiếu với các phương án, ta chọn đáp án đúng là: ${ansText}).`;
+      }
+      return exp;
+    }
+
+    function getConcreteExampleForQuestion(qObj) {
+      if (!qObj) return '';
+      const sub = qObj.subject || '';
+      const topic = (qObj.topic || '').toLowerCase();
+      const qText = (qObj.question || '').toLowerCase();
+      const hay = topic + ' ' + qText;
+
+      // ===== 1. MÔN TOÁN =====
+      if (sub === 'toan') {
+        if (hay.includes('thuận tiện') || hay.includes('tính chất phép nhân')) {
+          return 'Tính thuận tiện: 2,5 × 7,3 × 4.\n→ Nhóm các số nhân với nhau ra số tròn chục/tròn đơn vị: (2,5 × 4) × 7,3 = 10 × 7,3 = 73.\nHoặc: 14,5 × 6,2 + 14,5 × 3,8 = 14,5 × (6,2 + 3,8) = 14,5 × 10 = 145.';
+        }
+        if (hay.includes('hình thang')) {
+          return 'Một hình thang có đáy lớn 10 cm, đáy bé 6 cm, chiều cao 4 cm.\n→ Diện tích hình thang là: (10 + 6) × 4 : 2 = 16 × 4 : 2 = 32 (cm²).';
+        }
+        if (hay.includes('tam giác')) {
+          return 'Một hình tam giác có độ dài đáy 10 cm và chiều cao 6 cm.\n→ Diện tích hình tam giác là: (10 × 6) : 2 = 60 : 2 = 30 (cm²). (Lưu ý: nếu đáy và chiều cao khác đơn vị đo thì phải đổi về cùng một đơn vị trước khi tính).';
+        }
+        if (hay.includes('chu vi hình tròn') || hay.includes('bánh xe')) {
+          return 'Hình tròn có đường kính d = 4 cm (hoặc bán kính r = 2 cm).\n→ Chu vi hình tròn là: C = 4 × 3,14 = 12,56 (cm).';
+        }
+        if (hay.includes('hình tròn') || hay.includes('bồn hoa')) {
+          return 'Hình tròn có bán kính r = 2 cm.\n→ Diện tích hình tròn là: S = 2 × 2 × 3,14 = 12,56 (cm²).';
+        }
+        if (hay.includes('hình hộp chữ nhật') || hay.includes('bể nước')) {
+          return 'Hình hộp chữ nhật có chiều dài 5 cm, chiều rộng 3 cm, chiều cao 4 cm.\n→ Diện tích xung quanh: (5 + 3) × 2 × 4 = 64 (cm²).\n→ Thể tích: 5 × 3 × 4 = 60 (cm³).';
+        }
+        if (hay.includes('hình lập phương')) {
+          return 'Hình lập phương có cạnh a = 3 cm.\n→ Diện tích xung quanh (4 mặt): 3 × 3 × 4 = 36 (cm²).\n→ Diện tích toàn phần (6 mặt): 3 × 3 × 6 = 54 (cm²).\n→ Thể tích: 3 × 3 × 3 = 27 (cm³).';
+        }
+        if (hay.includes('hình chữ nhật')) {
+          return 'Mảnh vườn hình chữ nhật có chiều dài 15 m, chiều rộng 8 m.\n→ Chu vi: (15 + 8) × 2 = 46 (m).\n→ Diện tích: 15 × 8 = 120 (m²).';
+        }
+        if (hay.includes('hình thoi') || hay.includes('hình bình hành')) {
+          return 'Hình thoi giống như hình viên kim cương hoặc con diều có 4 cạnh bằng nhau (ví dụ cả 4 cạnh đều dài 5 cm) và 2 cặp cạnh đối diện song song.';
+        }
+        if (hay.includes('ngược chiều')) {
+          return 'Hai xe máy đi ngược chiều từ hai đầu quãng đường dài 150 km với vận tốc 35 km/giờ và 40 km/giờ.\n→ Tổng vận tốc hai xe: 35 + 40 = 75 (km/giờ).\n→ Thời gian hai xe gặp nhau: 150 : 75 = 2 (giờ).';
+        }
+        if (hay.includes('vận tốc')) {
+          return 'Một người đi xe đạp đi được quãng đường 30 km trong 2 giờ.\n→ Vận tốc của người đó là: v = 30 : 2 = 15 (km/giờ).';
+        }
+        if (hay.includes('quãng đường')) {
+          return 'Một ô tô đi với vận tốc 50 km/giờ trong thời gian 3 giờ.\n→ Quãng đường ô tô đi được là: s = 50 × 3 = 150 (km).';
+        }
+        if (hay.includes('thời gian chuyển động') || hay.includes('ca nô')) {
+          return 'Một ô tô đi quãng đường 120 km với vận tốc 40 km/giờ.\n→ Thời gian ô tô đi hết quãng đường là: t = 120 : 40 = 3 (giờ).';
+        }
+        if (hay.includes('số đo thời gian') || hay.includes('cộng, trừ số đo thời gian')) {
+          return 'Đổi 2 giờ 30 phút = 2,5 giờ (vì 30 phút = 30/60 giờ = 0,5 giờ).\nCộng thời gian: 1 giờ 45 phút + 25 phút = 1 giờ 70 phút = 2 giờ 10 phút.';
+        }
+        if (hay.includes('biểu đồ')) {
+          return 'Cả biểu đồ hình quạt tròn luôn bằng 100%. Nếu 3 môn đã chiếm 30% + 25% + 20% = 75% thì phần còn lại chiếm: 100% − 75% = 25%.';
+        }
+        if (hay.includes('phần trăm') || hay.includes('giảm giá')) {
+          return '• Viết 0,75 thành tỉ số phần trăm: 0,75 × 100 = 75%.\n• Tìm 20% của 150 000 đồng: 150 000 × 20 : 100 = 30 000 (đồng).';
+        }
+        if (hay.includes('làm tròn')) {
+          return 'Làm tròn số 23,64 đến hàng phần mười: nhìn chữ số hàng phần trăm là 4 (< 5) nên giữ nguyên hàng phần mười, được 23,6. Nếu là 23,67 (7 ≥ 5) thì làm tròn lên thành 23,7.';
+        }
+        if (hay.includes('0,01') || hay.includes('0,1') || hay.includes('× 100') || hay.includes(': 100') || hay.includes('nhân stp') || hay.includes('chia stp')) {
+          return '• Nhân với 0,1 (dịch dấu phẩy sang trái 1 chữ số): 45,6 × 0,1 = 4,56.\n• Chia cho 0,1 (dịch dấu phẩy sang phải 1 chữ số): 4,56 : 0,1 = 45,6.';
+        }
+        if (hay.includes('nhân số thập phân')) {
+          return 'Đặt tính nhân 12,4 × 1,5: nhân như số tự nhiên (124 × 15 = 1860), đếm ở phần thập phân của cả hai thừa số có tất cả 2 chữ số nên tách ra 2 chữ số từ phải sang trái, được 18,60 = 18,6.';
+        }
+        if (hay.includes('chia số thập phân')) {
+          return 'Chia 12,6 : 1,4: bỏ dấu phẩy ở số chia (1,4 có 1 chữ số thập phân) đồng thời chuyển dấu phẩy ở số bị chia sang phải 1 chữ số thành 126 : 14 = 9.';
+        }
+        if (hay.includes('số thập phân') || hay.includes('hàng của số thập phân')) {
+          return 'Số gồm “12 đơn vị, 5 phần trăm” viết là 12,05 (chữ số 0 ở hàng phần mười, chữ số 5 ở hàng phần trăm có giá trị 5/100).';
+        }
+        if (hay.includes('đơn vị đo diện tích') || hay.includes('héc-ta')) {
+          return 'Vì 1 ha = 10 000 m² nên 2 ha 300 m² = 2,03 ha (hoặc bằng 20 300 m²). Vì 1 km² = 100 ha nên 5 km² 4 ha = 504 ha.';
+        }
+        if (hay.includes('đơn vị đo thể tích')) {
+          return 'Vì 1 m³ = 1 000 dm³ nên 1,2 m³ = 1,2 × 1 000 = 1 200 dm³.';
+        }
+        if (hay.includes('khối lượng')) {
+          return 'Vì 1 tấn = 1 000 kg nên 2 tấn 45 kg = 2 000 + 45 = 2 045 kg.';
+        }
+        if (hay.includes('tổng và hiệu')) {
+          return 'Hai số có tổng là 50, hiệu là 10.\n→ Số lớn = (50 + 10) : 2 = 30.\n→ Số bé = (50 − 10) : 2 = 20.';
+        }
+        if (hay.includes('trung bình cộng')) {
+          return 'Tìm trung bình cộng của 3 số 10, 20 và 30:\n→ (10 + 20 + 30) : 3 = 60 : 3 = 20.';
+        }
+        if (hay.includes('rút gọn phân số') || hay.includes('ôn tập phân số')) {
+          return 'Rút gọn phân số 12/16: chia cả tử số và mẫu số cho 4 ta được phân số tối giản 3/4.';
+        }
+        if (hay.includes('cộng phân số') || hay.includes('cộng hai phân số')) {
+          return 'Cộng hai phân số khác mẫu 1/2 + 1/4: quy đồng 1/2 = 2/4, sau đó cộng tử số: 2/4 + 1/4 = 3/4.';
+        }
+        if (hay.includes('phân số của một số')) {
+          return 'Tìm 2/5 của 20 quả cam: lấy 20 × 2 : 5 = 8 (quả cam).';
+        }
+        if (hay.includes('rút về đơn vị')) {
+          return 'Có 15 chiếc kẹo chia đều vào 3 túi (mỗi túi có 15 : 3 = 5 chiếc kẹo). Vậy 4 túi như thế có: 5 × 4 = 20 (chiếc kẹo).';
+        }
+        if (hay.includes('góc')) {
+          return 'Góc 45° là góc nhọn (< 90°); góc 90° là góc vuông; góc 120° là góc tù (> 90° và < 180°); góc 180° là góc bẹt.';
+        }
+        if (hay.includes('nhiều chữ số')) {
+          return 'Trong số 352 819, chữ số 5 đứng ở hàng chục nghìn (lớp nghìn) nên có giá trị là 50 000.';
+        }
+        return 'Khi giải Toán, em luôn đọc kĩ đơn vị đo ở đề bài, viết công thức trước rồi mới thay số tính cẩn thận từng bước nhé!';
+      }
+
+      // ===== 2. MÔN TIẾNG VIỆT =====
+      if (sub === 'tieng_viet') {
+        if (hay.includes('từ đồng nghĩa')) {
+          return '• Đồng nghĩa với “siêng năng”: chăm chỉ, cần cù, chịu khó.\n• Đồng nghĩa với “Tổ quốc”: đất nước, giang sơn, non sông.';
+        }
+        if (hay.includes('từ đa nghĩa')) {
+          return 'Từ “mũi”: “mũi người” (nghĩa gốc chỉ bộ phận cơ thể) và “mũi thuyền / mũi dao” (nghĩa chuyển chỉ phần nhọn nhô ra phía trước).';
+        }
+        if (hay.includes('kết từ') || hay.includes('câu ghép')) {
+          return '• Quan hệ tương phản: “Tuy nhà xa trường nhưng bạn Lan luôn đi học đúng giờ.”\n• Quan hệ nguyên nhân – kết quả: “Vì trời mưa to nên đường trơn trượt.”\n• Quan hệ điều kiện: “Nếu em chăm chỉ ôn bài thì em sẽ đạt điểm cao.”';
+        }
+        if (hay.includes('nhân hóa') || hay.includes('so sánh')) {
+          return '• Nhân hóa: “Ông mặt trời thức dậy tỏa nắng ấm áp.” (gọi mặt trời là “ông”, hoạt động “thức dậy”).\n• So sánh: “Tiếng suối chảy róc rách như tiếng đàn.”';
+        }
+        if (hay.includes('dấu gạch ngang')) {
+          return '“Tuyên Quang – mảnh đất Thủ đô Khu giải phóng – có nhiều di tích lịch sử.” (Hai dấu gạch ngang tách phần chú thích ở giữa câu).';
+        }
+        if (hay.includes('đại từ') || hay.includes('liên kết câu')) {
+          return '“Mẹ em rất thương em. Người luôn chăm lo cho em từng bữa ăn, giấc ngủ.” (Từ “Người” thay thế cho “Mẹ em” để liên kết hai câu).';
+        }
+        if (hay.includes('động từ') || hay.includes('tính từ') || hay.includes('danh từ')) {
+          return '• Danh từ: học sinh, quyển vở, dòng sông.\n• Động từ: chạy, đọc, viết, học tập.\n• Tính từ: xanh biếc, cao vút, hiền hậu.';
+        }
+        if (hay.includes('trạng ngữ')) {
+          return '• Trạng ngữ chỉ thời gian: “Sáng hôm nay, chúng em đi lao động.”\n• Trạng ngữ chỉ nơi chốn: “Dưới gốc cây bàng, các bạn đang ôn bài.”';
+        }
+        if (hay.includes('viết hoa')) {
+          return 'Viết hoa chữ cái đầu của mỗi tiếng tạo thành tên riêng địa lí Việt Nam: Tỉnh Tuyên Quang, Xã Hồng Sơn, Sông Lô.';
+        }
+        if (hay.includes('đoạn văn') || hay.includes('bài văn') || hay.includes('báo cáo') || hay.includes('chương trình') || hay.includes('thư')) {
+          return '• Đề ghi “Viết đoạn văn...”: Viết liền 1 đoạn duy nhất (lùi đầu dòng 1 lần, không xuống dòng tách đoạn).\n• Đề ghi “Viết bài văn...”: Tách rõ 3 phần Mở bài – Thân bài – Kết bài (xem mẫu ngay khung bên dưới).';
+        }
+        return 'Khi làm bài Đọc hiểu Tiếng Việt, em hãy gạch chân từ khóa trong câu hỏi rồi đối chiếu lại đúng đoạn văn trong bài đọc để chọn ý chính xác nhất!';
+      }
+
+      // ===== 3. MÔN KHOA HỌC =====
+      if (sub === 'khoa_hoc') {
+        if (hay.includes('biến đổi hóa học')) {
+          return '• Biến đổi hóa học (tạo chất mới): Đốt tờ giấy thành tro, sắt bị gỉ sét, nấu chín thức ăn.\n• Biến đổi lí học (chỉ đổi hình dạng/trạng thái): Nước đá tan thành nước lỏng, xé giấy thành mảnh nhỏ.';
+        }
+        if (hay.includes('dẫn điện')) {
+          return '• Vật dẫn điện: Dây đồng, thanh sắt, dây nhôm, bạc.\n• Vật cách điện: Vỏ nhựa bọc dây điện, thước gỗ khô, ống cao su, thủy tinh.';
+        }
+        if (hay.includes('thụ phấn') || hay.includes('sinh sản của thực vật')) {
+          return 'Cây hoa bưởi, hoa bí thụ phấn nhờ ong bướm hoặc gió mang hạt phấn từ nhị tới đầu nhụy. Cây mía, khoai lang, sắn có thể trồng từ đoạn thân hoặc cành.';
+        }
+        if (hay.includes('vòng đời')) {
+          return 'Vòng đời của bướm cải: Bướm đẻ Trứng → nở thành Sâu non ăn lá → hóa Nhộng trong kén → lột xác thành Bướm trưởng thành.';
+        }
+        if (hay.includes('chuỗi thức ăn')) {
+          return 'Ví dụ chuỗi thức ăn trên đồng ruộng: Cây lúa → Châu chấu → Ếch → Rắn (cây lúa tự quang hợp nên luôn đứng đầu chuỗi).';
+        }
+        if (hay.includes('nước') || hay.includes('không khí') || hay.includes('xói mòn')) {
+          return 'Ở miền núi (như Tuyên Quang, Hà Giang), bà con trồng rừng phủ xanh đồi trọc và làm ruộng bậc thang để giữ đất, chống xói mòn khi mưa lũ.';
+        }
+        if (hay.includes('ánh sáng') || hay.includes('truyền nhiệt')) {
+          return '• Nguồn sáng (tự phát sáng): Mặt Trời, ngọn lửa, bóng đèn đang bật.\n• Cách nhiệt: Tay cầm nồi làm bằng nhựa hoặc gỗ để khi bưng không bị bỏng.';
+        }
+        return 'Ghi nhớ quy tắc an toàn & sức khỏe: Rửa tay bằng xà phòng trước khi ăn, mặc áo phao khi đi thuyền và nói KHÔNG với người lạ có hành vi không an toàn.';
+      }
+
+      // ===== 4. MÔN LỊCH SỬ & ĐỊA LÍ =====
+      if (sub === 'lich_su_dia_li') {
+        if (hay.includes('bạch đằng')) {
+          return 'Sông Bạch Đằng 3 lần ghi danh chiến công chống ngoại xâm: Năm 938 (Ngô Quyền thắng quân Nam Hán), năm 981 (Lê Hoàn thắng quân Tống), năm 1288 (Trần Hưng Đạo thắng quân Nguyên).';
+        }
+        if (hay.includes('lam sơn') || hay.includes('quang trung')) {
+          return '• Năm 1418–1427: Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa), đánh đuổi quân Minh.\n• Tết năm 1789: Vua Quang Trung hành quân thần tốc đại phá 29 vạn quân Thanh ở Ngọc Hồi – Đống Đa.';
+        }
+        if (hay.includes('độc lập') || hay.includes('điện biên') || hay.includes('30/04') || hay.includes('nhà rồng')) {
+          return 'Chuỗi mốc lịch sử hiện đại: 05/06/1911 (Bác Hồ ra đi tìm đường cứu nước) → 02/09/1945 (Đọc Tuyên ngôn Độc lập) → 07/05/1954 (Chiến thắng Điện Biên Phủ) → 30/04/1975 (Thống nhất đất nước).';
+        }
+        if (hay.includes('hoàng sa') || hay.includes('trường sa')) {
+          return 'Quần đảo Hoàng Sa (thuộc TP. Đà Nẵng) và quần đảo Trường Sa (thuộc tỉnh Khánh Hòa) là hai quần đảo xa bờ thuộc chủ quyền thiêng liêng của Việt Nam.';
+        }
+        return 'Kết hợp xem bảng mốc thời gian và bản đồ các vùng miền Việt Nam (Trung du miền núi Bắc Bộ, Đồng bằng Bắc Bộ, Duyên hải miền Trung, Tây Nguyên, Nam Bộ) sẽ giúp em nhớ bài rất lâu!';
+      }
+
+      // ===== 5. MÔN TIN HỌC =====
+      if (sub === 'tin_hoc') {
+        if (hay.includes('scratch')) {
+          return 'Trong Scratch: Bấm lá cờ xanh để chạy; nhóm Chuyển động (xanh dương) giúp nhân vật đi 10 bước, xoay 15 độ; nhóm Điều khiển (cam) tạo vòng lặp “liên tục” hoặc “nếu... thì...”.';
+        }
+        if (hay.includes('word') || hay.includes('powerpoint')) {
+          return 'Các phím tắt quen thuộc: Ctrl + C (Sao chép), Ctrl + V (Dán), Ctrl + S (Lưu bài), phím F5 (Trình chiếu PowerPoint từ trang đầu).';
+        }
+        if (hay.includes('bản quyền') || hay.includes('an toàn mạng')) {
+          return 'Khi lấy ảnh trên mạng đưa vào bài trình chiếu, em ghi dòng “Nguồn ảnh: Internet / Tên tác giả”. Khi gặp tin nhắn trúng thưởng yêu cầu mật khẩu, tuyệt đối không bấm vào.';
+        }
+        return 'Phân biệt nhanh: Phần cứng là thứ chạm tay vào được (chuột, bàn phím, màn hình); Phần mềm là các chương trình bên trong máy (Word, Scratch, trình duyệt Edge).';
+      }
+
+      // ===== 6. MÔN CÔNG NGHỆ =====
+      if (sub === 'cong_nghe') {
+        if (hay.includes('mặt trời') || hay.includes('điện gió')) {
+          return '• Xe chạy năng lượng mặt trời: Tấm pin mặt trời nhận ánh nắng → tạo ra điện → làm quay động cơ bánh xe.\n• Điện gió: Gió thổi làm quay cánh quạt (tuabin) → quay máy phát điện.';
+        }
+        if (hay.includes('lắp ghép') || hay.includes('thiết kế')) {
+          return 'Khi lắp ghép mô hình cái đu hoặc xe cần cẩu: dùng cờ-lê giữ chặt đai ốc ở mặt dưới và dùng tua-vít vặn vít ở mặt trên cho chắc chắn.';
+        }
+        return 'Khi trồng hoa trong chậu, chọn chậu có lỗ thoát nước dưới đáy và tưới nước vào sáng sớm hoặc chiều mát để cây không bị úng rễ hay sốc nhiệt.';
+      }
+
+      // ===== 7. MÔN ĐẠO ĐỨC =====
+      if (sub === 'dao_duc') {
+        return 'Ví dụ thực tế ở trường lớp: Khi bạn bị ốm nghỉ học, em chép bài giúp bạn; khi thấy rác trên sân trường, em nhặt bỏ vào thùng rác; ở nhà một mình thì khóa cửa cẩn thận và không mở cửa cho người lạ.';
+      }
+
+      return '';
+    }
+
     function showFeedback(isCorrect, text, qObj, customTitle) {
       const fb = document.getElementById('feedbackBox');
       const title = document.getElementById('feedbackTitle');
       const body = document.getElementById('feedbackText');
+      const exBox = document.getElementById('feedbackExampleBox');
+      const exText = document.getElementById('feedbackExampleText');
       const kCard = document.getElementById('knowledgeCard');
       const kTitle = document.getElementById('knowledgeCardTitle');
       const kBody = document.getElementById('knowledgeCardBody');
 
       fb.className = 'feedback-box show ' + (isCorrect ? 'is-correct' : 'is-wrong');
-      title.textContent = isCorrect ? '🎉 Chính xác! (+10 điểm)' : '❌ Chưa chính xác! Xem giải thích:';
-      body.textContent = text;
+      title.textContent = isCorrect ? '🎉 Chính xác! (+10 điểm)' : '❌ Chưa chính xác! Xem giải thích & ví dụ cụ thể:';
+      body.style.whiteSpace = 'pre-line';
+      body.textContent = enrichStepByStepExplanation(text, qObj);
+
+      const concreteEx = getConcreteExampleForQuestion(qObj);
+      if (exBox && exText) {
+        if (concreteEx) {
+          exBox.style.display = 'block';
+          exText.style.whiteSpace = 'pre-line';
+          exText.textContent = concreteEx;
+        } else {
+          exBox.style.display = 'none';
+        }
+      }
 
       // Hiển thị Thơ ghi nhớ công thức (Toán), Bài văn mẫu (Tiếng Việt) hoặc Mốc thời gian (Lịch sử & Địa lí)
       const matchedFormula = getFormulaRhymeForQuestion(qObj);
@@ -12956,7 +13319,9 @@
       } else if (matchedFormula) {
         kCard.className = 'knowledge-card show is-formula';
         kTitle.textContent = `📐 Thơ vần ghi nhớ: ${matchedFormula.title}`;
-        kBody.textContent = `Công thức: ${matchedFormula.formula}\n\n${matchedFormula.poem}`;
+        kBody.textContent = `Công thức: ${matchedFormula.formula}
+
+${matchedFormula.poem}`;
       } else {
         kCard.className = 'knowledge-card';
       }
@@ -13593,60 +13958,104 @@
       if (tabName === 'student') {
         body.innerHTML = `
           <div class="guide-step-card">
-            <div class="guide-step-title">Bước 1: Nhập họ và tên của em</div>
-            <div class="guide-step-desc">Gõ đầy đủ họ tên vào ô màu xanh ở đầu trang (ví dụ: <em>Nguyễn Minh Khôi</em>). Hệ thống sẽ gọi tên cổ vũ em khi làm bài và ghi tên vào phiếu điểm gửi thầy/cô.</div>
+            <div class="guide-step-title">Bước 1: Nhập họ tên hoặc Đăng nhập tài khoản học sinh</div>
+            <div class="guide-step-desc">
+              Gõ đầy đủ họ tên vào ô màu xanh ở đầu trang trước khi làm bài. Nếu muốn lưu hồ sơ, đăng ảnh khoe thành tích hoặc gọi 1-1 cho bạn bè, em bấm <strong>🔐 Đăng nhập / Tạo TK</strong>.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Gõ <em>Nguyễn Minh Khôi</em> vào ô họ tên, hoặc tạo tài khoản tên đăng nhập <code>khoi5a3</code>, lớp <code>5A3</code>, chọn hình đại diện 🦁.
+              </div>
+            </div>
           </div>
+
           <div class="guide-step-card">
-            <div class="guide-step-title">Bước 2: Chọn chế độ ôn tập phù hợp</div>
+            <div class="guide-step-title">Bước 2: Chọn Ôn tập từng tuần (Tuần 1–35) hoặc Làm Đề kiểm tra thử</div>
             <div class="guide-step-desc">
-              • <strong>Làm Bộ Đề Kiểm Tra Thử Chuẩn Sở GDĐT:</strong> Bấm trực tiếp vào từng đề Toán (Đề 1, 2, 3, Ngẫu nhiên) hoặc Tiếng Việt (Đề 1, 2, 3) ở khung màu vàng. Máy tự lưu điểm cao nhất của từng đề.<br/>
-              • <strong>Ôn theo Khối / Môn / Tuần:</strong> Chọn Khối 4 hoặc Khối 5 → Chọn 1 trong 7 môn học (hoặc Tất cả) → Chọn mốc kiểm tra / từng tuần từ Tuần 1 đến Tuần 35 → Bấm <strong>▶️ BẮT ĐẦU TRẬN ĐẤU</strong>.
+              • <strong>Phần 1 (Ở trên) – Ôn tập trọn năm Tuần 1 đến Tuần 35:</strong> Chọn Khối 4 hoặc Khối 5 → Chọn môn học → Chọn mốc kiểm tra hoặc từng tuần → Bấm <strong>▶️ BẮT ĐẦU ÔN TẬP</strong>.<br/>
+              • <strong>Phần 2 (Ở dưới) – Bộ Đề Kiểm Tra Thử Chuẩn Sở GDĐT:</strong> Kéo xuống khung màu vàng chọn từng đề Toán hoặc Tiếng Việt để làm thử và lưu điểm cao nhất.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong><br/>
+                – Muốn ôn riêng <em>Toán lớp 5 Tuần 16</em>: Bấm <strong>📙 KHỐI LỚP 5</strong> → chọn <strong>📐 Toán</strong> → bật nút <strong>📌 Chọn nhanh 1 tuần: BẬT</strong> → bấm <strong>Tuần 16</strong> → bấm <strong>▶️ BẮT ĐẦU ÔN TẬP</strong>.<br/>
+                – Muốn luyện đề thi học kì I: Kéo xuống khung vàng bấm <strong>📐 Đề Toán số 1</strong> (10 câu) hoặc <strong>📖 Đề TV số 1</strong> (bài đọc <em>Ngọn đèn nhỏ bên bờ suối</em>).
+              </div>
             </div>
           </div>
+
           <div class="guide-step-card" style="border-left-color:#10b981;">
-            <div class="guide-step-title">Bước 3: Sử dụng công cụ hỗ trợ thông minh khi làm bài</div>
+            <div class="guide-step-title">Bước 3: Sử dụng công cụ hỗ trợ &amp; Tuân thủ quy chế chống gian lận</div>
             <div class="guide-step-desc">
-              • <strong>🧮 Máy tính bỏ túi (chỉ hiện ở Môn Toán):</strong> Bấm nút màu xanh lá ngay phía trên câu hỏi để tính nháp nhanh (hỗ trợ dấu phẩy thập phân, dấu ngoặc).<br/>
+              • <strong>🧮 Máy tính bỏ túi (Môn Toán):</strong> Bấm nút xanh lá phía trên câu hỏi để tính nháp nhanh.<br/>
               • <strong>✂️ Loại bỏ 50/50:</strong> Có 3 lượt mỗi vòng giúp gạch bỏ 2 đáp án sai.<br/>
-              • <strong>🔊 Đọc lại câu hỏi &amp; đáp án:</strong> Bấm để nghe giọng đọc đọc lại toàn bộ đề bài và bài đọc hiểu.
+              • <strong>🚨 Quy chế chống gian lận:</strong> Trong suốt lúc đang làm bài, <strong>không được chuyển sang tab khác, mở Google hay ẩn ứng dụng</strong>. Nếu rời màn hình làm bài, hệ thống tự động hủy bài (<strong>0 điểm – Phạm quy</strong>) và báo về máy Giáo viên.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong><br/>
+                – Gặp câu tính <code>14,75 + 8,6 + 5,25 + 1,4</code>: Bấm <strong>🧮 Máy tính</strong> → gõ <code>14,75 + 5,25 =</code> ra <code>20</code>, sau đó cộng tiếp <code>10</code> được <code>30</code>.<br/>
+                – Nếu đang làm <em>Câu 4/10</em> mà em bấm sang tab Google tìm đáp án: Khi quay lại màn hình sẽ hiện biên bản đỏ <strong>🚨 HỌC SINH PHẠM QUY</strong>, bài cũ bị hủy 0 điểm và em phải bấm <strong>🔄 Tạo đề mới khác để làm lại</strong>.
+              </div>
             </div>
           </div>
+
           <div class="guide-step-card" style="border-left-color:#f59e0b;">
-            <div class="guide-step-title">Bước 4: Tra cứu Kho Thơ Công Thức Toán, Văn Mẫu &amp; Mốc Lịch Sử</div>
+            <div class="guide-step-title">Bước 4: Xem Giải thích kèm Ví dụ cụ thể &amp; Kho Thơ Công Thức, Văn Mẫu</div>
             <div class="guide-step-desc">
-              Bấm nút <strong>📐 Thơ Công Thức &amp; Văn mẫu</strong> trên thanh đầu trang để học thuộc công thức bằng thơ vần, xem bảng mốc Lịch sử và đọc mẫu Tập làm văn (chú ý phân biệt rõ nhãn <strong>📝 ĐOẠN VĂN – 1 đoạn liền mạch</strong> và <strong>📄 BÀI VĂN – 3 phần Mở/Thân/Kết</strong>).
+              Sau mỗi câu trả lời, hệ thống hiện rõ <strong>Giải thích chi tiết</strong> kèm <strong>📌 Ví dụ cụ thể minh họa</strong> giúp em hiểu bản chất. Ngoài ra, bấm <strong>📐 Thơ Công Thức &amp; Văn mẫu</strong> trên thanh đầu trang để tra cứu công thức, mốc lịch sử và bài văn mẫu.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong><br/>
+                – Khi làm sai câu diện tích hình thang, khung giải thích sẽ chỉ rõ công thức <code>(đáy lớn + đáy bé) × cao : 2</code> kèm 1 ví dụ số mới để em tự nhẩm lại.<br/>
+                – Khi xem Văn mẫu, chú ý phân biệt: đề yêu cầu <strong>📝 ĐOẠN VĂN</strong> (ví dụ: <em>Giới thiệu nhân vật Dế Mèn</em>) chỉ viết <strong>1 đoạn liền mạch</strong>; còn đề yêu cầu <strong>📄 BÀI VĂN</strong> (ví dụ: <em>Tả cảnh buổi sáng trên quê hương</em>) phải tách đủ <strong>3 phần Mở bài – Thân bài – Kết bài</strong>.
+              </div>
             </div>
           </div>
+
           <div class="guide-step-card" style="border-left-color:#0284c7;">
-            <div class="guide-step-title">Bước 5: Nhận thưởng &amp; Gửi kết quả vào Zalo nhóm lớp</div>
+            <div class="guide-step-title">Bước 5: Nhận quà bài hát, Giao lưu Phòng Chat &amp; Gửi kết quả Zalo</div>
             <div class="guide-step-desc">
-              • Đạt <strong>80% – 100%</strong> số câu đúng: Tặng ngay 1 bài hát vui nhộn cổ vũ.<br/>
-              • Bấm <strong>📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</strong>: Trên điện thoại chọn <strong>Zalo → Nhóm lớp → Gửi</strong> (nội dung tự điền sẵn). Trên máy tính mở nhóm Zalo rồi bấm <strong>Ctrl + V → Enter</strong>.
+              • Đạt <strong>80% – 100%</strong> số câu đúng: Nhận ngay quà tặng 1 bài hát vui nhộn.<br/>
+              • Bấm <strong>📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</strong> để nộp kết quả cho thầy/cô; hoặc bấm <strong>🌟 KHOE THÀNH TÍCH LÊN BẢNG TIN</strong> để chia sẻ huy hiệu với bạn bè.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Em làm đúng <code>9/10 câu (90 điểm – Xuất sắc)</code> → hệ thống mở nhạc chúc mừng → em bấm <strong>📤 GỬI KẾT QUẢ VÀO ZALO NHÓM LỚP</strong> → trên điện thoại chọn <em>Zalo → Nhóm lớp 5A3 → Gửi</em>; trên máy tính mở nhóm Zalo rồi bấm <code>Ctrl + V</code> và nhấn <code>Enter</code>.
+              </div>
             </div>
           </div>`;
       } else {
         body.innerHTML = `
           <div class="guide-step-card" style="border-left-color:#059669;">
-            <div class="guide-step-title">1. Trình chiếu ôn tập trực tiếp trên lớp</div>
+            <div class="guide-step-title">1. Trình chiếu ôn tập trên lớp &amp; Giám sát 2 bảng thống kê trực tuyến</div>
             <div class="guide-step-desc">
-              • Dùng nút <strong>🔍 Phóng to chiếu bảng</strong> và cụm <strong>A- / A+</strong> trên thanh trạng thái để điều chỉnh cỡ chữ rõ nét cho học sinh cuối lớp.<br/>
-              • Chế độ <strong>Chống trùng lặp thông minh</strong> tự động ghi nhớ câu đã ôn và thay đổi số liệu Toán học ở mỗi lượt mới.
+              • Dùng nút <strong>🔍 Phóng to chiếu bảng</strong> và cụm <strong>A- / A+</strong> trên thanh trạng thái để phóng chữ rõ nét cho học sinh cuối lớp.<br/>
+              • Hai bảng thống kê hai bên màn hình tự động cập nhật theo thời gian thực số lượng học sinh tham gia, xếp loại mức đạt được và cảnh báo ngay nếu có em thoát ra ngoài khi đang làm bài.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Khi chiếu lên tivi lớp học, thầy/cô bấm <strong>A+</strong> tăng cỡ chữ lên <code>145%</code>. Khi giao bài về nhà qua link GitHub, nhìn cột bên phải sẽ thấy rõ: <em>Nguyễn Minh Khôi – 🟢 Đang làm bài (Câu 6/10)</em>, hoặc nếu có em mở trang khác sẽ hiện nhãn đỏ <em>🚨 Phạm quy (Chuyển sang tab / ứng dụng khác)</em>.
+              </div>
             </div>
           </div>
+
           <div class="guide-step-card" style="border-left-color:#7c3aed;">
-            <div class="guide-step-title">2. Xem &amp; In Bộ Đề Kiểm Tra Thử A4</div>
+            <div class="guide-step-title">2. Xem &amp; In Bộ Đề Kiểm Tra Thử A4 chuẩn Ma trận Sở GDĐT</div>
             <div class="guide-step-desc">
-              Bấm nút <strong>🖨️ Xem &amp; In Bộ Đề Thi Thử A4 (Toán + TV)</strong> ngay ở màn hình chính để xem đề chuẩn font <em>Times New Roman</em>, có thể bật/tắt kèm Đáp án &amp; Hướng dẫn chấm trước khi in giấy.
+              Bấm nút <strong>🖨️ Xem &amp; In Bộ Đề Thi Thử A4 (Toán + TV)</strong> ở màn hình chính để xem đề trình bày chuẩn khổ giấy A4, font <em>Times New Roman</em>, hỗ trợ in trực tiếp kèm hoặc không kèm đáp án.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Bấm <strong>🖨️ Xem &amp; In Bộ Đề Thi Thử A4</strong> → chọn thẻ <strong>📐 Đề Toán 5 (40 phút)</strong> → bỏ tích ô <em>Hiện kèm Đáp án</em> để in phiếu phát cho học sinh làm trên giấy, sau đó tích lại ô đáp án để in bản chấm bài cho giáo viên.
+              </div>
             </div>
           </div>
-          <div class="guide-step-card" style="border-left-color:#dc2626;">
-            <div class="guide-step-title">3. Mở khóa Chế độ Giáo viên (Cấu hình nâng cao)</div>
+
+          <div class="guide-step-card" style="border-left-color:#ec4899;">
+            <div class="guide-step-title">3. Quản trị Phòng Chat học sinh &amp; Phòng gọi học nhóm</div>
             <div class="guide-step-desc">
-              Bấm dòng <strong>🔐 Chế độ Giáo viên</strong> ở góc dưới chân trang để mở các công cụ quản trị (ẩn mặc định với học sinh):<br/>
-              • <strong>🎙️ Đổi giọng:</strong> Chọn giọng AI Trực tuyến, FPT.AI (Ban Mai/Lê Minh), OpenAI hoặc giọng trên thiết bị.<br/>
-              • <strong>💬 Link Zalo nhóm:</strong> Cập nhật đường link mời nhóm Zalo lớp.<br/>
-              • <strong>👤 TT Tác giả:</strong> Cập nhật Tên, SĐT, Gmail, STK hiển thị ở chân trang.<br/>
-              • Bật/tắt đồng hồ 30s, hiệu ứng âm thanh, lời bình hài hước.
+              Trong giờ kiểm tra tập trung hoặc ngoài giờ học, giáo viên có thể chủ động khóa/mở quyền nhắn tin và gọi video của học sinh chỉ bằng một nút bấm.
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Trước khi cho cả lớp làm đề kiểm tra thử 40 phút, thầy/cô mở <strong>💬 Phòng Chat HS</strong> bấm <strong>🔒 Khóa chat</strong> và mở <strong>📞 Gọi thoại / Video</strong> bấm <strong>🔒 Khóa tính năng gọi</strong> để tránh học sinh trao đổi bài.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card" style="border-left-color:#dc2626;">
+            <div class="guide-step-title">4. Mở khóa Chế độ Giáo viên (Cấu hình giọng đọc, Zalo &amp; Tác giả)</div>
+            <div class="guide-step-desc">
+              Bấm dòng <strong>🔐 Chế độ Giáo viên</strong> ở góc dưới chân trang để hiện các nút cài đặt chuyên sâu (ẩn mặc định với học sinh).
+              <div class="guide-example-box">
+                📌 <strong>Ví dụ cụ thể:</strong> Bấm <strong>🔐 Chế độ Giáo viên</strong> → nhập mã giáo viên → bấm <strong>🎙️ Đổi giọng</strong> để chọn giọng đọc <em>FPT.AI (Ban Mai)</em> hoặc <em>AI Trực tuyến</em>; bấm <strong>💬 Link Zalo nhóm</strong> dán link <code>https://zalo.me/g/...</code> để học sinh nộp điểm thẳng vào nhóm lớp.
+              </div>
             </div>
           </div>`;
       }
@@ -13700,6 +14109,7 @@
     }
 
     function getRankClass(rankText) {
+      if (rankText === 'Phạm quy') return 'rank-violation';
       if (rankText === 'Xuất sắc') return 'rank-xs';
       if (rankText === 'Hoàn thành tốt') return 'rank-htt';
       if (rankText === 'Hoàn thành') return 'rank-ht';
@@ -13709,6 +14119,7 @@
     }
 
     function getRankIcon(rankText) {
+      if (rankText === 'Phạm quy') return '🚨';
       if (rankText === 'Xuất sắc') return '👑';
       if (rankText === 'Hoàn thành tốt') return '🌟';
       if (rankText === 'Hoàn thành') return '⭐';
@@ -13756,7 +14167,8 @@
         prev.lastActiveAt = now;
         prev.updatedAt = now;
         prev.timeStr = timeStr;
-        if (prev.attempts === 0) {
+        prev.isViolation = false;
+        if (prev.attempts === 0 || prev.rank === 'Phạm quy') {
           prev.rank = 'Đang làm bài';
         }
       }
@@ -13798,6 +14210,7 @@
         prev.pct = pctVal;
         prev.rank = rankText;
         prev.attempts = (prev.attempts || 0) + 1;
+        prev.isViolation = false;
         prev.isOnline = true;
         prev.isDoingQuiz = false;
         prev.lastActiveAt = now;
@@ -13833,10 +14246,11 @@
       const totalStudents = list.length;
       const totalAttempts = studentStatsData.totalAttempts || 0;
 
-      let cXS = 0, cHTT = 0, cHT = 0, cCCG = 0, cDoing = 0;
+      let cXS = 0, cHTT = 0, cHT = 0, cCCG = 0, cDoing = 0, cViol = 0;
       list.forEach((st) => {
         if (isStudentActuallyDoing(st)) cDoing++;
-        if (st.rank === 'Xuất sắc') cXS++;
+        if (st.rank === 'Phạm quy' || st.isViolation) cViol++;
+        else if (st.rank === 'Xuất sắc') cXS++;
         else if (st.rank === 'Hoàn thành tốt') cHTT++;
         else if (st.rank === 'Hoàn thành') cHT++;
         else if (st.rank === 'Cần cố gắng') cCCG++;
@@ -13852,11 +14266,12 @@
       setTxt('statCountHT', cHT);
       setTxt('statCountCCG', cCCG);
       setTxt('statCountDoing', cDoing);
+      setTxt('statCountViolation', cViol);
 
-      // Bảng vàng Top 5 (bên trái)
+      // Bảng vàng Top 5 (bên trái - loại trừ bài đang Phạm quy)
       const topBox = document.getElementById('topStudentsList');
       if (topBox) {
-        const completed = list.filter((s) => s.pct >= 0).sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (b.updatedAt - a.updatedAt));
+        const completed = list.filter((s) => s.pct >= 0 && !s.isViolation && s.rank !== 'Phạm quy').sort((a, b) => (b.pct - a.pct) || (b.score - a.score) || (b.updatedAt - a.updatedAt));
         if (completed.length === 0) {
           topBox.innerHTML = '<div class="stats-empty-note">Chưa có học sinh hoàn thành bài. Em hãy là người đầu tiên ghi danh nhé!</div>';
         } else {
@@ -13892,23 +14307,27 @@
         } else {
           listBox.innerHTML = filtered.map((st, i) => {
             const onlineNow = isStudentActuallyOnline(st);
-            const doingNow = isStudentActuallyDoing(st);
-            const displayRank = doingNow
-              ? 'Đang làm bài'
-              : (st.pct >= 0 ? st.rank : 'Offline');
+            const isViol = st.rank === 'Phạm quy' || st.isViolation === true;
+            const doingNow = !isViol && isStudentActuallyDoing(st);
+            const displayRank = isViol
+              ? 'Phạm quy'
+              : (doingNow ? 'Đang làm bài' : (st.pct >= 0 ? st.rank : 'Offline'));
             const rCls = getRankClass(displayRank);
             const rIcon = getRankIcon(displayRank);
             const dotHtml = `<span class="presence-dot ${onlineNow ? 'online' : 'offline'}" title="${onlineNow ? 'Đang Online' : 'Đã thoát (Offline)'}"></span>`;
-            const statusSuffix = onlineNow ? (doingNow ? ' • 🟢 Online' : ' • 🟢 Online') : ' • ⚫ Offline';
-            const scoreInfo = doingNow
-              ? `🟢 Đang làm bài${st.qProgress ? ' (' + escapeHtmlSafe(st.qProgress) + ')' : ''}${st.pct >= 0 ? ' • Điểm trước: ' + st.pct + '%' : ''}`
-              : (st.pct >= 0
-                  ? `⭐ ${st.score}/${st.maxScore}đ (${st.pct}%) • ${st.attempts} lượt${statusSuffix}`
-                  : `⚫ Đã thoát (Offline - Chưa nộp bài)`);
+            const statusSuffix = onlineNow ? ' • 🟢 Online' : ' • ⚫ Offline';
+            const vCount = st.violationCount || st.exitCount || 0;
+            const scoreInfo = isViol
+              ? `🚨 PHẠM QUY (0đ)${st.qProgress ? ' tại ' + escapeHtmlSafe(st.qProgress) : ''}${st.lastExitReason ? ' • ' + escapeHtmlSafe(st.lastExitReason) : ''}`
+              : (doingNow
+                  ? `🟢 Đang làm bài${st.qProgress ? ' (' + escapeHtmlSafe(st.qProgress) + ')' : ''}${st.pct >= 0 ? ' • Điểm trước: ' + st.pct + '%' : ''}`
+                  : (st.pct >= 0
+                      ? `⭐ ${st.score}/${st.maxScore}đ (${st.pct}%) • ${st.attempts} lượt${statusSuffix}`
+                      : `⚫ Đã thoát (Offline - Chưa nộp bài)`));
             return `
               <div class="student-stat-item ${rCls}">
                 <div class="st-item-top">
-                  <span class="st-item-name">${dotHtml}${i + 1}. ${escapeHtmlSafe(st.name)}${(st.exitCount || 0) > 0 ? ` <span class="exit-count-tag" title="Số lần thoát/chuyển tab khi đang làm bài">⚠️ Thoát ${st.exitCount} lần</span>` : ''}</span>
+                  <span class="st-item-name">${dotHtml}${i + 1}. ${escapeHtmlSafe(st.name)}${vCount > 0 ? ` <span class="exit-count-tag" title="Số lần phạm quy / rời màn hình làm bài">🚨 Phạm quy ${vCount} lần</span>` : ''}</span>
                   <span class="rank-pill ${rCls}">${rIcon} ${escapeHtmlSafe(displayRank)}</span>
                 </div>
                 <div class="st-item-meta">
@@ -13935,7 +14354,10 @@
         `--------------------------------`
       ];
       sorted.forEach((st, idx) => {
-        const detail = st.pct >= 0 ? `${st.score}/${st.maxScore}đ (${st.pct}%) - ${st.rank}` : 'Đang làm bài';
+        const isViol = st.rank === 'Phạm quy' || st.isViolation;
+        const detail = isViol
+          ? `🚨 PHẠM QUY (0đ) - ${st.lastExitReason || 'Rời màn hình làm bài'}`
+          : (st.pct >= 0 ? `${st.score}/${st.maxScore}đ (${st.pct}%) - ${st.rank}` : 'Đang làm bài');
         lines.push(`${idx + 1}. ${st.name} (Khối ${st.grade} - ${st.subject}): ${detail}`);
       });
       const text = lines.join('\n');
@@ -14147,7 +14569,12 @@
     }
 
     function toggleClassChat(forceState) {
-      classChatOpen = typeof forceState === 'boolean' ? forceState : !classChatOpen;
+      const nextState = typeof forceState === 'boolean' ? forceState : !classChatOpen;
+      if (nextState && typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, Phòng Chat tạm khóa để tránh trao đổi đáp án!');
+        return;
+      }
+      classChatOpen = nextState;
       const panel = document.getElementById('classChatPanel');
       if (panel) panel.classList.toggle('open', classChatOpen);
       if (classChatOpen) {
@@ -14762,6 +15189,10 @@
     }
 
     function openSocialFeedModal() {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này! Nếu thoát ra ngoài hệ thống sẽ tính là PHẠM QUY.');
+        return;
+      }
       socialFeedOpen = true;
       updateFeedComposerAuthUI();
       renderSocialFeedPosts();
@@ -15215,6 +15646,10 @@
     }
 
     function openCallCenterModal(defaultTab) {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này! Nếu thoát ra ngoài hệ thống sẽ tính là PHẠM QUY.');
+        return;
+      }
       updateCallLockUI();
       if (defaultTab) switchCallCenterTab(defaultTab);
       else updateCallDirectAuthUI();
@@ -15983,48 +16418,173 @@
       }, durationMs || 9000);
     }
 
-    function recordStudentExitWarning(reasonText) {
-      const key = getActiveStudentStatKey();
-      if (!key) return;
-      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (!quizVisible) return;
+    let currentQuizViolated = false;
+    let lastViolationTimestamp = 0;
 
+    function isQuizActiveNow() {
+      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
+      const violModalOpen = document.getElementById('violationModal')?.classList.contains('open');
+      return quizVisible && !violModalOpen && !currentQuizViolated && activeQuestions && activeQuestions.length > 0;
+    }
+
+    function playViolationAlarmSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        [0, 0.18, 0.36].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(780, now + offset);
+          osc.frequency.linearRampToValueAtTime(420, now + offset + 0.14);
+          gain.gain.setValueAtTime(0.32, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function showStudentViolationModal(reasonText, qProg, timeStr) {
+      const modal = document.getElementById('violationModal');
+      const titleEl = document.getElementById('violationStudentTitle');
+      const boxEl = document.getElementById('violationDetailBox');
+      if (titleEl) {
+        titleEl.textContent = `Học sinh ${studentFullName || 'Em'} đã PHẠM QUY!`;
+      }
+      if (boxEl) {
+        boxEl.innerHTML =
+          `• <strong>Lý do vi phạm:</strong> ${escapeHtmlSafe(reasonText)}<br/>` +
+          `• <strong>Vị trí đang làm:</strong> ${escapeHtmlSafe(qProg || 'Đang làm bài')}<br/>` +
+          `• <strong>Thời điểm ghi nhận:</strong> ${escapeHtmlSafe(timeStr)}<br/>` +
+          `• <strong>Xử lý:</strong> Hủy bài làm hiện tại (<strong>0 điểm – Phạm quy</strong>) và gửi báo cáo cho Giáo viên.`;
+      }
+      if (modal) modal.classList.add('open');
+      playViolationAlarmSound();
+    }
+
+    function restartAfterViolation() {
+      const modal = document.getElementById('violationModal');
+      if (modal) modal.classList.remove('open');
+      currentQuizViolated = false;
+      studentLeftMidQuizFlag = false;
+      startNewRound(false);
+    }
+
+    function closeViolationModalToHome() {
+      const modal = document.getElementById('violationModal');
+      if (modal) modal.classList.remove('open');
+      currentQuizViolated = false;
+      studentLeftMidQuizFlag = false;
+      toggleMathCalc(false);
+      clearInterval(timerInterval);
+      clearInterval(autoNextInterval);
+      stopFunnySong();
+      stopSpeech();
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('summaryScreen').style.display = 'none';
+      document.getElementById('statusBar').style.display = 'none';
+      document.getElementById('startScreen').style.display = 'block';
+      document.getElementById('progressFill').style.width = '5%';
+      renderStudentStatsPanels();
+    }
+
+    function triggerStudentRuleViolation(reasonText, showModalNow = true) {
       const now = Date.now();
+      // Chống ghi trùng 2 lần liên tiếp trong 1.5 giây (ví dụ blur + visibilitychange cùng kích hoạt)
+      if (now - lastViolationTimestamp < 1500 && currentQuizViolated) return;
+      lastViolationTimestamp = now;
+
+      if (!isQuizActiveNow() && !currentQuizViolated) return;
+
+      currentQuizViolated = true;
+      studentLeftMidQuizFlag = true;
+      clearInterval(timerInterval);
+      clearInterval(autoNextInterval);
+      toggleMathCalc(false);
+      stopSpeech();
+
+      const key = getActiveStudentStatKey();
+      const timeStr = new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       const qProg = (activeQuestions && activeQuestions.length)
         ? `Câu ${Math.min(currentIdx + 1, activeQuestions.length)}/${activeQuestions.length}`
         : '';
+      const maxVal = (activeQuestions && activeQuestions.length) ? activeQuestions.length * 10 : 100;
+      const subMeta = getSubjectMeta();
+      const examLabel = isMatrixExamMode && currentMatrixExamTitle ? currentMatrixExamTitle : subMeta.name;
 
-      let newExitCount = 1;
-      if (studentStatsData.students[key]) {
-        newExitCount = (studentStatsData.students[key].exitCount || 0) + 1;
-        studentStatsData.students[key].exitCount = newExitCount;
-        studentStatsData.students[key].lastExitAt = now;
-        studentStatsData.students[key].lastExitReason = reasonText || 'Thoát khỏi màn hình làm bài';
-        studentStatsData.students[key].isOnline = false;
-        studentStatsData.students[key].isDoingQuiz = false;
-        if (qProg) studentStatsData.students[key].qProgress = qProg;
-        saveStudentStatsData();
-      }
-
-      const fbUrl = getChatFirebaseUrl();
-      if (!fbUrl) return;
-      const safeKey = encodeURIComponent(key.replace(/[.#$\[\]\/]/g, '_'));
-      try {
-        fetch(`${fbUrl}/student_stats/${safeKey}.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            isOnline: false,
+      let newViolCount = 1;
+      if (key) {
+        const prev = studentStatsData.students[key];
+        studentStatsData.totalAttempts = (studentStatsData.totalAttempts || 0) + 1;
+        if (!prev) {
+          studentStatsData.students[key] = {
+            name: (studentFullName || 'Học sinh').trim(),
+            grade: selectedGrade,
+            subject: examLabel,
+            score: 0,
+            maxScore: maxVal,
+            pct: 0,
+            rank: 'Phạm quy',
+            isViolation: true,
+            violationCount: 1,
+            exitCount: 1,
+            attempts: 1,
+            isOnline: true,
             isDoingQuiz: false,
             lastActiveAt: now,
             lastExitAt: now,
-            lastExitReason: reasonText || 'Thoát khỏi màn hình làm bài',
-            exitCount: newExitCount,
-            qProgress: qProg
-          }),
-          keepalive: true
-        }).catch(() => {});
-      } catch (e) {}
+            lastExitReason: reasonText || 'Mở trang / ứng dụng khác khi làm bài',
+            qProgress: qProg,
+            updatedAt: now,
+            timeStr: timeStr
+          };
+        } else {
+          newViolCount = (prev.violationCount || prev.exitCount || 0) + 1;
+          prev.name = (studentFullName || prev.name).trim();
+          prev.grade = selectedGrade;
+          prev.subject = examLabel;
+          prev.score = 0;
+          prev.maxScore = maxVal;
+          prev.pct = 0;
+          prev.rank = 'Phạm quy';
+          prev.isViolation = true;
+          prev.violationCount = newViolCount;
+          prev.exitCount = newViolCount;
+          prev.attempts = (prev.attempts || 0) + 1;
+          prev.isOnline = true;
+          prev.isDoingQuiz = false;
+          prev.lastActiveAt = now;
+          prev.lastExitAt = now;
+          prev.lastExitReason = reasonText || 'Mở trang / ứng dụng khác khi làm bài';
+          prev.qProgress = qProg;
+          prev.updatedAt = now;
+          prev.timeStr = timeStr;
+        }
+        saveStudentStatsData();
+        renderStudentStatsPanels();
+
+        const fbUrl = getChatFirebaseUrl();
+        if (fbUrl) {
+          const safeKey = encodeURIComponent(key.replace(/[.#$\[\]\/]/g, '_'));
+          try {
+            fetch(`${fbUrl}/student_stats/${safeKey}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(studentStatsData.students[key]),
+              keepalive: true
+            }).catch(() => {});
+          } catch (e) {}
+        }
+      }
+
+      if (showModalNow) {
+        showStudentViolationModal(reasonText || 'Mở trang / ứng dụng khác khi đang làm bài', qProg, timeStr);
+      }
     }
 
     function checkAndAlertTeacherOnStudentExit(studentsList) {
@@ -16035,70 +16595,118 @@
         const key = normalizeStudentKey(st.name);
         if (!key || key === myKey) return;
         const doingNow = isStudentActuallyDoing(st);
+        const isViolNow = st.rank === 'Phạm quy' || st.isViolation === true;
         const prev = prevDoingStudentsMap.get(key);
 
-        if (prev && prev.wasDoing && !doingNow && (st.attempts || 0) === prev.attempts) {
-          if (isTeacher) {
-            const progTxt = st.qProgress ? ` tại ${st.qProgress}` : '';
-            const reasonTxt = st.lastExitReason ? ` (${st.lastExitReason})` : '';
-            showExitAlertToast(
-              '⚠️ CẢNH BÁO HỌC SINH THOÁT BÀI!',
-              `Học sinh ${st.name} (Khối ${st.grade || 5}) vừa thoát ra ngoài${progTxt}${reasonTxt} khi chưa nộp bài!`,
-              10000
-            );
+        if (prev) {
+          // Cảnh báo ngay nếu học sinh vừa chuyển sang trạng thái PHẠM QUY
+          if (!prev.wasViolation && isViolNow) {
+            if (isTeacher) {
+              const progTxt = st.qProgress ? ` tại ${st.qProgress}` : '';
+              const reasonTxt = st.lastExitReason ? ` (${st.lastExitReason})` : '';
+              playViolationAlarmSound();
+              showExitAlertToast(
+                '🚨 PHÁT HIỆN HỌC SINH PHẠM QUY!',
+                `Học sinh ${st.name} (Khối ${st.grade || 5}) đã PHẠM QUY${progTxt}${reasonTxt} — Bài làm bị hủy 0 điểm!`,
+                12000
+              );
+            }
+          } else if (prev.wasDoing && !doingNow && !isViolNow && (st.attempts || 0) === prev.attempts) {
+            if (isTeacher) {
+              const progTxt = st.qProgress ? ` tại ${st.qProgress}` : '';
+              const reasonTxt = st.lastExitReason ? ` (${st.lastExitReason})` : '';
+              showExitAlertToast(
+                '⚠️ CẢNH BÁO HỌC SINH THOÁT BÀI!',
+                `Học sinh ${st.name} (Khối ${st.grade || 5}) vừa thoát ra ngoài${progTxt}${reasonTxt} khi chưa nộp bài!`,
+                10000
+              );
+            }
           }
         }
 
         prevDoingStudentsMap.set(key, {
           wasDoing: doingNow,
+          wasViolation: isViolNow,
           attempts: st.attempts || 0
         });
       });
     }
 
-    // Cảnh báo trình duyệt khi học sinh cố đóng tab / tải lại trang trong lúc đang làm bài
-    window.addEventListener('beforeunload', (e) => {
-      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (quizVisible) {
-        recordStudentExitWarning('Đóng tab / Tải lại trang');
+    // 1. Ngăn bôi đen, chuột phải và phím tắt sao chép / tìm kiếm khi đang làm bài
+    document.addEventListener('contextmenu', (e) => {
+      if (isQuizActiveNow()) {
         e.preventDefault();
-        e.returnValue = 'Em đang làm bài dở, nếu thoát bây giờ sẽ mất kết quả và báo về máy Giáo viên!';
-        return e.returnValue;
+      }
+    });
+
+    document.addEventListener('copy', (e) => {
+      if (isQuizActiveNow()) {
+        e.preventDefault();
+        showExitAlertToast('🔒 CẤM SAO CHÉP ĐỀ BÀI!', 'Không được sao chép nội dung câu hỏi khi đang làm bài kiểm tra!', 4000);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!isQuizActiveNow()) return;
+      const k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'u', 's', 'p', 'f', 'g'].includes(k)) {
+        e.preventDefault();
+        showExitAlertToast('🔒 KHÓA PHÍM TẮT!', 'Không được dùng phím tắt sao chép hoặc tìm kiếm khi đang làm bài!', 4000);
+      }
+    });
+
+    // 2. Phát hiện thoát tab / ẩn ứng dụng / chuyển sang Google hoặc app khác trên điện thoại & máy tính
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (isQuizActiveNow()) {
+          triggerStudentRuleViolation('Chuyển sang tab / ứng dụng khác khi đang làm bài', true);
+        } else if (!currentQuizViolated) {
+          sendStudentPresencePing(false);
+        }
       } else {
+        if (getActiveStudentStatKey()) sendStudentPresencePing(true);
+        if (currentQuizViolated) {
+          const modal = document.getElementById('violationModal');
+          if (modal && !modal.classList.contains('open')) {
+            modal.classList.add('open');
+          }
+        }
+      }
+    });
+
+    // 3. Phát hiện mở cửa sổ khác / chia đôi màn hình / bấm thanh tìm kiếm ngoài trình duyệt (mất focus)
+    window.addEventListener('blur', () => {
+      if (isQuizActiveNow()) {
+        // Bỏ qua nếu đang mở máy tính bỏ túi bên trong trang
+        setTimeout(() => {
+          if (isQuizActiveNow() && !document.hasFocus()) {
+            triggerStudentRuleViolation('Rời khỏi cửa sổ làm bài (Mở trang/cửa sổ khác)', true);
+          }
+        }, 180);
+      }
+    });
+
+    // 4. Phát hiện đóng tab / tải lại trang / thoát trình duyệt khi đang làm bài
+    window.addEventListener('beforeunload', (e) => {
+      if (isQuizActiveNow()) {
+        triggerStudentRuleViolation('Đóng tab / Tải lại trang khi đang làm bài', false);
+        e.preventDefault();
+        e.returnValue = 'CẢNH BÁO PHẠM QUY: Em đang làm bài, nếu thoát sẽ bị tính PHẠM QUY (0 điểm) và báo về máy Giáo viên!';
+        return e.returnValue;
+      } else if (!currentQuizViolated) {
         sendStudentPresencePing(false);
       }
     });
 
     window.addEventListener('pagehide', () => {
-      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (quizVisible) recordStudentExitWarning('Thoát trình duyệt / Ứng dụng');
-      else sendStudentPresencePing(false);
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      const quizVisible = document.getElementById('quizScreen')?.style.display === 'block';
-      if (document.hidden) {
-        if (quizVisible) {
-          studentLeftMidQuizFlag = true;
-          recordStudentExitWarning('Chuyển tab / Ẩn ứng dụng');
-        } else {
-          sendStudentPresencePing(false);
-        }
-      } else if (getActiveStudentStatKey()) {
-        sendStudentPresencePing(true);
-        if (studentLeftMidQuizFlag && quizVisible) {
-          studentLeftMidQuizFlag = false;
-          showExitAlertToast(
-            '⚠️ CẢNH BÁO RỜI MÀN HÌNH LÀM BÀI!',
-            'Hệ thống đã ghi nhận em vừa thoát hoặc chuyển sang ứng dụng khác khi đang làm bài và báo về bảng theo dõi của Giáo viên. Em hãy tập trung làm bài nhé!',
-            8000
-          );
-        }
+      if (isQuizActiveNow()) {
+        triggerStudentRuleViolation('Thoát trình duyệt / Ứng dụng khi đang làm bài', false);
+      } else if (!currentQuizViolated) {
+        sendStudentPresencePing(false);
       }
     });
 
-  
-    // ==================== KHỞI CHẠY TẬP TRUNG TOÀN BỘ CHỨC NĂNG (SAU KHI ĐÃ KHAI BÁO ĐỦ BIẾN) ====================
+      // ==================== KHỞI CHẠY TẬP TRUNG TOÀN BỘ CHỨC NĂNG (SAU KHI ĐÃ KHAI BÁO ĐỦ BIẾN) ====================
     (function bootstrapAllModules() {
       const steps = [
         ['Thống kê HS', () => { loadStudentStatsData(); renderStudentStatsPanels(); }],
