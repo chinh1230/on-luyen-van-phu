@@ -3198,6 +3198,179 @@
       max-height: 420px;
     }
 
+
+    /* ==================== THU NHỎ GIAO DIỆN MÀN HÌNH CHÍNH GỌN GÀNG ==================== */
+    #startScreen.center-screen {
+      padding: 12px 18px;
+    }
+
+    #startScreen.center-screen h2 {
+      font-size: 1.32rem;
+      margin-bottom: 4px;
+    }
+
+    #startScreen.center-screen > p {
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    #startScreen .student-name-panel {
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+    }
+
+    #startScreen .student-name-label {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    #startScreen .student-name-input {
+      padding: 8px 12px;
+      font-size: 0.96rem;
+    }
+
+    /* Thu nhỏ khung Bộ đề kiểm tra thử cuối HK1 */
+    #startScreen .matrix-mode-panel {
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border-width: 2px;
+    }
+
+    #startScreen .matrix-mode-title {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    #startScreen .matrix-mode-desc {
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    #startScreen .exam-subject-group {
+      padding: 7px 10px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+    }
+
+    #startScreen .exam-subject-label {
+      font-size: 0.82rem;
+      margin-bottom: 5px;
+    }
+
+    #startScreen .exam-cards-row {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px;
+    }
+
+    #startScreen .exam-pick-btn {
+      padding: 7px 9px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    #startScreen .exam-pick-sub {
+      font-size: 0.7rem;
+    }
+
+    #startScreen .btn-matrix-launch {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      min-width: 180px;
+    }
+
+    /* Thu nhỏ nút chọn Khối lớp */
+    #startScreen .grade-selector-row {
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #startScreen .grade-btn {
+      padding: 8px 18px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      border-width: 2px;
+    }
+
+    /* Thu nhỏ khung Chọn Môn học & Chọn Tuần */
+    #startScreen .config-panel {
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+    }
+
+    #startScreen .panel-header {
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    #startScreen .panel-title {
+      font-size: 0.92rem;
+    }
+
+    #startScreen .subject-grid {
+      gap: 7px;
+    }
+
+    #startScreen .subject-card {
+      padding: 7px 6px;
+      border-radius: 11px;
+      border-width: 2px;
+      font-size: 0.82rem;
+      gap: 2px;
+    }
+
+    #startScreen .subject-card .sub-icon {
+      font-size: 1.15rem;
+    }
+
+    #startScreen .subject-card small {
+      font-size: 0.68rem;
+    }
+
+    #startScreen .semester-divider {
+      font-size: 0.74rem;
+      margin: 6px 0 4px 0;
+    }
+
+    #startScreen .week-grid {
+      gap: 4px;
+    }
+
+    #startScreen .week-chip {
+      padding: 5px 2px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    #startScreen .selected-weeks-summary {
+      margin-top: 7px;
+      padding-top: 6px;
+      font-size: 0.8rem;
+    }
+
+    #startScreen .mode-selector {
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #startScreen .mode-btn {
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      border-radius: 11px;
+    }
+
+    #startScreen .btn-start {
+      padding: 12px 30px;
+      font-size: 1.08rem;
+      border-radius: 14px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -3727,7 +3900,7 @@
         <button class="mode-btn" id="mode20" onclick="selectCount(20)">🏆 Vòng Đại Chiến (20 câu)</button>
       </div>
 
-      <div>
+      <div style="display: none;">
         <label class="auto-toggle-box">
           <input type="checkbox" id="chkAutoRefresh" checked onchange="toggleAutoRefreshSetting()" />
           <span>🎁 Luật thưởng: Đạt <strong>70%–dưới 80%</strong> tự động chuyển vòng mới • Đạt <strong>80%–100%</strong> tặng ngay 1 bài hát gây cười!</span>
