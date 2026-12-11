@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dau-truong-45-v50';
+const CACHE_NAME = 'dau-truong-45-v51';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
