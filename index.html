@@ -2749,7 +2749,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
       padding-left: 100%;
-      animation: noticeMarquee 18s linear infinite;
+      animation: noticeMarquee 26s linear infinite;
     }
 
     .notice-marquee-wrap:hover .notice-marquee-track {
@@ -2852,7 +2852,7 @@
 
     body.device-mobile .notice-marquee-track {
       font-size: 0.92rem;
-      animation-duration: 15s;
+      animation-duration: 22s;
     }
 
     body.device-mobile .author-info-card {
@@ -3228,18 +3228,10 @@
         Bao phủ toàn bộ <strong>35 tuần học</strong> (Giữa HK1, Cuối HK1, Giữa HK2, Cuối năm) cho <strong>7 môn học</strong>. Tích hợp sẵn <strong>đoạn văn mẫu</strong> trong môn Tiếng Việt và <strong>mốc thời gian mở rộng</strong> trong môn Lịch sử!
       </p>
 
-            <!-- Thông báo quan trọng cho Phụ huynh và Học sinh -->
-      <div class="official-notice" role="alert">
-        <div class="official-notice-header">
-          <div class="official-notice-title">📢 THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH & HỌC SINH</div>
-        </div>
-        <div class="notice-marquee-wrap" title="Di chuột vào để tạm dừng đọc">
-          <div class="notice-marquee-track">
-            ⚠️ THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH &amp; HỌC SINH: TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO TRỰC TIẾP RA ĐỀ CHUNG! — KÍNH MONG QUÝ PHỤ HUYNH NHẮC NHỞ CÁC EM ÔN TẬP ĐỀU ĐẶN, NẮM CHẮC KIẾN THỨC TRỌNG TÂM ĐỂ ĐẠT KẾT QUẢ CAO NHẤT! &nbsp;&nbsp;&nbsp; 📢 TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO RA ĐỀ!
-          </div>
-        </div>
-        <div class="official-notice-body">
-          Kì kiểm tra định kì sắp tới, <strong>toàn bộ đề thi sẽ do Sở Giáo dục và Đào tạo trực tiếp ra đề chung</strong>. Trò chơi ôn tập này được biên soạn bám sát chương trình GDPT 2018 (bộ sách <em>Kết nối tri thức với cuộc sống</em>) nhằm giúp các em củng cố kiến thức trọng tâm và rèn kĩ năng làm bài. Kính mong quý phụ huynh nhắc nhở các em ôn tập đều đặn, nắm chắc bản chất kiến thức và cách trình bày bài để đạt kết quả tốt nhất!
+            <!-- Thanh thông báo 1 dòng chạy ngang gọn gàng -->
+      <div class="notice-marquee-wrap" role="alert" title="Di chuột vào để tạm dừng đọc" style="max-width:1020px;margin:0 auto 14px auto;">
+        <div class="notice-marquee-track">
+          📢 THÔNG BÁO QUAN TRỌNG GỬI QUÝ PHỤ HUYNH &amp; HỌC SINH: TOÀN BỘ ĐỀ THI SẼ DO SỞ GIÁO DỤC VÀ ĐÀO TẠO TRỰC TIẾP RA ĐỀ CHUNG! — Kính mong quý phụ huynh nhắc nhở các em ôn tập đều đặn theo chương trình GDPT 2018 (Kết nối tri thức với cuộc sống) để nắm chắc kiến thức và đạt kết quả tốt nhất!
         </div>
       </div>
 
@@ -6408,6 +6400,18 @@
               "【Kết bài】\n" +
               "Giờ ra chơi ngắn ngủi nhưng mang lại cho chúng em thật nhiều tiếng cười và năng lượng để bước vào tiết học mới."
           }
+          ,{
+            title: "Bài mẫu 4: Tả cơn mưa rào mùa hạ trên quê hương em",
+            topic: "Tả phong cảnh",
+            content:
+              "【Mở bài】\n" +
+              "Mùa hạ ở quê hương miền núi thường có những buổi trưa nắng oi ả, vì thế em rất thích ngắm nhìn những cơn mưa rào bất chợt đổ xuống làm dịu mát cả đất trời.\n\n" +
+              "【Thân bài】\n" +
+              "Trước cơn mưa, bầu trời bỗng tối sầm lại, từng đám mây đen nặng trĩu từ phía đỉnh núi ùn ùn kéo tới. Gió thổi mỗi lúc một mạnh, cuốn theo những chiếc lá khô bay lả tả trên sân. Rồi những hạt mưa đầu tiên bắt đầu rơi lộp độp trên mái tôn, chỉ thoáng chốc đã trút xuống ào ào như thác đổ. Mưa giăng trắng xóa cả không gian, gội rửa sạch bụi bám trên từng tán cây bàng, cây xoan xanh mướt. Dưới sân, nước chảy thành dòng cuồn cuộn, bong bóng nước nổi lên rồi vỡ tan như những bông hoa thủy tinh tí hon.\n" +
+              "Khoảng nửa tiếng sau, mưa ngớt dần rồi tạnh hẳn. Bầu trời quang đãng, trong vắt; ánh nắng vàng dịu lại ló rạng chiếu lên những giọt nước long lanh còn đọng trên kẽ lá. Đàn chim ríu rít bay ra khỏi tổ cất tiếng hót vui tươi chào đón không khí mát lành.\n\n" +
+              "【Kết bài】\n" +
+              "Cơn mưa rào mùa hạ không chỉ giúp cây cối thêm xanh tươi mà còn mang đến cho làng quê em vẻ đẹp thật trong trẻo và tràn đầy sức sống."
+          }
         ]
       },
       {
@@ -6431,6 +6435,23 @@
               "3. Kiến nghị: Chi đội mong muốn Liên đội tiếp tục duy trì phong trào để gây quỹ giúp đỡ các bạn học sinh có hoàn cảnh khó khăn.\n\n" +
               "Người viết báo cáo\n" +
               "Chi đội trưởng lớp 5A3"
+          }
+          ,{
+            title: "Bài mẫu 3: Báo cáo kết quả phong trào “Giữ gìn trường lớp xanh – sạch – đẹp”",
+            topic: "Báo cáo công việc",
+            content:
+              "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n" +
+              "Độc lập – Tự do – Hạnh phúc\n" +
+              "----------------------------------\n" +
+              "Hồng Sơn, ngày 10 tháng 12 năm 2026\n\n" +
+              "BÁO CÁO KẾT QUẢ PHONG TRÀO “TRƯỜNG LỚP XANH – SẠCH – ĐẸP”\n" +
+              "Kính gửi: Thầy giáo chủ nhiệm lớp 5A3 – Trường Tiểu học Văn Phú.\n\n" +
+              "Thực hiện kế hoạch thi đua của lớp 5A3 trong tháng 11, Tổ 2 xin báo cáo kết quả thực hiện như sau:\n" +
+              "1. Về vệ sinh lớp học: 100% tổ viên thực hiện trực nhật đúng giờ, lau bảng, quét lớp sạch sẽ, sắp xếp bàn ghế ngay ngắn trước mỗi buổi học.\n" +
+              "2. Về chăm sóc cây xanh: Tổ đã trồng mới 4 chậu hoa mười giờ trước hành lang lớp và phân công nhau tưới nước đều đặn mỗi buổi sáng.\n" +
+              "3. Đánh giá chung: Các bạn đều có ý thức bỏ rác đúng nơi quy định, không xả rác bừa bãi ra sân trường.\n\n" +
+              "Người viết báo cáo\n" +
+              "Tổ trưởng Tổ 2"
           }
         ]
       },
@@ -6463,6 +6484,18 @@
               "【Kết bài】\n" +
               "Em rất quý mến Minh Khôi và mong rằng tình bạn đẹp của chúng em sẽ mãi bền chặt."
           }
+          ,{
+            title: "Bài mẫu 4: Tả ông nội (hoặc bà nội) kính yêu của em",
+            topic: "Tả người",
+            content:
+              "【Mở bài】\n" +
+              "Trong gia đình em, người luôn yêu thương, chiều chuộng và kể cho em nghe biết bao câu chuyện cổ tích hay chính là ông nội của em.\n\n" +
+              "【Thân bài】\n" +
+              "Năm nay ông nội đã ngoài bảy mươi tuổi nhưng dáng người vẫn nhanh nhẹn, khỏe mạnh. Mái tóc ông đã bạc trắng như cước, vầng trán cao hằn nhiều nếp nhăn của năm tháng vất vả. Đôi mắt ông tuy không còn tinh anh như trước nhưng lúc nào cũng ánh lên vẻ hiền từ, ấm áp mỗi khi nhìn đàn cháu nhỏ. Nụ cười của ông thật phúc hậu, chòm râu bạc rung rung mỗi khi ông vui vẻ trò chuyện cùng cả nhà.\n" +
+              "Hằng ngày, ông dậy rất sớm để tập thể dục và chăm sóc vườn cây ăn quả sau nhà. Đôi bàn tay ông gân guốc nhưng vô cùng khéo léo, tự tay tỉa cành, bắt sâu cho từng gốc cam, gốc bưởi. Buổi tối, ông thường ngồi bên hiên nhà uống trà, nhắc nhở em ngồi học ngay ngắn và kể cho em nghe những kỉ niệm hào hùng thời trẻ.\n\n" +
+              "【Kết bài】\n" +
+              "Em rất kính yêu ông nội và luôn cầu mong ông mạnh khỏe, sống lâu trăm tuổi bên con cháu."
+          }
         ]
       },
       {
@@ -6475,6 +6508,12 @@
             topic: "Giới thiệu nhân vật",
             content:
               "    Trong kho tàng truyền thuyết Việt Nam, nhân vật khiến em vô cùng khâm phục và tự hào là cậu bé làng Gióng trong truyện “Thánh Gióng”. Khi mới sinh ra, Gióng lên ba tuổi vẫn chưa biết nói, biết cười, nhưng ngay khi nghe tiếng sứ giả rao tìm người tài cứu nước, cậu bỗng cất tiếng nói đòi ngựa sắt, roi sắt và áo giáp sắt để đánh giặc Ân. Gióng lớn nhanh như thổi, ăn bao nhiêu cơm cũng không no, rồi vươn vai hóa thành tráng sĩ oai phong lẫm liệt. Cưỡi ngựa sắt phun lửa xông pha trận mạc, khi roi sắt gãy, chàng nhổ ngay những cụm tre bên đường quật tan quân xâm lược. Đánh giặc xong, chàng không màng công danh mà cưỡi ngựa bay về trời. Nhân vật Thánh Gióng là biểu tượng sáng ngời cho lòng yêu nước nồng nàn và sức mạnh quật cường của dân tộc Việt Nam."
+          }
+          ,{
+            title: "Bài mẫu 3: Giới thiệu nhân vật chú mèo máy Đô-rê-mon",
+            topic: "Giới thiệu nhân vật",
+            content:
+              "    Trong thế giới truyện tranh và phim hoạt hình thiếu nhi, nhân vật em yêu thích nhất là chú mèo máy Đô-rê-mon đến từ thế kỉ hai mươi hai. Đô-rê-mon có thân hình tròn trịa, mũm mĩm màu xanh dương nổi bật với chiếc chuông vàng nhỏ xinh đeo trước cổ và chiếc túi thần kì trước bụng chứa vô vàn bảo bối kì diệu như chong chóng tre, cánh cửa thần kì hay bánh mì chuyển ngữ. Chú rất thích ăn bánh rán và lại sợ chuột một cách vô cùng ngộ nghĩnh. Điều khiến em yêu quý Đô-rê-mon nhất không phải chỉ vì những món bảo bối thông minh mà chính là tấm lòng nhân hậu, trung thành, luôn ở bên cạnh che chở, động viên và giúp cậu bạn Nô-bi-ta hậu đậu dần trở nên tự tin, trưởng thành hơn. Nhân vật Đô-rê-mon đã mang đến cho tuổi thơ của em thật nhiều tiếng cười sảng khoái và bài học đẹp về tình bạn chân thành."
           }
         ]
       },
@@ -6489,6 +6528,12 @@
             content:
               "    Buổi lễ kỉ niệm Ngày Nhà giáo Việt Nam 20/11 tại Trường Tiểu học Văn Phú năm nay đã để lại trong lòng em thật nhiều cảm xúc ấm áp và tự hào. Ngay từ sáng sớm, sân trường đã rực rỡ cờ hoa cùng những tiết mục văn nghệ đặc sắc do chính các bạn học sinh biểu diễn để tri ân thầy cô. Em vô cùng xúc động khi lắng nghe những lời phát biểu chân thành của các thầy cô giáo và chứng kiến khoảnh khắc các bạn học sinh tiêu biểu được tuyên dương trước toàn trường. Nhìn nụ cười rạng rỡ trên khuôn mặt thầy cô khi nhận những bó hoa tươi thắm, em càng thấm thía công lao dạy dỗ thầm lặng của những người lái đò tận tụy. Buổi lễ khép lại nhưng dư âm ngọt ngào vẫn còn mãi, thôi thúc em cố gắng học tập chăm chỉ hơn nữa để dâng tặng thầy cô những bông hoa điểm tốt."
           }
+          ,{
+            title: "Bài mẫu 3: Nêu tình cảm, cảm xúc về câu chuyện “Ngọn đèn nhỏ bên bờ suối”",
+            topic: "Tình cảm, cảm xúc về câu chuyện",
+            content:
+              "    Đọc xong câu chuyện “Ngọn đèn nhỏ bên bờ suối”, lòng em trào dâng niềm xúc động sâu sắc và sự kính trọng đối với tấm lòng nhân hậu của ông Páo. Dù tuổi đã cao, ông vẫn lặng lẽ tự tay đóng hộp gỗ có mái che, lắp chiếc đèn năng lượng mặt trời treo lên cột cầu để soi đường cho học sinh và bà con đi nương về muộn qua con suối đá trơn trượt. Chi tiết khiến em ấn tượng nhất là câu nói giản dị mà ấm áp của ông khi cậu bé Minh hỏi vì sao ông không nhận tiền công: niềm hạnh phúc lớn nhất của ông chính là thấy mọi người đi lại an toàn và các cháu nhỏ cười vui mỗi chiều. Ánh đèn vàng dịu ấy không chỉ thắp sáng mặt cầu gỗ giữa sương chiều vùng cao mà còn sưởi ấm trái tim biết bao người. Câu chuyện nhắc nhở em rằng mỗi việc làm tử tế dù nhỏ bé nhưng xuất phát từ tình yêu thương chân thành đều góp phần làm cho cuộc sống thêm tươi đẹp."
+          }
         ]
       },
       {
@@ -6501,6 +6546,12 @@
             topic: "Nêu ý kiến tán thành",
             content:
               "    Trường em thường xuyên tổ chức cho học sinh trồng hoa và chăm sóc cây xanh quanh sân trường. Em hoàn toàn tán thành hoạt động vô cùng ý nghĩa này. Trước hết, việc trồng thêm nhiều cây xanh giúp khuôn viên trường học thêm râm mát, trong lành và đẹp mắt hơn mỗi ngày. Thứ hai, khi tự tay tưới nước, nhổ cỏ cho bồn hoa của lớp, mỗi học sinh sẽ hình thành ý thức yêu thiên nhiên, biết trân trọng thành quả lao động và không còn tình trạng bẻ cành, xả rác bừa bãi. Hơn nữa, cùng nhau chăm sóc cây còn giúp các bạn trong lớp thêm gắn kết và vui vẻ. Vì những lợi ích thiết thực đó, em mong rằng phong trào trồng và chăm sóc cây xanh sẽ luôn được duy trì và nhân rộng."
+          }
+          ,{
+            title: "Bài mẫu 3: Tán thành việc học sinh tiểu học rèn thói quen đọc sách mỗi ngày",
+            topic: "Nêu ý kiến tán thành",
+            content:
+              "    Hiện nay, nhà trường luôn khuyến khích mỗi học sinh dành ít nhất mười lăm đến hai mươi phút đọc sách mỗi ngày, và em hoàn toàn tán thành thói quen bổ ích này. Trước hết, đọc sách giúp chúng ta mở rộng vốn hiểu biết về thiên nhiên, lịch sử, khoa học và cuộc sống xung quanh mà không cần phải đi xa. Thứ hai, việc đọc nhiều truyện thiếu nhi và sách văn học giúp học sinh làm giàu vốn từ ngữ, rèn khả năng diễn đạt mạch lạc để viết bài Tập làm văn hay hơn. Ngoài ra, duy trì thói quen đọc sách giấy còn giúp các bạn giảm bớt thời gian xem điện thoại, bảo vệ đôi mắt và nuôi dưỡng tâm hồn nhân ái. Vì vậy, mỗi bạn nhỏ hãy chọn cho mình những cuốn sách hay ở thư viện trường và đọc đều đặn hằng ngày."
           }
         ]
       },
@@ -6547,6 +6598,12 @@
             content:
               "    Đọc bài thơ “Chú đi tuần” của tác giả Trần Ngọc, em vô cùng xúc động trước tình yêu thương bao la và sự hi sinh thầm lặng của các chú chiến sĩ công an. Trong đêm đông gió lạnh buốt giá, khi các em nhỏ học sinh miền Nam đang say giấc ngủ ngon lành, các chú vẫn lặng lẽ đi tuần qua từng con phố tối để giữ gìn bình yên. Những dòng thơ tha thiết lặp lại “Đi! Đi tuần đêm nay” cùng lời nhắn nhủ dịu dàng “Các cháu ơi! Giấc ngủ có ngon không?” khiến em cảm nhận rõ trái tim ấm áp, chan chứa tình thương của người chiến sĩ dành cho thế hệ măng non. Bài thơ đã bồi đắp trong em lòng biết ơn sâu sắc đối với các chú bộ đội, công an đang ngày đêm canh giữ bình yên cho đất nước."
           }
+          ,{
+            title: "Bài mẫu 4: Nêu tình cảm, cảm xúc về bài thơ “Hành trình của bầy ong” (Nguyễn Đức Mậu)",
+            topic: "Cảm xúc về một bài thơ",
+            content:
+              "    Bài thơ “Hành trình của bầy ong” của nhà thơ Nguyễn Đức Mậu đã để lại trong em ấn tượng sâu sắc và niềm khâm phục trước sự chăm chỉ, bền bỉ của loài ong nhỏ bé. Bằng những hình ảnh thơ giàu sức gợi như “đôi cánh đẫm nắng trời”, “nối liền mùa hoa”, tác giả đã khắc họa hành trình bay miệt mài không quản nắng mưa, rừng sâu hay biển rộng của bầy ong để tìm hoa gây mật. Em đặc biệt xúc động trước hai câu thơ cuối khi bầy ong chắt lọc tinh hoa của đất trời để “giữ hộ cho người những mùa hoa đã tàn phai”. Hình ảnh bầy ong cần mẫn ấy khiến em liên tưởng đến những người lao động thầm lặng hằng ngày cống hiến sức mình cho đời. Bài thơ đã dạy em bài học quý giá về đức tính chăm chỉ, kiên trì và sống có ích cho mọi người."
+          }
         ]
       },
       {
@@ -6565,6 +6622,18 @@
               "Đi được nửa đường, tôi thấy Thỏ đang nằm ngủ khì dưới gốc cây vì chủ quan nghĩ tôi còn ở rất xa. Tôi lặng lẽ bước qua, dồn hết sức tiến thẳng về vạch đích trong tiếng reo hò cổ vũ vang dội của muông thú.\n\n" +
               "【Kết bài】\n" +
               "Chiến thắng hôm ấy đã chứng minh rằng: chỉ cần kiên trì, cố gắng không bỏ cuộc và không kiêu ngạo, chúng ta sẽ đạt được thành công."
+          }
+          ,{
+            title: "Bài mẫu 3: Đóng vai Thạch Sanh kể lại đoạn đánh chằn tinh",
+            topic: "Kể chuyện sáng tạo",
+            content:
+              "【Mở bài】\n" +
+              "Tôi là Thạch Sanh, một chàng tiều phu mồ côi sống lặng lẽ dưới gốc đa cổ thụ, bầu bạn cùng chiếc rìu sắt và vốn võ nghệ được thiên thần truyền dạy.\n\n" +
+              "【Thân bài】\n" +
+              "Một hôm, người anh kết nghĩa Lý Thông mời tôi đến nhà ăn uống linh đình rồi nhờ tôi đi canh miếu thờ thay vì lí do bận cất mẻ rượu. Vốn tin tưởng anh em nên tôi vui vẻ nhận lời ngay. Đêm khuya thanh vắng, khi tôi đang ngồi gác trong miếu thì bỗng nghe tiếng gió rít ầm ầm, một con chằn tinh khổng lồ nhe nanh múa vuốt lao tới định ăn thịt tôi. Không hề nao núng, tôi vung búa đón đánh quyết liệt. Sau nhiều hiệp giao tranh dữ dội, tôi chém trúng đầu làm con quái vật hiện nguyên hình là con trăn khổng lồ và để lại bộ cung tên bằng vàng sáng lấp lánh.\n" +
+              "Sáng hôm sau, tôi vui mừng mang đầu chằn tinh về báo tin cho mẹ con Lý Thông, nào ngờ bị Lý Thông lừa rằng đó là thú quý của nhà vua nên tôi đành lặng lẽ quay về gốc đa xưa.\n\n" +
+              "【Kết bài】\n" +
+              "Dù bị kẻ gian lừa gạt nhưng tôi vẫn luôn giữ tấm lòng ngay thẳng, dũng cảm và sẵn sàng trừ gian diệt bạo giúp dân."
           }
         ]
       },
@@ -6604,6 +6673,18 @@
               "【Kết bài】\n" +
               "Em rất yêu quý chiếc đồng hồ báo thức và luôn giữ gìn cẩn thận để người bạn nhỏ này đồng hành cùng em thật lâu."
           }
+          ,{
+            title: "Bài mẫu 3: Tả quyển sách Tiếng Việt 5 gắn bó với em",
+            topic: "Tả đồ vật",
+            content:
+              "【Mở bài】\n" +
+              "Trong chiếc cặp sách của em có rất nhiều sách giáo khoa, nhưng người bạn thân thiết giúp em mở rộng tâm hồn và yêu thêm tiếng mẹ đẻ nhất chính là quyển sách Tiếng Việt 5.\n\n" +
+              "【Thân bài】\n" +
+              "Quyển sách có hình chữ nhật gọn gàng, bìa cứng bóng đẹp được em bọc ni-lông cẩn thận và dán nhãn vở ngay ngắn ở góc trên. Nổi bật trên nền bìa tươi sáng là dòng chữ “Tiếng Việt 5” in lớn rõ nét cùng bức tranh minh họa các bạn nhỏ vui tươi dưới mái trường. Bên trong sách là những trang giấy trắng mịn, thơm mùi mực mới, in rõ ràng các bài đọc, phần Luyện từ và câu và phần Viết với nhiều hình vẽ sinh động đầy màu sắc.\n" +
+              "Mỗi ngày đến lớp, quyển sách cùng em khám phá bao câu chuyện hay về quê hương, đất nước và con người Việt Nam. Nhờ chăm chỉ đọc bài và làm bài tập trong sách, khả năng viết văn của em ngày càng tiến bộ rõ rệt.\n\n" +
+              "【Kết bài】\n" +
+              "Em rất trân quý quyển sách Tiếng Việt 5 và luôn giữ gìn thật sạch đẹp để cuối năm có thể tặng lại cho các em học sinh khóa sau."
+          }
         ]
       }
     ];
@@ -6625,6 +6706,17 @@
               "【Kết bài】\n" +
               "Câu chuyện khuyên chúng ta phải sống hiền lành, thật thà, không nên tham lam ích kỉ."
           }
+          ,{
+            title: "Bài mẫu 3: Kể lại câu chuyện “Ba lưỡi rìu”",
+            topic: "Kể chuyện lớp 4",
+            content:
+              "【Mở bài】\n" +
+              "Trong các câu chuyện dân gian đã học, câu chuyện “Ba lưỡi rìu” đã để lại cho em bài học sâu sắc về đức tính trung thực và thật thà.\n\n" +
+              "【Thân bài】\n" +
+              "Ngày xưa, có một chàng tiều phu nghèo mồ côi cha mẹ, tài sản quý nhất chỉ có một chiếc rìu sắt cũ để hằng ngày vào rừng đốn củi kiếm sống. Một hôm, khi đang chặt củi bên bờ sông, không may lưỡi rìu bị gãy cán văng xuống dòng nước sâu. Chàng buồn rầu ngồi khóc thì bỗng có một ông cụ râu tóc bạc phơ hiện lên hỏi han rồi lặn xuống sông vớt lên lần lượt lưỡi rìu bằng vàng và lưỡi rìu bằng bạc. Cả hai lần chàng tiều phu đều lắc đầu từ chối vì đó không phải rìu của mình. Đến lần thứ ba, khi ông cụ đưa lên chiếc rìu sắt cũ, chàng mừng rỡ nhận ngay. Thấy chàng thật thà, không tham lam, ông cụ liền tặng chàng cả ba lưỡi rìu.\n\n" +
+              "【Kết bài】\n" +
+              "Câu chuyện khuyên chúng ta trong cuộc sống phải luôn trung thực, không tham của người khác thì sẽ gặp nhiều điều tốt đẹp."
+          }
         ]
       },
       {
@@ -6644,6 +6736,18 @@
               "Bạn thân của Gia Huy\n" +
               "Trần Bảo An"
           }
+          ,{
+            title: "Bài mẫu 3: Viết thư gửi cô giáo cũ lớp 3 nhân dịp Ngày Nhà giáo Việt Nam 20/11",
+            topic: "Viết thư lớp 4",
+            content:
+              "Hồng Sơn, ngày 18 tháng 11 năm 2026\n\n" +
+              "Cô giáo kính yêu!\n" +
+              "Nhân dịp kỉ niệm Ngày Nhà giáo Việt Nam 20/11, em viết bức thư nhỏ này kính chúc cô luôn mạnh khỏe, vui vẻ và công tác thật tốt.\n" +
+              "Lên lớp 4 rồi nhưng em vẫn nhớ mãi giọng giảng bài dịu dàng và những lúc cô tận tình cầm tay rèn từng nét chữ cho em hồi năm học lớp 3. Năm nay em rất cố gắng học tập, chữ viết đã sạch đẹp hơn trước và vừa đạt điểm tốt môn Tiếng Việt cô ạ. Em sẽ luôn ghi nhớ lời cô dặn, chăm ngoan và đoàn kết giúp đỡ bạn bè.\n" +
+              "Một lần nữa, em kính chúc cô có một ngày lễ 20/11 thật nhiều niềm vui và hạnh phúc!\n\n" +
+              "Học trò cũ của cô\n" +
+              "Nguyễn Minh Khôi"
+          }
         ]
       },
       {
@@ -6661,6 +6765,17 @@
               "Cây cam cao hơn đầu người, thân cây khẳng khiu màu nâu sẫm nhưng rất dẻo dai. Tán cây xòe tròn xanh mướt với những chiếc lá xanh đậm, bóng mượt, vò nhẹ có mùi tinh dầu thơm dịu. Mùa xuân, hoa cam nở trắng muốt từng chùm tỏa hương thơm ngát khắp vườn. Đến cuối thu, những quả cam chín chuyển sang màu vàng cam rực rỡ, múi cam mọng nước và có vị ngọt thanh rất ngon.\n\n" +
               "【Kết bài】\n" +
               "Em thường xuyên tưới nước, bắt sâu cho cây để mùa nào cây cam cũng sai trĩu quả ngọt."
+          }
+          ,{
+            title: "Bài mẫu 3: Tả cây chuối tiêu sau vườn nhà em",
+            topic: "Tả cây cối lớp 4",
+            content:
+              "【Mở bài】\n" +
+              "Sau vườn nhà em có một khóm chuối tiêu xanh tốt quanh năm, trong đó nổi bật nhất là cây chuối mẹ cao lớn đang trổ buồng.\n\n" +
+              "【Thân bài】\n" +
+              "Thân cây chuối tròn, nhẵn bóng, to bằng cột nhà nhỏ, được tạo thành từ nhiều lớp bẹ ôm sát lấy nhau, chạm vào thấy mát rượi. Phía trên đỉnh là tán lá xòe rộng như những chiếc quạt xanh khổng lồ. Những tàu lá già màu xanh đậm, có vài đường rách do gió thổi; còn tàu lá non ở giữa cuộn tròn như chiếc loa kèn xanh mơn mởn vươn thẳng lên trời. Từ ngọn cây rủ xuống một buồng chuối dài với hàng chục nải chuối xếp đều tăm tắp, quả nào quả nấy cong cong, căng tròn.\n\n" +
+              "【Kết bài】\n" +
+              "Cây chuối tiêu không chỉ làm xanh mát khu vườn mà còn cho gia đình em những nải chuối chín vàng thơm ngọt."
           }
         ]
       },
@@ -6681,6 +6796,18 @@
               "【Kết bài】\n" +
               "Em rất yêu quý chú chó Mực và luôn coi chú như một thành viên thân thiết trong gia đình."
           }
+          ,{
+            title: "Bài mẫu 3: Tả chú gà trống oai vệ nhà em",
+            topic: "Tả con vật lớp 4",
+            content:
+              "【Mở bài】\n" +
+              "Trong đàn gà nhà em nuôi, chú gà trống tía có dáng vẻ oai vệ và tiếng gáy vang dội nhất.\n\n" +
+              "【Thân bài】\n" +
+              "Chú khoác bộ lông sặc sỡ vô cùng đẹp mắt: lông cổ màu vàng óng ánh, lông cánh đỏ tía xen lẫn màu đen tuyền, còn chùm lông đuôi cong vút mềm mại như cầu vồng. Trên đỉnh đầu chú là chiếc mào đỏ tươi dựng đứng như chiếc vương miện nhỏ. Đôi mắt chú tròn xoe, nhanh nhẹn; chiếc mỏ vàng cứng nhọn dùng để mổ thóc rất tài. Đôi chân chú cao, chắc khỏe với hai chiếc cựa nhọn giúp chú bước đi oai phong khắp sân.\n" +
+              "Sáng nào cũng vậy, khi trời còn mờ sương, chú đã nhảy lên bờ rào vỗ cánh phành phạch rồi cất tiếng gáy “ò... ó... o...” đánh thức cả nhà thức dậy.\n\n" +
+              "【Kết bài】\n" +
+              "Chú gà trống như chiếc đồng hồ báo thức đáng tin cậy của gia đình em."
+          }
         ]
       },
       {
@@ -6700,6 +6827,19 @@
               "- Bước 2: Gấp hai phần mép giấy thừa ở đáy lên hai mặt để tạo thành chiếc mũ giấy.\n" +
               "- Bước 3: Mở lòng chiếc mũ rồi ép phẳng thành hình vuông, tiếp tục gấp hai góc dưới lên trên.\n" +
               "- Bước 4: Kéo nhẹ hai đầu giấy sang hai bên và chỉnh lại đáy thuyền để chiếc thuyền đứng vững."
+          }
+          ,{
+            title: "Bài mẫu 3: Hướng dẫn làm chiếc đèn lồng giấy đơn giản dịp Trung thu",
+            topic: "Văn bản hướng dẫn lớp 4",
+            content:
+              "HƯỚNG DẪN LÀM ĐÈN LỒNG GIẤY TRUNG THU\n\n" +
+              "1. Chuẩn bị:\n" +
+              "- 1 tờ giấy bìa màu hình chữ nhật (đỏ hoặc vàng), kéo, hồ dán, thước kẻ và một đoạn dây len nhỏ.\n\n" +
+              "2. Các bước thực hiện:\n" +
+              "- Bước 1: Gấp đôi tờ giấy bìa theo chiều dài sao cho hai mép giấy trùng khít nhau.\n" +
+              "- Bước 2: Dùng kéo cắt các đường thẳng song song từ nếp gấp lên phía mép giấy (cách đều nhau khoảng 1,5 cm và chừa lại lề trên khoảng 2 cm không cắt đứt).\n" +
+              "- Bước 3: Mở tờ giấy ra, cuộn tròn hai mép cạnh ngắn lại với nhau rồi dùng hồ dán cố định thành hình trụ.\n" +
+              "- Bước 4: Ấn nhẹ hai đầu để thân đèn phồng tròn đều rồi dán thêm quai xách bằng giấy và buộc dây len là hoàn thành."
           }
         ]
       }
