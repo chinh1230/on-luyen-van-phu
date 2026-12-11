@@ -10555,9 +10555,32 @@
       }, 1.08, 'scold');
     }
 
-    function readCurrentQuestionAndOptions() {
+    let timerStartedForCurrentQuestion = false;
+
+    function prepareTimerWaitingForRead() {
+      clearInterval(timerInterval);
+      timerStartedForCurrentQuestion = false;
+      const timerBox = document.getElementById('timerBox');
+      if (!timerBox) return;
+      if (!timerEnabled) {
+        timerBox.style.display = 'none';
+        return;
+      }
+      timerBox.style.display = 'flex';
+      timerBox.classList.remove('warning');
+      timeLeft = 30;
+      timerBox.innerHTML = '🔊 <span id="timerText">Đọc đề...</span>';
+    }
+
+    function readCurrentQuestionAndOptions(startTimerWhenDone = false) {
       stopSpeech();
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      const shouldStartTimer = startTimerWhenDone || (!timerStartedForCurrentQuestion && timerEnabled);
+      if (!voiceEnabled) {
+        if (shouldStartTimer && !answered && !timerStartedForCurrentQuestion && timerEnabled) {
+          startTimer();
+        }
+        return;
+      }
 
       const mySeq = ++speechSequenceId;
       const q = activeQuestions[currentIdx];
@@ -10601,6 +10624,10 @@
           stepIdx++;
           speakUtterance(currentStep.text, null, runNextStep, 1.04);
         } else {
+          // Đọc xong đề và 4 phương án mới bắt đầu tính giờ làm bài
+          if (shouldStartTimer && !answered && !timerStartedForCurrentQuestion && timerEnabled) {
+            startTimer();
+          }
           const encText = document.getElementById('encouragementText').textContent;
           ind.textContent = '🌟 Đang cổ vũ...';
           speakUtterance(
@@ -11010,8 +11037,11 @@
       btn.classList.toggle('active', voiceEnabled);
       if (!voiceEnabled) {
         stopSpeech();
+        if (!answered && !timerStartedForCurrentQuestion && timerEnabled && document.getElementById('quizScreen').style.display !== 'none') {
+          startTimer();
+        }
       } else if (!answered && document.getElementById('quizScreen').style.display !== 'none') {
-        readCurrentQuestionAndOptions();
+        readCurrentQuestionAndOptions(!timerStartedForCurrentQuestion);
       }
     }
 
@@ -11247,17 +11277,19 @@
     function startTimer() {
       clearInterval(timerInterval);
       const timerBox = document.getElementById('timerBox');
-      const timerText = document.getElementById('timerText');
 
       if (!timerEnabled) {
         timerBox.style.display = 'none';
         return;
       }
+      if (answered) return;
 
+      timerStartedForCurrentQuestion = true;
       timerBox.style.display = 'flex';
       timerBox.classList.remove('warning');
       timeLeft = 30;
-      timerText.textContent = timeLeft;
+      timerBox.innerHTML = '⏳ <span id="timerText">30</span>s';
+      const timerText = document.getElementById('timerText');
 
       timerInterval = setInterval(() => {
         timeLeft--;
@@ -11410,11 +11442,17 @@
       document.getElementById('btnNext').textContent =
         currentIdx === activeQuestions.length - 1 ? 'Xem kết quả tổng kết 🏁' : 'Câu tiếp theo ➡️';
 
-      startTimer();
-
-      setTimeout(() => {
-        readCurrentQuestionAndOptions();
-      }, 250);
+      if (timerEnabled && voiceEnabled) {
+        prepareTimerWaitingForRead();
+        setTimeout(() => {
+          readCurrentQuestionAndOptions(true);
+        }, 250);
+      } else {
+        startTimer();
+        setTimeout(() => {
+          readCurrentQuestionAndOptions(false);
+        }, 250);
+      }
     }
 
     function selectOption(selectedIdx) {
