@@ -4218,6 +4218,287 @@
       cursor: pointer;
     }
 
+
+    /* ==================== TRUNG TÂM GỌI THOẠI & VIDEO (1-1 WEBRTC + PHÒNG NHÓM JITSI) ==================== */
+    .btn-eco-call {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #6ee7b7;
+      color: #ffffff;
+    }
+
+    .call-locked-banner {
+      background: #fee2e2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: none;
+      text-align: center;
+    }
+
+    .call-locked-banner.show {
+      display: block;
+    }
+
+    .call-directory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .call-user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .call-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .call-user-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-call-audio {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-call-video {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-call-audio:disabled,
+    .btn-call-video:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Jitsi Group Room */
+    .jitsi-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .jitsi-presets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .jitsi-preset-btn {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .jitsi-preset-btn:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .jitsi-frame-wrap {
+      display: none;
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #10b981;
+      background: #0f172a;
+    }
+
+    .jitsi-frame-wrap.open {
+      display: block;
+    }
+
+    .jitsi-frame-bar {
+      background: #0f172a;
+      color: #fde047;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .jitsi-iframe {
+      width: 100%;
+      height: 460px;
+      border: none;
+      display: block;
+    }
+
+    /* Incoming Call Popup */
+    .incoming-call-banner {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1400;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 3px solid #22c55e;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: memePopIn 0.35s ease;
+    }
+
+    .incoming-call-banner.show {
+      display: flex;
+    }
+
+    .incoming-call-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .incoming-call-avatar {
+      font-size: 2.5rem;
+      animation: pulse 0.9s infinite;
+    }
+
+    .incoming-call-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-accept-call {
+      flex: 1;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-reject-call {
+      flex: 1;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Active 1-1 WebRTC Call Modal */
+    .webrtc-stage {
+      position: relative;
+      background: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .webrtc-remote-video {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      background: #0f172a;
+      display: block;
+    }
+
+    .webrtc-local-video {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 130px;
+      height: 98px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2.5px solid #fde047;
+      background: #1e293b;
+      z-index: 5;
+    }
+
+    .webrtc-audio-placeholder {
+      text-align: center;
+      color: #f8fafc;
+      padding: 30px 16px;
+    }
+
+    .webrtc-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-rtc-ctrl {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #ffffff;
+      background: #334155;
+    }
+
+    .btn-rtc-ctrl.muted {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    .btn-rtc-ctrl.hangup {
+      background: #dc2626;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -4362,6 +4643,128 @@
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
           <button type="button" class="btn-song-ctrl" style="background:#64748b;" onclick="closeChatServerModal()">Đóng</button>
           <button type="button" class="btn-song-ctrl btn-song-play" onclick="saveChatServerConfig()">💾 Lưu kết nối Online</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo Cuộc Gọi 1-1 Đến (Đổ chuông) -->
+  <div id="incomingCallBanner" class="incoming-call-banner" role="alert">
+    <div class="incoming-call-top">
+      <div id="incomingCallAvatar" class="incoming-call-avatar">📞</div>
+      <div>
+        <div id="incomingCallTitle" style="font-weight:900;font-size:1rem;color:#fde047;">Cuộc gọi đến...</div>
+        <div id="incomingCallSub" style="font-size:0.84rem;color:#e2e8f0;font-weight:700;">Bạn cùng lớp đang gọi cho em</div>
+      </div>
+    </div>
+    <div class="incoming-call-actions">
+      <button type="button" class="btn-accept-call" onclick="acceptIncomingWebRtcCall()">✅ Nghe máy</button>
+      <button type="button" class="btn-reject-call" onclick="rejectIncomingWebRtcCall()">❌ Từ chối</button>
+    </div>
+  </div>
+
+  <!-- Modal Trung Tâm Gọi Thoại & Video (Cả 2 chế độ: 1-1 WebRTC & Phòng Nhóm Jitsi) -->
+  <div id="callCenterModal" class="modal-overlay">
+    <div class="modal-box" style="max-width:860px;border-color:#10b981;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #065f46, #059669, #0284c7);">
+        <h3>📞 TRUNG TÂM GỌI THOẠI &amp; VIDEO HỌC NHÓM</h3>
+        <button class="btn-close-modal" onclick="closeCallCenterModal()">✖ Đóng</button>
+      </div>
+
+      <!-- Thanh Quản Trị Giáo Viên (Khóa/Mở tính năng gọi) -->
+      <div class="chat-teacher-bar teacher-only-ui" style="background:#ecfdf5;border-bottom-color:#a7f3d0;">
+        <button type="button" id="btnLockCallFeature" class="chat-mod-btn" style="border-color:#10b981;color:#065f46;" onclick="toggleCallFeatureLock()">🔒 Khóa tính năng gọi</button>
+        <span style="font-size:0.78rem;font-weight:800;color:#065f46;">👨‍🏫 Giáo viên có thể bật/tắt quyền gọi của học sinh bất cứ lúc nào</span>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabCallDirectBtn" onclick="switchCallCenterTab('direct')">📞 Gọi 1-1 Trực Tiếp (Đổ chuông)</button>
+        <button class="tab-btn" id="tabCallGroupBtn" onclick="switchCallCenterTab('group')">👥 Phòng Gọi Nhóm (Mọi mạng 4G/Wi-Fi)</button>
+      </div>
+
+      <div class="modal-body" style="background:#f8fafc;text-align:left;">
+        <div id="callLockedBanner" class="call-locked-banner">
+          🔒 Giáo viên đang tạm khóa tính năng Gọi thoại / Video để các em tập trung làm bài!
+        </div>
+
+        <!-- TAB 1: GỌI 1-1 TRỰC TIẾP (WEBRTC) -->
+        <div id="callDirectTabView">
+          <div id="callDirectNeedLogin" class="eco-composer-card" style="text-align:center;display:none;">
+            <p style="font-weight:800;color:#92400e;margin-bottom:8px;">
+              🔐 Em hãy <strong>Đăng nhập / Tạo tài khoản học sinh</strong> để gọi thoại hoặc gọi video 1-1 trực tiếp cho bạn bè nhé!
+            </p>
+            <button type="button" class="btn-eco-publish" onclick="openStudentAccountModal('register')">✨ Đăng nhập / Tạo tài khoản</button>
+          </div>
+
+          <div id="callDirectLoggedInArea">
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <input type="text" id="callSearchUserInp" class="stats-search-input" style="flex:1;margin-bottom:0;" placeholder="🔍 Tìm tên hoặc lớp bạn cần gọi..." oninput="renderCallDirectory()" />
+              <button type="button" class="essay-cat-btn" onclick="fetchCallDirectory(true)">🔄 Làm mới danh bạ</button>
+            </div>
+            <div id="callDirectoryList" class="call-directory-list">
+              <div class="stats-empty-note">Đang tải danh bạ tài khoản học sinh...</div>
+            </div>
+            <p style="font-size:0.8rem;color:#64748b;margin-top:10px;line-height:1.45;">
+              💡 <em>Lưu ý:</em> Gọi 1-1 trực tiếp cần cả 2 bạn cùng đăng nhập tài khoản trên web. Nếu 2 bạn dùng 4G khác nhà mạng kết nối chậm, hãy chuyển sang thẻ <strong>👥 Phòng Gọi Nhóm</strong> ở bên cạnh để gọi siêu mượt nhé!
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 2: PHÒNG GỌI NHÓM JITSI MEET (ỔN ĐỊNH MỌI MẠNG) -->
+        <div id="callGroupTabView" style="display:none;">
+          <p style="font-size:0.9rem;color:#334155;font-weight:700;margin-bottom:10px;">
+            Chọn nhanh một phòng học nhóm hoặc tự đặt tên phòng để <strong>gọi thoại, gọi video và chia sẻ màn hình</strong> cùng nhiều bạn (chạy ổn định trên cả Wi-Fi và 4G):
+          </p>
+
+          <div class="jitsi-presets-grid">
+            <button type="button" class="jitsi-preset-btn" onclick="joinJitsiStudyRoom('Lop5A3_HocNhom', 'Phòng Học Nhóm Lớp 5A3')">🏫 Phòng Học Nhóm Lớp 5A3</button>
+            <button type="button" class="jitsi-preset-btn" onclick="joinJitsiStudyRoom('OnTap_Toan5', 'Phòng Ôn Tập Toán 5')">📐 Phòng Ôn Tập Toán 5</button>
+            <button type="button" class="jitsi-preset-btn" onclick="joinJitsiStudyRoom('OnTap_TiengViet5', 'Phòng Ôn Tập Tiếng Việt 5')">📖 Phòng Ôn Tập Tiếng Việt 5</button>
+            <button type="button" class="jitsi-preset-btn" onclick="joinJitsiStudyRoom('HocNhom_Khoi4', 'Phòng Học Nhóm Khối 4')">📘 Phòng Học Nhóm Khối 4</button>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="customJitsiRoomInput" class="voice-select-box" style="flex:1;min-width:200px;" placeholder="Hoặc nhập tên phòng nhóm riêng (VD: NhomTo1)..." maxlength="30" />
+            <button type="button" class="btn-call-video" style="padding:10px 16px;" onclick="joinCustomJitsiRoom()">🎥 Vào phòng gọi</button>
+            <button type="button" class="btn-call-audio" style="padding:10px 14px;" onclick="inviteJitsiRoomToChat()">📤 Mời vào Phòng Chat</button>
+          </div>
+
+          <div id="jitsiFrameWrap" class="jitsi-frame-wrap">
+            <div class="jitsi-frame-bar">
+              <span id="jitsiActiveRoomTitle">🎥 Đang trong phòng học nhóm...</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-speak-mini" style="background:#0284c7;" onclick="inviteJitsiRoomToChat()">📤 Gửi lời mời vào Chat</button>
+                <button type="button" class="btn-speak-mini" style="background:#dc2626;" onclick="leaveJitsiStudyRoom()">📵 Rời phòng</button>
+              </div>
+            </div>
+            <iframe id="jitsiIframe" class="jitsi-iframe" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cuộc Gọi 1-1 WebRTC Đang Diễn Ra -->
+  <div id="activeWebRtcModal" class="modal-overlay" style="z-index:1350;">
+    <div class="modal-box" style="max-width:680px;border-color:#22c55e;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #0f172a, #065f46);">
+        <h3 id="rtcCallHeaderTitle">📞 Đang gọi...</h3>
+        <span id="rtcCallStatusText" style="font-size:0.86rem;font-weight:800;color:#fde047;">Đang đổ chuông...</span>
+      </div>
+      <div class="modal-body" style="background:#1e293b;">
+        <div class="webrtc-stage">
+          <video id="rtcRemoteVideo" class="webrtc-remote-video" autoplay playsinline></video>
+          <video id="rtcLocalVideo" class="webrtc-local-video" autoplay playsinline muted></video>
+          <div id="rtcAudioPlaceholder" class="webrtc-audio-placeholder" style="display:none;">
+            <div id="rtcPeerAvatarBig" style="font-size:4.2rem;margin-bottom:8px;">🦁</div>
+            <div id="rtcPeerNameBig" style="font-size:1.3rem;font-weight:900;color:#fde047;">Đang kết nối...</div>
+            <div id="rtcAudioSubStatus" style="font-size:0.92rem;color:#cbd5e1;margin-top:4px;">Cuộc gọi thoại 1-1</div>
+          </div>
+        </div>
+        <div class="webrtc-controls">
+          <button type="button" id="btnRtcToggleMic" class="btn-rtc-ctrl" onclick="toggleWebRtcMic()">🎙️ Tắt Mic</button>
+          <button type="button" id="btnRtcToggleCam" class="btn-rtc-ctrl" onclick="toggleWebRtcCam()">📷 Tắt Camera</button>
+          <button type="button" class="btn-rtc-ctrl hangup" onclick="endWebRtcCall(true)">📵 Kết thúc</button>
         </div>
       </div>
     </div>
@@ -4799,6 +5202,7 @@
         <button id="btnHeaderChat" class="btn-icon btn-chat-top" onclick="toggleClassChat()" title="Mở phòng chat để học sinh trò chuyện và trao đổi bài">💬 Phòng Chat HS <span id="headerChatBadge" class="chat-unread-badge">0</span></button>
         <button id="btnHeaderFeed" class="btn-icon btn-eco-feed" onclick="openSocialFeedModal()" title="Đăng ảnh, khoe thành tích và bình luận cùng bạn bè">🌟 Góc Khoe Thành Tích (<span id="headerFeedCount">0</span>)</button>
         <button id="btnHeaderAccount" class="btn-icon btn-eco-account" onclick="openStudentAccountModal()" title="Tạo tài khoản hoặc đăng nhập học sinh">👤 Tài khoản HS</button>
+        <button id="btnHeaderCall" class="btn-icon btn-eco-call" onclick="openCallCenterModal()" title="Gọi thoại / Gọi video 1-1 hoặc Phòng học nhóm">📞 Gọi thoại / Video</button>
         <button class="btn-icon btn-guide" onclick="openGuideModal('student')">📖 Hướng dẫn sử dụng</button>
         <button class="btn-icon btn-library" onclick="openLibraryModal('formulas')">📐 Thơ Công Thức & Văn mẫu</button>
         <button class="btn-icon btn-poem" onclick="openPoemModal()">🎵 Thơ & Vè vui</button>
@@ -13539,6 +13943,8 @@
           fetchOnlineChatMessages();
           fetchOnlineStudentStats();
           if (socialFeedOpen) fetchOnlinePosts(false);
+          pollIncomingWebRtcCalls();
+          fetchCallFeatureLockState();
         }, 4000);
       }
     }
@@ -14250,6 +14656,619 @@
     loadLocalPosts();
     loadCurrentStudentAccount();
     fetchOnlinePosts(false);
+
+  
+    // ==================== HỆ THỐNG GỌI THOẠI & VIDEO (CÁCH 1: 1-1 WEBRTC + CÁCH 2: PHÒNG NHÓM JITSI) ====================
+    const CALL_LOCK_LOCAL_KEY = "dau_truong_call_locked_v1";
+    let callFeatureLocked = false;
+    let callDirectoryAccounts = [];
+    let currentJitsiRoomId = "";
+    let currentJitsiRoomLabel = "";
+
+    // WebRTC 1-1 state
+    let rtcPeerConnection = null;
+    let rtcLocalStream = null;
+    let rtcActiveCallId = null;
+    let rtcActiveRole = null; // 'caller' | 'callee'
+    let rtcActiveMode = 'video'; // 'audio' | 'video'
+    let rtcCallPollTimer = null;
+    let rtcAppliedIceSet = new Set();
+    let rtcPendingIncomingCall = null;
+    let rtcRingInterval = null;
+    let rtcMicMuted = false;
+    let rtcCamOff = false;
+
+    const RTC_ICE_CONFIG = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+    };
+
+    function loadCallLockStateLocal() {
+      try {
+        callFeatureLocked = localStorage.getItem(CALL_LOCK_LOCAL_KEY) === '1';
+      } catch (e) {}
+      updateCallLockUI();
+    }
+
+    function updateCallLockUI() {
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      const lockBtn = document.getElementById('btnLockCallFeature');
+      const banner = document.getElementById('callLockedBanner');
+      if (lockBtn) {
+        lockBtn.textContent = callFeatureLocked ? '🔓 Mở tính năng gọi' : '🔒 Khóa tính năng gọi';
+        lockBtn.classList.toggle('locked', callFeatureLocked);
+      }
+      if (banner) {
+        banner.classList.toggle('show', callFeatureLocked && !isTeacher);
+      }
+    }
+
+    async function fetchCallFeatureLockState() {
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/call_meta/locked.json`);
+        if (res.ok) {
+          const val = await res.json();
+          callFeatureLocked = !!val;
+          try { localStorage.setItem(CALL_LOCK_LOCAL_KEY, callFeatureLocked ? '1' : '0'); } catch (e) {}
+          updateCallLockUI();
+        }
+      } catch (e) {}
+    }
+
+    async function toggleCallFeatureLock() {
+      callFeatureLocked = !callFeatureLocked;
+      try { localStorage.setItem(CALL_LOCK_LOCAL_KEY, callFeatureLocked ? '1' : '0'); } catch (e) {}
+      updateCallLockUI();
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/call_meta/locked.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(callFeatureLocked)
+          });
+        } catch (e) {}
+      }
+      playSoundClick();
+    }
+
+    function canStudentUseCallFeature() {
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      if (callFeatureLocked && !isTeacher) {
+        alert('🔒 Giáo viên đang tạm khóa tính năng Gọi thoại / Video để cả lớp tập trung học tập!');
+        return false;
+      }
+      return true;
+    }
+
+    function openCallCenterModal(defaultTab) {
+      updateCallLockUI();
+      if (defaultTab) switchCallCenterTab(defaultTab);
+      else updateCallDirectAuthUI();
+      document.getElementById('callCenterModal').classList.add('open');
+      fetchCallDirectory(false);
+      fetchCallFeatureLockState();
+      playSoundClick();
+    }
+
+    function closeCallCenterModal() {
+      document.getElementById('callCenterModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function switchCallCenterTab(tab) {
+      const vDir = document.getElementById('callDirectTabView');
+      const vGrp = document.getElementById('callGroupTabView');
+      const bDir = document.getElementById('tabCallDirectBtn');
+      const bGrp = document.getElementById('tabCallGroupBtn');
+      if (vDir) vDir.style.display = tab === 'direct' ? 'block' : 'none';
+      if (vGrp) vGrp.style.display = tab === 'group' ? 'block' : 'none';
+      if (bDir) bDir.classList.toggle('active', tab === 'direct');
+      if (bGrp) bGrp.classList.toggle('active', tab === 'group');
+      if (tab === 'direct') updateCallDirectAuthUI();
+      playSoundClick();
+    }
+
+    function updateCallDirectAuthUI() {
+      const needBox = document.getElementById('callDirectNeedLogin');
+      const okBox = document.getElementById('callDirectLoggedInArea');
+      if (!needBox || !okBox) return;
+      if (currentStudentAccount) {
+        needBox.style.display = 'none';
+        okBox.style.display = 'block';
+      } else {
+        needBox.style.display = 'block';
+        okBox.style.display = 'none';
+      }
+    }
+
+    async function fetchCallDirectory(showClick) {
+      const map = { ...loadLocalAccountsMap() };
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          const res = await fetch(`${fbUrl}/student_accounts.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+              Object.values(data).forEach((acc) => {
+                if (acc && acc.username) map[acc.username] = acc;
+              });
+            }
+          }
+        } catch (e) {}
+      }
+      callDirectoryAccounts = Object.values(map).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderCallDirectory();
+      if (showClick) playSoundClick();
+    }
+
+    function renderCallDirectory() {
+      const box = document.getElementById('callDirectoryList');
+      if (!box) return;
+      const q = (document.getElementById('callSearchUserInp')?.value || '').trim().toLowerCase();
+      const myUser = currentStudentAccount ? currentStudentAccount.username : '';
+
+      const list = callDirectoryAccounts.filter((acc) => {
+        if (acc.username === myUser) return false;
+        if (!q) return true;
+        return (
+          (acc.fullName || '').toLowerCase().includes(q) ||
+          (acc.className || '').toLowerCase().includes(q) ||
+          (acc.username || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (list.length === 0) {
+        box.innerHTML =
+          '<div class="stats-empty-note">Chưa thấy tài khoản bạn học nào khác.<br/>Hãy nhắc các bạn tạo tài khoản ở nút <strong>👤 Tài khoản HS</strong> hoặc dùng thẻ <strong>👥 Phòng Gọi Nhóm</strong> nhé!</div>';
+        return;
+      }
+
+      box.innerHTML = list.map((acc) => `
+        <div class="call-user-row">
+          <div class="call-user-info">
+            <div class="eco-post-avatar">${escapeHtmlSafe(acc.avatar || '🦁')}</div>
+            <div>
+              <div class="eco-post-name">${escapeHtmlSafe(acc.fullName)}</div>
+              <div class="eco-post-time">@${escapeHtmlSafe(acc.username)} • Lớp ${escapeHtmlSafe(acc.className || 'HS')}</div>
+            </div>
+          </div>
+          <div class="call-user-actions">
+            <button type="button" class="btn-call-audio" onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','audio')">📞 Gọi thoại</button>
+            <button type="button" class="btn-call-video" onclick="startWebRtcCall('${escapeHtmlSafe(acc.username)}','${escapeHtmlSafe(acc.fullName)}','${escapeHtmlSafe(acc.avatar || '🦁')}','video')">🎥 Gọi video</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CÁCH 2: PHÒNG GỌI NHÓM JITSI MEET ====================
+    function sanitizeJitsiRoomSlug(str) {
+      return String(str || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '')
+        .slice(0, 32);
+    }
+
+    function joinJitsiStudyRoom(roomSlug, displayLabel) {
+      if (!canStudentUseCallFeature()) return;
+      const slug = sanitizeJitsiRoomSlug(roomSlug) || 'HocNhomChung';
+      currentJitsiRoomId = 'DauTruongTriThuc_VanPhu_' + slug;
+      currentJitsiRoomLabel = displayLabel || ('Phòng ' + slug);
+
+      const userName = currentStudentAccount
+        ? `${currentStudentAccount.fullName} (${currentStudentAccount.className || 'HS'})`
+        : (document.getElementById('studentNameInput')?.value.trim() || 'Học sinh Văn Phú');
+
+      const iframe = document.getElementById('jitsiIframe');
+      const wrap = document.getElementById('jitsiFrameWrap');
+      const titleEl = document.getElementById('jitsiActiveRoomTitle');
+      if (titleEl) titleEl.textContent = `🎥 Đang trong: ${currentJitsiRoomLabel}`;
+      if (iframe) {
+        const hashCfg = `#userInfo.displayName="${encodeURIComponent(userName)}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=false`;
+        iframe.src = `https://meet.jit.si/${currentJitsiRoomId}${hashCfg}`;
+      }
+      if (wrap) wrap.classList.add('open');
+      playSoundClick();
+    }
+
+    function joinCustomJitsiRoom() {
+      const raw = (document.getElementById('customJitsiRoomInput')?.value || '').trim();
+      if (!raw) {
+        alert('Em hãy nhập tên phòng nhóm (ví dụ: NhomTo1) hoặc bấm chọn 1 phòng có sẵn ở trên nhé!');
+        return;
+      }
+      joinJitsiStudyRoom(raw, 'Phòng ' + raw);
+    }
+
+    function leaveJitsiStudyRoom() {
+      const iframe = document.getElementById('jitsiIframe');
+      const wrap = document.getElementById('jitsiFrameWrap');
+      if (iframe) iframe.src = 'about:blank';
+      if (wrap) wrap.classList.remove('open');
+      playSoundClick();
+    }
+
+    function inviteJitsiRoomToChat() {
+      if (!canStudentUseCallFeature()) return;
+      if (!currentJitsiRoomId) {
+        const raw = (document.getElementById('customJitsiRoomInput')?.value || '').trim();
+        const slug = sanitizeJitsiRoomSlug(raw) || 'Lop5A3_HocNhom';
+        currentJitsiRoomId = 'DauTruongTriThuc_VanPhu_' + slug;
+        currentJitsiRoomLabel = raw ? ('Phòng ' + raw) : 'Phòng Học Nhóm Lớp 5A3';
+      }
+      const msg = `🎥 Mời các bạn vào ${currentJitsiRoomLabel} để học nhóm cùng nhau nhé! (Bấm nút "📞 Gọi thoại / Video" → thẻ "👥 Phòng Gọi Nhóm" → chọn ${currentJitsiRoomLabel})`;
+      sendQuickChatPhrase(msg);
+      alert('✅ Đã gửi lời mời vào Phòng Chat HS rồi nhé!');
+    }
+
+    // ==================== CÁCH 1: GỌI 1-1 TRỰC TIẾP BẰNG WEBRTC + FIREBASE ====================
+    function playGentleRingtoneOnce() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        [660, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.08, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function stopRingtoneLoop() {
+      if (rtcRingInterval) {
+        clearInterval(rtcRingInterval);
+        rtcRingInterval = null;
+      }
+    }
+
+    function openActiveWebRtcModal(peerName, peerAvatar, mode, statusText) {
+      const modal = document.getElementById('activeWebRtcModal');
+      const headerEl = document.getElementById('rtcCallHeaderTitle');
+      const statusEl = document.getElementById('rtcCallStatusText');
+      const remVid = document.getElementById('rtcRemoteVideo');
+      const locVid = document.getElementById('rtcLocalVideo');
+      const audBox = document.getElementById('rtcAudioPlaceholder');
+      const avBig = document.getElementById('rtcPeerAvatarBig');
+      const nmBig = document.getElementById('rtcPeerNameBig');
+      const camBtn = document.getElementById('btnRtcToggleCam');
+
+      if (headerEl) headerEl.textContent = (mode === 'video' ? '🎥 Gọi Video 1-1: ' : '📞 Gọi Thoại 1-1: ') + peerName;
+      if (statusEl) statusEl.textContent = statusText || 'Đang kết nối...';
+      if (avBig) avBig.textContent = peerAvatar || '🦁';
+      if (nmBig) nmBig.textContent = peerName;
+
+      if (mode === 'audio') {
+        if (remVid) remVid.style.display = 'none';
+        if (locVid) locVid.style.display = 'none';
+        if (audBox) audBox.style.display = 'block';
+        if (camBtn) camBtn.style.display = 'none';
+      } else {
+        if (remVid) remVid.style.display = 'block';
+        if (locVid) locVid.style.display = 'block';
+        if (audBox) audBox.style.display = 'none';
+        if (camBtn) camBtn.style.display = 'inline-block';
+      }
+      if (modal) modal.classList.add('open');
+    }
+
+    async function setupLocalMediaAndPeer(mode, callId, role) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Trình duyệt không hỗ trợ gọi thoại/video (cần mở qua HTTPS).');
+      }
+      rtcLocalStream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: mode === 'video'
+      });
+
+      const locVid = document.getElementById('rtcLocalVideo');
+      if (locVid && mode === 'video') {
+        locVid.srcObject = rtcLocalStream;
+      }
+
+      rtcPeerConnection = new RTCPeerConnection(RTC_ICE_CONFIG);
+      rtcLocalStream.getTracks().forEach((track) => {
+        rtcPeerConnection.addTrack(track, rtcLocalStream);
+      });
+
+      rtcPeerConnection.ontrack = (event) => {
+        const remVid = document.getElementById('rtcRemoteVideo');
+        if (remVid && event.streams && event.streams[0]) {
+          remVid.srcObject = event.streams[0];
+          const statusEl = document.getElementById('rtcCallStatusText');
+          if (statusEl) statusEl.textContent = '🟢 Đang trò chuyện';
+        }
+      };
+
+      const iceNode = role === 'caller' ? 'callerCandidates' : 'calleeCandidates';
+      rtcPeerConnection.onicecandidate = async (event) => {
+        if (event.candidate) {
+          const fbUrl = getChatFirebaseUrl();
+          if (!fbUrl) return;
+          try {
+            await fetch(`${fbUrl}/student_calls/${callId}/${iceNode}.json`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(event.candidate.toJSON())
+            });
+          } catch (e) {}
+        }
+      };
+
+      rtcPeerConnection.onconnectionstatechange = () => {
+        const st = rtcPeerConnection ? rtcPeerConnection.connectionState : '';
+        const statusEl = document.getElementById('rtcCallStatusText');
+        if (st === 'connected' && statusEl) statusEl.textContent = '🟢 Đang trò chuyện';
+        if ((st === 'disconnected' || st === 'failed') && statusEl) statusEl.textContent = '⚠️ Mất kết nối mạng';
+      };
+    }
+
+    async function startWebRtcCall(calleeUsername, calleeName, calleeAvatar, mode) {
+      if (!canStudentUseCallFeature()) return;
+      if (!currentStudentAccount) {
+        openStudentAccountModal('login');
+        return;
+      }
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) {
+        alert('⚠️ Cần kết nối Firebase Online để gọi 1-1 giữa 2 điện thoại.');
+        return;
+      }
+      if (rtcActiveCallId) {
+        alert('Em đang trong một cuộc gọi khác rồi!');
+        return;
+      }
+
+      const callId = 'call_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      rtcActiveCallId = callId;
+      rtcActiveRole = 'caller';
+      rtcActiveMode = mode;
+      rtcAppliedIceSet.clear();
+      rtcMicMuted = false;
+      rtcCamOff = false;
+
+      closeCallCenterModal();
+      openActiveWebRtcModal(calleeName, calleeAvatar, mode, '🔔 Đang đổ chuông...');
+
+      try {
+        await setupLocalMediaAndPeer(mode, callId, 'caller');
+        const offer = await rtcPeerConnection.createOffer();
+        await rtcPeerConnection.setLocalDescription(offer);
+
+        const callPayload = {
+          id: callId,
+          callerUsername: currentStudentAccount.username,
+          callerName: currentStudentAccount.fullName,
+          callerAvatar: currentStudentAccount.avatar || '🦁',
+          calleeUsername: calleeUsername,
+          calleeName: calleeName,
+          mode: mode,
+          status: 'ringing',
+          offer: { type: offer.type, sdp: offer.sdp },
+          ts: Date.now()
+        };
+
+        await fetch(`${fbUrl}/student_calls/${callId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(callPayload)
+        });
+
+        startActiveCallSignalingPoll();
+      } catch (err) {
+        alert('⚠️ Không thể mở Mic/Camera: ' + (err && err.message ? err.message : 'Vui lòng cấp quyền truy cập Micro/Camera trên trình duyệt!'));
+        endWebRtcCall(true);
+      }
+    }
+
+    async function pollIncomingWebRtcCalls() {
+      if (!currentStudentAccount || rtcActiveCallId || callFeatureLocked) return;
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/student_calls.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+
+        const now = Date.now();
+        const myUser = currentStudentAccount.username;
+        const incoming = Object.values(data).find(
+          (c) => c && c.calleeUsername === myUser && c.status === 'ringing' && now - (c.ts || 0) < 60000
+        );
+
+        const banner = document.getElementById('incomingCallBanner');
+        if (incoming) {
+          if (!rtcPendingIncomingCall || rtcPendingIncomingCall.id !== incoming.id) {
+            rtcPendingIncomingCall = incoming;
+            const avEl = document.getElementById('incomingCallAvatar');
+            const tiEl = document.getElementById('incomingCallTitle');
+            const subEl = document.getElementById('incomingCallSub');
+            if (avEl) avEl.textContent = incoming.callerAvatar || '📞';
+            if (tiEl) tiEl.textContent = incoming.callerName || 'Bạn học';
+            if (subEl) subEl.textContent = incoming.mode === 'video' ? '🎥 Đang gọi Video 1-1 cho em...' : '📞 Đang gọi Thoại 1-1 cho em...';
+            if (banner) banner.classList.add('show');
+            stopRingtoneLoop();
+            playGentleRingtoneOnce();
+            rtcRingInterval = setInterval(playGentleRingtoneOnce, 2400);
+          }
+        } else if (rtcPendingIncomingCall) {
+          rtcPendingIncomingCall = null;
+          stopRingtoneLoop();
+          if (banner) banner.classList.remove('show');
+        }
+      } catch (e) {}
+    }
+
+    async function acceptIncomingWebRtcCall() {
+      if (!rtcPendingIncomingCall) return;
+      const call = rtcPendingIncomingCall;
+      rtcPendingIncomingCall = null;
+      stopRingtoneLoop();
+      document.getElementById('incomingCallBanner')?.classList.remove('show');
+
+      const fbUrl = getChatFirebaseUrl();
+      if (!fbUrl) return;
+
+      rtcActiveCallId = call.id;
+      rtcActiveRole = 'callee';
+      rtcActiveMode = call.mode || 'video';
+      rtcAppliedIceSet.clear();
+      rtcMicMuted = false;
+      rtcCamOff = false;
+
+      openActiveWebRtcModal(call.callerName, call.callerAvatar, rtcActiveMode, '🔄 Đang kết nối...');
+
+      try {
+        await setupLocalMediaAndPeer(rtcActiveMode, call.id, 'callee');
+        await rtcPeerConnection.setRemoteDescription(new RTCSessionDescription(call.offer));
+        const answer = await rtcPeerConnection.createAnswer();
+        await rtcPeerConnection.setLocalDescription(answer);
+
+        await fetch(`${fbUrl}/student_calls/${call.id}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status: 'active',
+            answer: { type: answer.type, sdp: answer.sdp }
+          })
+        });
+
+        startActiveCallSignalingPoll();
+      } catch (err) {
+        alert('⚠️ Không thể mở Mic/Camera để nghe máy: ' + (err && err.message ? err.message : 'Vui lòng cấp quyền Micro/Camera!'));
+        endWebRtcCall(true);
+      }
+    }
+
+    async function rejectIncomingWebRtcCall() {
+      if (!rtcPendingIncomingCall) return;
+      const callId = rtcPendingIncomingCall.id;
+      rtcPendingIncomingCall = null;
+      stopRingtoneLoop();
+      document.getElementById('incomingCallBanner')?.classList.remove('show');
+      const fbUrl = getChatFirebaseUrl();
+      if (fbUrl) {
+        try {
+          await fetch(`${fbUrl}/student_calls/${callId}/status.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify('rejected')
+          });
+        } catch (e) {}
+      }
+    }
+
+    function startActiveCallSignalingPoll() {
+      if (rtcCallPollTimer) clearInterval(rtcCallPollTimer);
+      rtcCallPollTimer = setInterval(async () => {
+        if (!rtcActiveCallId || !rtcPeerConnection) return;
+        const fbUrl = getChatFirebaseUrl();
+        if (!fbUrl) return;
+        try {
+          const res = await fetch(`${fbUrl}/student_calls/${rtcActiveCallId}.json`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || data.status === 'ended' || data.status === 'rejected') {
+            const msg = data && data.status === 'rejected' ? '❌ Bạn học đã từ chối cuộc gọi.' : '📵 Cuộc gọi đã kết thúc.';
+            endWebRtcCall(false);
+            alert(msg);
+            return;
+          }
+
+          if (rtcActiveRole === 'caller' && data.answer && !rtcPeerConnection.currentRemoteDescription) {
+            await rtcPeerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));
+            const statusEl = document.getElementById('rtcCallStatusText');
+            if (statusEl) statusEl.textContent = '🔄 Đang thiết lập âm thanh/hình ảnh...';
+          }
+
+          const remoteIceNode = rtcActiveRole === 'caller' ? data.calleeCandidates : data.callerCandidates;
+          if (remoteIceNode && typeof remoteIceNode === 'object' && rtcPeerConnection.remoteDescription) {
+            for (const [k, cand] of Object.entries(remoteIceNode)) {
+              if (!rtcAppliedIceSet.has(k) && cand) {
+                rtcAppliedIceSet.add(k);
+                try {
+                  await rtcPeerConnection.addIceCandidate(new RTCIceCandidate(cand));
+                } catch (e) {}
+              }
+            }
+          }
+        } catch (e) {}
+      }, 1500);
+    }
+
+    function toggleWebRtcMic() {
+      if (!rtcLocalStream) return;
+      rtcMicMuted = !rtcMicMuted;
+      rtcLocalStream.getAudioTracks().forEach((t) => (t.enabled = !rtcMicMuted));
+      const btn = document.getElementById('btnRtcToggleMic');
+      if (btn) {
+        btn.textContent = rtcMicMuted ? '🔇 Đang tắt Mic' : '🎙️ Tắt Mic';
+        btn.classList.toggle('muted', rtcMicMuted);
+      }
+    }
+
+    function toggleWebRtcCam() {
+      if (!rtcLocalStream) return;
+      rtcCamOff = !rtcCamOff;
+      rtcLocalStream.getVideoTracks().forEach((t) => (t.enabled = !rtcCamOff));
+      const btn = document.getElementById('btnRtcToggleCam');
+      if (btn) {
+        btn.textContent = rtcCamOff ? '🚫 Đang tắt Cam' : '📷 Tắt Camera';
+        btn.classList.toggle('muted', rtcCamOff);
+      }
+    }
+
+    async function endWebRtcCall(notifyRemote) {
+      const callId = rtcActiveCallId;
+      rtcActiveCallId = null;
+      rtcActiveRole = null;
+      if (rtcCallPollTimer) {
+        clearInterval(rtcCallPollTimer);
+        rtcCallPollTimer = null;
+      }
+      if (rtcPeerConnection) {
+        try { rtcPeerConnection.close(); } catch (e) {}
+        rtcPeerConnection = null;
+      }
+      if (rtcLocalStream) {
+        rtcLocalStream.getTracks().forEach((t) => t.stop());
+        rtcLocalStream = null;
+      }
+      const remVid = document.getElementById('rtcRemoteVideo');
+      const locVid = document.getElementById('rtcLocalVideo');
+      if (remVid) remVid.srcObject = null;
+      if (locVid) locVid.srcObject = null;
+      document.getElementById('activeWebRtcModal')?.classList.remove('open');
+
+      if (notifyRemote && callId) {
+        const fbUrl = getChatFirebaseUrl();
+        if (fbUrl) {
+          try {
+            await fetch(`${fbUrl}/student_calls/${callId}/status.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify('ended')
+            });
+          } catch (e) {}
+        }
+      }
+    }
+
+    loadCallLockStateLocal();
+    fetchCallFeatureLockState();
 
   </script>
 </body>
