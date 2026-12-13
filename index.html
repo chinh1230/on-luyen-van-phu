@@ -5429,10 +5429,13 @@
       </div>
       <div id="examPrintTabsBar" class="modal-tabs" style="flex-wrap:wrap;gap:6px;padding-bottom:8px;"></div>
       <div class="exam-sheet-toolbar">
-        <label style="display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#1e3a8a;cursor:pointer;">
-          <input type="checkbox" id="chkShowExamAnswers" checked onchange="renderExamPrintSheet()" style="width:18px;height:18px;accent-color:#7c3aed;" />
-          <span>✅ Hiện kèm Đáp án & Hướng dẫn chấm</span>
+        <label class="teacher-only-ui" style="display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#1e3a8a;cursor:pointer;">
+          <input type="checkbox" id="chkShowExamAnswers" onchange="renderExamPrintSheet()" style="width:18px;height:18px;accent-color:#7c3aed;" />
+          <span>✅ Hiện kèm Đáp án &amp; Hướng dẫn chấm (Chỉ Giáo viên)</span>
         </label>
+        <span id="studentExamAnswerHiddenNote" style="font-size:0.86rem;font-weight:800;color:#991b1b;">
+          🔒 Phần Đáp án &amp; Hướng dẫn chấm được bảo mật (Chỉ tài khoản Giáo viên mới xem được)
+        </span>
         <button type="button" class="btn-speak-mini" style="background:#7c3aed;padding:8px 16px;font-size:0.9rem;" onclick="window.print()">
           🖨️ In đề A4 (Times New Roman)
         </button>
@@ -11120,7 +11123,16 @@
 
     function renderExamPrintSheet() {
       const container = document.getElementById('examPrintBody');
-      const showAns = document.getElementById('chkShowExamAnswers').checked;
+      const chkAns = document.getElementById('chkShowExamAnswers');
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      if (!isTeacher && chkAns) {
+        chkAns.checked = false;
+      }
+      const hiddenNote = document.getElementById('studentExamAnswerHiddenNote');
+      if (hiddenNote) {
+        hiddenNote.style.display = isTeacher ? 'none' : 'inline-block';
+      }
+      const showAns = Boolean(isTeacher && chkAns && chkAns.checked);
       const subId = currentExamPrintTab || 'toan';
       const meta = matrixSubjectMeta[subId] || matrixSubjectMeta.toan;
       const matrixTableHtml = buildMatrixSpecificationHtml(subId, selectedGrade);
@@ -14694,6 +14706,11 @@ ${matchedFormula.poem}`;
         isTeacherUnlocked = true;
         try { sessionStorage.setItem(TEACHER_SESSION_KEY, '1'); } catch (e) {}
         applyTeacherModeUI();
+        const chkAns = document.getElementById('chkShowExamAnswers');
+        if (chkAns) chkAns.checked = true;
+        if (document.getElementById('examPrintModal')?.classList.contains('open')) {
+          renderExamPrintSheet();
+        }
         closeTeacherUnlockModal();
         playSoundCorrect();
       } else {
@@ -14711,6 +14728,11 @@ ${matchedFormula.poem}`;
       isTeacherUnlocked = false;
       try { sessionStorage.removeItem(TEACHER_SESSION_KEY); } catch (e) {}
       applyTeacherModeUI();
+      const chkAns = document.getElementById('chkShowExamAnswers');
+      if (chkAns) chkAns.checked = false;
+      if (document.getElementById('examPrintModal')?.classList.contains('open')) {
+        renderExamPrintSheet();
+      }
       playSoundClick();
     }
 
