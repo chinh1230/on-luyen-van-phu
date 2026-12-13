@@ -1297,6 +1297,64 @@
       margin: 6px 0;
     }
 
+    .essay-ruled-textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 1.05rem;
+      line-height: 30px;
+      color: #1e3a8a;
+      background-color: #ffffff;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 28px,
+        #94a3b8 28px,
+        #94a3b8 29.5px
+      );
+      background-attachment: local;
+      resize: vertical;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .essay-ruled-textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .essay-inline-input {
+      font-family: 'Times New Roman', Times, serif !important;
+      font-size: 1.02rem;
+      color: #1e3a8a;
+      border: none;
+      border-bottom: 1.5px dotted #475569;
+      background: transparent;
+      padding: 0 6px;
+      min-width: 90px;
+      outline: none;
+    }
+
+    .essay-inline-input:focus {
+      border-bottom-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    @media print {
+      .essay-ruled-textarea {
+        border: none !important;
+        color: #000000 !important;
+        resize: none !important;
+        overflow: hidden !important;
+      }
+      .essay-inline-input {
+        color: #000000 !important;
+      }
+    }
+
     .exam-sheet-paper .exam-story-box {
       border: 1px solid #000;
       padding: 10px 14px;
@@ -5436,9 +5494,14 @@
         <span id="studentExamAnswerHiddenNote" style="font-size:0.86rem;font-weight:800;color:#991b1b;">
           🔒 Phần Đáp án &amp; Hướng dẫn chấm được bảo mật (Chỉ tài khoản Giáo viên mới xem được)
         </span>
-        <button type="button" class="btn-speak-mini" style="background:#7c3aed;padding:8px 16px;font-size:0.9rem;" onclick="window.print()">
-          🖨️ In đề A4 (Times New Roman)
-        </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-speak-mini" style="background:#dc2626;padding:8px 13px;font-size:0.86rem;" onclick="clearCurrentExamEssayInputs()" title="Xóa nội dung đã nhập ở các dòng kẻ tự luận">
+            🧹 Xóa chữ đã nhập
+          </button>
+          <button type="button" class="btn-speak-mini" style="background:#7c3aed;padding:8px 16px;font-size:0.9rem;" onclick="window.print()">
+            🖨️ In đề A4 (Times New Roman)
+          </button>
+        </div>
       </div>
       <div id="examPrintBody" class="modal-body"></div>
     </div>
@@ -11121,6 +11184,51 @@
       `;
     }
 
+    const EXAM_ESSAY_STORAGE_KEY = 'dau_truong_exam_essay_inputs_v1';
+
+    function loadExamEssayMap() {
+      try {
+        return JSON.parse(localStorage.getItem(EXAM_ESSAY_STORAGE_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveExamEssayInput(fieldKey, val) {
+      try {
+        const map = loadExamEssayMap();
+        map[fieldKey] = val;
+        localStorage.setItem(EXAM_ESSAY_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function clearCurrentExamEssayInputs() {
+      const subId = currentExamPrintTab || 'toan';
+      const prefix = `g${selectedGrade}_${subId}_`;
+      try {
+        const map = loadExamEssayMap();
+        Object.keys(map).forEach((k) => {
+          if (k.startsWith(prefix)) delete map[k];
+        });
+        localStorage.setItem(EXAM_ESSAY_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+      renderExamPrintSheet();
+      playSoundClick();
+    }
+
+    function renderRuledEssayBox(fieldKey, rows = 4, placeholder = 'Em hãy nhập bài làm trực tiếp vào các dòng kẻ này...') {
+      const map = loadExamEssayMap();
+      const val = escapeHtmlSafe(map[fieldKey] || '');
+      const heightPx = rows * 30 + 6;
+      return `<textarea class="essay-ruled-textarea" style="min-height:${heightPx}px;" rows="${rows}" placeholder="${placeholder}" oninput="saveExamEssayInput('${fieldKey}', this.value)">${val}</textarea>`;
+    }
+
+    function renderInlineBlankInput(fieldKey, widthPx = 110, placeholder = '...') {
+      const map = loadExamEssayMap();
+      const val = escapeHtmlSafe(map[fieldKey] || '');
+      return `<input type="text" class="essay-inline-input" style="width:${widthPx}px;" value="${val}" placeholder="${placeholder}" oninput="saveExamEssayInput('${fieldKey}', this.value)" />`;
+    }
+
     function renderExamPrintSheet() {
       const container = document.getElementById('examPrintBody');
       const chkAns = document.getElementById('chkShowExamAnswers');
@@ -11136,6 +11244,7 @@
       const subId = currentExamPrintTab || 'toan';
       const meta = matrixSubjectMeta[subId] || matrixSubjectMeta.toan;
       const matrixTableHtml = buildMatrixSpecificationHtml(subId, selectedGrade);
+      const pfx = `g${selectedGrade}_${subId}_`;
 
       if (subId === 'toan' && selectedGrade === 5) {
         container.innerHTML = `
@@ -11155,7 +11264,7 @@
               </tr>
             </table>
             <table>
-              <tr><td colspan="2">Họ và tên học sinh: .................................................................................... Lớp: 5A......</td></tr>
+              <tr><td colspan="2">Họ và tên học sinh: ${renderInlineBlankInput(pfx + 'hs_name', 280, studentFullName || 'Nhập họ tên...')} &nbsp;&nbsp; Lớp: ${renderInlineBlankInput(pfx + 'hs_class', 70, '5A3')}</td></tr>
               <tr>
                 <td style="width:24%;text-align:center;"><strong>Điểm</strong><br/><br/></td>
                 <td style="width:76%;"><em>Nhận xét của giáo viên:</em><br/>......................................................................................................................</td>
@@ -11178,30 +11287,40 @@
             <div class="exam-q"><strong>Câu 3 (1,0 điểm).</strong> Nối mỗi số đo diện tích ở cột A với số đo bằng nó ở cột B:</div>
             <table>
               <tr style="background:#f1f5f9;"><th>Cột A</th><th style="width:18%;">Nối</th><th>Cột B</th></tr>
-              <tr><td>1) 2 km² 5 ha</td><td></td><td>a) 30 450 m²</td></tr>
-              <tr><td>2) 45 000 m²</td><td></td><td>b) 6,08 m²</td></tr>
-              <tr><td>3) 3 ha 450 m²</td><td></td><td>c) 205 ha</td></tr>
-              <tr><td>4) 6 m² 8 dm²</td><td></td><td>d) 4,5 ha</td></tr>
+              <tr><td>1) 2 km² 5 ha</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c3_1', 60, '1 - ...')}</td><td>a) 30 450 m²</td></tr>
+              <tr><td>2) 45 000 m²</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c3_2', 60, '2 - ...')}</td><td>b) 6,08 m²</td></tr>
+              <tr><td>3) 3 ha 450 m²</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c3_3', 60, '3 - ...')}</td><td>c) 205 ha</td></tr>
+              <tr><td>4) 6 m² 8 dm²</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c3_4', 60, '4 - ...')}</td><td>d) 4,5 ha</td></tr>
             </table>
             <div class="exam-q"><strong>Câu 4 (1,0 điểm).</strong> Đúng ghi Đ, sai ghi S vào ô trống:</div>
             <table>
               <tr style="background:#f1f5f9;"><th>Nội dung khẳng định</th><th style="width:14%;">Đ / S</th></tr>
-              <tr><td>a) Hình tam giác có độ dài đáy 12 cm, chiều cao 5 cm thì có diện tích là 30 cm².</td><td></td></tr>
-              <tr><td>b) Hình tam giác có độ dài đáy 8 dm, chiều cao 40 cm thì có diện tích là 160 dm².</td><td></td></tr>
-              <tr><td>c) Hình tròn có đường kính d = 10 cm thì có chu vi là 31,4 cm.</td><td></td></tr>
-              <tr><td>d) Hình tròn có bán kính r = 4 cm thì có diện tích là 25,12 cm².</td><td></td></tr>
+              <tr><td>a) Hình tam giác có độ dài đáy 12 cm, chiều cao 5 cm thì có diện tích là 30 cm².</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c4_a', 50, 'Đ/S')}</td></tr>
+              <tr><td>b) Hình tam giác có độ dài đáy 8 dm, chiều cao 40 cm thì có diện tích là 160 dm².</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c4_b', 50, 'Đ/S')}</td></tr>
+              <tr><td>c) Hình tròn có đường kính d = 10 cm thì có chu vi là 31,4 cm.</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c4_c', 50, 'Đ/S')}</td></tr>
+              <tr><td>d) Hình tròn có bán kính r = 4 cm thì có diện tích là 25,12 cm².</td><td style="text-align:center;">${renderInlineBlankInput(pfx + 'c4_d', 50, 'Đ/S')}</td></tr>
             </table>
             <div class="exam-q"><strong>Câu 5 (1,0 điểm).</strong> Viết số thích hợp vào chỗ chấm:<br/>
-              a) Làm tròn số 47,68 đến hàng phần mười ta được: .................. &nbsp;&nbsp;&nbsp; b) Làm tròn số 15,342 đến hàng đơn vị ta được: ..................<br/>
-              c) 4,75 × 100 = .................. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) 63,8 : 100 = ..................
+              a) Làm tròn số 47,68 đến hàng phần mười ta được: ${renderInlineBlankInput(pfx + 'c5_a', 95)} &nbsp;&nbsp;&nbsp; b) Làm tròn số 15,342 đến hàng đơn vị ta được: ${renderInlineBlankInput(pfx + 'c5_b', 95)}<br/>
+              c) 4,75 × 100 = ${renderInlineBlankInput(pfx + 'c5_c', 95)} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d) 63,8 : 100 = ${renderInlineBlankInput(pfx + 'c5_d', 95)}
             </div>
 
-            <div class="exam-section-title">PHẦN II. TỰ LUẬN (5,0 điểm)</div>
-            <div class="exam-q"><strong>Câu 6 (1,0 điểm).</strong> Đặt tính rồi tính: &nbsp;&nbsp;&nbsp; a) 24,5 × 3,2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) 16,25 × 4,8</div>
-            <div class="exam-q"><strong>Câu 7 (1,0 điểm).</strong> Đặt tính rồi tính: &nbsp;&nbsp;&nbsp; a) 19,72 : 5,8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) 45,54 : 1,8</div>
-            <div class="exam-q"><strong>Câu 8 (1,0 điểm).</strong> Tính bằng cách thuận tiện nhất: &nbsp;&nbsp;&nbsp; 15,4 × 6,8 + 15,4 × 3,2</div>
-            <div class="exam-q"><strong>Câu 9 (1,0 điểm).</strong> Một thửa ruộng hình thang có đáy lớn 40 m, đáy bé bằng 3/4 đáy lớn và chiều cao 20 m. Người ta trồng lúa trên thửa ruộng đó, trung bình cứ 100 m² thu hoạch được 65 kg thóc. Hỏi trên cả thửa ruộng đó thu hoạch được bao nhiêu ki-lô-gam thóc?</div>
-            <div class="exam-q"><strong>Câu 10 (1,0 điểm).</strong> Trong một sân trường hình chữ nhật có chiều dài 15 m, chiều rộng 10 m, nhà trường xây một bồn hoa hình tròn có chu vi 18,84 m. Tính diện tích phần sân còn lại (không tính diện tích bồn hoa).</div>
+            <div class="exam-section-title">PHẦN II. TỰ LUẬN (5,0 điểm) — <em>Học sinh nhập trực tiếp vào các dòng kẻ bên dưới</em></div>
+            <div class="exam-q"><strong>Câu 6 (1,0 điểm).</strong> Đặt tính rồi tính: &nbsp;&nbsp;&nbsp; a) 24,5 × 3,2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) 16,25 × 4,8
+              ${renderRuledEssayBox(pfx + 'c6', 3, 'Nhập kết quả và các bước tính câu 6 vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 7 (1,0 điểm).</strong> Đặt tính rồi tính: &nbsp;&nbsp;&nbsp; a) 19,72 : 5,8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b) 45,54 : 1,8
+              ${renderRuledEssayBox(pfx + 'c7', 3, 'Nhập kết quả và các bước tính câu 7 vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 8 (1,0 điểm).</strong> Tính bằng cách thuận tiện nhất: &nbsp;&nbsp;&nbsp; 15,4 × 6,8 + 15,4 × 3,2
+              ${renderRuledEssayBox(pfx + 'c8', 3, 'Trình bày cách tính thuận tiện nhất câu 8 vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 9 (1,0 điểm).</strong> Một thửa ruộng hình thang có đáy lớn 40 m, đáy bé bằng 3/4 đáy lớn và chiều cao 20 m. Người ta trồng lúa trên thửa ruộng đó, trung bình cứ 100 m² thu hoạch được 65 kg thóc. Hỏi trên cả thửa ruộng đó thu hoạch được bao nhiêu ki-lô-gam thóc?
+              ${renderRuledEssayBox(pfx + 'c9', 5, 'Trình bày bài giải (lời giải, phép tính, đáp số) câu 9 vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 10 (1,0 điểm).</strong> Trong một sân trường hình chữ nhật có chiều dài 15 m, chiều rộng 10 m, nhà trường xây một bồn hoa hình tròn có chu vi 18,84 m. Tính diện tích phần sân còn lại (không tính diện tích bồn hoa).
+              ${renderRuledEssayBox(pfx + 'c10', 5, 'Trình bày bài giải (lời giải, phép tính, đáp số) câu 10 vào đây...')}
+            </div>
 
             ${showAns ? `
             <div class="exam-answer-section">
@@ -11241,6 +11360,9 @@
                 </td>
               </tr>
             </table>
+            <table>
+              <tr><td colspan="2">Họ và tên học sinh: ${renderInlineBlankInput(pfx + 'hs_name', 280, studentFullName || 'Nhập họ tên...')} &nbsp;&nbsp; Lớp: ${renderInlineBlankInput(pfx + 'hs_class', 70, '5A3')}</td></tr>
+            </table>
 
             <div class="exam-section-title">A. KIỂM TRA ĐỌC HIỂU (7,0 điểm)</div>
             <div class="exam-story-box">
@@ -11266,19 +11388,29 @@
               C. Giúp mọi người đi lại an toàn và thấy các cháu nhỏ cười vui mỗi chiều. &nbsp;&nbsp; D. Đóng được nhiều đồ gỗ đẹp để bán.
             </div>
             <div class="exam-q"><strong>Câu 5 (1,0đ).</strong> Đúng ghi Đ, sai ghi S:<br/>
-              a) Ông Páo là người thợ mộc già sống ngay ở đầu chiếc cầu gỗ. [ &nbsp; ]<br/>
-              b) Ngọn đèn năng lượng mặt trời phải có người ra bật công tắc mỗi tối. [ &nbsp; ]<br/>
-              c) Ánh đèn giúp cả học sinh và bà con đi nương về muộn đi lại an toàn, ấm áp. [ &nbsp; ]<br/>
-              d) Minh là cậu học trò lớp 5 đã trò chuyện với ông Páo về chiếc đèn. [ &nbsp; ]
+              a) Ông Páo là người thợ mộc già sống ngay ở đầu chiếc cầu gỗ. ${renderInlineBlankInput(pfx + 'c5_a', 55, 'Đ/S')}<br/>
+              b) Ngọn đèn năng lượng mặt trời phải có người ra bật công tắc mỗi tối. ${renderInlineBlankInput(pfx + 'c5_b', 55, 'Đ/S')}<br/>
+              c) Ánh đèn giúp cả học sinh và bà con đi nương về muộn đi lại an toàn, ấm áp. ${renderInlineBlankInput(pfx + 'c5_c', 55, 'Đ/S')}<br/>
+              d) Minh là cậu học trò lớp 5 đã trò chuyện với ông Páo về chiếc đèn. ${renderInlineBlankInput(pfx + 'c5_d', 55, 'Đ/S')}
             </div>
-            <div class="exam-q"><strong>Câu 6 (1,0đ).</strong> Nối chi tiết ở cột A với ý nghĩa/biện pháp tu từ ở cột B: (1) Tiếng nước gầm vang như tiếng trống thúc; (2) Ngọn đèn như người bạn hiền lành lặng lẽ đứng chờ; (3) Hoàng hôn vừa buông xuống; (4) Chiếc cầu gỗ bắc qua con suối đá — với (a) Nhân hóa + so sánh; (b) So sánh gợi sức chảy dữ dội; (c) Địa điểm; (d) Thời gian.</div>
-            <div class="exam-q"><strong>Câu 7 (0,5đ).</strong> Trong câu “Nó như một người bạn hiền lành lặng lẽ đứng chờ các em nhỏ...”, từ “Nó” thuộc từ loại ...................... và thay thế cho sự vật ...................... ở câu trước.</div>
-            <div class="exam-q"><strong>Câu 8 (0,5đ).</strong> Nêu tác dụng của hai dấu gạch ngang trong câu: “Ông Páo – người thợ mộc già sống ngay đầu cầu – thấy vậy liền nảy ra một sáng kiến.”</div>
-            <div class="exam-q"><strong>Câu 9 (1,0đ).</strong> Trong cụm từ “chân cầu” ở đoạn 3, từ “chân” dùng theo nghĩa gốc hay nghĩa chuyển? Đặt 1 câu có từ “chân” dùng theo nghĩa gốc.</div>
-            <div class="exam-q"><strong>Câu 10 (1,0đ).</strong> Qua câu chuyện về ông Páo, em rút ra bài học gì cho bản thân và nêu 1 việc làm tốt em có thể thực hiện để giúp đỡ mọi người?</div>
+            <div class="exam-q"><strong>Câu 6 (1,0đ).</strong> Nối chi tiết ở cột A với ý nghĩa/biện pháp tu từ ở cột B: (1) Tiếng nước gầm vang như tiếng trống thúc; (2) Ngọn đèn như người bạn hiền lành lặng lẽ đứng chờ; (3) Hoàng hôn vừa buông xuống; (4) Chiếc cầu gỗ bắc qua con suối đá — với (a) Nhân hóa + so sánh; (b) So sánh gợi sức chảy dữ dội; (c) Địa điểm; (d) Thời gian.
+              ${renderRuledEssayBox(pfx + 'c6', 2, 'Nhập cặp nối (ví dụ: 1 - ..., 2 - ..., 3 - ..., 4 - ...) vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 7 (0,5đ).</strong> Trong câu “Nó như một người bạn hiền lành lặng lẽ đứng chờ các em nhỏ...”, từ “Nó” thuộc từ loại ${renderInlineBlankInput(pfx + 'c7_a', 120)} và thay thế cho sự vật ${renderInlineBlankInput(pfx + 'c7_b', 160)} ở câu trước.</div>
+            <div class="exam-q"><strong>Câu 8 (0,5đ).</strong> Nêu tác dụng của hai dấu gạch ngang trong câu: “Ông Páo – người thợ mộc già sống ngay đầu cầu – thấy vậy liền nảy ra một sáng kiến.”
+              ${renderRuledEssayBox(pfx + 'c8', 2, 'Nhập câu trả lời câu 8 trực tiếp vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 9 (1,0đ).</strong> Trong cụm từ “chân cầu” ở đoạn 3, từ “chân” dùng theo nghĩa gốc hay nghĩa chuyển? Đặt 1 câu có từ “chân” dùng theo nghĩa gốc.
+              ${renderRuledEssayBox(pfx + 'c9', 3, 'Nhập câu trả lời và câu văn em đặt vào đây...')}
+            </div>
+            <div class="exam-q"><strong>Câu 10 (1,0đ).</strong> Qua câu chuyện về ông Páo, em rút ra bài học gì cho bản thân và nêu 1 việc làm tốt em có thể thực hiện để giúp đỡ mọi người?
+              ${renderRuledEssayBox(pfx + 'c10', 3, 'Nhập bài học rút ra và việc làm tốt của em vào đây...')}
+            </div>
 
             <div class="exam-section-title">B. KIỂM TRA VIẾT (10,0 điểm – Thời gian: 40 phút)</div>
-            <div class="exam-q"><strong>Đề bài:</strong> <em>Em hãy viết một bài văn tả phong cảnh quê hương em vào một buổi sáng đẹp trời.</em></div>
+            <div class="exam-q"><strong>Đề bài:</strong> <em>Em hãy viết một bài văn tả phong cảnh quê hương em vào một buổi sáng đẹp trời.</em>
+              ${renderRuledEssayBox(pfx + 'bai_viet', 12, 'Em hãy viết bài văn tả phong cảnh quê hương trực tiếp vào các dòng kẻ này...')}
+            </div>
 
             ${showAns ? `
             <div class="exam-answer-section">
@@ -11319,11 +11451,8 @@
 
       const essayHtml = essayQuestions.map((q, idx) => `
         <div class="exam-q">
-          <strong>Câu ${idx + 9} (1,0 điểm) [${q.level}].</strong> ${q.question}<br/>
-          <div style="margin-top:4px;line-height:1.8;">
-            ........................................................................................................................................................................<br/>
-            ........................................................................................................................................................................
-          </div>
+          <strong>Câu ${idx + 9} (1,0 điểm) [${q.level}].</strong> ${q.question}
+          ${renderRuledEssayBox(pfx + 'c' + (idx + 9), 4, 'Em hãy nhập câu trả lời tự luận trực tiếp vào các dòng kẻ này...')}
         </div>
       `).join('');
 
@@ -11352,7 +11481,7 @@
             </tr>
           </table>
           <table>
-            <tr><td colspan="2">Họ và tên học sinh: .................................................................................... Lớp: ${selectedGrade}A......</td></tr>
+            <tr><td colspan="2">Họ và tên học sinh: ${renderInlineBlankInput(pfx + 'hs_name', 280, studentFullName || 'Nhập họ tên...')} &nbsp;&nbsp; Lớp: ${renderInlineBlankInput(pfx + 'hs_class', 70, selectedGrade + 'A...')}</td></tr>
             <tr>
               <td style="width:24%;text-align:center;"><strong>Điểm</strong><br/><br/></td>
               <td style="width:76%;"><em>Nhận xét của giáo viên:</em><br/>......................................................................................................................</td>
@@ -11363,7 +11492,7 @@
           <div style="font-style:italic;margin-bottom:6px;">Khoanh vào chữ cái đặt trước câu trả lời đúng nhất:</div>
           ${mcHtml}
 
-          <div class="exam-section-title">PHẦN II. TỰ LUẬN VẬN DỤNG (2,0 điểm)</div>
+          <div class="exam-section-title">PHẦN II. TỰ LUẬN VẬN DỤNG (2,0 điểm) — <em>Học sinh nhập trực tiếp vào các dòng kẻ bên dưới</em></div>
           ${essayHtml}
 
           ${showAns ? `
@@ -13691,6 +13820,7 @@
 
       currentQuizViolated = false;
       studentLeftMidQuizFlag = false;
+      pendingViolationVoiceText = '';
       const violModal = document.getElementById('violationModal');
       if (violModal) violModal.classList.remove('open');
       // Đóng toàn bộ cửa sổ phụ (Thư viện, Phòng chat, Bảng tin, Gọi) khi bắt đầu làm bài
@@ -17517,10 +17647,36 @@ ${matchedFormula.poem}`;
       } catch (e) {}
     }
 
+    let pendingViolationVoiceText = "";
+
+    function speakViolationWarning(customText) {
+      const msg = customText || pendingViolationVoiceText;
+      if (!msg) return;
+      try {
+        stopSpeech();
+        const prevVoiceState = voiceEnabled;
+        voiceEnabled = true;
+        speakUtterance(msg, null, () => {
+          voiceEnabled = prevVoiceState;
+        }, 1.02, 'angry');
+      } catch (e) {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(msg);
+            u.lang = 'vi-VN';
+            u.rate = 1.02;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (err) {}
+      }
+    }
+
     function showStudentViolationModal(reasonText, qProg, timeStr) {
       const modal = document.getElementById('violationModal');
       const titleEl = document.getElementById('violationStudentTitle');
       const boxEl = document.getElementById('violationDetailBox');
+      const sName = studentCallName || studentFullName || 'Em';
       if (titleEl) {
         titleEl.textContent = `Học sinh ${studentFullName || 'Em'} đã PHẠM QUY!`;
       }
@@ -17533,6 +17689,11 @@ ${matchedFormula.poem}`;
       }
       if (modal) modal.classList.add('open');
       playViolationAlarmSound();
+      pendingViolationVoiceText = `Cảnh báo phạm quy! Học sinh ${sName} vừa thoát khỏi màn hình làm bài tập! Bài làm hiện tại đã bị hủy 0 điểm và báo về máy giáo viên. Em hãy quay lại làm đề mới nghiêm túc nhé!`;
+      // Đọc ngay cảnh báo bằng giọng nói sau 350ms (để nghe rõ tiếng còi trước)
+      setTimeout(() => {
+        speakViolationWarning(pendingViolationVoiceText);
+      }, 350);
     }
 
     function restartAfterViolation() {
@@ -17540,6 +17701,7 @@ ${matchedFormula.poem}`;
       if (modal) modal.classList.remove('open');
       currentQuizViolated = false;
       studentLeftMidQuizFlag = false;
+      pendingViolationVoiceText = '';
       startNewRound(false);
     }
 
@@ -17549,6 +17711,7 @@ ${matchedFormula.poem}`;
       if (modal) modal.classList.remove('open');
       currentQuizViolated = false;
       studentLeftMidQuizFlag = false;
+      pendingViolationVoiceText = '';
       toggleMathCalc(false);
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
@@ -17680,6 +17843,7 @@ ${matchedFormula.poem}`;
                 `Học sinh ${st.name} (Khối ${st.grade || 5}) đã PHẠM QUY${progTxt}${reasonTxt} — Bài làm bị hủy 0 điểm!`,
                 12000
               );
+              speakViolationWarning(`Cảnh báo giáo viên! Học sinh ${st.name} vừa thoát khỏi màn hình làm bài và bị đánh dấu phạm quy!`);
             }
           } else if (prev.wasDoing && !doingNow && !isViolNow && (st.attempts || 0) === prev.attempts) {
             if (isTeacher) {
@@ -17743,6 +17907,12 @@ ${matchedFormula.poem}`;
           const modal = document.getElementById('violationModal');
           if (modal && !modal.classList.contains('open')) {
             modal.classList.add('open');
+          }
+          if (pendingViolationVoiceText) {
+            playViolationAlarmSound();
+            setTimeout(() => {
+              speakViolationWarning(pendingViolationVoiceText);
+            }, 300);
           }
         }
       }
