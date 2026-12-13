@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đấu Trường Tri Thức Khối 4 - 5 - Trọn Năm 35 Tuần (Kết Nối Tri Thức)</title>
   <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Đấu Trường 4-5" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -5095,7 +5096,7 @@
                 <button type="button" class="btn-speak-mini" style="background:#dc2626;" onclick="leaveJitsiStudyRoom()">📵 Rời phòng</button>
               </div>
             </div>
-            <iframe id="jitsiIframe" class="jitsi-iframe" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen></iframe>
+            <iframe id="jitsiIframe" class="jitsi-iframe" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
           </div>
         </div>
       </div>
@@ -14936,8 +14937,6 @@ ${matchedFormula.poem}`;
     }
 
     // ==================== KHO BÀI HÁT GÂY CƯỜI (QUÀ TẶNG KHI ĐẠT 80% - 100%) ====================
-    let funnySongBag = [];
-    let currentFunnySongObj = null;
 
     function getFunnySongsCatalog(name) {
       return [
@@ -15004,6 +15003,8 @@ ${matchedFormula.poem}`;
       ];
     }
 
+    let funnySongBag = [];
+    let currentFunnySongObj = null;
     let songMelodyTimer = null;
     function stopFunnySong() {
       if (songMelodyTimer) {
