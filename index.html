@@ -2028,6 +2028,122 @@
       background: #f8fafc;
     }
 
+    /* Question Navigator Bar (Chọn nhanh câu hỏi để tránh kẹt câu khó) */
+    .q-nav-bar {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .q-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-nav-pill {
+      min-width: 38px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-nav-pill:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .q-nav-pill.q-nav-current {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+      transform: scale(1.06);
+    }
+
+    .q-nav-pill.q-nav-correct {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #22c55e;
+    }
+
+    .q-nav-pill.q-nav-correct.q-nav-current {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #14532d;
+    }
+
+    .q-nav-pill.q-nav-wrong {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+    }
+
+    .q-nav-pill.q-nav-wrong.q-nav-current {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #7f1d1d;
+    }
+
+    .btn-skip-q {
+      background: #fffbeb;
+      color: #b45309;
+      border: 2px solid #f59e0b;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-skip-q:hover {
+      background: #fef3c7;
+      transform: translateY(-1px);
+    }
+
+    body.device-mobile .q-nav-bar {
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    body.device-mobile .q-nav-pill {
+      min-width: 34px;
+      height: 30px;
+      font-size: 0.78rem;
+      padding: 0 6px;
+    }
+
     /* Quiz Screen Elements */
     .meta-row {
       display: flex;
@@ -5784,6 +5900,15 @@
 
     <!-- Màn hình câu hỏi -->
     <div id="quizScreen" class="main-area" style="display: none;">
+      <!-- Thanh chọn nhanh câu hỏi -->
+      <div id="questionNavBar" class="q-nav-bar">
+        <div class="q-nav-header">
+          <span>📋 Chọn nhanh câu hỏi (Gặp câu khó có thể bỏ qua làm câu khác trước):</span>
+          <span id="qNavProgressText" style="color:#0369a1;">Đã làm: 0 / 10 câu</span>
+        </div>
+        <div id="questionNavPills" class="q-nav-pills"></div>
+      </div>
+
       <div class="meta-row">
         <div class="meta-tags">
           <span id="tagSubject" class="tag tag-subject">Toán</span>
@@ -5859,7 +5984,10 @@
 
       <div class="action-footer">
         <span id="lifelineStatusText" class="lifeline-hint">💡 Mẹo: Dùng nút <strong>Loại bỏ 50/50</strong> ở thanh trên để gạch bỏ 2 đáp án sai!</span>
-        <button id="btnNext" class="btn-next" onclick="nextQuestion()">Câu tiếp theo ➡️</button>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto;">
+          <button type="button" id="btnSkipQ" class="btn-skip-q" onclick="skipToNextUnanswered()" title="Chuyển sang câu chưa làm khác, lát quay lại làm câu này sau">⏭️ Bỏ qua làm sau</button>
+          <button id="btnNext" class="btn-next" style="margin-left:0;" onclick="nextQuestion()">Câu tiếp theo ➡️</button>
+        </div>
       </div>
     </div>
 
@@ -13835,6 +13963,12 @@
       }
 
       activeQuestions = buildFreshQuestionSet(selectedQuestionCount);
+      questionStates = activeQuestions.map(() => ({
+        answered: false,
+        selectedIdx: null,
+        isCorrect: false,
+        timedOut: false
+      }));
       currentIdx = 0;
       score = 0;
       streak = 0;
@@ -13962,7 +14096,79 @@
         const spoken = chantEnabled ? timeoutChant : timeoutMsg;
         speakUtterance(spoken + ". " + q.explanation, null, null, 1.02, 'scold');
       }
-      document.getElementById('btnNext').classList.add('show');
+      if (questionStates[currentIdx]) {
+        questionStates[currentIdx].answered = true;
+        questionStates[currentIdx].selectedIdx = null;
+        questionStates[currentIdx].isCorrect = false;
+        questionStates[currentIdx].timedOut = true;
+      }
+      const btnN = document.getElementById('btnNext');
+      btnN.textContent = getAnsweredCount() >= activeQuestions.length ? 'Xem kết quả tổng kết 🏁' : 'Câu tiếp theo ➡️';
+      btnN.classList.add('show');
+      renderQuestionNavigator();
+    }
+
+    let questionStates = [];
+
+    function getAnsweredCount() {
+      return questionStates.filter((s) => s && s.answered).length;
+    }
+
+    function findNextUnansweredIndex(fromIdx) {
+      if (!activeQuestions || !activeQuestions.length) return -1;
+      for (let i = fromIdx + 1; i < activeQuestions.length; i++) {
+        if (!questionStates[i] || !questionStates[i].answered) return i;
+      }
+      for (let i = 0; i < fromIdx; i++) {
+        if (!questionStates[i] || !questionStates[i].answered) return i;
+      }
+      return -1;
+    }
+
+    function renderQuestionNavigator() {
+      const pillsEl = document.getElementById('questionNavPills');
+      const progEl = document.getElementById('qNavProgressText');
+      if (!pillsEl || !activeQuestions || !activeQuestions.length) return;
+
+      const doneCount = getAnsweredCount();
+      if (progEl) {
+        progEl.textContent = `Đã làm: ${doneCount} / ${activeQuestions.length} câu`;
+      }
+
+      pillsEl.innerHTML = activeQuestions.map((_, idx) => {
+        const st = questionStates[idx] || { answered: false };
+        let cls = 'q-nav-pill';
+        let icon = '';
+        if (idx === currentIdx) cls += ' q-nav-current';
+        if (st.answered) {
+          cls += st.isCorrect ? ' q-nav-correct' : ' q-nav-wrong';
+          icon = st.isCorrect ? ' ✓' : ' ✗';
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" title="Chuyển sang Câu ${idx + 1}">${idx + 1}${icon}</button>`;
+      }).join('');
+
+      const skipBtn = document.getElementById('btnSkipQ');
+      if (skipBtn) {
+        const curSt = questionStates[currentIdx] || { answered: false };
+        const hasOtherUnanswered = findNextUnansweredIndex(currentIdx) !== -1;
+        skipBtn.style.display = (!curSt.answered && hasOtherUnanswered) ? 'inline-flex' : 'none';
+      }
+    }
+
+    function jumpToQuestion(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= activeQuestions.length || targetIdx === currentIdx) return;
+      clearInterval(timerInterval);
+      stopSpeech();
+      playSoundClick();
+      currentIdx = targetIdx;
+      loadQuestion();
+    }
+
+    function skipToNextUnanswered() {
+      const nextUn = findNextUnansweredIndex(currentIdx);
+      if (nextUn !== -1) {
+        jumpToQuestion(nextUn);
+      }
     }
 
     function loadQuestion() {
@@ -14052,9 +14258,37 @@
       if (cb) cb.className = 'chant-box';
       currentChantText = "";
       document.getElementById('knowledgeCard').className = 'knowledge-card';
-      document.getElementById('btnNext').classList.remove('show');
-      document.getElementById('btnNext').textContent =
-        currentIdx === activeQuestions.length - 1 ? 'Xem kết quả tổng kết 🏁' : 'Câu tiếp theo ➡️';
+
+      const curState = questionStates[currentIdx] || { answered: false };
+      const allDoneNow = getAnsweredCount() >= activeQuestions.length;
+      const btnNextEl = document.getElementById('btnNext');
+      btnNextEl.textContent = allDoneNow ? 'Xem kết quả tổng kết 🏁' : 'Câu tiếp theo ➡️';
+
+      if (curState.answered) {
+        answered = true;
+        clearInterval(timerInterval);
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+          } else if (idx === curState.selectedIdx && !curState.isCorrect) {
+            btn.classList.add('wrong');
+          }
+        });
+        showFeedback(
+          curState.isCorrect,
+          curState.timedOut ? ('⏰ Hết thời gian! ' + q.explanation) : q.explanation,
+          q
+        );
+        btnNextEl.classList.add('show');
+        update5050Button();
+        renderQuestionNavigator();
+        return;
+      }
+
+      btnNextEl.classList.remove('show');
+      renderQuestionNavigator();
 
       if (timerEnabled && voiceEnabled) {
         prepareTimerWaitingForRead();
@@ -14078,6 +14312,12 @@
 
       const q = activeQuestions[currentIdx];
       const isCorrect = selectedIdx === q.correctIndex;
+      if (questionStates[currentIdx]) {
+        questionStates[currentIdx].answered = true;
+        questionStates[currentIdx].selectedIdx = selectedIdx;
+        questionStates[currentIdx].isCorrect = isCorrect;
+        questionStates[currentIdx].timedOut = false;
+      }
       const buttons = document.querySelectorAll('.option-btn');
 
       buttons.forEach((btn, idx) => {
@@ -14143,7 +14383,10 @@
       }
 
       updateStats();
-      document.getElementById('btnNext').classList.add('show');
+      const btnNextAfterSel = document.getElementById('btnNext');
+      btnNextAfterSel.textContent = getAnsweredCount() >= activeQuestions.length ? 'Xem kết quả tổng kết 🏁' : 'Câu tiếp theo ➡️';
+      btnNextAfterSel.classList.add('show');
+      renderQuestionNavigator();
     }
 
     function enrichStepByStepExplanation(rawExp, qObj) {
@@ -14446,8 +14689,9 @@ ${matchedFormula.poem}`;
     function nextQuestion() {
       stopSpeech();
       playSoundClick();
-      currentIdx++;
-      if (currentIdx < activeQuestions.length) {
+      const nextUn = findNextUnansweredIndex(currentIdx);
+      if (nextUn !== -1) {
+        currentIdx = nextUn;
         loadQuestion();
       } else {
         showSummary();
