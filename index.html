@@ -7780,8 +7780,57 @@
 
     // ==================== BỘ NHỚ LỊCH SỬ CÂU HỎI ĐÃ ÔN (BỀN VỮNG QUA LOCALSTORAGE) ====================
     const HISTORY_STORAGE_KEY = "dau_truong_asked_signatures_v3";
+    const STUDENT_SEEN_STORAGE_KEY = "dau_truong_student_seen_v1";
     let askedQuestionSignatures = new Set();
+    let violatedQuestionSignatures = new Set();
     let singleWeekSelectMode = false;
+
+    function getStudentSeenKey() {
+      const raw = (studentFullName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return raw || 'guest';
+    }
+
+    function getStudentSeenSet() {
+      try {
+        const allMap = JSON.parse(localStorage.getItem(STUDENT_SEEN_STORAGE_KEY) || '{}') || {};
+        const arr = allMap[getStudentSeenKey()];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function recordStudentSeenQuestions(questionsArr) {
+      if (!Array.isArray(questionsArr) || !questionsArr.length) return;
+      try {
+        const allMap = JSON.parse(localStorage.getItem(STUDENT_SEEN_STORAGE_KEY) || '{}') || {};
+        const key = getStudentSeenKey();
+        const set = new Set(Array.isArray(allMap[key]) ? allMap[key] : []);
+        questionsArr.forEach((q) => {
+          if (q && q.question) set.add(getQuestionSignature(q));
+        });
+        allMap[key] = Array.from(set).slice(-500);
+        localStorage.setItem(STUDENT_SEEN_STORAGE_KEY, JSON.stringify(allMap));
+      } catch (e) {}
+    }
+
+    function shuffleForStudent(arr) {
+      // Trộn ngẫu nhiên kết hợp tên học sinh + thời gian thực để mỗi học sinh nhận bộ câu hỏi riêng biệt
+      const copy = [...arr];
+      const seedStr = getStudentSeenKey() + '::' + Date.now() + '::' + Math.random();
+      let h = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      for (let i = copy.length - 1; i > 0; i--) {
+        h = Math.imul(h ^ (h >>> 15), 2246822507);
+        const r = ((h >>> 0) / 4294967296 + Math.random()) / 2;
+        const j = Math.floor(r * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     function loadAskedHistory() {
       try {
@@ -13516,36 +13565,69 @@
 
     // 5. Xây dựng bộ câu hỏi MỚI HOÀN TOÀN (dù chọn chỉ 1 tuần hay cả mốc kiểm tra, mỗi lượt ôn đều không giống nhau)
     function buildFreshQuestionSet(count) {
+      const studentSeenSet = getStudentSeenSet();
+      const strictlyBlockedSet = new Set([...violatedQuestionSignatures]);
+
       if (isMatrixExamMode) {
-        let picked = [];
         const list = getMatrixExamsForGradeAndSubject(selectedGrade, matrixExamSubject);
-        const found = list.find((e) => e.id === currentMatrixExamId);
-        if (found && found.isRandom) {
-          picked = generateRandomMatrixExamForSubject(selectedGrade, matrixExamSubject);
-        } else if (matrixExamSubject === 'toan' && selectedGrade === 5) {
-          const baseBank = (found && found.bank ? found.bank : matrixToan5HK1Bank).slice(0, count);
-          const dynPool = shuffleArray([
-            ...generateDynamicMathForWeek(randInt(1, 9)),
-            ...generateDynamicMathForWeek(randInt(10, 16))
-          ]);
-          const mixed = shuffleArray(baseBank).slice(0, Math.max(1, count - 4));
-          const usedSigs = new Set(mixed.map((q) => getQuestionSignature(q)));
-          for (const dq of dynPool) {
-            const sig = getQuestionSignature(dq);
-            if (!usedSigs.has(sig)) {
-              usedSigs.add(sig);
-              mixed.push(dq);
-            }
-            if (mixed.length >= count) break;
+        // Gom toàn bộ câu hỏi của tất cả các đề cùng môn + ngân hàng mở rộng để mỗi học sinh có bộ đề riêng & không trùng câu đã làm/vi phạm
+        let allMatrixCandidates = [];
+        list.forEach((ex) => {
+          if (ex && Array.isArray(ex.bank)) {
+            allMatrixCandidates.push(...ex.bank);
           }
-          picked = shuffleArray(mixed);
-        } else {
-          const baseBank = (found && found.bank ? found.bank : generateRandomMatrixExamForSubject(selectedGrade, matrixExamSubject)).slice(0, count);
-          picked = shuffleArray(baseBank);
+        });
+        const all35Set = new Set(Array.from({ length: 35 }, (_, i) => i + 1));
+        allMatrixCandidates.push(
+          ...allSubjectsBank.filter((q) => q.grade === selectedGrade && q.subject === matrixExamSubject),
+          ...generateDynamicNonMathQuestions(selectedGrade, matrixExamSubject, all35Set)
+        );
+        if (matrixExamSubject === 'toan') {
+          for (let loop = 0; loop < 6; loop++) {
+            const w1 = randInt(1, 9);
+            const w2 = randInt(10, 16);
+            allMatrixCandidates.push(
+              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w1) : generateDynamicMathForWeek(w1)),
+              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w2) : generateDynamicMathForWeek(w2))
+            );
+          }
         }
+
+        const deduped = [];
+        const dedupSigs = new Set();
+        for (const q of shuffleForStudent(allMatrixCandidates)) {
+          if (!q || !q.question) continue;
+          const sig = getQuestionSignature(q);
+          if (!dedupSigs.has(sig)) {
+            dedupSigs.add(sig);
+            deduped.push(q);
+          }
+        }
+
+        // Ưu tiên 1: Câu hoàn toàn mới (không nằm trong câu vi phạm VÀ học sinh chưa từng làm)
+        const tier1 = deduped.filter((q) => {
+          const sig = getQuestionSignature(q);
+          return !strictlyBlockedSet.has(sig) && !studentSeenSet.has(sig);
+        });
+        // Ưu tiên 2: Câu không nằm trong đề vừa vi phạm (nếu kho tĩnh ít câu)
+        const tier2 = deduped.filter((q) => {
+          const sig = getQuestionSignature(q);
+          return !strictlyBlockedSet.has(sig) && studentSeenSet.has(sig);
+        });
+        // Ưu tiên 3: Dự phòng cuối cùng nếu vẫn thiếu
+        const tier3 = deduped.filter((q) => strictlyBlockedSet.has(getQuestionSignature(q)));
+
+        let picked = [...tier1, ...tier2, ...tier3].slice(0, count);
+        picked = shuffleForStudent(picked);
+
+        // Lưu lịch sử câu đã giao cho học sinh này
+        recordStudentSeenQuestions(picked);
+        picked.forEach((q) => askedQuestionSignatures.add(getQuestionSignature(q)));
+        saveAskedHistory();
+
         return picked.map((q) => {
           const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
-          const shuffledOpts = shuffleArray(indexedOpts);
+          const shuffledOpts = shuffleForStudent(indexedOpts);
           return { ...q, options: shuffledOpts.map((o) => o.text), correctIndex: shuffledOpts.findIndex((o) => o.isCorrect) };
         });
       }
@@ -13707,6 +13789,7 @@
       finalSelected.forEach((q) => {
         askedQuestionSignatures.add(getQuestionSignature(q));
       });
+      recordStudentSeenQuestions(selected);
       saveAskedHistory();
       updateConfigSummary();
 
@@ -17946,6 +18029,12 @@ ${matchedFormula.poem}`;
       currentQuizViolated = false;
       studentLeftMidQuizFlag = false;
       pendingViolationVoiceText = '';
+      if (isMatrixExamMode) {
+        const meta = matrixSubjectMeta[matrixExamSubject] || { name: 'Tổng hợp' };
+        const codeNum = randInt(101, 999);
+        currentMatrixExamId = `g${selectedGrade}_${matrixExamSubject}_random_${codeNum}`;
+        currentMatrixExamTitle = `${meta.name} ${selectedGrade} – Đề mới #${codeNum}`;
+      }
       startNewRound(false);
     }
 
@@ -17979,6 +18068,17 @@ ${matchedFormula.poem}`;
 
       currentQuizViolated = true;
       studentLeftMidQuizFlag = true;
+      if (Array.isArray(activeQuestions) && activeQuestions.length) {
+        activeQuestions.forEach((q) => {
+          if (q && q.question) {
+            const sig = getQuestionSignature(q);
+            violatedQuestionSignatures.add(sig);
+            askedQuestionSignatures.add(sig);
+          }
+        });
+        recordStudentSeenQuestions(activeQuestions);
+        saveAskedHistory();
+      }
       exitExamFullscreenSafely();
       clearInterval(timerInterval);
       clearInterval(autoNextInterval);
