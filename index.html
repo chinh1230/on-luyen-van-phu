@@ -4970,6 +4970,635 @@
       pointer-events: none;
       z-index: 999;
     }
+
+    /* ==================== GIAO DIỆN PHONG CÁCH FACEBOOK (BẢNG TIN & ĐIỀU HƯỚNG) ==================== */
+    .fb-top-nav {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 6px;
+      background: #ffffff;
+      border-bottom: 2px solid #e4e6eb;
+      padding: 6px 14px 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .fb-nav-tab {
+      flex: 1;
+      min-width: 140px;
+      max-width: 240px;
+      background: transparent;
+      border: none;
+      border-bottom: 3.5px solid transparent;
+      border-radius: 10px 10px 0 0;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #65676b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s;
+      position: relative;
+    }
+
+    .fb-nav-tab:hover {
+      background: #f0f2f5;
+      color: #1877f2;
+    }
+
+    .fb-nav-tab.active {
+      color: #1877f2;
+      border-bottom-color: #1877f2;
+      background: #eef5ff;
+    }
+
+    .fb-notif-pill {
+      background: #e41e3f;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(228, 30, 63, 0.4);
+    }
+
+    /* Quick Facebook Feed Teaser Bar on Practice Home */
+    .fb-teaser-card {
+      max-width: 1020px;
+      margin: 0 auto 12px auto;
+      background: #ffffff;
+      border: 2px solid #1877f2;
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.14);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fb-teaser-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .fb-teaser-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1877f2, #0d5bd9);
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(24, 119, 242, 0.35);
+    }
+
+    .fb-teaser-title {
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #1877f2;
+    }
+
+    .fb-teaser-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .fb-teaser-btn {
+      background: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .fb-teaser-btn:hover {
+      background: #1462cc;
+    }
+
+    /* Full Facebook News Feed View */
+    .fb-feed-shell {
+      background: #f0f2f5;
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    /* Facebook Stories Strip (Bảng vàng khoe thành tích) */
+    .fb-stories-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fb-story-card {
+      flex: 0 0 116px;
+      height: 158px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 8px;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.18s;
+      background: linear-gradient(160deg, #1877f2 0%, #3b82f6 55%, #1e3a8a 100%);
+    }
+
+    .fb-story-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .fb-story-card.story-create {
+      background: #ffffff;
+      color: #050505;
+      border: 1.5px solid #d8dadf;
+      padding: 0;
+      justify-content: flex-end;
+      text-align: center;
+    }
+
+    .fb-story-create-top {
+      flex: 1;
+      background: linear-gradient(135deg, #dbeafe, #fef3c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+    }
+
+    .fb-story-create-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1877f2;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -16px auto 4px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fb-story-create-lbl {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0 6px 8px 6px;
+      color: #1c1e21;
+    }
+
+    .fb-story-avatar-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .fb-story-score-badge {
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .fb-story-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Facebook Composer Card */
+    .fb-composer-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .fb-composer-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fb-avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e7f3ff;
+      border: 2px solid #1877f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .fb-composer-textarea {
+      flex: 1;
+      border: none;
+      background: #f0f2f5;
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #050505;
+      min-height: 48px;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .fb-composer-textarea:focus {
+      background: #e4e6eb;
+    }
+
+    .fb-quick-identity-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e4e6eb;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #65676b;
+    }
+
+    .fb-quick-name-inp {
+      flex: 1;
+      min-width: 150px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #ccd0d5;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #050505;
+      outline: none;
+    }
+
+    .fb-quick-name-inp:focus {
+      border-color: #1877f2;
+    }
+
+    .fb-composer-divider {
+      height: 1px;
+      background: #e4e6eb;
+      margin: 8px 0;
+    }
+
+    .fb-composer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .fb-tool-btn {
+      flex: 1;
+      min-width: 105px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #65676b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .fb-tool-btn:hover {
+      background: #f0f2f5;
+    }
+
+    .fb-post-submit-btn {
+      background: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .fb-post-submit-btn:hover {
+      background: #1462cc;
+    }
+
+    /* Facebook Filter Pills */
+    .fb-filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .fb-filter-pill {
+      background: #ffffff;
+      border: 1px solid #d8dadf;
+      color: #050505;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .fb-filter-pill:hover {
+      background: #e4e6eb;
+    }
+
+    .fb-filter-pill.active {
+      background: #e7f3ff;
+      color: #1877f2;
+      border-color: #1877f2;
+      font-weight: 800;
+    }
+
+    /* Facebook Post Card */
+    .fb-post-card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .fb-post-head {
+      padding: 12px 14px 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .fb-post-author-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-post-author-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #050505;
+    }
+
+    .fb-post-class-tag {
+      background: #e7f3ff;
+      color: #1877f2;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .fb-post-meta-time {
+      font-size: 0.76rem;
+      color: #65676b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .fb-post-body {
+      padding: 4px 14px 10px 14px;
+    }
+
+    .fb-post-text {
+      font-size: 0.96rem;
+      color: #050505;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 8px;
+    }
+
+    .fb-ach-card {
+      background: linear-gradient(135deg, #1877f2 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.25);
+    }
+
+    .fb-ach-card strong {
+      color: #fde047;
+    }
+
+    .fb-post-photo {
+      background: #f0f2f5;
+      text-align: center;
+      border-top: 1px solid #e4e6eb;
+      border-bottom: 1px solid #e4e6eb;
+    }
+
+    .fb-post-photo img {
+      max-width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .fb-react-summary {
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #65676b;
+      font-weight: 600;
+    }
+
+    .fb-action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #e4e6eb;
+      border-bottom: 1px solid #e4e6eb;
+      padding: 4px 8px;
+      gap: 4px;
+    }
+
+    .fb-action-btn {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #65676b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .fb-action-btn:hover {
+      background: #f0f2f5;
+    }
+
+    .fb-action-btn.active-like {
+      color: #e41e3f;
+      font-weight: 800;
+    }
+
+    .fb-action-btn.active-clap {
+      color: #1877f2;
+      font-weight: 800;
+    }
+
+    .fb-comments-wrap {
+      padding: 10px 14px 12px 14px;
+      background: #ffffff;
+    }
+
+    .fb-comment-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fb-comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .fb-comment-bubble {
+      background: #f0f2f5;
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: #050505;
+      max-width: calc(100% - 42px);
+    }
+
+    .fb-comment-author {
+      font-weight: 800;
+      color: #050505;
+      margin-right: 4px;
+    }
+
+    .fb-comment-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .fb-comment-input {
+      flex: 1;
+      background: #f0f2f5;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      color: #050505;
+      outline: none;
+    }
+
+    .fb-comment-input:focus {
+      background: #e4e6eb;
+    }
+
+    .fb-comment-send {
+      background: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    body.device-mobile .fb-top-nav {
+      padding: 4px 6px 0 6px;
+      gap: 4px;
+    }
+
+    body.device-mobile .fb-nav-tab {
+      min-width: 0;
+      font-size: 0.78rem;
+      padding: 8px 6px;
+    }
+
+    body.device-mobile .fb-feed-shell {
+      padding: 10px 8px;
+    }
   </style>
 </head>
 <body>
@@ -5758,8 +6387,95 @@
       </div>
     </div>
 
-    <!-- Màn hình bắt đầu: Chọn Môn học & 35 Tuần học -->
+    <!-- Thanh Điều Hướng Phong Cách Facebook (Luôn nổi bật trên màn hình chính) -->
+    <nav id="fbTopNavBar" class="fb-top-nav" aria-label="Điều hướng chính kiểu Facebook">
+      <button type="button" id="fbTabPracticeBtn" class="fb-nav-tab active" onclick="switchHomeMainTab('practice')">
+        <span>📝 Ôn Tập &amp; Thi Thử</span>
+      </button>
+      <button type="button" id="fbTabFeedBtn" class="fb-nav-tab" onclick="switchHomeMainTab('feed')">
+        <span>🏠 Bảng Tin Khoe Thành Tích</span>
+        <span id="fbNavFeedBadge" class="fb-notif-pill">0</span>
+      </button>
+      <button type="button" class="fb-nav-tab" onclick="toggleClassChat()">
+        <span>💬 Nhắn Tin Lớp</span>
+      </button>
+      <button type="button" class="fb-nav-tab" onclick="openCallCenterModal()">
+        <span>🎥 Gọi Học Nhóm</span>
+      </button>
+    </nav>
+
+    <!-- Màn hình bắt đầu: Chọn Môn học & 35 Tuần học + Bảng Tin Facebook -->
     <div id="startScreen" class="main-area center-screen">
+      <!-- TAB BẢNG TIN KHOE THÀNH TÍCH PHONG CÁCH FACEBOOK -->
+      <div id="fbFeedHomeTab" style="display:none;">
+        <div class="fb-feed-shell">
+          <!-- Dải Stories: Bảng Vàng Tiêu Biểu kiểu Facebook Stories -->
+          <div id="fbStoriesStrip" class="fb-stories-strip"></div>
+
+          <!-- Khung đăng bài kiểu Facebook ("Bạn đang nghĩ gì thế?") - KHÔNG CẦN MẬT KHẨU -->
+          <div class="fb-composer-card">
+            <div class="fb-quick-identity-row">
+              <span>👤 Đăng với tên:</span>
+              <input type="text" id="fbQuickNameInput" class="fb-quick-name-inp" placeholder="Nhập họ tên của em (VD: Minh Khôi - 5A3)..." maxlength="50" oninput="syncFbQuickName()" />
+              <button type="button" class="fb-filter-pill" style="padding:4px 10px;font-size:0.76rem;" onclick="openStudentAccountModal()">🔐 Tài khoản</button>
+            </div>
+            <div class="fb-composer-top">
+              <div id="fbComposerAvatar" class="fb-avatar-circle">🦁</div>
+              <textarea id="fbPostCaptionInput" class="fb-composer-textarea" maxlength="400" placeholder="Em ơi, hôm nay em đạt điểm mấy? Chia sẻ ảnh góc học tập hoặc khoe thành tích với cả lớp nhé!"></textarea>
+            </div>
+
+            <div id="fbAchChip" class="eco-ach-chip">
+              <span id="fbAchChipText">🏆 Thành tích đính kèm</span>
+              <button type="button" style="background:none;border:none;color:#991b1b;font-weight:900;cursor:pointer;" onclick="toggleAttachLatestAchievement(false)">✖ Gỡ</button>
+            </div>
+
+            <div id="fbImgPreviewWrap" class="eco-attach-preview">
+              <img id="fbImgPreview" src="" alt="Ảnh xem trước" />
+              <button type="button" class="eco-remove-img-btn" onclick="clearSelectedPostImage()">✖ Bỏ ảnh</button>
+            </div>
+
+            <div class="fb-composer-divider"></div>
+            <div class="fb-composer-bar">
+              <label class="fb-tool-btn" style="color:#45bd62;">
+                <span>📷 Ảnh / Bài làm</span>
+                <input type="file" id="fbPhotoFileInput" accept="image/*" style="display:none;" onchange="handlePostPhotoSelected(this)" />
+              </label>
+              <button type="button" class="fb-tool-btn" style="color:#f7b928;" onclick="toggleAttachLatestAchievement(true)">
+                <span>🏆 Gắn Điểm Vừa Đạt</span>
+              </button>
+              <button type="button" class="fb-tool-btn" style="color:#f02849;" onclick="insertQuickFeelingToPost()">
+                <span>🎉 Cảm xúc vui</span>
+              </button>
+              <button type="button" class="fb-post-submit-btn" onclick="publishStudentPost()">Đăng bài</button>
+            </div>
+          </div>
+
+          <!-- Bộ lọc bài viết kiểu Facebook -->
+          <div class="fb-filter-row">
+            <button type="button" id="fbFilterAll" class="fb-filter-pill active" onclick="setFeedFilter('all')">🌐 Tất cả bài viết</button>
+            <button type="button" id="fbFilterAch" class="fb-filter-pill" onclick="setFeedFilter('ach')">🏆 Khoe điểm cao</button>
+            <button type="button" id="fbFilterMine" class="fb-filter-pill" onclick="setFeedFilter('mine')">👤 Bài của em</button>
+            <button type="button" class="fb-filter-pill" style="margin-left:auto;" onclick="fetchOnlinePosts(true)">🔄 Tải mới</button>
+          </div>
+
+          <!-- Dòng thời gian bài viết Facebook -->
+          <div id="fbPostsStream"></div>
+        </div>
+      </div>
+
+      <!-- TAB ÔN TẬP & THI THỬ -->
+      <div id="practiceHomeTab">
+        <!-- Thẻ xem nhanh Bảng tin Facebook ngay trên màn hình chính để học sinh thấy ngay -->
+        <div id="fbHomeTeaserCard" class="fb-teaser-card">
+          <div class="fb-teaser-left">
+            <div class="fb-teaser-logo">f</div>
+            <div>
+              <div class="fb-teaser-title">🏠 Bảng Tin Khoe Thành Tích Lớp Học (Giống Facebook)</div>
+              <div id="fbTeaserPreviewText" class="fb-teaser-sub">Bấm vào đây để khoe điểm 10, đăng ảnh góc học tập, thả tim và bình luận cùng các bạn!</div>
+            </div>
+          </div>
+          <button type="button" class="fb-teaser-btn" onclick="switchHomeMainTab('feed')">👀 Vào Bảng Tin Ngay</button>
+        </div>
       <h2>Ôn Tập Trọn Năm Học Khối 4 & Khối 5 (35 Tuần)!</h2>
       <p>
         Bao phủ toàn bộ <strong>35 tuần học</strong> (Giữa HK1, Cuối HK1, Giữa HK2, Cuối năm) cho <strong>7 môn học</strong>. Tích hợp sẵn <strong>đoạn văn mẫu</strong> trong môn Tiếng Việt và <strong>mốc thời gian mở rộng</strong> trong môn Lịch sử!
@@ -5895,6 +6611,7 @@
             🖨️ Xem Ma Trận &amp; In Đề Thi Thử A4 (Tất cả 7 môn)
           </button>
         </div>
+      </div>
       </div>
     </div>
 
@@ -14066,6 +14783,7 @@
       document.getElementById('badgeSubject').textContent = `${subMeta.icon} ${subMeta.name}`;
       document.getElementById('badgeScope').textContent = isMatrixExamMode && currentMatrixExamTitle ? `🎯 ${currentMatrixExamTitle}` : `📅 ${getShortScopeBadgeText()}`;
       document.getElementById('startScreen').style.display = 'none';
+      const fbNavHide = document.getElementById('fbTopNavBar'); if (fbNavHide) fbNavHide.style.display = 'none';
       document.getElementById('summaryScreen').style.display = 'none';
       document.getElementById('statusBar').style.display = 'flex';
       document.getElementById('quizScreen').style.display = 'block';
@@ -14102,6 +14820,7 @@
       document.getElementById('summaryScreen').style.display = 'none';
       document.getElementById('statusBar').style.display = 'none';
       document.getElementById('startScreen').style.display = 'block';
+      const fbNavShow = document.getElementById('fbTopNavBar'); if (fbNavShow) fbNavShow.style.display = 'flex';
       document.getElementById('progressFill').style.width = '5%';
     }
 
@@ -16614,55 +17333,237 @@ ${matchedFormula.poem}`;
       updateFeedHeaderCount();
     }
 
+    let activeHomeMainTab = 'practice';
+
+    function getActiveSocialIdentity(requirePrompt = false) {
+      if (currentStudentAccount) {
+        return {
+          username: currentStudentAccount.username,
+          fullName: currentStudentAccount.fullName,
+          className: currentStudentAccount.className || `Khối ${selectedGrade || 5}`,
+          avatar: currentStudentAccount.avatar || '🦁'
+        };
+      }
+      const fbNameEl = document.getElementById('fbQuickNameInput');
+      const mainNameEl = document.getElementById('studentNameInput');
+      const typedName = ((fbNameEl && fbNameEl.value.trim()) || (mainNameEl && mainNameEl.value.trim()) || studentFullName || '').trim();
+      if (!typedName) {
+        if (requirePrompt) {
+          alert('👤 Em hãy nhập Họ và tên của mình ở ô "Đăng với tên" (không cần mật khẩu) để đăng bài hoặc thả tim nhé!');
+          if (fbNameEl) fbNameEl.focus();
+        }
+        return null;
+      }
+      studentFullName = typedName;
+      studentCallName = getStudentCallName(typedName);
+      if (mainNameEl && !mainNameEl.value.trim()) mainNameEl.value = typedName;
+      if (fbNameEl && !fbNameEl.value.trim()) fbNameEl.value = typedName;
+      try { localStorage.setItem('dau_truong_student_name', typedName); } catch (e) {}
+      const cleanKey = 'hs_' + typedName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '').slice(0, 24);
+      const avatars = ['🦁', '🐼', '🦊', '🐯', '🐰', '🐨', '🐸', '🦄'];
+      let hash = 0;
+      for (let i = 0; i < cleanKey.length; i++) hash = (hash * 31 + cleanKey.charCodeAt(i)) % avatars.length;
+      return {
+        username: cleanKey || 'hs_khach',
+        fullName: typedName,
+        className: `Khối ${selectedGrade || 5}`,
+        avatar: avatars[Math.abs(hash) % avatars.length]
+      };
+    }
+
+    function syncFbQuickName() {
+      const fbInp = document.getElementById('fbQuickNameInput');
+      const mainInp = document.getElementById('studentNameInput');
+      if (fbInp && mainInp && fbInp.value.trim()) {
+        mainInp.value = fbInp.value;
+        studentFullName = fbInp.value.trim();
+        studentCallName = getStudentCallName(studentFullName);
+        try { localStorage.setItem('dau_truong_student_name', studentFullName); } catch (e) {}
+      }
+    }
+
+    function switchHomeMainTab(tabName) {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể chuyển sang Bảng tin lúc này!');
+        return;
+      }
+      activeHomeMainTab = tabName === 'feed' ? 'feed' : 'practice';
+      const startSc = document.getElementById('startScreen');
+      const quizSc = document.getElementById('quizScreen');
+      const sumSc = document.getElementById('summaryScreen');
+      const statusB = document.getElementById('statusBar');
+      const fbNav = document.getElementById('fbTopNavBar');
+      if (startSc) startSc.style.display = 'block';
+      if (quizSc) quizSc.style.display = 'none';
+      if (sumSc) sumSc.style.display = 'none';
+      if (statusB) statusB.style.display = 'none';
+      if (fbNav) fbNav.style.display = 'flex';
+
+      const pTab = document.getElementById('practiceHomeTab');
+      const fTab = document.getElementById('fbFeedHomeTab');
+      if (pTab) pTab.style.display = activeHomeMainTab === 'practice' ? 'block' : 'none';
+      if (fTab) fTab.style.display = activeHomeMainTab === 'feed' ? 'block' : 'none';
+
+      document.getElementById('fbTabPracticeBtn')?.classList.toggle('active', activeHomeMainTab === 'practice');
+      document.getElementById('fbTabFeedBtn')?.classList.toggle('active', activeHomeMainTab === 'feed');
+
+      if (activeHomeMainTab === 'feed') {
+        socialFeedOpen = true;
+        updateFeedComposerAuthUI();
+        renderFbStoriesStrip();
+        renderSocialFeedPosts();
+        fetchOnlinePosts(false);
+      } else {
+        socialFeedOpen = false;
+      }
+      playSoundClick();
+    }
+
+    function insertQuickFeelingToPost() {
+      const feelings = [
+        'Hôm nay làm bài vui quá các bạn ơi! 🎉✨',
+        'Mình vừa ôn tập xong, tự tin đạt điểm cao! 💪🔥',
+        'Chúc cả lớp mình học thật giỏi và vui vẻ nhé! ❤️👏',
+        'Ai cùng thi đua Đấu Trường Tri Thức với mình không? 🏆🚀'
+      ];
+      const cap = document.getElementById('fbPostCaptionInput') || document.getElementById('ecoPostCaptionInput');
+      if (cap) {
+        const picked = feelings[randInt(0, feelings.length - 1)];
+        cap.value = cap.value.trim() ? (cap.value.trim() + ' ' + picked) : picked;
+        cap.focus();
+      }
+      playSoundClick();
+    }
+
     function updateFeedHeaderCount() {
+      const count = socialFeedPosts.length;
       const el = document.getElementById('headerFeedCount');
-      if (el) el.textContent = socialFeedPosts.length;
+      if (el) el.textContent = count;
+      const navBadge = document.getElementById('fbNavFeedBadge');
+      if (navBadge) navBadge.textContent = count;
+
+      // Cập nhật dòng xem nhanh ngay trên màn hình chính để học sinh thấy bài mới nhất
+      const teaserTxt = document.getElementById('fbTeaserPreviewText');
+      if (teaserTxt) {
+        if (socialFeedPosts.length > 0) {
+          const latest = socialFeedPosts[0];
+          const snippet = latest.achievement
+            ? `vừa khoe đạt ${latest.achievement.pct}% môn ${latest.achievement.subject} (${latest.achievement.rank})`
+            : (latest.text ? `"${latest.text.slice(0, 65)}${latest.text.length > 65 ? '...' : ''}"` : 'vừa đăng một bức ảnh mới');
+          teaserTxt.innerHTML = `<strong>${escapeHtmlSafe(latest.authorAvatar || '🦁')} ${escapeHtmlSafe(latest.authorName)}</strong> ${escapeHtmlSafe(snippet)} • <strong>${count} bài viết</strong>`;
+        } else {
+          teaserTxt.textContent = 'Bấm vào đây để khoe điểm 10, đăng ảnh góc học tập, thả tim và bình luận cùng các bạn (Không cần mật khẩu)!';
+        }
+      }
     }
 
     function updateFeedComposerAuthUI() {
+      const identity = getActiveSocialIdentity(false);
+      const fbInp = document.getElementById('fbQuickNameInput');
+      const fbAv = document.getElementById('fbComposerAvatar');
+      if (identity) {
+        if (fbInp && !fbInp.value.trim()) fbInp.value = identity.fullName;
+        if (fbAv) fbAv.textContent = identity.avatar || '🦁';
+      }
       const outBox = document.getElementById('ecoComposerLoggedOut');
       const inBox = document.getElementById('ecoComposerLoggedIn');
       const lbl = document.getElementById('composerUserLabel');
-      if (!outBox || !inBox) return;
-
-      if (currentStudentAccount) {
-        outBox.style.display = 'none';
-        inBox.style.display = 'block';
-        if (lbl) lbl.textContent = `${currentStudentAccount.avatar || '🦁'} ${currentStudentAccount.fullName} (Lớp ${currentStudentAccount.className || 'HS'})`;
-      } else {
-        outBox.style.display = 'block';
-        inBox.style.display = 'none';
+      if (outBox && inBox) {
+        if (identity) {
+          outBox.style.display = 'none';
+          inBox.style.display = 'block';
+          if (lbl) lbl.textContent = `${identity.avatar} ${identity.fullName} (${identity.className})`;
+        } else {
+          outBox.style.display = 'block';
+          inBox.style.display = 'none';
+        }
       }
     }
 
+    function renderFbStoriesStrip() {
+      const strip = document.getElementById('fbStoriesStrip');
+      if (!strip) return;
+
+      const gradients = [
+        'linear-gradient(160deg, #1877f2 0%, #0ea5e9 100%)',
+        'linear-gradient(160deg, #ea580c 0%, #f59e0b 100%)',
+        'linear-gradient(160deg, #059669 0%, #10b981 100%)',
+        'linear-gradient(160deg, #9333ea 0%, #ec4899 100%)',
+        'linear-gradient(160deg, #dc2626 0%, #f97316 100%)'
+      ];
+
+      // Gom thành tích nổi bật từ bài đăng + bảng thống kê học sinh
+      const storyCards = [];
+      const seenNames = new Set();
+      socialFeedPosts.forEach((p) => {
+        if (p && p.achievement && !seenNames.has(p.authorName)) {
+          seenNames.add(p.authorName);
+          storyCards.push({
+            name: p.authorName,
+            avatar: p.authorAvatar || '🏆',
+            badge: `${p.achievement.pct}% ${p.achievement.subject}`
+          });
+        }
+      });
+      const statsList = Object.values((studentStatsData && studentStatsData.students) || {})
+        .filter((s) => s && s.pct >= 70 && !s.isViolation)
+        .sort((a, b) => (b.pct || 0) - (a.pct || 0));
+      statsList.forEach((s) => {
+        if (!seenNames.has(s.name) && storyCards.length < 8) {
+          seenNames.add(s.name);
+          storyCards.push({
+            name: s.name,
+            avatar: s.pct >= 90 ? '👑' : '🌟',
+            badge: `${s.pct}% ${s.subject || ''}`
+          });
+        }
+      });
+
+      const createCardHtml = `
+        <div class="fb-story-card story-create" onclick="document.getElementById('fbPostCaptionInput')?.focus()">
+          <div class="fb-story-create-top">🏆</div>
+          <div class="fb-story-create-plus">+</div>
+          <div class="fb-story-create-lbl">Khoe điểm của em</div>
+        </div>
+      `;
+
+      const itemsHtml = storyCards.map((st, idx) => `
+        <div class="fb-story-card" style="background:${gradients[idx % gradients.length]};" onclick="setFeedFilter('ach')">
+          <div class="fb-story-avatar-ring">${escapeHtmlSafe(st.avatar)}</div>
+          <div>
+            <div class="fb-story-score-badge">${escapeHtmlSafe(st.badge)}</div>
+            <div class="fb-story-name">${escapeHtmlSafe(st.name)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      strip.innerHTML = createCardHtml + (itemsHtml || `
+        <div class="fb-story-card" style="background:linear-gradient(160deg,#1877f2,#2563eb);" onclick="switchHomeMainTab('practice')">
+          <div class="fb-story-avatar-ring">🚀</div>
+          <div>
+            <div class="fb-story-score-badge">Bảng vàng</div>
+            <div class="fb-story-name">Làm bài ngay để lên bảng tin!</div>
+          </div>
+        </div>
+      `);
+    }
+
     function openSocialFeedModal() {
-      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
-        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này! Nếu thoát ra ngoài hệ thống sẽ tính là PHẠM QUY.');
-        return;
-      }
-      socialFeedOpen = true;
-      updateFeedComposerAuthUI();
-      renderSocialFeedPosts();
-      document.getElementById('socialFeedModal').classList.add('open');
-      fetchOnlinePosts(false);
-      playSoundClick();
+      // Mở thẳng Tab Bảng Tin Facebook trên màn hình chính thay vì hộp thoại nhỏ
+      switchHomeMainTab('feed');
     }
 
     function closeSocialFeedModal() {
       socialFeedOpen = false;
-      document.getElementById('socialFeedModal').classList.remove('open');
+      document.getElementById('socialFeedModal')?.classList.remove('open');
       playSoundClick();
     }
 
     function shareLatestResultToFeed() {
-      openSocialFeedModal();
-      if (!currentStudentAccount) {
-        openStudentAccountModal('register');
-        return;
-      }
+      switchHomeMainTab('feed');
       if (lastCompletedAchievement) {
         toggleAttachLatestAchievement(true);
-        const capInp = document.getElementById('ecoPostCaptionInput');
+        const capInp = document.getElementById('fbPostCaptionInput') || document.getElementById('ecoPostCaptionInput');
         if (capInp && !capInp.value.trim()) {
           capInp.value = `Em vừa hoàn thành bài ${lastCompletedAchievement.subject} đạt ${lastCompletedAchievement.pct}% (${lastCompletedAchievement.rank})! Các bạn cùng thi đua nhé! 🎉🔥`;
         }
@@ -16671,11 +17572,13 @@ ${matchedFormula.poem}`;
     }
 
     function toggleAttachLatestAchievement(show) {
-      const chip = document.getElementById('ecoAchChip');
-      const chipTxt = document.getElementById('ecoAchChipText');
+      const chips = [
+        { chip: document.getElementById('fbAchChip'), txt: document.getElementById('fbAchChipText') },
+        { chip: document.getElementById('ecoAchChip'), txt: document.getElementById('ecoAchChipText') }
+      ];
       if (!show) {
         attachedAchievementObj = null;
-        if (chip) chip.classList.remove('show');
+        chips.forEach((c) => c.chip && c.chip.classList.remove('show'));
         return;
       }
       if (!lastCompletedAchievement) {
@@ -16683,10 +17586,11 @@ ${matchedFormula.poem}`;
         return;
       }
       attachedAchievementObj = { ...lastCompletedAchievement };
-      if (chipTxt) {
-        chipTxt.textContent = `🏆 ${attachedAchievementObj.subject} • ${attachedAchievementObj.score}/${attachedAchievementObj.maxScore}đ (${attachedAchievementObj.pct}%) • ${attachedAchievementObj.rank}`;
-      }
-      if (chip) chip.classList.add('show');
+      const labelTxt = `🏆 ${attachedAchievementObj.subject} • ${attachedAchievementObj.score}/${attachedAchievementObj.maxScore}đ (${attachedAchievementObj.pct}%) • ${attachedAchievementObj.rank}`;
+      chips.forEach((c) => {
+        if (c.txt) c.txt.textContent = labelTxt;
+        if (c.chip) c.chip.classList.add('show');
+      });
       playSoundClick();
     }
 
@@ -16701,7 +17605,6 @@ ${matchedFormula.poem}`;
       reader.onload = function (ev) {
         const img = new Image();
         img.onload = function () {
-          // Tự động nén ảnh gọn nhẹ (tối đa 720px) để tải nhanh trên Firebase & điện thoại
           const maxDim = 720;
           let w = img.width;
           let h = img.height;
@@ -16715,10 +17618,14 @@ ${matchedFormula.poem}`;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
           pendingPostImageDataUrl = canvas.toDataURL('image/jpeg', 0.68);
-          const prevImg = document.getElementById('ecoImgPreview');
-          const prevWrap = document.getElementById('ecoImgPreviewWrap');
-          if (prevImg) prevImg.src = pendingPostImageDataUrl;
-          if (prevWrap) prevWrap.classList.add('show');
+          ['fbImgPreview', 'ecoImgPreview'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.src = pendingPostImageDataUrl;
+          });
+          ['fbImgPreviewWrap', 'ecoImgPreviewWrap'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('show');
+          });
         };
         img.src = ev.target.result;
       };
@@ -16727,18 +17634,21 @@ ${matchedFormula.poem}`;
 
     function clearSelectedPostImage() {
       pendingPostImageDataUrl = "";
-      const fileInp = document.getElementById('ecoPhotoFileInput');
-      const prevWrap = document.getElementById('ecoImgPreviewWrap');
-      if (fileInp) fileInp.value = '';
-      if (prevWrap) prevWrap.classList.remove('show');
+      ['fbPhotoFileInput', 'ecoPhotoFileInput'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['fbImgPreviewWrap', 'ecoImgPreviewWrap'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('show');
+      });
     }
 
     async function publishStudentPost() {
-      if (!currentStudentAccount) {
-        openStudentAccountModal('login');
-        return;
-      }
-      const capEl = document.getElementById('ecoPostCaptionInput');
+      const identity = getActiveSocialIdentity(true);
+      if (!identity) return;
+
+      const capEl = document.getElementById('fbPostCaptionInput') || document.getElementById('ecoPostCaptionInput');
       const rawText = (capEl ? capEl.value : '').trim();
       if (!rawText && !pendingPostImageDataUrl && !attachedAchievementObj) {
         alert('⚠️ Em hãy viết đôi dòng chia sẻ, chọn ảnh hoặc đính kèm thành tích trước khi đăng nhé!');
@@ -16748,10 +17658,10 @@ ${matchedFormula.poem}`;
       const now = Date.now();
       const postObj = {
         id: 'p_' + now + '_' + Math.floor(Math.random() * 10000),
-        authorUsername: currentStudentAccount.username,
-        authorName: currentStudentAccount.fullName,
-        authorClass: currentStudentAccount.className || `Khối ${selectedGrade || 5}`,
-        authorAvatar: currentStudentAccount.avatar || '🦁',
+        authorUsername: identity.username,
+        authorName: identity.fullName,
+        authorClass: identity.className,
+        authorAvatar: identity.avatar,
         text: filterKidSafeText(rawText),
         imageData: pendingPostImageDataUrl || '',
         achievement: attachedAchievementObj ? { ...attachedAchievementObj } : null,
@@ -16767,9 +17677,10 @@ ${matchedFormula.poem}`;
       if (capEl) capEl.value = '';
       clearSelectedPostImage();
       toggleAttachLatestAchievement(false);
+      renderFbStoriesStrip();
       renderSocialFeedPosts();
       playSoundCorrect();
-      spawnEmojiBurst(['🌟', '🎉', '❤️', '👏'], 10);
+      spawnEmojiBurst(['👍', '❤️', '🌟', '🎉'], 12);
 
       const fbUrl = getChatFirebaseUrl();
       if (fbUrl) {
@@ -16785,19 +17696,20 @@ ${matchedFormula.poem}`;
 
     function setFeedFilter(mode) {
       socialFeedFilter = mode;
-      document.getElementById('btnFeedFilterAll')?.classList.toggle('active', mode === 'all');
-      document.getElementById('btnFeedFilterAch')?.classList.toggle('active', mode === 'ach');
-      document.getElementById('btnFeedFilterMine')?.classList.toggle('active', mode === 'mine');
+      ['fbFilterAll', 'btnFeedFilterAll'].forEach((id) => document.getElementById(id)?.classList.toggle('active', mode === 'all'));
+      ['fbFilterAch', 'btnFeedFilterAch'].forEach((id) => document.getElementById(id)?.classList.toggle('active', mode === 'ach'));
+      ['fbFilterMine', 'btnFeedFilterMine'].forEach((id) => document.getElementById(id)?.classList.toggle('active', mode === 'mine'));
       renderSocialFeedPosts();
       playSoundClick();
     }
 
     function renderSocialFeedPosts() {
-      const box = document.getElementById('ecoPostsStream');
+      const box = document.getElementById('fbPostsStream') || document.getElementById('ecoPostsStream');
       if (!box) return;
 
       const isTeacher = document.body.classList.contains('teacher-unlocked');
-      const myUser = currentStudentAccount ? currentStudentAccount.username : '';
+      const identity = getActiveSocialIdentity(false);
+      const myUser = identity ? identity.username : '';
 
       let list = [...socialFeedPosts].sort((a, b) => (b.ts || 0) - (a.ts || 0));
       if (socialFeedFilter === 'ach') {
@@ -16808,7 +17720,7 @@ ${matchedFormula.poem}`;
 
       if (list.length === 0) {
         box.innerHTML =
-          '<div class="stats-empty-note" style="padding:26px 14px;">🌟 Chưa có bài đăng nào ở mục này.<br/>Em hãy là người đầu tiên đăng ảnh hoặc khoe thành tích học tập nhé!</div>';
+          '<div class="fb-post-card" style="padding:28px 16px;text-align:center;color:#65676b;font-weight:700;">🌟 Chưa có bài viết nào ở mục này.<br/>Em hãy là người đầu tiên đăng ảnh hoặc khoe điểm 10 cùng cả lớp nhé!</div>';
         return;
       }
 
@@ -16817,19 +17729,20 @@ ${matchedFormula.poem}`;
         const clapsMap = p.claps && typeof p.claps === 'object' ? p.claps : {};
         const likeCount = Object.keys(likesMap).length;
         const clapCount = Object.keys(clapsMap).length;
+        const totalReacts = likeCount + clapCount;
         const likedByMe = myUser && !!likesMap[myUser];
         const clappedByMe = myUser && !!clapsMap[myUser];
         const canDelPost = isTeacher || (myUser && p.authorUsername === myUser);
 
         const achHtml = p.achievement
-          ? `<div class="eco-post-ach-banner">
-               <span>🏆 Thành tích: <strong>${escapeHtmlSafe(p.achievement.subject)}</strong> • <strong>${p.achievement.score}/${p.achievement.maxScore}đ (${p.achievement.pct}%)</strong></span>
+          ? `<div class="fb-ach-card">
+               <span>🏆 Khoe thành tích: <strong>${escapeHtmlSafe(p.achievement.subject)}</strong> • <strong>${p.achievement.score}/${p.achievement.maxScore}đ (${p.achievement.pct}%)</strong></span>
                <span class="rank-pill ${getRankClass(p.achievement.rank)}">${getRankIcon(p.achievement.rank)} ${escapeHtmlSafe(p.achievement.rank)}</span>
              </div>`
           : '';
 
         const imgHtml = p.imageData
-          ? `<div class="eco-post-img-wrap"><img src="${p.imageData}" alt="Ảnh bài đăng" onclick="window.open(this.src,'_blank')" /></div>`
+          ? `<div class="fb-post-photo"><img src="${p.imageData}" alt="Ảnh bài đăng" onclick="window.open(this.src,'_blank')" /></div>`
           : '';
 
         const commentsObj = p.comments && typeof p.comments === 'object' ? p.comments : {};
@@ -16838,39 +17751,50 @@ ${matchedFormula.poem}`;
         const commentsHtml = commentsArr.map((c) => {
           const canDelCmt = isTeacher || (myUser && c.authorUsername === myUser);
           return `
-            <div class="eco-comment-item">
-              <span class="eco-comment-author">${escapeHtmlSafe(c.authorAvatar || '😊')} ${escapeHtmlSafe(c.authorName)} (${escapeHtmlSafe(c.authorClass || 'HS')}):</span>
-              <span>${escapeHtmlSafe(c.text)}</span>
-              <span class="eco-comment-time">• ${escapeHtmlSafe(c.timeStr || '')}</span>
-              ${canDelCmt ? `<button type="button" class="chat-del-msg-btn" style="margin-left:5px;" onclick="deletePostComment('${p.id}','${c.id}')">×</button>` : ''}
+            <div class="fb-comment-row">
+              <div class="fb-comment-avatar">${escapeHtmlSafe(c.authorAvatar || '😊')}</div>
+              <div class="fb-comment-bubble">
+                <div><span class="fb-comment-author">${escapeHtmlSafe(c.authorName)}</span><span style="font-size:0.72rem;color:#65676b;">(${escapeHtmlSafe(c.authorClass || 'HS')})</span></div>
+                <div>${escapeHtmlSafe(c.text)}</div>
+                <div style="font-size:0.7rem;color:#65676b;margin-top:2px;">${escapeHtmlSafe(c.timeStr || '')} ${canDelCmt ? `<button type="button" class="chat-del-msg-btn" style="margin-left:6px;" onclick="deletePostComment('${p.id}','${c.id}')">Xóa</button>` : ''}</div>
+              </div>
             </div>
           `;
         }).join('');
 
         return `
-          <article class="eco-post-card">
-            <div class="eco-post-header">
-              <div class="eco-post-author">
-                <div class="eco-post-avatar">${escapeHtmlSafe(p.authorAvatar || '🦁')}</div>
+          <article class="fb-post-card">
+            <div class="fb-post-head">
+              <div class="fb-post-author-row">
+                <div class="fb-avatar-circle">${escapeHtmlSafe(p.authorAvatar || '🦁')}</div>
                 <div>
-                  <div class="eco-post-name">${escapeHtmlSafe(p.authorName)} <span style="font-size:0.78rem;color:#2563eb;font-weight:800;">(${escapeHtmlSafe(p.authorClass || 'HS')})</span></div>
-                  <div class="eco-post-time">🕒 ${escapeHtmlSafe(p.timeStr || '')}</div>
+                  <div class="fb-post-author-name">${escapeHtmlSafe(p.authorName)} <span class="fb-post-class-tag">${escapeHtmlSafe(p.authorClass || 'HS')}</span></div>
+                  <div class="fb-post-meta-time">${escapeHtmlSafe(p.timeStr || '')} • 🌐 Công khai</div>
                 </div>
               </div>
-              ${canDelPost ? `<button type="button" class="chat-del-msg-btn" style="padding:4px 8px;font-size:0.74rem;" onclick="deleteStudentPost('${p.id}')">🗑️ Xóa bài</button>` : ''}
+              ${canDelPost ? `<button type="button" class="chat-del-msg-btn" style="padding:4px 8px;font-size:0.74rem;" onclick="deleteStudentPost('${p.id}')">🗑️ Xóa</button>` : ''}
             </div>
-            ${achHtml}
-            ${p.text ? `<div class="eco-post-text">${escapeHtmlSafe(p.text)}</div>` : ''}
+            <div class="fb-post-body">
+              ${achHtml}
+              ${p.text ? `<div class="fb-post-text">${escapeHtmlSafe(p.text)}</div>` : ''}
+            </div>
             ${imgHtml}
-            <div class="eco-post-actions">
-              <button type="button" class="btn-react ${likedByMe ? 'reacted' : ''}" onclick="togglePostReaction('${p.id}', 'likes')">❤️ Thả tim (${likeCount})</button>
-              <button type="button" class="btn-react ${clappedByMe ? 'reacted-clap' : ''}" onclick="togglePostReaction('${p.id}', 'claps')">👏 Vỗ tay (${clapCount})</button>
-              <button type="button" class="btn-react" onclick="document.getElementById('cmtInp_${p.id}')?.focus()">💬 Bình luận (${commentsArr.length})</button>
+            <div class="fb-react-summary">
+              <span>${totalReacts > 0 ? `❤️👏 ${totalReacts} lượt yêu thích` : 'Hãy là người đầu tiên thả tim!'}</span>
+              <span>${commentsArr.length} bình luận</span>
             </div>
-            <div class="eco-comments-list">${commentsHtml}</div>
-            <div class="eco-comment-form">
-              <input type="text" id="cmtInp_${p.id}" class="eco-comment-input" maxlength="200" placeholder="Viết bình luận khen ngợi hoặc trao đổi cùng bạn..." onkeydown="if(event.key==='Enter') submitPostComment('${p.id}')" />
-              <button type="button" class="btn-comment-send" onclick="submitPostComment('${p.id}')">Gửi</button>
+            <div class="fb-action-bar">
+              <button type="button" class="fb-action-btn ${likedByMe ? 'active-like' : ''}" onclick="togglePostReaction('${p.id}', 'likes')">❤️ Thả tim ${likeCount > 0 ? `(${likeCount})` : ''}</button>
+              <button type="button" class="fb-action-btn ${clappedByMe ? 'active-clap' : ''}" onclick="togglePostReaction('${p.id}', 'claps')">👍 Tuyệt vời ${clapCount > 0 ? `(${clapCount})` : ''}</button>
+              <button type="button" class="fb-action-btn" onclick="document.getElementById('cmtInp_${p.id}')?.focus()">💬 Bình luận</button>
+            </div>
+            <div class="fb-comments-wrap">
+              ${commentsHtml}
+              <div class="fb-comment-form">
+                <div class="fb-comment-avatar">${identity ? escapeHtmlSafe(identity.avatar) : '😊'}</div>
+                <input type="text" id="cmtInp_${p.id}" class="fb-comment-input" maxlength="200" placeholder="Viết bình luận khen ngợi bạn..." onkeydown="if(event.key==='Enter') submitPostComment('${p.id}')" />
+                <button type="button" class="fb-comment-send" onclick="submitPostComment('${p.id}')">Gửi</button>
+              </div>
             </div>
           </article>
         `;
@@ -16878,15 +17802,12 @@ ${matchedFormula.poem}`;
     }
 
     async function togglePostReaction(postId, field) {
-      if (!currentStudentAccount) {
-        alert('Em hãy đăng nhập hoặc tạo tài khoản để thả tim / vỗ tay cho bạn nhé!');
-        openStudentAccountModal('login');
-        return;
-      }
+      const identity = getActiveSocialIdentity(true);
+      if (!identity) return;
       const post = socialFeedPosts.find((x) => x.id === postId);
       if (!post) return;
       if (!post[field] || typeof post[field] !== 'object') post[field] = {};
-      const u = currentStudentAccount.username;
+      const u = identity.username;
       const isAdding = !post[field][u];
       if (isAdding) post[field][u] = true;
       else delete post[field][u];
@@ -16908,11 +17829,8 @@ ${matchedFormula.poem}`;
     }
 
     async function submitPostComment(postId) {
-      if (!currentStudentAccount) {
-        alert('Em hãy đăng nhập hoặc tạo tài khoản để bình luận bài của bạn nhé!');
-        openStudentAccountModal('login');
-        return;
-      }
+      const identity = getActiveSocialIdentity(true);
+      if (!identity) return;
       const inp = document.getElementById('cmtInp_' + postId);
       const raw = (inp ? inp.value : '').trim();
       if (!raw) return;
@@ -16924,10 +17842,10 @@ ${matchedFormula.poem}`;
       const now = Date.now();
       const cmtObj = {
         id: 'c_' + now + '_' + Math.floor(Math.random() * 10000),
-        authorUsername: currentStudentAccount.username,
-        authorName: currentStudentAccount.fullName,
-        authorClass: currentStudentAccount.className || 'HS',
-        authorAvatar: currentStudentAccount.avatar || '😊',
+        authorUsername: identity.username,
+        authorName: identity.fullName,
+        authorClass: identity.className,
+        authorAvatar: identity.avatar,
         text: filterKidSafeText(raw),
         ts: now,
         timeStr: new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
@@ -16955,6 +17873,7 @@ ${matchedFormula.poem}`;
       if (!confirm('Bạn có chắc muốn xóa bài đăng này không?')) return;
       socialFeedPosts = socialFeedPosts.filter((p) => p.id !== postId);
       saveLocalPosts();
+      renderFbStoriesStrip();
       renderSocialFeedPosts();
       const fbUrl = getChatFirebaseUrl();
       if (fbUrl) {
@@ -16992,19 +17911,18 @@ ${matchedFormula.poem}`;
           const arr = Object.values(data).filter((p) => p && p.id).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 60);
           socialFeedPosts = arr;
           saveLocalPosts();
-          if (socialFeedOpen) renderSocialFeedPosts();
+          renderFbStoriesStrip();
+          if (activeHomeMainTab === 'feed' || socialFeedOpen) renderSocialFeedPosts();
         } else if (data === null) {
           socialFeedPosts = [];
           saveLocalPosts();
-          if (socialFeedOpen) renderSocialFeedPosts();
+          renderFbStoriesStrip();
+          if (activeHomeMainTab === 'feed' || socialFeedOpen) renderSocialFeedPosts();
         }
         if (showToast) playSoundClick();
       } catch (e) {}
     }
 
-
-
-  
     // ==================== HỆ THỐNG GỌI THOẠI & VIDEO (CÁCH 1: 1-1 WEBRTC + CÁCH 2: PHÒNG NHÓM JITSI) ====================
     const CALL_LOCK_LOCAL_KEY = "dau_truong_call_locked_v1";
     let callFeatureLocked = false;
@@ -18054,6 +18972,7 @@ ${matchedFormula.poem}`;
       document.getElementById('summaryScreen').style.display = 'none';
       document.getElementById('statusBar').style.display = 'none';
       document.getElementById('startScreen').style.display = 'block';
+      const fbNavShow = document.getElementById('fbTopNavBar'); if (fbNavShow) fbNavShow.style.display = 'flex';
       document.getElementById('progressFill').style.width = '5%';
       renderStudentStatsPanels();
     }
