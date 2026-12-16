@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dau-truong-45-v60-fix-buttons';
+const CACHE_NAME = 'dau-truong-45-v61-18-curated-exams';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
