@@ -7,7 +7,8 @@ Trang web ôn tập, thi thử, tài khoản tích điểm, bảng xếp hạng 
 - `.nojekyll`: Tắt xử lý Jekyll để GitHub Pages phục vụ tệp tĩnh trực tiếp.
 - `README.md`: Hướng dẫn triển khai và bật đồng bộ cả lớp.
 
-## Tính năng nổi bật (v72)
+## Tính năng nổi bật (v73)
+- **Sửa lỗi gọi điện không nghe thấy tiếng (v73):** Đệm tín hiệu kết nối ICE của người gọi trước khi ghi lên Firebase để không bị loại sớm, loại bỏ thuộc tính ẩn trên thẻ phát âm thanh, tự mở khóa phát loa khi bấm nghe máy, chống vọng tiếng ở cuộc gọi video, bổ sung nút **🔊 Bật loa** / **🔄 Gọi lại** và hiển thị trạng thái kết nối trực tiếp.
 - **Bắt buộc tạo tài khoản khi làm bài & giao lưu:** Học sinh đăng ký nhanh bằng tên đăng nhập, họ tên, lớp (`5A1–5A4`) và mật khẩu (lưu dạng băm an toàn, không cần email/SĐT). Giáo viên mở khóa PIN được bỏ qua giới hạn.
 - **Hiển thị trực tuyến & trạng thái làm bài:** Theo dõi tức thì bạn nào đang online, đang ôn tập, đang thi thử, xem quy tắc hay ở Góc Giao lưu; tự động ẩn nút gọi khi bạn đang thi.
 - **Tích điểm đổi tên & nâng cấp tần suất đăng bài:** Điểm khả dụng (dùng mua) tách riêng khỏi tổng điểm xếp hạng (không bị tụt hạng khi đổi quà). Đổi tên hiển thị tốn **50 điểm**; nâng cấp hạn mức đăng bài qua 4 cấp (**0đ / 60đ / 150đ / 300đ** từ `2 bài/ngày · chờ 10 phút` lên tới `15 bài/ngày · chờ 1 phút`).
