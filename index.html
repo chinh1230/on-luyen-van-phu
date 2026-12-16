@@ -343,6 +343,10 @@
         <button type="button" data-open-modal="poemsModal" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" title="12 bài thơ vè vui">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> <span class="hidden xl:inline">Thơ vè</span>
         </button>
+        <button type="button" id="btnNotifBell" class="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition" title="Thông báo tin nhắn, cuộc gọi &amp; bài đăng" aria-label="Thông báo">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notifUnreadBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-black leading-4 text-center shadow">0</span>
+        </button>
         <button type="button" id="btnToggleTts" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition" title="Bật/tắt giọng đọc Tiếng Việt" aria-label="Bật tắt giọng đọc">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
@@ -1262,8 +1266,28 @@
               </div>
               <span id="socialOnlineCount" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 online</span>
             </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="btnStartGroupAudio" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold transition flex items-center justify-center gap-1">👥 Gọi nhóm</button>
+              <button type="button" id="btnStartGroupVideo" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-extrabold transition flex items-center justify-center gap-1">📹 Video nhóm</button>
+            </div>
+            <div id="socialActiveGroupRooms" class="hidden space-y-1.5"></div>
             <div id="socialCallPolicyBadge" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">Giáo viên hiện đang tạm tắt tính năng gọi điện.</div>
             <div id="socialOnlineList" class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <div id="socialChatCard" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4 text-blue-600"></i>
+                Tin nhắn lớp 5
+              </div>
+              <span id="chatUnreadBadge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-500 text-white">0 mới</span>
+            </div>
+            <div id="socialChatList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5 bg-slate-50 rounded-xl p-2 border border-slate-100 text-xs"></div>
+            <form id="socialChatForm" class="flex items-center gap-1.5">
+              <input type="text" id="socialChatInput" maxlength="500" placeholder="Nhắn tin cho bạn bè..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:outline-none focus:border-blue-500">
+              <button type="submit" id="btnSendChatMsg" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition shrink-0">Gửi</button>
+            </form>
           </div>
 
           <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-2.5">
@@ -1396,6 +1420,52 @@
         <button type="button" id="btnCallToggleCam" class="hidden px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">📷 Tắt cam</button>
         <button type="button" id="btnCallRetry" class="hidden px-4 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">🔄 Gọi lại</button>
         <button type="button" id="btnCallHangup" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition shadow-lg">📵 Kết thúc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6E. BẢNG THÔNG BÁO TỔNG HỢP (TIN NHẮN, CUỘC GỌI, BÀI ĐĂNG, TƯƠNG TÁC) -->
+  <div id="notifPanel" class="no-print hidden fixed top-16 right-3 sm:right-5 z-[65] w-[calc(100vw-1.5rem)] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+    <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+      <div class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+        <span>🔔</span> Thông báo lớp học
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btnToggleNotifSound" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold transition">🔊 Chuông: Bật</button>
+        <button type="button" id="btnNotifMarkAll" class="px-2 py-1 rounded-lg bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold transition">Đã đọc</button>
+        <button type="button" id="btnCloseNotifPanel" class="p-1 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white transition" aria-label="Đóng thông báo">✕</button>
+      </div>
+    </div>
+    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 text-[11px] font-bold">
+      <button type="button" data-notif-filter="all" class="notif-tab px-2.5 py-1 rounded-lg bg-slate-900 text-white transition">Tất cả</button>
+      <button type="button" data-notif-filter="comm" class="notif-tab px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 transition">Tin nhắn &amp; Gọi</button>
+      <button type="button" data-notif-filter="social" class="notif-tab px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 transition">Bài &amp; Cảm xúc</button>
+    </div>
+    <div id="notifList" class="max-h-80 overflow-y-auto divide-y divide-slate-100"></div>
+  </div>
+
+  <!-- 6F. MODAL GỌI NHÓM NHIỀU NGƯỜI (WEBRTC MESH) -->
+  <div id="socialGroupCallModal" class="no-print hidden fixed inset-0 z-[72] bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-slate-900 text-white rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-950/80 flex items-center justify-between gap-2 border-b border-slate-800">
+        <div class="min-w-0">
+          <div id="grpCallTitle" class="font-black text-sm sm:text-base truncate">Phòng gọi nhóm Lớp 5</div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-300">
+            <span id="grpCallCount" class="font-bold text-emerald-400">1 người trong phòng</span>
+            <span id="grpCallTimer" class="font-mono font-bold text-slate-200">00:00</span>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-slate-200 shrink-0">Gọi nhóm tối đa 6 bạn</span>
+      </div>
+      <div id="grpCallGrid" class="p-3 sm:p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 flex-1 bg-slate-950 min-h-[260px]"></div>
+      <div id="grpCallAudioSink" class="w-px h-px opacity-0 pointer-events-none overflow-hidden absolute"></div>
+      <div id="grpCallHint" class="hidden px-4 py-2 bg-amber-500/15 border-t border-amber-400/30 text-amber-200 text-[11px] font-semibold text-center"></div>
+      <div class="px-4 py-3.5 bg-slate-950/85 flex items-center justify-center gap-2.5 border-t border-slate-800 flex-wrap">
+        <button type="button" id="btnGrpCallEnableAudio" class="hidden px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition animate-pulse">🔊 Bật loa</button>
+        <button type="button" id="btnGrpCallToggleMic" class="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">🎤 Tắt mic</button>
+        <button type="button" id="btnGrpCallToggleCam" class="hidden px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">📷 Tắt cam</button>
+        <button type="button" id="btnGrpCallLeave" class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition shadow">🚪 Rời phòng</button>
+        <button type="button" id="btnGrpCallEndAll" class="hidden px-4 py-2 rounded-full bg-rose-800 hover:bg-rose-700 text-white text-xs font-extrabold transition">📵 Đóng phòng</button>
       </div>
     </div>
   </div>
@@ -9438,6 +9508,14 @@
       let configCb = null;
       let leaderboardRef = null;
       let leaderboardCb = null;
+      let messagesRef = null;
+      let messagesCb = null;
+      let groupCallsRef = null;
+      let groupCallsCb = null;
+      let msgsHydrated = false;
+      let groupsHydrated = false;
+      const seenMsgIds = new Set();
+      const seenGroupIds = new Set();
       let accountRef = null;
       let accountCb = null;
       let watchedUsername = '';
@@ -9698,6 +9776,59 @@
             if (typeof syncHooks.onLeaderboardError === 'function') syncHooks.onLeaderboardError(normalizeFbErr(err));
           });
 
+          msgsHydrated = false;
+          groupsHydrated = false;
+          seenMsgIds.clear();
+          seenGroupIds.clear();
+
+          messagesRef = fbDb.ref('dttt_messages').limitToLast(60);
+          messagesCb = snap => {
+            const raw = snap && snap.val ? snap.val() : null;
+            const list = raw && typeof raw === 'object' ? Object.values(raw).filter(Boolean) : [];
+            list.sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+            if (!msgsHydrated) {
+              list.forEach(m => { if (m && m.id) seenMsgIds.add(m.id); });
+              msgsHydrated = true;
+            } else {
+              list.forEach(m => {
+                if (m && m.id && !seenMsgIds.has(m.id)) {
+                  seenMsgIds.add(m.id);
+                  if (typeof syncHooks.onNewMessage === 'function') syncHooks.onNewMessage(m);
+                }
+              });
+            }
+            if (typeof syncHooks.onMessages === 'function') syncHooks.onMessages(list);
+          };
+          messagesRef.on('value', messagesCb, () => {});
+
+          groupCallsRef = fbDb.ref('dttt_group_calls');
+          groupCallsCb = snap => {
+            const raw = snap && snap.val ? snap.val() : null;
+            const now = Date.now();
+            const list = raw && typeof raw === 'object'
+              ? Object.values(raw).filter(r => {
+                  if (!r || !r.id || r.status !== 'active') return false;
+                  const pCount = r.participants && typeof r.participants === 'object' ? Object.keys(r.participants).length : 0;
+                  const age = now - (Number(r.createdAt) || 0);
+                  return pCount > 0 || age < 30000;
+                })
+              : [];
+            list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            if (!groupsHydrated) {
+              list.forEach(r => { if (r && r.id) seenGroupIds.add(r.id); });
+              groupsHydrated = true;
+            } else {
+              list.forEach(r => {
+                if (r && r.id && !seenGroupIds.has(r.id)) {
+                  seenGroupIds.add(r.id);
+                  if (typeof syncHooks.onNewGroupCall === 'function') syncHooks.onNewGroupCall(r);
+                }
+              });
+            }
+            if (typeof syncHooks.onGroupCalls === 'function') syncHooks.onGroupCalls(list);
+          };
+          groupCallsRef.on('value', groupCallsCb, () => {});
+
           bindIncomingForActor();
           this.watchAccount(currentActor && currentActor.username ? currentActor.username : '');
           return true;
@@ -9705,6 +9836,7 @@
 
         async disconnect() {
           CallManager.endCall('disconnect');
+          GroupCallManager.leaveGroupCall(false);
           detachIncomingListener();
           if (presenceSafeKey) {
             clearPresenceNode(presenceSafeKey);
@@ -9715,8 +9847,12 @@
           if (onlineRef && onlineCb) { try { onlineRef.off('value', onlineCb); } catch (e) {} }
           if (configRef && configCb) { try { configRef.off('value', configCb); } catch (e) {} }
           if (leaderboardRef && leaderboardCb) { try { leaderboardRef.off('value', leaderboardCb); } catch (e) {} }
+          if (messagesRef && messagesCb) { try { messagesRef.off('value', messagesCb); } catch (e) {} }
+          if (groupCallsRef && groupCallsCb) { try { groupCallsRef.off('value', groupCallsCb); } catch (e) {} }
           detachAccountListener();
-          connectedRef = connectedCb = postsRef = postsCb = onlineRef = onlineCb = configRef = configCb = leaderboardRef = leaderboardCb = null;
+          connectedRef = connectedCb = postsRef = postsCb = onlineRef = onlineCb = configRef = configCb = leaderboardRef = leaderboardCb = messagesRef = messagesCb = groupCallsRef = groupCallsCb = null;
+          msgsHydrated = false;
+          groupsHydrated = false;
           fbDb = null;
           fbStorage = null;
           activeCfgSig = '';
@@ -9813,7 +9949,28 @@
           return full;
         },
 
-        async toggleReaction(postId, actorKey, kind) {
+        async sendMessage(msgObj) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const text = String((msgObj && msgObj.text) || '').trim().slice(0, 1000);
+          if (!text) throw new Error('Tin nhắn trống.');
+          const mid = (msgObj && msgObj.id) ? safeFbKey(msgObj.id) : ('msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+          const payload = stripUndefined({
+            id: mid,
+            fromKey: String((msgObj && msgObj.fromKey) || '').slice(0, 80),
+            fromName: String((msgObj && msgObj.fromName) || 'Học sinh').slice(0, 120),
+            className: String((msgObj && msgObj.className) || '5A3').slice(0, 20),
+            role: String((msgObj && msgObj.role) || 'Học sinh').slice(0, 40),
+            toKey: msgObj && msgObj.toKey ? String(msgObj.toKey).slice(0, 80) : '',
+            toName: msgObj && msgObj.toName ? String(msgObj.toName).slice(0, 120) : '',
+            text,
+            createdAt: Number(msgObj && msgObj.createdAt) || Date.now()
+          });
+          seenMsgIds.add(mid);
+          await fbDb.ref('dttt_messages/' + mid).set(payload);
+          return payload;
+        },
+
+        async toggleReaction(postId, actorKey, kind, actorName) {
           if (!fbDb || !postId || !kind) return;
           const aKey = safeFbKey(actorKey);
           const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
@@ -9831,6 +9988,12 @@
               likes[kind] = (Number(likes[kind]) || 0) + 1;
               if (ur[actorKey] && actorKey !== aKey) delete ur[actorKey];
               ur[aKey] = kind;
+              cur.lastReaction = {
+                actorKey: aKey,
+                actorName: String(actorName || '').slice(0, 80),
+                kind,
+                ts: Date.now()
+              };
             }
             cur.likes = likes;
             cur.userReactions = ur;
@@ -10893,6 +11056,584 @@
         }
       };
 
+      // ---- 3. WEBRTC GROUP CALL MANAGER (MESH <= 6 NGUOI) ----
+      let grpHooks = {
+        getActor: () => null,
+        isCallAllowed: () => true,
+        onBeforeCall: () => {},
+        onStateChange: () => {},
+        onToast: () => {}
+      };
+      let grpState = {
+        status: 'idle', // idle | active
+        roomId: '',
+        title: '',
+        hostKey: '',
+        isHost: false,
+        mode: 'audio',
+        micMuted: false,
+        camOff: false,
+        startedAt: 0,
+        elapsedSec: 0,
+        localStream: null,
+        peers: [] // [{ safeKey, key, name, className, micMuted, camOff, iceState, hasAudio, hasVideo, remoteStream }]
+      };
+      let grpRoomRef = null;
+      let grpPartsRef = null;
+      let grpPartsCb = null;
+      let grpStatusRef = null;
+      let grpStatusCb = null;
+      let grpDurTimer = null;
+      let grpStarting = false;
+      let grpMySafe = '';
+      const grpPeers = new Map(); // safeKey -> peer session object
+
+      function emitGrpState() {
+        grpState.peers = Array.from(grpPeers.values()).map(p => ({
+          safeKey: p.safeKey,
+          key: p.key,
+          name: p.name,
+          className: p.className,
+          micMuted: !!p.micMuted,
+          camOff: !!p.camOff,
+          iceState: p.iceState || 'new',
+          hasAudio: !!p.hasAudio,
+          hasVideo: !!p.hasVideo,
+          remoteStream: p.remoteStream || null
+        }));
+        if (typeof grpHooks.onStateChange === 'function') {
+          try { grpHooks.onStateChange(Object.assign({}, grpState, { peers: grpState.peers.slice() })); } catch (e) {}
+        }
+      }
+
+      function closeGrpPeer(safeKey) {
+        const p = grpPeers.get(safeKey);
+        if (!p) return;
+        grpPeers.delete(safeKey);
+        if (p.offerRef && p.offerCb) { try { p.offerRef.off('value', p.offerCb); } catch (e) {} }
+        if (p.answerRef && p.answerCb) { try { p.answerRef.off('value', p.answerCb); } catch (e) {} }
+        if (p.candRef && p.candCb) { try { p.candRef.off('child_added', p.candCb); } catch (e) {} }
+        if (p.pc) {
+          try {
+            p.pc.onicecandidate = null;
+            p.pc.ontrack = null;
+            p.pc.oniceconnectionstatechange = null;
+            p.pc.onconnectionstatechange = null;
+            p.pc.close();
+          } catch (e) {}
+        }
+      }
+
+      function cleanupGrpCall(endForAll) {
+        if (grpDurTimer) { clearInterval(grpDurTimer); grpDurTimer = null; }
+        if (grpPartsRef && grpPartsCb) { try { grpPartsRef.off('value', grpPartsCb); } catch (e) {} }
+        if (grpStatusRef && grpStatusCb) { try { grpStatusRef.off('value', grpStatusCb); } catch (e) {} }
+        grpPartsRef = grpPartsCb = grpStatusRef = grpStatusCb = null;
+
+        Array.from(grpPeers.keys()).forEach(k => closeGrpPeer(k));
+        grpPeers.clear();
+
+        const ref = grpRoomRef;
+        const mySafe = grpMySafe;
+        grpRoomRef = null;
+        grpMySafe = '';
+        grpStarting = false;
+        if (ref) {
+          if (mySafe) {
+            const pRef = ref.child('participants/' + mySafe);
+            if (pRef.onDisconnect) { try { pRef.onDisconnect().cancel(); } catch (e) {} }
+            try { pRef.remove().catch(() => {}); } catch (e) {}
+          }
+          if (endForAll) {
+            try { ref.update({ status: 'ended' }).catch(() => {}); } catch (e) {}
+          }
+        }
+        stopStream(grpState.localStream);
+        grpState = {
+          status: 'idle', roomId: '', title: '', hostKey: '', isHost: false,
+          mode: 'audio', micMuted: false, camOff: false, startedAt: 0, elapsedSec: 0,
+          localStream: null, peers: []
+        };
+        emitGrpState();
+      }
+
+      function connectGrpPeer(meta, localStream, mode) {
+        if (!grpRoomRef || !grpMySafe || !meta || !meta.safeKey || meta.safeKey === grpMySafe) return;
+        const peerSafe = meta.safeKey;
+        const existing = grpPeers.get(peerSafe);
+        if (existing) {
+          existing.name = meta.name || existing.name;
+          existing.className = meta.className || existing.className;
+          existing.micMuted = !!meta.micMuted;
+          existing.camOff = !!meta.camOff;
+          emitGrpState();
+          return;
+        }
+        const isOfferer = grpMySafe < peerSafe;
+        const pairKey = isOfferer ? (grpMySafe + '__' + peerSafe) : (peerSafe + '__' + grpMySafe);
+        const sigRef = grpRoomRef.child('signals/' + pairKey);
+        const peerPc = new window.RTCPeerConnection({ iceServers: ICE_SERVERS, iceCandidatePoolSize: 4 });
+        if (localStream && typeof localStream.getTracks === 'function') {
+          localStream.getTracks().forEach(t => peerPc.addTrack(t, localStream));
+        }
+
+        const ps = {
+          safeKey: peerSafe,
+          key: meta.key || peerSafe,
+          name: meta.name || 'Bạn học',
+          className: meta.className || '5A3',
+          micMuted: !!meta.micMuted,
+          camOff: !!meta.camOff,
+          iceState: 'new',
+          hasAudio: false,
+          hasVideo: false,
+          remoteStream: null,
+          pc: peerPc,
+          remoteDescReady: false,
+          pendingIce: [],
+          outCandReady: false,
+          pendingOutIce: [],
+          seenCands: new Set(),
+          offerRef: null, offerCb: null,
+          answerRef: null, answerCb: null,
+          candRef: null, candCb: null
+        };
+        grpPeers.set(peerSafe, ps);
+
+        const outPath = isOfferer ? 'callerCandidates' : 'calleeCandidates';
+        const inPath = isOfferer ? 'calleeCandidates' : 'callerCandidates';
+
+        const flushOut = () => {
+          if (!ps.outCandReady || !ps.pendingOutIce.length) return;
+          const items = ps.pendingOutIce.slice();
+          ps.pendingOutIce = [];
+          items.forEach(c => {
+            try { sigRef.child(outPath).push(c).catch(() => {}); } catch (e) {}
+          });
+        };
+
+        const flushIn = async () => {
+          if (!ps.remoteDescReady || !ps.pendingIce.length) return;
+          const items = ps.pendingIce.slice();
+          ps.pendingIce = [];
+          for (const c of items) {
+            try {
+              const cand = typeof window.RTCIceCandidate === 'function' ? new window.RTCIceCandidate(c) : c;
+              await peerPc.addIceCandidate(cand);
+            } catch (e) {}
+          }
+        };
+
+        peerPc.onicecandidate = ev => {
+          if (!ev || !ev.candidate || grpPeers.get(peerSafe) !== ps) return;
+          const payload = serializeIceCandidate(ev.candidate);
+          if (!payload) return;
+          if (!ps.outCandReady) ps.pendingOutIce.push(payload);
+          else {
+            try { sigRef.child(outPath).push(payload).catch(() => {}); } catch (e) {}
+          }
+        };
+
+        peerPc.ontrack = ev => {
+          if (grpPeers.get(peerSafe) !== ps) return;
+          const evStream = ev && ev.streams && ev.streams[0] ? ev.streams[0] : null;
+          if (!ps.remoteStream) {
+            ps.remoteStream = typeof window.MediaStream === 'function' ? new window.MediaStream() : evStream;
+          }
+          if (ps.remoteStream && typeof ps.remoteStream.addTrack === 'function') {
+            if (ev && ev.track) {
+              addTrackUnique(ps.remoteStream, ev.track);
+              try {
+                ev.track.onunmute = () => {
+                  ps.hasAudio = ps.remoteStream.getAudioTracks().some(t => t.readyState !== 'ended');
+                  ps.hasVideo = ps.remoteStream.getVideoTracks().some(t => t.readyState !== 'ended');
+                  emitGrpState();
+                };
+              } catch (e) {}
+            }
+            if (evStream && typeof evStream.getTracks === 'function') {
+              evStream.getTracks().forEach(t => addTrackUnique(ps.remoteStream, t));
+            }
+          }
+          if (ps.remoteStream) {
+            ps.hasAudio = typeof ps.remoteStream.getAudioTracks === 'function' && ps.remoteStream.getAudioTracks().some(t => t.readyState !== 'ended');
+            ps.hasVideo = typeof ps.remoteStream.getVideoTracks === 'function' && ps.remoteStream.getVideoTracks().some(t => t.readyState !== 'ended');
+          }
+          emitGrpState();
+        };
+
+        const onState = () => {
+          if (grpPeers.get(peerSafe) !== ps) return;
+          const ice = peerPc.iceConnectionState || peerPc.connectionState || 'new';
+          ps.iceState = ice;
+          emitGrpState();
+        };
+        peerPc.oniceconnectionstatechange = onState;
+        peerPc.onconnectionstatechange = onState;
+
+        ps.candRef = sigRef.child(inPath);
+        const onCandSnap = snap => {
+          if (!snap) return;
+          const k = snap.key;
+          if (k) {
+            if (ps.seenCands.has(k)) return;
+            ps.seenCands.add(k);
+          }
+          const c = typeof snap.val === 'function' ? snap.val() : null;
+          if (!c || !c.candidate) return;
+          if (ps.remoteDescReady) {
+            try {
+              const cand = typeof window.RTCIceCandidate === 'function' ? new window.RTCIceCandidate(c) : c;
+              Promise.resolve(peerPc.addIceCandidate(cand)).catch(() => {});
+            } catch (e) {}
+          } else {
+            ps.pendingIce.push(c);
+          }
+        };
+        ps.candCb = onCandSnap;
+        ps.candRef.on('child_added', ps.candCb);
+        if (typeof ps.candRef.once === 'function') {
+          Promise.resolve(ps.candRef.once('value')).then(s => {
+            if (s && typeof s.forEach === 'function') s.forEach(ch => onCandSnap(ch));
+          }).catch(() => {});
+        }
+
+        if (isOfferer) {
+          (async () => {
+            try {
+              const offer = await peerPc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: mode === 'video' });
+              await peerPc.setLocalDescription(offer);
+              if (grpPeers.get(peerSafe) !== ps) return;
+              const ld = peerPc.localDescription || offer;
+              await sigRef.child('offer').set({ type: ld.type || 'offer', sdp: ld.sdp || '' });
+              ps.outCandReady = true;
+              flushOut();
+              ps.answerRef = sigRef.child('answer');
+              ps.answerCb = async snap => {
+                const ans = snap && snap.val ? snap.val() : null;
+                if (!ans || !ans.sdp || ps.remoteDescReady || grpPeers.get(peerSafe) !== ps) return;
+                try {
+                  const desc = typeof window.RTCSessionDescription === 'function' ? new window.RTCSessionDescription(ans) : ans;
+                  await peerPc.setRemoteDescription(desc);
+                  ps.remoteDescReady = true;
+                  await flushIn();
+                } catch (e) {}
+              };
+              ps.answerRef.on('value', ps.answerCb);
+            } catch (e) {}
+          })();
+        } else {
+          ps.offerRef = sigRef.child('offer');
+          ps.offerCb = async snap => {
+            const off = snap && snap.val ? snap.val() : null;
+            if (!off || !off.sdp || ps.remoteDescReady || grpPeers.get(peerSafe) !== ps) return;
+            try {
+              const desc = typeof window.RTCSessionDescription === 'function' ? new window.RTCSessionDescription(off) : off;
+              await peerPc.setRemoteDescription(desc);
+              ps.remoteDescReady = true;
+              const ans = await peerPc.createAnswer();
+              await peerPc.setLocalDescription(ans);
+              if (grpPeers.get(peerSafe) !== ps) return;
+              const ld = peerPc.localDescription || ans;
+              await sigRef.child('answer').set({ type: ld.type || 'answer', sdp: ld.sdp || '' });
+              ps.outCandReady = true;
+              flushOut();
+              await flushIn();
+            } catch (e) {}
+          };
+          ps.offerRef.on('value', ps.offerCb);
+        }
+        emitGrpState();
+      }
+
+      function bindRoomListeners(roomRef, localStream, mode) {
+        grpStatusRef = roomRef.child('status');
+        grpStatusCb = snap => {
+          const st = snap && snap.val ? snap.val() : null;
+          if (st === 'ended' && grpState.status === 'active') {
+            grpHooks.onToast('Phòng gọi nhóm đã kết thúc.', 'info');
+            cleanupGrpCall(false);
+          }
+        };
+        grpStatusRef.on('value', grpStatusCb);
+
+        grpPartsRef = roomRef.child('participants');
+        grpPartsCb = snap => {
+          const raw = snap && snap.val ? snap.val() : null;
+          const map = raw && typeof raw === 'object' ? raw : {};
+          const activeKeys = new Set(Object.keys(map));
+          Array.from(grpPeers.keys()).forEach(k => {
+            if (!activeKeys.has(k)) {
+              closeGrpPeer(k);
+            }
+          });
+          Object.keys(map).forEach(k => {
+            const meta = map[k];
+            if (!meta || k === grpMySafe) return;
+            connectGrpPeer(Object.assign({ safeKey: k }, meta), localStream, mode);
+          });
+          emitGrpState();
+        };
+        grpPartsRef.on('value', grpPartsCb);
+      }
+
+      const GroupCallManager = {
+        configure(hooks) {
+          grpHooks = Object.assign({}, grpHooks, hooks || {});
+        },
+        getState() {
+          return Object.assign({}, grpState, { peers: grpState.peers.slice() });
+        },
+        isBusy() {
+          return grpState.status !== 'idle' || grpStarting;
+        },
+        isSupported() {
+          return CallManager.isSupported();
+        },
+
+        async startGroupCall(opts) {
+          const options = opts || {};
+          const mode = options.mode === 'video' ? 'video' : 'audio';
+          if (!FirebaseSync.isReady()) {
+            grpHooks.onToast('Cần kết nối Firebase mới gọi nhóm được nhé!', 'warn');
+            return false;
+          }
+          if (!grpHooks.isCallAllowed()) {
+            grpHooks.onToast('Giáo viên đang tạm tắt tính năng gọi điện.', 'warn');
+            return false;
+          }
+          const me = grpHooks.getActor();
+          if (!me || isGuestKey(me.key)) {
+            grpHooks.onToast('Em hãy đăng nhập tài khoản trước khi tạo phòng gọi nhóm!', 'warn');
+            return false;
+          }
+          if (CallManager.isBusy() || this.isBusy()) {
+            grpHooks.onToast('Em đang ở trong một cuộc gọi khác.', 'warn');
+            return false;
+          }
+          if (!this.isSupported()) {
+            grpHooks.onToast('Trình duyệt hiện tại chưa hỗ trợ gọi nhóm WebRTC (cần mở qua HTTPS).', 'warn');
+            return false;
+          }
+          grpStarting = true;
+          grpHooks.onBeforeCall();
+
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: AUDIO_CONSTRAINTS,
+              video: mode === 'video' ? { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } } : false
+            });
+          } catch (err) {
+            grpStarting = false;
+            grpHooks.onToast(mapMediaError(err), 'error');
+            return false;
+          }
+
+          const db = FirebaseSync.getDb();
+          if (!db) { grpStarting = false; stopStream(stream); return false; }
+
+          const roomId = 'grp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          const mySafe = safeFbKey(me.key);
+          const title = String(options.title || ('Nhóm học của ' + (me.name || 'Lớp 5'))).slice(0, 80);
+          seenGroupIds.add(roomId);
+
+          const roomRef = db.ref('dttt_group_calls/' + roomId);
+          const myPart = {
+            key: me.key,
+            safeKey: mySafe,
+            name: String(me.name || 'Học sinh').slice(0, 80),
+            className: String(me.className || '5A3').slice(0, 20),
+            joinedAt: Date.now(),
+            micMuted: false,
+            camOff: false
+          };
+
+          try {
+            await roomRef.set({
+              id: roomId,
+              title,
+              hostKey: me.key,
+              hostSafe: mySafe,
+              hostName: myPart.name,
+              mode,
+              status: 'active',
+              createdAt: Date.now(),
+              participants: { [mySafe]: myPart }
+            });
+          } catch (err) {
+            grpStarting = false;
+            stopStream(stream);
+            const msg = String((err && err.message) || '');
+            grpHooks.onToast(msg.includes('PERMISSION_DENIED')
+              ? 'Firebase chưa cập nhật Rules v74 cho gọi nhóm. Thầy hãy vào Giáo viên → Chép Rules Firebase mới → Publish nhé!'
+              : ('Không tạo được phòng gọi nhóm: ' + msg), 'error');
+            return false;
+          }
+
+          grpRoomRef = roomRef;
+          grpMySafe = mySafe;
+          grpState = {
+            status: 'active',
+            roomId,
+            title,
+            hostKey: me.key,
+            isHost: true,
+            mode,
+            micMuted: false,
+            camOff: false,
+            startedAt: Date.now(),
+            elapsedSec: 0,
+            localStream: stream,
+            peers: []
+          };
+          grpStarting = false;
+          const myPartRef = roomRef.child('participants/' + mySafe);
+          if (myPartRef.onDisconnect) {
+            try { myPartRef.onDisconnect().remove(); } catch (e) {}
+          }
+          if (grpDurTimer) clearInterval(grpDurTimer);
+          grpDurTimer = setInterval(() => {
+            if (grpState.status !== 'active') return;
+            grpState.elapsedSec = Math.max(0, Math.floor((Date.now() - grpState.startedAt) / 1000));
+            emitGrpState();
+          }, 1000);
+
+          bindRoomListeners(roomRef, stream, mode);
+          emitGrpState();
+          return roomId;
+        },
+
+        async joinGroupCall(roomObj) {
+          if (!roomObj || !roomObj.id || roomObj.status !== 'active') return false;
+          if (!FirebaseSync.isReady()) {
+            grpHooks.onToast('Cần kết nối Firebase mới tham gia được nhé!', 'warn');
+            return false;
+          }
+          if (!grpHooks.isCallAllowed()) {
+            grpHooks.onToast('Giáo viên đang tạm tắt tính năng gọi điện.', 'warn');
+            return false;
+          }
+          const me = grpHooks.getActor();
+          if (!me || isGuestKey(me.key)) {
+            grpHooks.onToast('Em hãy đăng nhập tài khoản trước khi tham gia phòng gọi nhóm!', 'warn');
+            return false;
+          }
+          if (CallManager.isBusy() || this.isBusy()) {
+            grpHooks.onToast('Em đang ở trong một cuộc gọi khác.', 'warn');
+            return false;
+          }
+          if (!this.isSupported()) {
+            grpHooks.onToast('Trình duyệt hiện tại chưa hỗ trợ gọi nhóm WebRTC.', 'warn');
+            return false;
+          }
+          const existingCount = roomObj.participants && typeof roomObj.participants === 'object' ? Object.keys(roomObj.participants).length : 0;
+          if (existingCount >= 6) {
+            grpHooks.onToast('Phòng gọi nhóm đã đủ 6 bạn. Em hãy tạo nhóm mới nhé!', 'warn');
+            return false;
+          }
+
+          const mode = roomObj.mode === 'video' ? 'video' : 'audio';
+          grpStarting = true;
+          grpHooks.onBeforeCall();
+
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: AUDIO_CONSTRAINTS,
+              video: mode === 'video' ? { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } } : false
+            });
+          } catch (err) {
+            grpStarting = false;
+            grpHooks.onToast(mapMediaError(err), 'error');
+            return false;
+          }
+
+          const db = FirebaseSync.getDb();
+          if (!db) { grpStarting = false; stopStream(stream); return false; }
+
+          const roomRef = db.ref('dttt_group_calls/' + safeFbKey(roomObj.id));
+          const mySafe = safeFbKey(me.key);
+          const myPartRef = roomRef.child('participants/' + mySafe);
+          try {
+            await myPartRef.set({
+              key: me.key,
+              safeKey: mySafe,
+              name: String(me.name || 'Học sinh').slice(0, 80),
+              className: String(me.className || '5A3').slice(0, 20),
+              joinedAt: Date.now(),
+              micMuted: false,
+              camOff: false
+            });
+            if (myPartRef.onDisconnect) {
+              try { myPartRef.onDisconnect().remove(); } catch (e) {}
+            }
+          } catch (err) {
+            grpStarting = false;
+            stopStream(stream);
+            grpHooks.onToast('Không thể vào phòng gọi nhóm.', 'error');
+            return false;
+          }
+
+          grpRoomRef = roomRef;
+          grpMySafe = mySafe;
+          grpState = {
+            status: 'active',
+            roomId: roomObj.id,
+            title: roomObj.title || 'Phòng gọi nhóm Lớp 5',
+            hostKey: roomObj.hostKey || '',
+            isHost: safeFbKey(roomObj.hostKey) === mySafe,
+            mode,
+            micMuted: false,
+            camOff: false,
+            startedAt: Date.now(),
+            elapsedSec: 0,
+            localStream: stream,
+            peers: []
+          };
+          grpStarting = false;
+          if (grpDurTimer) clearInterval(grpDurTimer);
+          grpDurTimer = setInterval(() => {
+            if (grpState.status !== 'active') return;
+            grpState.elapsedSec = Math.max(0, Math.floor((Date.now() - grpState.startedAt) / 1000));
+            emitGrpState();
+          }, 1000);
+
+          bindRoomListeners(roomRef, stream, mode);
+          emitGrpState();
+          return true;
+        },
+
+        leaveGroupCall(endForAll) {
+          if (grpState.status === 'idle' && !grpStarting) return false;
+          const shouldEnd = !!endForAll && grpState.isHost;
+          cleanupGrpCall(shouldEnd);
+          return true;
+        },
+
+        toggleMic() {
+          if (!grpState.localStream || typeof grpState.localStream.getAudioTracks !== 'function') return false;
+          grpState.micMuted = !grpState.micMuted;
+          grpState.localStream.getAudioTracks().forEach(t => { t.enabled = !grpState.micMuted; });
+          if (grpRoomRef && grpMySafe) {
+            try { grpRoomRef.child('participants/' + grpMySafe).update({ micMuted: grpState.micMuted }).catch(() => {}); } catch (e) {}
+          }
+          emitGrpState();
+          return grpState.micMuted;
+        },
+
+        toggleCam() {
+          if (grpState.mode !== 'video' || !grpState.localStream || typeof grpState.localStream.getVideoTracks !== 'function') return false;
+          grpState.camOff = !grpState.camOff;
+          grpState.localStream.getVideoTracks().forEach(t => { t.enabled = !grpState.camOff; });
+          if (grpRoomRef && grpMySafe) {
+            try { grpRoomRef.child('participants/' + grpMySafe).update({ camOff: grpState.camOff }).catch(() => {}); } catch (e) {}
+          }
+          emitGrpState();
+          return grpState.camOff;
+        }
+      };
+
       window.__DTTT_FB = {
         FB_SDK_VER,
         safeFbKey,
@@ -10905,7 +11646,8 @@
         buildLeaderboardEntry,
         sortLeaderboard,
         FirebaseSync,
-        CallManager
+        CallManager,
+        GroupCallManager
       };
     })();
 
@@ -10992,7 +11734,7 @@
       { tier: 2, name: 'Sôi nổi', cost: 150, daily: 8, cooldownMin: 2 },
       { tier: 3, name: 'Ngôi sao lớp 5', cost: 300, daily: 15, cooldownMin: 1 }
     ];
-    const FIREBASE_RULES_JSON = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"dttt_posts\": {\n      \".read\": true,\n      \"$postId\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'author', 'time']) && newData.child('id').val() === $postId && newData.child('author').isString() && newData.child('author').val().length <= 120 && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 3000)))\"\n      }\n    },\n    \"dttt_online\": {\n      \".read\": true,\n      \"$uid\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['key', 'name']) && newData.child('name').isString() && newData.child('name').val().length <= 120 && (!newData.child('activity').exists() || (newData.child('activity').isString() && newData.child('activity').val().matches(/^(idle|practice|exam|review|social)$/))))\"\n      }\n    },\n    \"dttt_accounts\": {\n      \".read\": false,\n      \"$username\": {\n        \".read\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'pwHash']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('pwHash').isString() && newData.child('pwHash').val().matches(/^a1_[0-9a-f]{8}$/))\"\n      }\n    },\n    \"dttt_leaderboard\": {\n      \".read\": true,\n      \"$username\": {\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'totalPoints']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('totalPoints').isNumber() && !newData.child('pwHash').exists())\"\n      }\n    },\n    \"dttt_calls\": {\n      \"$toKey\": {\n        \".read\": true,\n        \"$callId\": {\n          \".write\": true,\n          \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'fromKey', 'toKey', 'status']) && newData.child('status').isString() && newData.child('status').val().matches(/^(ringing|active|declined|ended|busy|missed)$/))\"\n        }\n      }\n    },\n    \"dttt_scores\": {\n      \".read\": false,\n      \"$scoreId\": {\n        \".write\": \"newData.exists() && !data.exists()\",\n        \".validate\": \"newData.hasChildren(['name', 'className', 'score10']) && newData.child('name').isString() && newData.child('name').val().length <= 120\"\n      }\n    },\n    \"dttt_config\": {\n      \".read\": true,\n      \"allowCalls\": {\n        \".write\": true,\n        \".validate\": \"newData.isBoolean()\"\n      }\n    },\n    \"dttt_meta\": {\n      \".read\": true,\n      \"seeded\": {\n        \".write\": \"!data.exists()\",\n        \".validate\": \"newData.isBoolean()\"\n      }\n    }\n  }\n}";
+    const FIREBASE_RULES_JSON = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"dttt_posts\": {\n      \".read\": true,\n      \"$postId\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'author', 'time']) && newData.child('id').val() === $postId && newData.child('author').isString() && newData.child('author').val().length <= 120 && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 3000)))\"\n      }\n    },\n    \"dttt_online\": {\n      \".read\": true,\n      \"$uid\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['key', 'name']) && newData.child('name').isString() && newData.child('name').val().length <= 120 && (!newData.child('activity').exists() || (newData.child('activity').isString() && newData.child('activity').val().matches(/^(idle|practice|exam|review|social)$/))))\"\n      }\n    },\n    \"dttt_accounts\": {\n      \".read\": false,\n      \"$username\": {\n        \".read\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'pwHash']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('pwHash').isString() && newData.child('pwHash').val().matches(/^a1_[0-9a-f]{8}$/))\"\n      }\n    },\n    \"dttt_leaderboard\": {\n      \".read\": true,\n      \"$username\": {\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'totalPoints']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('totalPoints').isNumber() && !newData.child('pwHash').exists())\"\n      }\n    },\n    \"dttt_calls\": {\n      \"$toKey\": {\n        \".read\": true,\n        \"$callId\": {\n          \".write\": true,\n          \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'fromKey', 'toKey', 'status']) && newData.child('status').isString() && newData.child('status').val().matches(/^(ringing|active|declined|ended|busy|missed)$/))\"\n        }\n      }\n    },\n    \"dttt_group_calls\": {\n      \".read\": true,\n      \"$roomId\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'hostKey', 'hostName', 'mode', 'status']) && newData.child('id').val() === $roomId && newData.child('status').isString() && newData.child('status').val().matches(/^(active|ended)$/))\"\n      }\n    },\n    \"dttt_messages\": {\n      \".read\": true,\n      \"$msgId\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'fromKey', 'fromName', 'text', 'createdAt']) && newData.child('id').val() === $msgId && newData.child('fromName').isString() && newData.child('fromName').val().length <= 120 && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 1000)\"\n      }\n    },\n    \"dttt_scores\": {\n      \".read\": false,\n      \"$scoreId\": {\n        \".write\": \"newData.exists() && !data.exists()\",\n        \".validate\": \"newData.hasChildren(['name', 'className', 'score10']) && newData.child('name').isString() && newData.child('name').val().length <= 120\"\n      }\n    },\n    \"dttt_config\": {\n      \".read\": true,\n      \"allowCalls\": {\n        \".write\": true,\n        \".validate\": \"newData.isBoolean()\"\n      }\n    },\n    \"dttt_meta\": {\n      \".read\": true,\n      \"seeded\": {\n        \".write\": \"!data.exists()\",\n        \".validate\": \"newData.isBoolean()\"\n      }\n    }\n  }\n}";
 
     function normalizeUsername(raw) {
       return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
@@ -11100,6 +11842,14 @@
       socialOnlineUsers: [],
       socialRemoteAllowCalls: true,
       callAudioBlocked: false,
+      grpCallAudioBlocked: false,
+      socialMessages: [],
+      socialGroupRooms: [],
+      chatUnread: 0,
+      notifications: [],
+      notifUnread: 0,
+      notifFilter: 'all',
+      notifSoundEnabled: true,
       resultOnlyWrong: false,
       // Active sessions
       activePractice: null,
@@ -11743,8 +12493,14 @@
         state.prSpeakingId = null;
         if (state.resultVoicePlaying) setResultVoiceBtnState(false);
       }
-      if (viewName === 'exam-take' && window.__DTTT_FB && window.__DTTT_FB.CallManager && window.__DTTT_FB.CallManager.isBusy()) {
-        window.__DTTT_FB.CallManager.endCall('exam');
+      if (viewName === 'exam-take' && window.__DTTT_FB) {
+        if (window.__DTTT_FB.CallManager && window.__DTTT_FB.CallManager.isBusy()) {
+          window.__DTTT_FB.CallManager.endCall('exam');
+        }
+        if (window.__DTTT_FB.GroupCallManager && window.__DTTT_FB.GroupCallManager.isBusy()) {
+          window.__DTTT_FB.GroupCallManager.leaveGroupCall(false);
+          showToast('Đã rời phòng gọi nhóm khi vào phòng thi.', 'info');
+        }
       }
       if (prevView === 'social' && viewName !== 'social') {
         stopSocialPolling();
@@ -11776,6 +12532,8 @@
       if (viewName === 'exam-hub') renderExamHub();
       if (viewName === 'library') renderLibrary();
       if (viewName === 'social') {
+        state.chatUnread = 0;
+        renderSocialChat();
         renderSocialModal();
         if (getSocialBackend() === 'firebase') {
           connectFirebaseIfConfigured();
@@ -14844,7 +15602,7 @@
         FirebaseSync: {
           isReady: () => false, hasStorage: () => false, connect: async () => false, disconnect: async () => {},
           setActor: () => {}, testConnection: async () => false, uploadToStorage: async () => ({}),
-          createPost: async () => ({}), toggleReaction: async () => {}, addComment: async () => {},
+          createPost: async () => ({}), sendMessage: async () => ({}), toggleReaction: async () => {}, addComment: async () => {},
           toggleCommentLike: async () => {}, addReply: async () => {}, deleteComment: async () => {},
           deletePost: async () => {}, saveScore: async () => {}, setAllowCalls: async () => {}
         },
@@ -14852,6 +15610,11 @@
           configure: () => {}, getState: () => ({ status: 'idle' }), isBusy: () => false, isSupported: () => false,
           startCall: async () => false, handleIncoming: () => {}, acceptCall: async () => false,
           restartCall: async () => false, declineCall: () => false, endCall: () => false,
+          toggleMic: () => false, toggleCam: () => false
+        },
+        GroupCallManager: {
+          configure: () => {}, getState: () => ({ status: 'idle', peers: [] }), isBusy: () => false, isSupported: () => false,
+          startGroupCall: async () => false, joinGroupCall: async () => false, leaveGroupCall: () => false,
           toggleMic: () => false, toggleCam: () => false
         }
       };
@@ -15081,6 +15844,468 @@
         bCam.className = `${isVid ? '' : 'hidden '}px-4 py-2.5 rounded-full text-xs font-extrabold transition ${cs.camOff ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white'}`;
       }
     }
+    let notifAudioCtx = null;
+    function playNotifChime(kind) {
+      if (!state.notifSoundEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!notifAudioCtx) notifAudioCtx = new AC();
+        if (notifAudioCtx.state === 'suspended' && typeof notifAudioCtx.resume === 'function') {
+          notifAudioCtx.resume().catch(() => {});
+        }
+        const now = notifAudioCtx.currentTime + 0.02;
+        const notes = kind === 'message'
+          ? [880, 1174.66]
+          : (kind === 'group_call' ? [523.25, 659.25, 783.99] : [659.25]);
+        const vol = kind === 'social' ? 0.045 : 0.075;
+        const step = kind === 'message' ? 0.11 : 0.13;
+        notes.forEach((freq, idx) => {
+          const osc = notifAudioCtx.createOscillator();
+          const gain = notifAudioCtx.createGain();
+          osc.type = kind === 'message' ? 'triangle' : 'sine';
+          const t0 = now + idx * step;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+          osc.connect(gain);
+          gain.connect(notifAudioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.2);
+        });
+      } catch (e) {}
+    }
+
+    function renderNotifBell() {
+      const badge = document.getElementById('notifUnreadBadge');
+      if (badge) {
+        const n = Number(state.notifUnread) || 0;
+        badge.textContent = n > 99 ? '99+' : String(n);
+        badge.classList.toggle('hidden', n <= 0);
+      }
+      const sndBtn = document.getElementById('btnToggleNotifSound');
+      if (sndBtn) {
+        sndBtn.textContent = state.notifSoundEnabled ? '🔊 Chuông: Bật' : '🔇 Chuông: Tắt';
+      }
+    }
+
+    function renderNotifPanel() {
+      renderNotifBell();
+      const listEl = document.getElementById('notifList');
+      if (!listEl) return;
+      document.querySelectorAll('[data-notif-filter]').forEach(b => {
+        const act = b.dataset.notifFilter === state.notifFilter;
+        b.className = `notif-tab px-2.5 py-1 rounded-lg transition ${act ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border border-slate-200'}`;
+      });
+      const items = (state.notifications || []).filter(n => {
+        if (state.notifFilter === 'comm') return n.type === 'message' || n.type === 'call' || n.type === 'group_call';
+        if (state.notifFilter === 'social') return n.type === 'post' || n.type === 'comment' || n.type === 'reaction';
+        return true;
+      });
+      if (!items.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Chưa có thông báo mới nào. Khi có tin nhắn, cuộc gọi, bài đăng, bình luận hoặc cảm xúc mới, chuông sẽ báo ngay!</div>';
+        return;
+      }
+      const iconMap = { call: '📞', group_call: '👥', message: '💬', post: '📝', comment: '💭', reaction: '❤️' };
+      listEl.innerHTML = items.map(n => `
+        <button type="button" data-notif-id="${esc(n.id)}" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 transition flex items-start gap-2.5 ${n.read ? 'bg-white' : 'bg-blue-50/60'}">
+          <span class="text-base leading-none mt-0.5 shrink-0">${esc(n.icon || iconMap[n.type] || '🔔')}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-900 truncate">${esc(n.title)}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">${esc(n.timeLabel || '')}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${esc(n.body || '')}</div>
+          </div>
+          ${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1.5"></span>'}
+        </button>
+      `).join('');
+    }
+
+    function pushNotification(opts) {
+      const o = opts || {};
+      const item = {
+        id: 'nt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: o.type || 'social',
+        icon: o.icon || '',
+        title: String(o.title || 'Thông báo mới'),
+        body: String(o.body || ''),
+        postId: o.postId || '',
+        roomId: o.roomId || '',
+        targetView: o.targetView || 'social',
+        read: false,
+        ts: Date.now(),
+        timeLabel: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      };
+      state.notifications.unshift(item);
+      if (state.notifications.length > 40) state.notifications.length = 40;
+      state.notifUnread = state.notifications.filter(x => !x.read).length;
+      renderNotifPanel();
+      if (o.sound) playNotifChime(o.sound);
+      if (o.toast !== false) {
+        showToast(`${item.icon ? item.icon + ' ' : ''}${item.title}${item.body ? ': ' + item.body.slice(0, 70) : ''}`, o.toastType || 'info');
+      }
+    }
+
+    const REACTION_EMOJI_MAP = { like: '👍', love: '❤️', care: '🤗', haha: '😂', wow: '😮', clap: '👏' };
+    let fbPostsHydrated = false;
+    let prevFbPostsMap = new Map();
+
+    function detectPostNotifications(nextPosts) {
+      const nextMap = new Map();
+      (nextPosts || []).forEach(p => { if (p && p.id) nextMap.set(p.id, p); });
+      if (!fbPostsHydrated) {
+        fbPostsHydrated = true;
+        prevFbPostsMap = nextMap;
+        return;
+      }
+      const me = getSocialActor();
+      const fbApi = getFbApi();
+      const meSafe = fbApi.safeFbKey(me.key);
+      const isMineKey = k => !!k && (k === me.key || fbApi.safeFbKey(k) === meSafe);
+
+      for (const p of (nextPosts || [])) {
+        if (!p || !p.id) continue;
+        const prev = prevFbPostsMap.get(p.id);
+        if (!prev) {
+          if (!isMineKey(p.authorKey)) {
+            pushNotification({
+              type: 'post',
+              icon: '📝',
+              title: `${p.author || 'Bạn học'} vừa đăng bài mới`,
+              body: (p.text || 'Bài viết mới trong Góc Giao lưu').slice(0, 90),
+              postId: p.id,
+              sound: 'social'
+            });
+          }
+          continue;
+        }
+        // Check new comments & replies
+        const prevCmts = new Map((prev.comments || []).map(c => [c.id, c]));
+        for (const c of (p.comments || [])) {
+          const pc = prevCmts.get(c.id);
+          if (!pc) {
+            if (!isMineKey(c.authorKey)) {
+              const onMine = isMineKey(p.authorKey);
+              pushNotification({
+                type: 'comment',
+                icon: '💭',
+                title: onMine ? `${c.author || 'Bạn học'} đã bình luận bài của em` : `${c.author || 'Bạn học'} đã bình luận`,
+                body: (c.text || '').slice(0, 90),
+                postId: p.id,
+                sound: 'social'
+              });
+            }
+          } else {
+            const prevRepIds = new Set((pc.replies || []).map(r => r.id));
+            for (const r of (c.replies || [])) {
+              if (!prevRepIds.has(r.id) && !isMineKey(r.authorKey)) {
+                pushNotification({
+                  type: 'comment',
+                  icon: '↩️',
+                  title: `${r.author || 'Bạn học'} đã trả lời bình luận`,
+                  body: (r.text || '').slice(0, 90),
+                  postId: p.id,
+                  sound: 'social'
+                });
+              }
+            }
+          }
+        }
+        // Check new likes / reactions
+        const prevUr = prev.userReactions || {};
+        const nextUr = p.userReactions || {};
+        let notifiedReact = false;
+        for (const [rk, kind] of Object.entries(nextUr)) {
+          if (prevUr[rk] !== kind && !isMineKey(rk)) {
+            const lr = p.lastReaction && p.lastReaction.actorKey === rk ? p.lastReaction : null;
+            const onlineHit = (state.socialOnlineUsers || []).find(u => fbApi.safeFbKey(u.key) === rk);
+            const who = (lr && lr.actorName) || (onlineHit && onlineHit.name) || 'Một bạn lớp 5';
+            const em = REACTION_EMOJI_MAP[kind] || '👍';
+            pushNotification({
+              type: 'reaction',
+              icon: em,
+              title: `${who} đã thả ${em}`,
+              body: isMineKey(p.authorKey) ? `vào bài viết của em: "${(p.text || 'Bài đăng').slice(0, 50)}"` : `vào bài viết của ${p.author || 'bạn học'}`,
+              postId: p.id,
+              sound: 'social'
+            });
+            notifiedReact = true;
+            break;
+          }
+        }
+        if (!notifiedReact) {
+          const sumLikes = obj => Object.values(obj || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+          if (sumLikes(p.likes) > sumLikes(prev.likes)) {
+            pushNotification({
+              type: 'reaction',
+              icon: '👍',
+              title: 'Có lượt thích/cảm xúc mới',
+              body: `trên bài viết của ${p.author || 'bạn học'}`,
+              postId: p.id,
+              sound: 'social'
+            });
+          }
+        }
+      }
+      prevFbPostsMap = nextMap;
+    }
+
+    function renderSocialChat() {
+      const listEl = document.getElementById('socialChatList');
+      const badgeEl = document.getElementById('chatUnreadBadge');
+      if (badgeEl) {
+        const u = Number(state.chatUnread) || 0;
+        badgeEl.textContent = `${u} mới`;
+        badgeEl.classList.toggle('hidden', u <= 0);
+      }
+      if (!listEl) return;
+      const backend = getSocialBackend();
+      if (backend !== 'firebase') {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-3">Cần bật Firebase để nhắn tin trực tiếp cả lớp.</div>';
+        return;
+      }
+      const msgs = state.socialMessages || [];
+      if (!msgs.length) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-4">Chưa có tin nhắn nào. Hãy gửi lời chào tới các bạn lớp 5 nhé!</div>';
+        return;
+      }
+      const me = getSocialActor();
+      const meSafe = getFbApi().safeFbKey(me.key);
+      listEl.innerHTML = msgs.map(m => {
+        const mine = m.fromKey === me.key || getFbApi().safeFbKey(m.fromKey) === meSafe;
+        const t = m.createdAt ? new Date(m.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `<div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+          <div class="max-w-[90%] rounded-xl px-2.5 py-1.5 ${mine ? 'bg-blue-600 text-white' : 'bg-white text-slate-800 border border-slate-200'}">
+            <div class="text-[10px] font-extrabold ${mine ? 'text-blue-100' : 'text-slate-500'} flex items-center gap-1.5">
+              <span>${esc(m.fromName || 'Học sinh')} (${esc(m.className || '5A3')})</span>
+              <span>· ${esc(t)}</span>
+            </div>
+            <div class="text-[11px] leading-snug break-words mt-0.5">${esc(m.text || '')}</div>
+          </div>
+        </div>`;
+      }).join('');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    async function sendSocialChatMessage() {
+      const inp = document.getElementById('socialChatInput');
+      if (!inp) return;
+      if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để nhắn tin với bạn bè!'); return; }
+      const text = inp.value.trim();
+      if (!text) return;
+      if (getSocialBackend() !== 'firebase') {
+        showToast('Cần kết nối Firebase để gửi tin nhắn cả lớp.', 'warn');
+        return;
+      }
+      const actor = getSocialActor();
+      inp.value = '';
+      try {
+        await getFbApi().FirebaseSync.sendMessage({
+          fromKey: actor.key,
+          fromName: actor.name,
+          className: (state.auth && state.auth.className) || state.student.className || '5A3',
+          role: actor.role,
+          text,
+          createdAt: Date.now()
+        });
+      } catch (err) {
+        const msg = String((err && err.message) || '');
+        showToast(msg.includes('PERMISSION_DENIED')
+          ? 'Firebase chưa cập nhật Rules v74 cho tin nhắn. Thầy hãy vào Giáo viên → Chép Rules Firebase mới → Publish nhé!'
+          : ('Không gửi được tin nhắn: ' + msg), 'error');
+      }
+    }
+
+    function renderActiveGroupRooms() {
+      const box = document.getElementById('socialActiveGroupRooms');
+      if (!box) return;
+      const rooms = state.socialGroupRooms || [];
+      if (!rooms.length || getSocialBackend() !== 'firebase') {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const curRoomId = getFbApi().GroupCallManager.getState().roomId;
+      box.innerHTML = rooms.map(r => {
+        const cnt = r.participants && typeof r.participants === 'object' ? Object.keys(r.participants).length : 1;
+        const inThis = curRoomId === r.id;
+        return `<div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px]">
+          <div class="min-w-0">
+            <div class="font-extrabold text-indigo-950 truncate">${r.mode === 'video' ? '📹' : '👥'} ${esc(r.title || 'Phòng gọi nhóm')}</div>
+            <div class="text-[10px] text-indigo-700">${cnt}/6 bạn đang trong phòng</div>
+          </div>
+          <button type="button" data-join-group-room="${esc(r.id)}" class="px-2.5 py-1 rounded-lg ${inThis ? 'bg-slate-200 text-slate-700' : 'bg-indigo-600 hover:bg-indigo-700 text-white'} font-extrabold text-[10px] shrink-0 transition">${inThis ? 'Đang ở trong' : 'Tham gia'}</button>
+        </div>`;
+      }).join('');
+    }
+
+    function primeGroupCallAudio() {
+      state.grpCallAudioBlocked = false;
+      const sink = document.getElementById('grpCallAudioSink');
+      if (!sink) return;
+      try {
+        let probe = sink.querySelector('audio[data-probe="1"]');
+        if (!probe) {
+          probe = document.createElement('audio');
+          probe.setAttribute('data-probe', '1');
+          probe.autoplay = true;
+          probe.playsInline = true;
+          sink.appendChild(probe);
+        }
+        probe.muted = false;
+        probe.volume = 1;
+        probe.setAttribute('src', SILENT_CALL_WAV);
+        const p = probe.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    }
+
+    function ensureGroupAudioElements(peers, forcePlay, onDone) {
+      const sink = document.getElementById('grpCallAudioSink');
+      if (!sink) { if (onDone) onDone(true); return; }
+      const activeKeys = new Set((peers || []).map(p => p.safeKey));
+      Array.from(sink.querySelectorAll('audio[data-peer]')).forEach(el => {
+        if (!activeKeys.has(el.getAttribute('data-peer'))) el.remove();
+      });
+      let anyBlocked = false;
+      let pending = 0;
+      (peers || []).forEach(p => {
+        if (!p.remoteStream) return;
+        let el = sink.querySelector(`audio[data-peer="${p.safeKey}"]`);
+        if (!el) {
+          el = document.createElement('audio');
+          el.setAttribute('data-peer', p.safeKey);
+          el.autoplay = true;
+          el.playsInline = true;
+          sink.appendChild(el);
+        }
+        el.muted = false;
+        el.volume = 1;
+        const changed = el.srcObject !== p.remoteStream;
+        if (changed) el.srcObject = p.remoteStream;
+        if ((forcePlay || changed || el.paused !== false) && typeof el.play === 'function') {
+          pending++;
+          Promise.resolve(el.play()).then(() => {
+            pending--;
+            if (pending === 0 && !anyBlocked) {
+              state.grpCallAudioBlocked = false;
+              const bEn = document.getElementById('btnGrpCallEnableAudio');
+              if (bEn) bEn.classList.add('hidden');
+              if (onDone) onDone(true);
+            }
+          }).catch(err => {
+            pending--;
+            if (!err || err.name !== 'AbortError') anyBlocked = true;
+            state.grpCallAudioBlocked = anyBlocked;
+            const bEn = document.getElementById('btnGrpCallEnableAudio');
+            if (bEn) bEn.classList.toggle('hidden', !anyBlocked);
+            if (pending === 0 && onDone) onDone(!anyBlocked);
+          });
+        }
+      });
+      if (pending === 0 && onDone) onDone(!anyBlocked);
+    }
+
+    function renderGroupCallOverlay(gs) {
+      const modal = document.getElementById('socialGroupCallModal');
+      if (!modal) return;
+      if (!gs || gs.status === 'idle') {
+        state.grpCallAudioBlocked = false;
+        modal.classList.add('hidden');
+        const grid = document.getElementById('grpCallGrid');
+        const sink = document.getElementById('grpCallAudioSink');
+        if (grid) grid.innerHTML = '';
+        if (sink) sink.innerHTML = '';
+        return;
+      }
+      modal.classList.remove('hidden');
+      const titleEl = document.getElementById('grpCallTitle');
+      const cntEl = document.getElementById('grpCallCount');
+      const tmrEl = document.getElementById('grpCallTimer');
+      const grid = document.getElementById('grpCallGrid');
+      const hint = document.getElementById('grpCallHint');
+      const bEn = document.getElementById('btnGrpCallEnableAudio');
+      const bMic = document.getElementById('btnGrpCallToggleMic');
+      const bCam = document.getElementById('btnGrpCallToggleCam');
+      const bEndAll = document.getElementById('btnGrpCallEndAll');
+
+      const peers = gs.peers || [];
+      if (titleEl) titleEl.textContent = gs.title || 'Phòng gọi nhóm Lớp 5';
+      if (cntEl) cntEl.textContent = `${1 + peers.length}/6 bạn trong phòng`;
+      if (tmrEl) tmrEl.textContent = formatCallTimer(gs.elapsedSec);
+
+      const me = getSocialActor();
+      const isVid = gs.mode === 'video';
+      if (grid) {
+        const tiles = [{
+          id: 'local',
+          name: `${me.name || 'Em'} (Bạn)`,
+          micMuted: !!gs.micMuted,
+          camOff: !!gs.camOff,
+          iceState: 'connected',
+          stream: gs.localStream,
+          hasVideo: isVid && !gs.camOff && !!gs.localStream
+        }].concat(peers.map(p => ({
+          id: p.safeKey,
+          name: `${p.name || 'Bạn học'} (${p.className || '5A3'})`,
+          micMuted: !!p.micMuted,
+          camOff: !!p.camOff,
+          iceState: p.iceState || 'new',
+          stream: p.remoteStream,
+          hasVideo: isVid && !p.camOff && !!p.hasVideo && !!p.remoteStream
+        })));
+
+        grid.innerHTML = tiles.map(t => {
+          const stText = t.id === 'local'
+            ? (t.micMuted ? '🔇 Tắt mic' : '🎤 Đang bật mic')
+            : (t.iceState === 'connected' || t.iceState === 'completed' ? (t.micMuted ? '🔇 Bạn tắt mic' : '🔊 Đang nói chuyện') : (t.iceState === 'failed' ? '❌ Mất kết nối' : '⏳ Đang nối...'));
+          return `<div class="relative rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden min-h-[160px] flex flex-col items-center justify-center p-3">
+            <video data-grp-vid="${esc(t.id)}" autoplay playsinline muted class="${t.hasVideo ? '' : 'hidden '}w-full h-44 object-cover rounded-xl bg-slate-800"></video>
+            <div class="${t.hasVideo ? 'hidden ' : ''}flex flex-col items-center gap-2 py-4">
+              <div class="w-16 h-16 rounded-full ${t.id === 'local' ? 'bg-emerald-600' : 'bg-blue-600'} flex items-center justify-center text-2xl font-black shadow">${esc((t.name || 'H').charAt(0).toUpperCase())}</div>
+            </div>
+            <div class="mt-2 text-center">
+              <div class="text-xs font-extrabold text-white truncate max-w-[180px]">${esc(t.name)}</div>
+              <div class="text-[10px] text-slate-300 font-semibold">${esc(stText)}</div>
+            </div>
+          </div>`;
+        }).join('');
+
+        tiles.forEach(t => {
+          if (!t.hasVideo || !t.stream) return;
+          const v = grid.querySelector(`video[data-grp-vid="${t.id}"]`);
+          if (v) {
+            v.muted = true;
+            if (v.srcObject !== t.stream) { try { v.srcObject = t.stream; } catch (e) {} }
+            if (typeof v.play === 'function') { try { Promise.resolve(v.play()).catch(() => {}); } catch (e) {} }
+          }
+        });
+      }
+
+      ensureGroupAudioElements(peers, false);
+      if (bEn) bEn.classList.toggle('hidden', !state.grpCallAudioBlocked);
+      if (hint) {
+        if (state.grpCallAudioBlocked) {
+          hint.textContent = 'Trình duyệt đang chặn tự phát tiếng nhóm. Em hãy bấm nút "🔊 Bật loa" bên dưới nhé!';
+          hint.classList.remove('hidden');
+        } else {
+          hint.classList.add('hidden');
+        }
+      }
+      if (bMic) {
+        bMic.textContent = gs.micMuted ? '🔇 Bật mic' : '🎤 Tắt mic';
+        bMic.className = `px-4 py-2 rounded-full text-xs font-extrabold transition ${gs.micMuted ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white'}`;
+      }
+      if (bCam) {
+        bCam.classList.toggle('hidden', !isVid);
+        bCam.textContent = gs.camOff ? '🚫 Bật cam' : '📷 Tắt cam';
+      }
+      if (bEndAll) bEndAll.classList.toggle('hidden', !gs.isHost);
+    }
+
     function renderSocialOnlineList() {
       const cntEl = document.getElementById('socialOnlineCount');
       const polEl = document.getElementById('socialCallPolicyBadge');
@@ -15123,6 +16348,7 @@
             </div>
           </div>
           ${canCallPeer ? `<div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-chat-mention="${esc(u.name)}" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-700 hover:text-white text-slate-700 text-xs flex items-center justify-center transition" title="Nhắn tin ${esc(u.name)}" aria-label="Nhắn tin ${esc(u.name)}">💬</button>
             <button type="button" data-call-audio="${esc(u.key)}" class="w-7 h-7 rounded-full bg-emerald-100 hover:bg-emerald-500 hover:text-white text-emerald-800 text-xs flex items-center justify-center transition" title="Gọi thoại ${esc(u.name)}" aria-label="Gọi thoại ${esc(u.name)}">📞</button>
             <button type="button" data-call-video="${esc(u.key)}" class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-600 hover:text-white text-blue-800 text-xs flex items-center justify-center transition" title="Gọi video ${esc(u.name)}" aria-label="Gọi video ${esc(u.name)}">📹</button>
           </div>` : ''}
@@ -15173,7 +16399,28 @@
             stopAllSocialMedia();
             if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
           },
-          onStateChange: cs => renderCallOverlay(cs),
+          onStateChange: cs => {
+            if (cs && cs.status === 'ringing') {
+              pushNotification({
+                type: 'call',
+                icon: cs.mode === 'video' ? '📹' : '📞',
+                title: `${cs.peerName || 'Bạn học'} đang gọi ${cs.mode === 'video' ? 'video' : 'thoại'} cho em`,
+                body: 'Bấm Nghe máy để nói chuyện ngay.',
+                toast: false
+              });
+            }
+            renderCallOverlay(cs);
+          },
+          onToast: (msg, type) => showToast(msg, type || 'info')
+        });
+        fbApi.GroupCallManager.configure({
+          getActor: () => Object.assign({}, getSocialActor(), { className: (state.auth && state.auth.className) || state.student.className || '5A3' }),
+          isCallAllowed: () => state.socialRemoteAllowCalls !== false,
+          onBeforeCall: () => {
+            stopAllSocialMedia();
+            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          },
+          onStateChange: gs => renderGroupCallOverlay(gs),
           onToast: (msg, type) => showToast(msg, type || 'info')
         });
       }
@@ -15200,6 +16447,7 @@
           onPosts: rawList => {
             const posts = (rawList || []).map(normalizeSocialPost).filter(Boolean);
             posts.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            detectPostNotifications(posts);
             const nextHash = JSON.stringify(posts);
             if (nextHash !== state.socialLastHash) {
               if (state.socialLastHash && state.view === 'social' && isUserBusyInSocial()) {
@@ -15215,6 +16463,43 @@
             const sb = document.getElementById('socialBadge');
             if (sb) sb.textContent = String(state.socialPosts.length);
             renderSocialSyncUI();
+          },
+          onMessages: list => {
+            state.socialMessages = Array.isArray(list) ? list : [];
+            renderSocialChat();
+          },
+          onNewMessage: m => {
+            if (!m) return;
+            const me = getSocialActor();
+            const meSafe = fbApi.safeFbKey(me.key);
+            if (m.fromKey === me.key || fbApi.safeFbKey(m.fromKey) === meSafe) return;
+            if (state.view !== 'social') state.chatUnread = (Number(state.chatUnread) || 0) + 1;
+            renderSocialChat();
+            pushNotification({
+              type: 'message',
+              icon: '💬',
+              title: `Tin nhắn từ ${m.fromName || 'Bạn học'}`,
+              body: m.text || '',
+              sound: 'message'
+            });
+          },
+          onGroupCalls: rooms => {
+            state.socialGroupRooms = Array.isArray(rooms) ? rooms : [];
+            renderActiveGroupRooms();
+          },
+          onNewGroupCall: r => {
+            if (!r) return;
+            const me = getSocialActor();
+            const meSafe = fbApi.safeFbKey(me.key);
+            if (r.hostKey === me.key || fbApi.safeFbKey(r.hostKey) === meSafe) return;
+            pushNotification({
+              type: 'group_call',
+              icon: r.mode === 'video' ? '📹' : '👥',
+              title: `${r.hostName || 'Bạn học'} vừa mở phòng gọi nhóm`,
+              body: `${r.title || 'Phòng gọi nhóm Lớp 5'} — Vào Góc Giao lưu để tham gia!`,
+              roomId: r.id,
+              sound: 'group_call'
+            });
           },
           onOnline: users => {
             state.socialOnlineUsers = Array.isArray(users) ? users : [];
@@ -17991,7 +19276,7 @@
             savePersistedState();
             renderSocialModal();
             if (getSocialBackend() === 'firebase') {
-              getFbApi().FirebaseSync.toggleReaction(pid, actor.key, kind).catch(() => {});
+              getFbApi().FirebaseSync.toggleReaction(pid, actor.key, kind, actor.name).catch(() => {});
             } else {
               const syncUrl = getSocialSyncUrl();
               if (syncUrl) {
@@ -18114,6 +19399,31 @@
             } else {
               showToast('Đã xóa bình luận.', 'info');
             }
+          }
+          return;
+        }
+
+        const mentionBtn = e.target.closest('[data-chat-mention]');
+        if (mentionBtn) {
+          const inp = document.getElementById('socialChatInput');
+          if (inp) {
+            const name = mentionBtn.dataset.chatMention || '';
+            inp.value = `@${name} ` + inp.value;
+            inp.focus();
+          }
+          return;
+        }
+
+        const joinGrpBtn = e.target.closest('[data-join-group-room]');
+        if (joinGrpBtn) {
+          if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để vào phòng gọi nhóm!'); return; }
+          const rid = joinGrpBtn.dataset.joinGroupRoom;
+          const room = (state.socialGroupRooms || []).find(r => r && r.id === rid);
+          if (room) {
+            primeGroupCallAudio();
+            getFbApi().GroupCallManager.joinGroupCall(room);
+          } else {
+            showToast('Phòng gọi nhóm này vừa kết thúc.', 'info');
           }
           return;
         }
@@ -18286,6 +19596,93 @@
 
       // ---- v72: Tài khoản, Cửa hàng điểm, Trực tuyến & Bảng xếp hạng ----
       const onClickId = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      // ---- v74: Chuông thông báo, Tin nhắn lớp & Gọi nhóm ----
+      onClickId('btnNotifBell', e => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        const panel = document.getElementById('notifPanel');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        if (willOpen) renderNotifPanel();
+      });
+      onClickId('btnCloseNotifPanel', () => {
+        const panel = document.getElementById('notifPanel');
+        if (panel) panel.classList.add('hidden');
+      });
+      onClickId('btnToggleNotifSound', () => {
+        state.notifSoundEnabled = !state.notifSoundEnabled;
+        if (state.notifSoundEnabled) playNotifChime('message');
+        renderNotifPanel();
+      });
+      onClickId('btnNotifMarkAll', () => {
+        (state.notifications || []).forEach(n => { n.read = true; });
+        state.notifUnread = 0;
+        renderNotifPanel();
+      });
+      document.addEventListener('click', ev => {
+        const fBtn = ev.target.closest('[data-notif-filter]');
+        if (fBtn) {
+          state.notifFilter = fBtn.dataset.notifFilter || 'all';
+          renderNotifPanel();
+          return;
+        }
+        const nBtn = ev.target.closest('[data-notif-id]');
+        if (nBtn) {
+          const nid = nBtn.dataset.notifId;
+          const item = (state.notifications || []).find(x => x.id === nid);
+          if (item) {
+            item.read = true;
+            state.notifUnread = (state.notifications || []).filter(x => !x.read).length;
+            renderNotifPanel();
+            const panel = document.getElementById('notifPanel');
+            if (panel) panel.classList.add('hidden');
+            if (state.view !== 'social') switchView('social');
+            if (item.roomId) {
+              const room = (state.socialGroupRooms || []).find(r => r && r.id === item.roomId);
+              if (room) { primeGroupCallAudio(); getFbApi().GroupCallManager.joinGroupCall(room); }
+            }
+          }
+          return;
+        }
+        const panel = document.getElementById('notifPanel');
+        if (panel && !panel.classList.contains('hidden') && !ev.target.closest('#notifPanel') && !ev.target.closest('#btnNotifBell')) {
+          panel.classList.add('hidden');
+        }
+      });
+
+      const chatForm = document.getElementById('socialChatForm');
+      if (chatForm) chatForm.addEventListener('submit', e => {
+        e.preventDefault();
+        sendSocialChatMessage();
+      });
+      onClickId('btnStartGroupAudio', () => {
+        if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để tạo phòng gọi nhóm!'); return; }
+        primeGroupCallAudio();
+        const actor = getSocialActor();
+        getFbApi().GroupCallManager.startGroupCall({ mode: 'audio', title: `Nhóm học của ${actor.name}` });
+      });
+      onClickId('btnStartGroupVideo', () => {
+        if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để tạo phòng video nhóm!'); return; }
+        primeGroupCallAudio();
+        const actor = getSocialActor();
+        getFbApi().GroupCallManager.startGroupCall({ mode: 'video', title: `Video nhóm của ${actor.name}` });
+      });
+      onClickId('btnGrpCallToggleMic', () => { getFbApi().GroupCallManager.toggleMic(); });
+      onClickId('btnGrpCallToggleCam', () => { getFbApi().GroupCallManager.toggleCam(); });
+      onClickId('btnGrpCallLeave', () => { getFbApi().GroupCallManager.leaveGroupCall(false); });
+      onClickId('btnGrpCallEndAll', () => { getFbApi().GroupCallManager.leaveGroupCall(true); });
+      onClickId('btnGrpCallEnableAudio', () => {
+        const gs = getFbApi().GroupCallManager.getState();
+        ensureGroupAudioElements(gs.peers || [], true, ok => {
+          if (ok) showToast('Đã bật loa gọi nhóm!', 'success');
+          else showToast('Hãy bấm lại hoặc kiểm tra âm lượng thiết bị nhé!', 'warn');
+        });
+      });
+
+      renderNotifBell();
+      renderSocialChat();
+      renderActiveGroupRooms();
+
       onClickId('btnOpenLogin', () => openAccountModal('login'));
       onClickId('btnOpenRegister', () => openAccountModal('register'));
       onClickId('btnOpenPointsShop', () => openAccountModal('shop'));
@@ -18320,7 +19717,7 @@
         renderHomeLiveBoard();
       });
       onClickId('btnCopyFbRules', () => {
-        copyText(FIREBASE_RULES_JSON, 'Đã sao chép Rules Firebase v72! Dán vào Realtime Database → Rules → Publish.');
+        copyText(FIREBASE_RULES_JSON, 'Đã sao chép Rules Firebase v74! Dán vào Realtime Database → Rules → Publish.');
       });
 
       const ensureFbReadyForAccount = async () => {
