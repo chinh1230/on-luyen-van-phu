@@ -392,6 +392,29 @@
     </div>
   </header>
 
+  <!-- 2B. THANH TRỰC TUYẾN & TOP 3 XẾP HẠNG LUÔN HIỂN THỊ (ẨN KHI ĐANG THI) -->
+  <div id="globalLiveStrip" class="no-print bg-white/95 backdrop-blur border-b border-emerald-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs overflow-x-auto">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span class="inline-flex items-center gap-1 font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="liveStripOnline">0</span> online
+        </span>
+        <span class="inline-flex items-center gap-1 font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+          ✍️ <span id="liveStripWorking">0</span> đang làm bài
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 min-w-0 text-slate-700 font-bold truncate">
+        <span class="shrink-0">🏆</span>
+        <span id="liveStripTop3" class="truncate text-slate-600">Đang cập nhật bảng xếp hạng...</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btnJumpLeaderboard" class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] transition">Xem BXH</button>
+        <button type="button" id="btnLiveStripAuth" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-[11px] transition">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 3. NỘI DUNG CHÍNH (VIEWS) -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 print-full">
 
@@ -428,37 +451,68 @@
               <img src="data:image/jpeg;base64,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" alt="Linh vật cú mèo học tập" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-300 shadow-sm shrink-0">
               <div>
                 <h2 class="font-black text-lg text-slate-900 leading-tight">Xin chào sĩ tử Lớp 5!</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Tự do xem mọi mục — chỉ nhập tên khi bắt đầu làm bài.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Tạo tài khoản miễn phí để làm bài, giao lưu và tích điểm xếp hạng.</p>
               </div>
             </div>
 
             <form id="studentProfileForm" class="space-y-3">
-              <div>
-                <label for="inputStudentName" class="block text-xs font-bold text-slate-700 mb-1">Họ và tên học sinh</label>
-                <input type="text" id="inputStudentName" placeholder="Ví dụ: Nguyễn Minh An" maxlength="60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20">
+              <!-- Giữ nguyên các ô nhập cũ ở trạng thái ẩn để tương thích mã nguồn -->
+              <div class="hidden" aria-hidden="true">
+                <label for="inputStudentName">Họ và tên học sinh</label>
+                <input type="text" id="inputStudentName" placeholder="Ví dụ: Nguyễn Minh An" maxlength="60">
+                <label for="selectStudentClass">Lớp</label>
+                <select id="selectStudentClass">
+                  <option value="5A1">5A1</option>
+                  <option value="5A2">5A2</option>
+                  <option value="5A3" selected>5A3</option>
+                  <option value="5A4">5A4</option>
+                </select>
               </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <span class="block text-xs font-bold text-slate-700 mb-1">Khối lớp</span>
-                  <div class="w-full px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-sm font-extrabold text-emerald-800 flex items-center gap-1.5">
-                    <i data-lucide="graduation-cap" class="w-4 h-4"></i> Lớp 5 · KNTT
+
+              <!-- Khi chưa đăng nhập -->
+              <div id="homeAuthGuestBox" class="rounded-2xl bg-gradient-to-br from-emerald-50 to-sky-50 border border-emerald-200 p-3.5 space-y-2.5">
+                <div class="text-xs font-bold text-slate-700 leading-snug">
+                  Bắt buộc tạo tài khoản học sinh (không cần email/SĐT) để ôn tập, thi thử và ghi điểm lên bảng xếp hạng.
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnOpenLogin" class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition flex items-center justify-center gap-1">
+                    <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Đăng nhập
+                  </button>
+                  <button type="button" id="btnOpenRegister" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center justify-center gap-1">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tạo tài khoản
+                  </button>
+                </div>
+              </div>
+
+              <!-- Khi đã đăng nhập -->
+              <div id="homeAuthUserBox" class="hidden rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="homeUserAvatar" class="w-10 h-10 rounded-full bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">H</div>
+                    <div class="min-w-0 leading-tight">
+                      <div id="homeUserName" class="font-black text-sm text-slate-900 truncate">Học sinh</div>
+                      <div id="homeUserMeta" class="text-[11px] font-bold text-emerald-800 truncate">@user · Lớp 5A3</div>
+                    </div>
                   </div>
+                  <button type="button" id="btnSpeakGreet" class="text-emerald-700 hover:bg-emerald-100 px-2 py-1.5 rounded-lg shrink-0 flex items-center gap-1 text-[11px] font-bold" title="Nghe lời chào">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe
+                  </button>
                 </div>
-                <div>
-                  <label for="selectStudentClass" class="block text-xs font-bold text-slate-700 mb-1">Lớp</label>
-                  <select id="selectStudentClass" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-brand-600">
-                    <option value="5A1">5A1</option>
-                    <option value="5A2">5A2</option>
-                    <option value="5A3" selected>5A3</option>
-                    <option value="5A4">5A4</option>
-                  </select>
+                <div id="homeUserQuota" class="text-[11px] font-semibold text-slate-700 bg-white/80 rounded-xl px-2.5 py-1.5 border border-emerald-100">
+                  Mức đăng bài: Cấp 0 (Tân binh) · 2 bài/ngày
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnOpenPointsShop" class="py-1.5 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Cửa hàng điểm
+                  </button>
+                  <button type="button" id="btnStudentLogout" class="py-1.5 px-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-extrabold transition flex items-center justify-center gap-1">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Đăng xuất
+                  </button>
                 </div>
               </div>
-              <div id="studentGreetingBanner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900 font-bold flex items-center justify-between gap-2">
+
+              <div id="studentGreetingBanner" class="hidden" aria-hidden="true">
                 <span id="studentGreetingText"></span>
-                <button type="button" id="btnSpeakGreet" class="text-emerald-700 hover:underline shrink-0 flex items-center gap-1">
-                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe
-                </button>
               </div>
               <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" id="btnStartExamHub" class="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm py-2.5 px-3 rounded-xl shadow-sm transition">
@@ -482,7 +536,7 @@
             </div>
             <div class="bg-amber-50 rounded-xl p-2">
               <div id="statStars" class="text-base font-black text-amber-600">0 ⭐</div>
-              <div class="text-[11px] text-slate-500 font-semibold">Sao tích lũy</div>
+              <div class="text-[11px] text-slate-500 font-semibold">Điểm khả dụng</div>
             </div>
             <div class="bg-blue-50 rounded-xl p-2">
               <div id="statAvgScore" class="text-base font-black text-blue-700">—</div>
@@ -547,6 +601,63 @@
             <span id="homeBankSummaryLabel" class="text-xs font-bold text-emerald-800">Trắc nghiệm · Đ/S · So sánh · Nối cột · Gạch chân</span>
             <button type="button" data-action="go-practice-setup" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs hover:bg-emerald-700 shadow-sm transition">Chọn bài ôn tập →</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Bảng Trực Tuyến & Xếp Hạng Tự Động -->
+      <div id="homeLiveBoard" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch scroll-mt-24">
+        <!-- Cột trái: Học sinh đang online & làm bài -->
+        <div id="homeOnlineCard" class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Đang online &amp; làm bài
+            </h3>
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold">
+              <span id="homeOnlineCount" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 online</span>
+              <span id="homeWorkingCount" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">0 đang làm</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="homeOnlineFilterAll" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white transition">Tất cả</button>
+            <button type="button" id="homeOnlineFilterWork" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Đang làm bài</button>
+          </div>
+          <div id="homeOnlineList" class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5 flex-1"></div>
+        </div>
+
+        <!-- Cột phải: Bảng xếp hạng học sinh tự động -->
+        <div id="homeLeaderboardCard" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-black text-slate-900 text-base flex items-center gap-2">
+                <span>🏆</span> Bảng xếp hạng tự động
+              </h3>
+              <div id="homeLbSummary" class="text-[11px] font-semibold text-slate-500">0 tài khoản · 0 lượt làm · Tự động cập nhật</div>
+            </div>
+            <select id="homeLbClassFilter" aria-label="Lọc bảng xếp hạng theo lớp" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-emerald-600">
+              <option value="all">Tất cả lớp 5</option>
+              <option value="5A1">Lớp 5A1</option>
+              <option value="5A2">Lớp 5A2</option>
+              <option value="5A3">Lớp 5A3</option>
+              <option value="5A4">Lớp 5A4</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 font-extrabold">
+                <tr>
+                  <th class="px-3 py-2 text-center w-10">#</th>
+                  <th class="px-3 py-2">Học sinh</th>
+                  <th class="px-2 py-2 text-center">Lớp</th>
+                  <th class="px-3 py-2 text-center">Điểm XH</th>
+                  <th class="px-2 py-2 text-center">TB</th>
+                  <th class="px-2 py-2 text-center">Lượt</th>
+                </tr>
+              </thead>
+              <tbody id="homeLeaderboardBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div id="homeLeaderboardMine" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs font-bold text-amber-950 flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
 
@@ -1066,6 +1177,9 @@
               <input type="file" id="socialImgInput" accept="image/*" multiple class="hidden">
               <input type="file" id="socialVidInput" accept="video/*" class="hidden">
 
+              <!-- Hạn mức đăng bài theo điểm -->
+              <div id="socialQuotaBar" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-700 flex flex-wrap items-center justify-between gap-2"></div>
+
               <!-- Thanh công cụ đăng bài -->
               <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1">
@@ -1123,18 +1237,20 @@
               <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i> Tài khoản đang tương tác
             </div>
             <div id="socialProfileSummary" class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100"></div>
-            <div class="space-y-2 pt-1">
-              <div class="text-[11px] font-bold text-slate-500">Đổi nhanh tên học sinh khi dùng chung máy:</div>
-              <input type="text" id="socialQuickName" maxlength="50" placeholder="Nhập họ tên bạn khác..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/30">
-              <div class="flex gap-1.5">
-                <select id="socialQuickClass" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-                  <option value="5A1">5A1</option>
-                  <option value="5A2">5A2</option>
-                  <option value="5A3" selected>5A3</option>
-                  <option value="5A4">5A4</option>
-                </select>
-                <button type="button" id="btnSocialSwitchUser" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Đổi tên để giao lưu</button>
-              </div>
+            <div id="socialAccountActions" class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" id="btnSocialOpenAuth" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Đăng nhập</button>
+              <button type="button" id="btnSocialOpenShop" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold transition">Cửa hàng điểm</button>
+            </div>
+            <!-- Giữ nguyên ID cũ ở trạng thái ẩn -->
+            <div class="hidden" aria-hidden="true">
+              <input type="text" id="socialQuickName" maxlength="50">
+              <select id="socialQuickClass">
+                <option value="5A1">5A1</option>
+                <option value="5A2">5A2</option>
+                <option value="5A3" selected>5A3</option>
+                <option value="5A4">5A4</option>
+              </select>
+              <button type="button" id="btnSocialSwitchUser">Đổi tên để giao lưu</button>
             </div>
           </div>
 
@@ -1508,6 +1624,32 @@
             </div>
           </div>
 
+          <!-- Quản lý tài khoản & Điểm (v72) -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-extrabold text-sm text-slate-900">Quản lý tài khoản &amp; Điểm thưởng</h4>
+                <div id="teacherOnlineSummary" class="text-[11px] font-bold text-emerald-800 mt-0.5">0 online · 0 đang làm bài · 0 tài khoản</div>
+              </div>
+              <button type="button" id="btnCopyFbRules" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">📋 Chép Rules Firebase mới</button>
+            </div>
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl max-h-60 overflow-y-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 font-bold sticky top-0">
+                  <tr>
+                    <th class="px-3 py-2">#</th>
+                    <th class="px-3 py-2">Học sinh / Tài khoản</th>
+                    <th class="px-2 py-2 text-center">Lớp</th>
+                    <th class="px-2 py-2 text-center">Điểm XH</th>
+                    <th class="px-2 py-2 text-center">Lượt</th>
+                    <th class="px-3 py-2 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherAccountsBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- Bảng kết quả -->
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -1573,6 +1715,130 @@
         <button type="button" id="btnNameModalPreview" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
           Xem thử nhanh (không lưu điểm · chế độ GV)
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9C. MODAL TÀI KHOẢN & CỬA HÀNG ĐIỂM (v72) -->
+  <div id="accountModal" class="no-print app-modal hidden fixed inset-0 z-[58] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEYARgDASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAEDBAUGBwII/8QAQxAAAQMDAgMGAwQHBgYDAQAAAQACAwQFEQYhEjFBBxMiUWFxFDKBQpGhsQgWI1JygsEVM2JjotElQ1NzkuE0svDx/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAEEAgMFBgf/xAA1EQACAQMCBAQGAQIGAwAAAAAAAQIDBBEhMQUSQVETYXHwIjKBobHBkRTRBhUjQuHxNIKS/9oADAMBAAIRAxEAPwD6jREXnzohERAEREJCIiEBERCQiIgCnKhEICIiAIiIAiIgCIiEhERCAiIhIREQgIiIAiIhIREQEFEKKSCUQIoJCIiEBERAEREAREQBFCkIAiIEARVGwTO5Rux5nZVW0cp5lg+qyUJPoQ5LuWyK8FEesg+5Pgf8z/SsvCn2I50WaK8NCekg+oXh1HKORafqjpTXQc6LZFUfBM3nG7HpuqfVYNNbmSYREUAIiZQBERAEUKUAREQBERAQUUnkikBERQAiIgCYREAREQBQpXqNjnu4WNyUWoPIXuKGSX5G7eZ5K8go2s3k8bvLorlWI0G9ZGt1Oxax0TRvI4uPkNgrhkbGDDGBvsF6Rb4wjHZGpybCIpWRBClQpCAhShUICV5fGx4w9rXL0oRrJJay0TTvG7hPkdwrWWGSL527eY5LKqDutUqMXsZKo0YdFfz0jXbx+F3l0KsZGPY7hcMFVpwcdzapJ7EIiLAyCIiAYREQBERAQUUogCIiEhERCAiIgChSrikpzKeJ2zB+KyjFyeEG8as801O6Y55N6uWQiYyNvCwYC9ABrQ0AADkEVuFNRNEpNhFOFC2GARSPLGVzjtC7YtJ6Tlkt9PK++Xlu3wNA4O4D/mSfLH+J9FlGEpPCRhUqwprmm8I6N/TdabXdqnZxQ3F9vq9aWWKpjdwvaajIafIuALc/VfOOtNe6y1sXxXq4C32t52tducWRuHlLJ80ntsPRYSjYymgENOxsMI+w0ANH05K5G00+JnDr8dhGWKayfYFt1hpK5gG36oslVnl3VfE4/dxLNRubKziic2Rvmwhw/BfE8sFJNtU223z/APcpGE/eBlVaOjtELg6K2upXfvUVZNTke3C7CwlbY9/9EQ49F/NE+1Dtz290XyTRXm5UYAoNYazoAOQbc+/aPpICtgtmtteMc1tN2jOn3ADLlZ4n59OJuCtTpY6/Z/rJchxejI+lkXBH9p3aTaI+8uLNH10I+05s9M533Fw/BdM7JNafr5pI3p1A2hljqpaWWNkveMLmY8THYGQcjpschYcj5eZaot0runVlyxept6IiwLIXmSNsjeF4yPyXpSjwE8GMqIHQnPNp5FUFmSAQQRkHosdVU5iPE3dh/BValLl1RvhPO5QREWgzCIiAIiIAeSKDyRASiIhJClEQgFQpKmNjnvDGjcqUCpSwmV++Q0cysmAAAAMAcgvMUbY4wxvIfivSu04ciNEpZYREWZiFonaN2raQ0QH01dWGuugHht1FiSbP+LpGPVxHsVpH6T1+7QLdNQW7TcdygstTTPdV1dup3PlMgdjuy9oJjbw4O2CcnfZfMbpqahkdG9roXuOX98CxxJ6ku3J91doWqmuaTOTe8QlRbhCOvc6drXtU1trky0xqv1fsz8g0lDIe8kb5SS7F3s3A91qtLT09DTlkMbIYm7k8h7krH2E1NxrG0dDLA0cL5ZJZXjuoY2NLnyOIycAAnbc7AblXb77bqbDbfTunkaf/AJ9xp+M+8VPuxnoX8bvZWZSUH4dOOX73f/b8jhzhVuf9StPEfey9rzMhEyWWj+Ma1kVIdhVVL+5gP8Lju8+jA4rEPbVvuTp46aK4xDHdulYY4weuGP3I9SAT5BSyuoaisNZV3J1XVnnNVSEvx5Di5D0GyycU0UgzHIx/8LgVMY1E8zf0XvL+3oVqk6VNctOL9Xv/AAtF9/U926KWNkjpWwxukfxd1CMRx7cm/mVdtKoCQNaS88IA3J2CtKi90dNHxtLJc/K9+eA+wHif9MD1UtFZRlN5M7TxcbHSvkjhgbs+aV3CxvpnqfQbqYbpILpHa9L2yqu92l/u2sh45PcM5Mb/AIn49lpVTV3O5SfGyR1b6GlIfUd2QJWwgjj4MDhj8OcYGfPK+2+z3TuldP6dp26ToIKeiqomTCZvikqGuAIe958TyQepVetiHza+X9zsWFh4zznb+TlejuxCuu7o7n2lV5nJ8QtNJMeAekso3d/CzA9Su22u30Nqt8NvttHBR0kDeGKCCMMYweQAV2qFJV0tZG6SkqYKhjXFjnRSB4DhzGQeY8lTnUlPfY9JRt6dBYgiqilQtZYCIiAI4BzSCMg9ERCDGVUJhf5tPI/0VJZaWNskZY7r+CxUjHMeWO5gqnVp8rytjfCWTypUKVqMwiIgIPJFJRAEREARCoQEq/oIuFneEbu5egVpTx97K1nTr7LKDYbDZWKEMvmNdR9CUUJlWTSFIUIgJBI5Eg+hVGqpaWrZwVVNBUNPSWNrx+IK4/8ApU3u82mw6ehtd0rbZT1lzMdXPSSmOQhsZc1ocNwCcn1wte0T2yajscLaTVlBNqKgYAGXGia0VjW/5sWwf/E3B91YjbzlDniUqt/Rp1fCnoZH9ICy2G2V9rbRWe30Rr6KrhqHU9O2IytMtKCHcIGdi77yuQ/pGab0/p3tSltGnray20cNBDI6KF7sGR5eSdycbALe+0nXOlNf6mjb+sU1rtlttjpKd5pzFM+okdl7XtkbkhvdReEc881oettQWDWGtqi+Xyuqe+mttAHNtsXeM74QjvW5wccLjjH06Jb1HTnPKbxjOj67Y7/o03lONWnHkaXNs20tt/T9nPhC4+Fk82TyBOfzR1FUsPEQD/FCPzC3Ck/UKOpjdLDqgsa4FxEI5LMun7L5RgXm/wBAT1qKIkD7mre+IKO9Of8A8v8ARzHw+p/tqQf/ALL9nOY3VDRwkQHy4g5wafPhJxlZC32suk+KqnPe483PPiP+wW+0mkLRdvFpzWNmuUnNsMru6lP0O/4K/MFn0P3TbpSsveqJRx09rY7MVOOj5T5f/gOq1y4rRfw08ym/9uGn98YXdvQx/wAsut5pRj1llNfys5fkjzoPTF2rJGziibT2x7CyWapIii4COe/MLsP6P2pLVSaIqtN19/tjpdN1c1GJTVs4X0zXcUUgJO7cO4c/4cLh9wpL9qiZ1dqu4TVsbCC2jgyylgHQcI5+5yVk3UNoq6KOjrrLQSxRDET44RFLH/C9o/PIWtRrSzKs1r0XT6vf+EbKFzbW0sUcvzfX6Lb7nT9edoZ1bS1Ng0TWPitxyy5X8AtjZH9qOnJ+eR3LiGw6eaodhENNaNf3K0WmnNLbKuywVncA5DZWSmLiP+JzeZ6rTu9nljiikqHyRxNAjaWNYB/K3Dc+oA+i9WmnrB2g6euNJXVENXLcqShp4onlrXQt4nzcY+0CM7HYZWCznGyLVO68SqpH04oXrbooK1naIREyEySFK85U5CDAVtXxcTO8A3bz9lcodxg8lEoqSwE8PJhgpXuoj7uVzenT2XhUGsPBZQREUAHkiHkiAIiIAVGEKIC/tseGOkI57D2V2vMTe7iazyClX4RxHBXk8vIQBEWRiFKhShJxP9L64dxoS22v+zmTvr7gO5qnvLRSyRt42kYG5cOJuDtjK4ZYLlLJCxlYwwyDYb7A+WfyK+wNf6UtWtdL1Vgu7XiGbDo5Wf3kEjd2yMP7wP3jI6r4+1RbrpovWNZpapqYa6akDC+qpT4S14y3ja75XYwSN8ZXVspxcOTqea43bzcvE6fg6D2VU8Vwv15nrOCR8D4Y294MjhEfFjf1eVprrRTW6ur7eYWE0dbPTtP+Frzw/wCktXjS+o5bHFdW1FHVyz1UE3dPgaHCSV4wzI24QGtYOvUrf+z3QN51g2e+XPNqo6uodMC7D5JBgDwjl9n5uXllcy2hVt76vWq6QeMfTbBvvOS64fb29v8AFNb46Z3z21NUtlhrLk17rbZp6sM+cwU5fw++BsvFdYqmhP8AxC0z0v8A3qdzB95C+jdMaFsOn3B9C2tM/WR1W/LvdrSG/gtmljEsbo5Y+ONwwWvbkEexVifFEpfCso00v8OSlD454l/K/R8gXew2CrgY9kbXnbia5uHtPmD5K4sdhpLTX4kEvFKQ6WWWTie5uNhxHpjAC7zrDsus11jfU2drLZW8wGD9jIfVv2fcfcVxi8UdfbK99uucL4J6bwljug5jB6g8wVYpXEa8cRf9znXlpXs3iotPLZl7Y4LhdpIrNboTLJK/i4G7Z9XHoAumUvZYyC2OdPUvq69zcNYyQRQxnzJILnAewz6LN9lGmY7Fp+OrnjAuFawSSuI3Yw7tZ9259T6KvrrtB09pBhbcKjvKnpBGRxDPLJ6Z8tz6Ll3N3iTUNvyd/h3CI+Ep1tW1/CNAumgdR2+B0nw0VZGB4vh38RA/hOCfoqXZLFQ27tKonXiaWZs9NJDZJJCOGGc7yxO6mQtwGuPNu3NZqx9tFtuleykjbQ0k0jsRRVsr6d0nkGukaGk/crbtHoYb13sUFPUWa8SubIyOQYLalh4op2OGx8Q4TjmHLRG75ZJVE1numvyWXw5Uv9Si843WU/x76nbV5c5a92d6j/WnRlvvT2iOpkYY6uIf8udh4ZG/+QJ9iFmpnnBwcHofJba1Tw9y7T+NJo9ueqVRIe4k4efAcfcreGZ0gLXjEjdnAfmrG+XRlsjiHcyVFRO8thhYQHOwMk5OwAHMrl1LvMXLoW4UXzY6mVp3nuY+I78Iz9yrtdlYWx3OO60bp443xPjeY5Yn44o3jocffle7nUzQxtEcZ3cPFn15KFfKFPn3RLt258vUzQKlW1NK98Yc+MxuPNpOcK5aV1KdRTWUVZR5XgtblHljZBzGx9lYrLTM44nN8wsStNeOJZNlN6BE6otJmDyRDyRASoREBCq0rOKdg9cqmrm3DM5Pk1ZQWZJES2L9ETK6BWCIigBERCSjXVUNFRT1tS7hgp4nSyHya0Fx/AFfDVNXT6ivNVfKzJnutXJWS56BxJaPYNAC+tO3ev8AguyfUDY544qirpHUkHG7HE+Tw4H8vEfYFfKdoihpHsAmjLWR8AAPoArtnWp0uZyepxOMUa1aMY01n39/odG7K9NM1NqZsFUwuoKVvfVI/eGcNZ9T+AK73qK82zTVkkuNe9sNLA0NaxoA4j0Y0cunsAPRcv7C79pq1WaubX3iipK2oqM8E0nATG1oxgnY7ly1rt/vlPrKqtlns9wE1ufVU9K6SLOHSTOcX8+oYzH1K5t7cKvW5Yy095Zf4PZO0teacWpPV9PRe+56uWutba3MlVZKuGx2FhOKmQkCQDmWgEF4H7xIb5Ba9TXyuhrB/Zvanap6sHaKoh4GOd5cbXZH3lZfUlVpK29oendE6rlZSaXjozUVjSXNikfgiCJ5buIxw5PmSMrm2pLRpW99qtxZo+Lh0rE9jm8PFwHwjiDOLfhc7OM9M+i02Vg7umq0nhPVaJ6ebfV9lgt3l+refhwXM1o9WtfJLou7yfRmhtdXplE39baT4dsZa2eTi4jCHHDJcj5ondHcx19dr1npK36o+Bml4WTU0zHiUDPeRcQLmHzBHL19yuP6av8AHJX0VkPBMynnp4aiMtyPgql/cPiPs5zHDywt+0rqC909BNpmgtnxlTZpZaaeuq5u7p44mOPAXO5l3D08gsJc1rVwn+d9Prhp58tsm1Rp3lH4llefvdNf8G0a+vzdNaWrLoADK0COBuOcjtm7enP6L5wrTrWHTdy1zYLVSVNDSyPbW3ere2SZ7g7EncsJ/u2uOC7m4gnkNuido12u9/sVLDLJYaqhZXxh1Xa68TNa/BAY8fZ6kH0XztTav1pDo+q0BFXSNsxqH9/Td23Idx5c3jxxBpcMluea3WNtC5qS8RfLjR+fv0NN/dStqceR4znVeW3vc6P2barZ2hXD9VNW26mnZUNPBUMjw0HycM+EnkHN69F22w0UFTRVugbpIX1FvhbNa5nH9rHAfC055+FwA9Qvn3s/s1XYoqGobHxS1VZGwvacnvOIYaPb88r6AtTH1fbZPXRbspbB3c5HIOkqMxg/RjiouaFG2qulTXwzTeOix18s7GFpc1bimqk3lxaWeuvTzxuYfsTuVRQ6jvlnqxwx184qYWtGzZw0iYEdA7hDvfK6w97Q13Fj+InGFyCje22dtdK6F5EVTX1dG9oOxLouMfcQt413SzT01LU/DmrpKaQvqacb8TSMB2PtcPPC5tatUjS5nr/Zafo6NGnCVTkWn92s/vBnX3K0UxzU3OhiPLxTtB/NYakAvNVWXt+e4DTT0PrGDu/+dw+4BUrI21iFkkFBROjeAWOjiaBjzzhZto4842b0aDsFy5XSrQwl9C06fhN9+5grdPHZtRtfO5sVJcG91I9xw1krRljiemRkfctpeyKdgdG6OVmxBY4OHvssTX00UsZZNGyRp+y5oI+5apeaazUXFKYWwFu5MDjGR/4kLVTvPAh4co5Rt8D+olzJ4Z0OEgE8RIIG3qrhhytd0f8AHf2HE6v73jc5zohMcyCMnwh3rjz9FsERXobOq5JHNrw5W0V1iqlvBUPHrlZUcljrgMTg+bVdrrMcmmm9S3REVQ3A8kQ8kQkFERCAVd20eJ59ArRXlt5SfRbKXzoxnsXhUYUorxXCIigBERAcm/Sosra/strbuamdjrSwythZjgk43xsJd12bn7yvnOysZLUubKxrwWZwRnyX2Xr2xt1Loq9WA4zX0UsDM9HFp4T/AOWF8T2eomggjkkaWVEQMUrHDdr2+FwP1C6nD8csktzzfH4ybg+mMH0f2Sadst27PWxT0sTyKmZjg5gdzIPXcbEclpmr9LPtN1udustI+Sqt5pL5QQAlzpxTPcJ4253JLHkgeiuOxXUE1Jqmitsk5FDVvfhvTvXMAaf9IH1XUu0WzzzxUl6tMzaa9W+TvKR5Gzz1Y7zaRsVxOIUvBr+I15/Tqd3glx/VWapLpp9Vszg/b7pz9YWWfXVjbJX26enZFUOgHEWsJJZJ7eItPkRutdon2LS9laZ5R3fEC8tf4pHny/8A3ILuuj7vo4zSU9XaYLNdHyvlnoqqdzGukecvczcMIJ8gtlr7ToSuhFTcaO2U3w542SvlazgP7zTlY2F9/T0VR+ZLbo8dMm694S6tV1c4b366+WpyP9HrSlW+71moK+OZkNyqI54RUDDxSxP7wSOHQOeGBvo0lXjqx+qr1XUPA5un57vNXVPebR1z9mwxf4oxw8buhJaN8Fbs2qdqOGfTmj31L7dUPIud+lGxZ1jicQO8fjw55ALkGv8ATN301q6qs+n66vowXuqaZkLuI1NK7cta07OkicTkcy1wxyVOtKrcc0+ZRb69FpjT0XX6+l63pU7eMabTkl6ZfXXPd648sddd/wBWaNt9407UTW6kprbfqWEy009KwMEhaM908AAPYcY3G3MYWmWrRds1+INQ2CqkoLtNEySspRGJGueRs9zMgjP/AFBlp64Oc43QmqNeHUBs9DUQaoY8iOKJzmxPc50cj9nnAaWiM5a78Mru1h7O7bDoywW2u72C7WuhjhFfRSmOZj8ZcGuHNvETschYWdC6s01KeWsYafR7rVem6+5jcu3uZNcumuU+jWz0eO+z+xr+luzGHTr6euu97mnrWZLGwNbwscRglucgHG2cE781sAuFq0iKqamhqai4XORpZE+UPkqZg0NZ0GAAAPIBTV6Q1M4Bv6819QwDA7yliEgH8fX7lib5Z6TR9mnuT5ZKm61A7mGeol7yZzjzweTQBvt6Kajr1quUtXpk2xVrbW7ctlqa5Yo56jXmloZXiWpN0q6udwOc8MJ4j7ZOF3CNoA4jI0HoBuVxzsAopLxqO56me0mhoIjbKFx5SSOdxTOHnjwtyts13rI0da/T2me5rb8W5lcTmG3s6yTHz8mcyVZr0OVqMVsjmWtdum6lR6y1LuupYbbqoQUJ4Kepp3VEsP2Y38WAW+XFvkeiy8dSGjxOH3rk9tvNTbdWQR1l6q7sytpZBLPVloIfHhwLMDwsPERwrL1V6mq38NNwuaOT3khv0HM+681d0Z07hqCznXQ71tUp3FBVJPCWmpvF1qXCkkdG4h4GQR0WP0XaYK+SW7V5ExgqHRwQEeFjm48bvN2+3ksBR3lzqRrJQW94HNZx54XEbHgdydjyWx9n85zdqbPKaOUenEzB/wDqtdm1/UYqLX9litBwtm4PR9fI2fja954XB2Dvg8ldRclafDxPeHkeLnxDYhXrAvSWkZZyzi1WsaFRvJWVyHiYfQq+GwVlc+cf1V6r8jNMPmLNERUzeCiFEAREQkK7tp8Tx6BWaubccTkebVsp6TRhP5TIIiK6VwiIgCIiAL5Z/SO0PUaa1bJqy3wE2O8S8VXwDakqjzcfJknPP72fML6bvVzoLLaaq63WripKKljMs80hw1jR1/2HMnAXyb2pdp927Qp5KSDv7bpcO/ZUeeGSsAOz5iOnUMGw2zk7q7ZRnz5jt1OZxWdFUeWpv0Netdyko5YwZC0MILHt5sIOQcruPZ52gsu3/B9UVTWSySF9NWHAaST8jug57Hl08l89UVBUMBEbZnxfZa4fL6A+SyEFRU0QDJInd3+64fkVfubWncR5ZI8zaXtWyq+JRf07n1bddJUV0YIrhT0VZGPl76Lix7f/ANVGg7OdG0r2ynT9DNK05BkYXAezSSFxjRHajdLIxlK6c1VINhBOd2Dya4/kus2LtMsVxY0SSsglP/LkdwH6E7H715mtw2VB5ccrvue4tuO07yKXNyvs9P8As3mFjIomxRMbHGwYa1oAa0eQA2CwWttJ2vVVvbTV8REkbuOGZjiySJw5OY4btPqPrkK5iv8ARPaHASYPIgBw/Ar0b5RAfLMf5P8A2tHOu5d5G+hr2iuz+Gw3gXitvFfdqyON8dOanu8Qh+A93ga3ieQAOJ2TjbqVu+Vg5b/GP7qncfVzsfksZdLxdJYH/Cd02THhaXFjT7kAn7ljzxWEifDlq2ZrUN+ttjoZKquqGsDB8g+YnoPdfM3aBruv1hqJ9BSztgcQWceSWUkXXluXHrhdE1B2cam1VSy1dZfOGoAzDDHGY4sdWtJOQT+9+K5LdrEaSJht9IYaq2Pc9zMYc4DaRjuuT+YXZsKVLHNnL/B5bjFzW5lCUeWPTz9cfj6s2+3XK8QabpbB+uElFaqaLuxSWSi+HfIOvFM8l2SckkcySq1BWU9FQf2dbKVlDRZ4nMa4ufK796R53cfdaxDKCxr43ZaRkK4fW9zEXlj3kcg0Z+/yCs1LbL7nIjxGpLRl1S1Jut+NawltLDH3MLsfNvlzvqcAegysy+5zuDqC1hvGRiWpd8sfoD1d6Dktet8php2t7xricvLm8iSc7eiQVlffbxBpjTsfxFzqshuDhkLPtPcejQNyq07RN5wXaN7KTUYneuzqpt+pNAUkclugFPC59M6I+NhdG7BcCd9zvnnkrYrdbrfaYCykgbTxyPHFuSXOOwyTuVT0Vpum0vpehsVK8yMpY8OkIwZHk5e8+7iSslWUEVU1geN2uBz6dQuJVtm5OcFl9D2FGq1BRk/UrxsVYDCiNgY0NaAABgBel0acOVGiTyyVY3M+KMehV90WOuJzOB5NCis/gJp7luihSqZuBRDyRAEREAVSmdwzsPrhU1AUp4eQ0ZlF5ieHxteOoXpdBalXAREUgKR+KhaH286w/UvszulygmEdfO34Sh3372TbiH8LeJ30UxjzSSRjOahFyfQ4h2+67l1rrB+l7XIX2C0z8EnCfDWVTdiT5sYdh5nJ8lrNLaxBOI+DvKgu4fY+QVjpimZRUcErAOIAODjvnG5J9ys8O8ma+tjY2Huntx3eclziTnP0XbS8KKjHb9nhLu4dzUcn7RakYKFrXgteAWnmCqlU6d8xdUl/eHnx81TAzyWa2KD0ZYwUlJVRvcxjo3skdG8NdyLTj/Y/VdS7IOzCnuNONQXV7jDxH4SB7Mtkxze4dRnYDrz8lyjSsonkuD3OIifcHgOHQeEE/gvr7TFRRVVho5rbG9lF3YbT8TeEmNvhacdAcZXP4lXnTp4j1PQ8DtYVbhuevLql77FhBphlO3gp5IImeTIeEfgqrdPOPzVQ+jP/AGrqe5R0FzlirZe7hlja+Jx5AjZw/Iq8tlQ+qphUPj7tr3ExtPPg6E+p5rzceSUsdT3Tc4xz0LGKwUzT+0llf7Yar+mt9HTkGKnYHfvEZP3lKSsimMzHERyQuIlY47t9fYjfKp0UguNue+TJjme8MxseDOAs1yf7TBub3Kk07W1sVMRvKxzgc/u4yPxXJ+1m009Jq6guUQYGXEmCpaP38AZPu1w+5dNo6Crjrm1FXWiobCwsh8OHb8y7zK5f29Ufc3mz3SPYy5hfjq5jgWn7nH7lZsW3Uw9M5/ByuNRirbKWcNP7nDbZcXROkiqG44ZXscB9lzXEH6ZCyE1W6V3c080ceW570uycdcDz91hLgGi/3uNhwBc6gDH8WVRjYYyXHicTzc7dephFTipHh61NRqNI2GWej+F+FfM4MDQ3Eb/FgeoWydgdkmvnadb660UQprZYpHzVlY0fO9zC1sPF9pxzkjfAG/RYbsX0dR6+15JbrnJWVFno6V09UKV/dNbJxAMje8b+LxbAg7L64sdptljtcNrs9DT0NFAMRwws4Wt/3PmTuVSuqsYZgtzt8K4fKTVaT0L0AKRhQi5eD04UqEQgklYqpdx1D3dM4CyUr+CNzj0CxKr3D2RtprqERFWNoKIeSIAiIhIRCoQgv7c/LHRnocj2V0sXBJ3UrX9OvsspnIyFcoyzHHY01FqERFuNZTqp4aWmlqamVkUELHSSSOOAxrRkk+gAJXxv2gaqm7SdUzX+qldT2akDo7ZBIcNjiO3eOHLjfjJ8hgdF9B/pH6jt9k7Lrpb6ioeyuvMD6GhhjGXyPcPF7NAzk9M+q+XtP20jFTVPErmECOJv93FgcwOp9T9F0bKmsObPP8cuXBKmngsa63U9N8BE6on+GkmYMPkcGMbnlwk7Z5b+a2o3YWprppK4UjXDcl+M/Tr9Fa3aKhkpSK90bI/N5G+enr7LE1unqWS2yGkhLJ3N8JezcD25hX2lLRnnFPmw5No3CGtppKVjpqV01Q3Ja5zyGnJz4hzK1/Ud2bb6OSQEGd+zWjzKxVXfrnDEQ6iipyweOR8o4R7Dmsfa6We8XBlbVOe7f9kHDH82Og8lEaaizJQb1qbI27RVpnmo6G204LqmpeGj1e8819d2umjobfTUUP8AdU8TYmezQB/Rcb7C9OH4k6gqo+GGEGKjBHzO5Of7AbD1J8l2WORef4ncqdTkXT8nreAWcoUpV57z29P+SvLDDO0CaJkgByA5oOCvUM0b5JY2HLonBrx5ZGQvDXqyr7c2pqBURVU1LI5ndyGP7bfI/wC65rbWsUegST0bKtda7dc3MqJAS7GOON2OJvkfMKs6qoqGJ0Rc2JlPEHcPLDemPPlheo+6ghbEzDGRMAAzyaFQq6WirXQzTQslLN2E+XP6hQ9NYpZCedJN4K9NK+WkhlkaGvewOcPIkLnXboY/7NsvGQMXDJPkOHddDc9cN/SUr6yvuVk0rZ/2lzrXd1ExvMPmIYD9GhxVuyTlWS97HN4r/wCLJd8L7o5jYtC6+v1KL5atKVNbRXaeWqp6ltTE1jmukdgnicC3l1C7T2d9gWn4LAyXXVG25XiaV0srYauVsMTTjhjAaQHY6nqSei65pu00th0/b7JRtAp6Cmjpo9uYY0DP1xn6rILp1LuclyrRFWhw2jTlztZb7mO05YbNpy2ttthtdJbaNpyIaeMMBPmepPqclZJQiqt5OglhYQREUAIibAZKAtblJhjYwd3bn2VivdRJ3szn9OnsvAVGpLmlksRWEEQosDIHkiHkiAIiIAiIgCv6CXiZ3ZO7eXsrBeo3ljw9p3CzhPleTGSyjLIvMTxKwPbyP4L2ryZo2OSfpAdmd51vPartYKujFbbopYTTVj3MjkY8g5a4A8LgR1GCPZfOuvNO6s0NWwUmpIKW3Cqj44qmKR00Lt8FvHgAOHPB6EL7lWO1JWWa3WKrr9QSUsVsp4zJUPqWh0bWjzBBz5AYyScBXKF3OmlHdHNu+G0q7c3oz4SoLjaqWQST1dPV1XNsskvEW/wgbD6L1W6lnlLYaWN7nSHDHY7tpP8AEdyuhdo2pYdcVD6O02KjsGm2u4oxHSRxVNcRydIWjLGdQwHfr6aHcaWORho5zwPG7Mc2kciF1oNzWWsHlasaMKmE+b8FmyjfUubNcZBM9py2MfI0/wBT7rc+zW1f2zqeG2vPdwP8c8o5tY3mPrsB6ladRVEnemkqhwVLRt5SD94f7LrHYcyLvbtJt3obE0fwkuJ/EBV7+s6NtKcd/aLXDrZXN3ClU2f4Wp3ikjipqeOnp42xQxNDGMaMBrRyCu45FqsNfOyDui4nGCx2dxj8wspT3WB0fFIe7eOYx+S8Qp9z6O6eFhGdZJ6qoJFi4ayCQZZNGf5lW+IjAyZWD3cFsVQ1OBWrKaKqc0yPkbgcLgx2A9vPB8wq5kwMBYua6UkQ3mDj5M3WC1Fq2ktlulraupioKWP5ppXb+wHU+gyUUsvTdk8rxl7Izmob3RWa2z11bM2OOCMyOycYaOpXOuwaw3DVera3ta1DC5jJy6KxwPGMRnwmbHQcI4W+nEfJU9M6buvatVwXa/Qz2/RLHianpJDie7kHwvkx8kPkObvxXdoY44YWQwxsjjY0NYxjcNa0DAAA5ADoutb03Rg8/M/su3qcus1XqJr5Y7eb7+nY9IiZWZkEQIgCIpQEK2r5eFndjm7n7KvNI2OMvd0/FYqR5e8vdzK01p4WDZCOuSAiIqhuCIiAHkiFEAREQkIiIQFClEBWpJzC/fdp5j+qyYIcA4EEHqFhgq9JUGE8Lt2H8FvpVOXRmucc6mRWB7QNLUGtNJVmnLlLPDBU8LhLCQHxvY4Oa4Z2OCBsdis8CHNBaQQeWEVuMmnlGiUVJNPY+a9X9iGtbdZqirtOpI73JE5pFJDQtgqJI8+LhcXFvGBvjqtBh0PrWqhmbbOz/UT6hgL3zVkQiLsdOJ5BcfID6L7RleyON0khAa0ZJKxFReRn9hBkfvPP9FZ/zCVNfEc2XBaFSWYrC8j48tOgNb6ilbb4NI3YVGd56yA0kMB8y93LHpklb3Tdnuuuyyvbf6p8GoLEKcMub6EOE0LdiX92d3BhyeIcxnIC77Lda552lDf4WjZc81vq3U9ZqU6U01XtoZqembU3C4yx973DXkhkcbDsXkAnJ2AVe44pGpBqosRxr7/Hmb7bhCoSTptuedPf58irb66juNFFXW+piqqWVvFHLE7ia4e/9FXmkjghfPNIyOJg4nve4Na0eZJ2C5Tp7SFtbfai22PUN1hr42d9V1VHVcAkc9x+Zo8HFnOwAwFMmlILzdqm21WrrlVXG3VDD3VyPxMLjwhw4odg5pBHrsV53xrXmac2lvrF7d/T3g9K43Kh8qb8pde3rv8A3Nvodf6RrPiHtvtvhghk7tss1SxnfEfMWtJzwg7ZI33xturau7TNEUrHuZe46xzBlzaOJ8xH1AwPqVmez2lslz/tCju2k9PUt8tU7Yav4aijMUoc3ijljy3Ia4dDyIIWP7W7TfKqpoLfarFXVWnnQvNbTWkxxOmlyA1kmC093w74GxPPkuiqFu5dcb7r7ev0Oe7m45M6Z9H36+n1MOzW19vUHeafs1JbqJwyLjeatjGAfvCJpJP1IWk3Jmm73qakor/rF1fE9+bheqhrm0tPECOKGkjaC3jdy4t8DO6y0mlYaSMTV3ZHcoYIx/eMp4pyAOpax5J+4raLBc7HeqYQab1JPZamBvA2niDA2Nw/6kD25I8+RWt3qtJKSpNLv0Xq1zP8LyJlaO6jyuqpPt39E+X9vzO36K1Ro+/UbaXSl6tlbDSRNYIKWUF0LGgBoLPmAAAGcLYV8rvvGpbs+G4W7R1f+tVnrjBFc7fEzuO9Y4CSN78gmJzTu12cZC+iYbzVjHeMid5jGMfVXY18xUpx5X2yn9croyvGGrUXld9vpr1Rn1Cs6C4w1b+7DSyTGeE759ir1bVJSWUQ01uERFJAQkNaXE4A5lHENBLiAB1WOq6gynhbswfisJzUEZRjk81Uxmfts0ch/VUkRUm23llhLCCIigBERAQUUlEAREQkIiIQERQgJREQFanndCcc29QsjFIyRvEw5H5LEL0x7o3cTHYK206rjo9jCUFIyz2Ne0teA5pGCD1WMnssLiTDI6P0O4V3BWMftJhjvPorr1VnEKiNeZQNeks1U05Y6J/1x+a0vU/ZXbb9fJbtcIrqHzxxx1MFLXOihqAzIbxtbucA45hdUUKFRS2eCXPmXxLJwzUHZ3dLDdaS96BsdLFwQfC1lrJ7hlQzJLZGv3xI0k5J5hTZuya3VNulq9XUXxuoKyd1TUVlM6SJ0DiAGxxPGCGNAA35nJwu5Jk+ZWPgpSc0/iejfVrt7/RGU0otfCtl09++py7Rui6bTE9fUQVd1r6iuMYlmrpO8eGRghjAQBsMn13Wx91If+U8/wApW35PmoyfNYu3y8tmUaiisJGpinnPKCX6MKwuouz+xallbNedNQVc7flndGWSj+dpDvxXR8qFMaHK8psSqKSw1k0vTejqew2xtts9uioqUPc/g7wklx5uJJJJO25WZhskmf2s7WjyaMrNosvBi3l6keI0sLQtaKhp6Q8UbS5524nc1dInLcrakksIwbb3C8yyMjbxPOB+aoT1bG7R+I+fRWUj3SO4nnJWqdZR0RnGDe5UqJ3THHJnQKiiKo25PLNySQREUAIiIAiIgBRDyRAEREAREQBOiKEBKIiAIiIAqkU0kXyO28jyVNFKbWwwX0daw7SNLT5jcK4ZIx/yPDvYrEqBzW6NeS3NbpozKLFsnmYNpHex3VRtZKOYafotirx6mLpsyCKyFaesQ+hU/Hf5X+pZeLDuR4ci8RWRrndIh9SvLqyU8g1v0R1ojw2ZBeHyMYPG4D3Kxrp5nfNI76bKmtbuOyMlS7l9JWsG0bS4+Z2CtZZpJfndt5DkqaBaZVJS3NiikERQsCSUREAREQBERAEREARCiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiID0xpcQAFDgQcEYKNJByFBJJ3U6YGAeSKCUUAlERAEREAREQBERAEyiIBsiIgCIiAIiIAiIgCIiAZTKIgIymURCRlTlEQEZTIREIGUyiIAFOURAEREBB3REQH/9k=" alt="Cú mèo" class="w-10 h-10 rounded-2xl object-cover border-2 border-amber-300 shrink-0">
+          <div>
+            <h4 class="font-black text-base text-slate-900">Tài khoản &amp; Cửa hàng điểm</h4>
+            <p class="text-[11px] text-slate-500">Trường Tiểu học Văn Phú · Lớp 5</p>
+          </div>
+        </div>
+        <button type="button" id="btnAccountModalClose" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Đóng">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="accountModalNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-bold text-amber-900"></div>
+
+      <!-- 3 Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button type="button" data-acc-tab="login" class="acc-tab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition bg-white text-slate-900 shadow-sm">Đăng nhập</button>
+        <button type="button" data-acc-tab="register" class="acc-tab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900">Tạo tài khoản</button>
+        <button type="button" data-acc-tab="shop" class="acc-tab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900">Cửa hàng điểm</button>
+      </div>
+
+      <div id="accErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700 leading-relaxed"></div>
+
+      <!-- Tab: Đăng nhập -->
+      <form id="accPaneLogin" class="space-y-3">
+        <div>
+          <label for="accLoginUser" class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập</label>
+          <input type="text" id="accLoginUser" maxlength="24" autocomplete="username" placeholder="Ví dụ: minhan_5a3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20">
+        </div>
+        <div>
+          <label for="accLoginPass" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
+          <input type="password" id="accLoginPass" maxlength="40" autocomplete="current-password" placeholder="Nhập mật khẩu (từ 4 ký tự)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20">
+        </div>
+        <button type="submit" id="btnAccLoginSubmit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-sm transition">Đăng nhập ngay</button>
+        <div class="text-center text-xs text-slate-500">
+          Chưa có tài khoản? <button type="button" id="btnSwitchToRegister" class="font-extrabold text-emerald-700 hover:underline">Tạo tài khoản mới →</button>
+        </div>
+      </form>
+
+      <!-- Tab: Tạo tài khoản -->
+      <form id="accPaneRegister" class="hidden space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accRegUser" class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập <span class="text-rose-500">*</span></label>
+            <input type="text" id="accRegUser" maxlength="24" autocomplete="username" placeholder="a-z, 0-9, _ (3–24)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600">
+          </div>
+          <div>
+            <label for="accRegClass" class="block text-xs font-bold text-slate-700 mb-1">Lớp <span class="text-rose-500">*</span></label>
+            <select id="accRegClass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-emerald-600">
+              <option value="5A1">5A1</option>
+              <option value="5A2">5A2</option>
+              <option value="5A3" selected>5A3</option>
+              <option value="5A4">5A4</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="accRegName" class="block text-xs font-bold text-slate-700 mb-1">Họ và tên hiển thị <span class="text-rose-500">*</span></label>
+          <input type="text" id="accRegName" maxlength="50" placeholder="Ví dụ: Nguyễn Minh An" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accRegPass" class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu (≥ 4 ký tự) <span class="text-rose-500">*</span></label>
+            <input type="password" id="accRegPass" maxlength="40" autocomplete="new-password" placeholder="Tạo mật khẩu dễ nhớ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600">
+          </div>
+          <div>
+            <label for="accRegPass2" class="block text-xs font-bold text-slate-700 mb-1">Nhập lại mật khẩu <span class="text-rose-500">*</span></label>
+            <input type="password" id="accRegPass2" maxlength="40" autocomplete="new-password" placeholder="Nhập lại giống ô bên" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600">
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-500 leading-snug">
+          Không cần email hay số điện thoại. Mật khẩu được mã hóa một chiều (băm an toàn). Sau khi tạo, muốn đổi tên hiển thị cần dùng <strong>50 điểm</strong>.
+        </div>
+        <button type="submit" id="btnAccRegSubmit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">Tạo tài khoản &amp; Bắt đầu</button>
+      </form>
+
+      <!-- Tab: Cửa hàng điểm -->
+      <div id="accPaneShop" class="hidden space-y-4">
+        <div id="shopGuestGuard" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 text-center space-y-2">
+          <div class="text-xs font-bold text-slate-700">Em hãy đăng nhập tài khoản học sinh để dùng điểm đổi tên và nâng cấp tần suất đăng bài.</div>
+          <button type="button" id="btnShopGoLogin" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Đi tới Đăng nhập</button>
+        </div>
+
+        <div id="shopContent" class="space-y-4">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-center">
+              <div class="text-[11px] font-bold text-amber-800">Điểm khả dụng (để đổi)</div>
+              <div id="shopBalanceSpend" class="text-xl font-black text-amber-600 mt-0.5">0 ⭐</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+              <div class="text-[11px] font-bold text-emerald-800">Tổng điểm xếp hạng</div>
+              <div id="shopBalanceTotal" class="text-xl font-black text-emerald-700 mt-0.5">0 ⭐</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-200 leading-relaxed">
+            <strong>Cách tích điểm:</strong> Ôn tập (<strong>+5 / +10 / +15⭐</strong>) · Thi thử lần 1 (<strong>+8 / +18 / +25 / +30⭐</strong>) · Luyện lại đề (<strong>+2 / +5⭐</strong>). Đổi quà <strong>không làm giảm</strong> tổng điểm xếp hạng!
+          </div>
+
+          <!-- Đổi tên hiển thị -->
+          <div class="rounded-2xl border border-slate-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-xs sm:text-sm text-slate-900">✏️ Đổi tên hiển thị</div>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">50 ⭐ / lần</span>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="shopRenameInput" maxlength="50" placeholder="Nhập tên hiển thị mới..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-600">
+              <button type="button" id="btnShopRename" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition shrink-0">Đổi (50⭐)</button>
+            </div>
+          </div>
+
+          <!-- Nâng cấp tần suất đăng bài -->
+          <div class="space-y-2">
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900">🚀 Nâng cấp tần suất đăng bài</div>
+            <div id="shopTierList" class="space-y-2"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -9158,8 +9424,81 @@
       let onlineCb = null;
       let configRef = null;
       let configCb = null;
+      let leaderboardRef = null;
+      let leaderboardCb = null;
+      let accountRef = null;
+      let accountCb = null;
+      let watchedUsername = '';
       let seedAttempted = false;
       let syncHooks = {};
+      const ALLOWED_ACTIVITIES = { idle: 1, practice: 1, exam: 1, review: 1, social: 1 };
+
+      function normalizeFbErr(err) {
+        const msg = String((err && err.message) || err || '');
+        const code = String((err && err.code) || '');
+        if (/permission_denied|permission denied/i.test(code) || /permission_denied|permission denied/i.test(msg)) {
+          const e = new Error('Firebase chưa cập nhật Rules mới (dttt_accounts / dttt_leaderboard).');
+          e.code = 'PERMISSION_DENIED';
+          return e;
+        }
+        return err instanceof Error ? err : new Error(msg || 'Lỗi Firebase.');
+      }
+
+      function normalizeUsernameKey(raw) {
+        const u = String(raw || '').trim().toLowerCase();
+        return /^[a-z0-9_]{3,24}$/.test(u) ? u : '';
+      }
+
+      function roundOne(v) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return 0;
+        return Math.round(n * 10) / 10;
+      }
+
+      function buildLeaderboardEntry(acct) {
+        if (!acct || typeof acct !== 'object') return null;
+        const u = normalizeUsernameKey(acct.username);
+        if (!u) return null;
+        const nm = String(acct.name || '').trim().slice(0, 60);
+        if (nm.length < 2) return null;
+        const cls = /^5A[1-4]$/.test(String(acct.className || '')) ? String(acct.className) : '5A3';
+        return {
+          username: u,
+          name: nm,
+          className: cls,
+          totalPoints: Math.max(0, Math.round(Number(acct.totalPoints) || 0)),
+          completedCount: Math.max(0, Math.round(Number(acct.completedCount) || 0)),
+          practiceCount: Math.max(0, Math.round(Number(acct.practiceCount) || 0)),
+          examCount: Math.max(0, Math.round(Number(acct.examCount) || 0)),
+          avgScore: roundOne(acct.avgScore || 0),
+          postTier: Math.min(3, Math.max(0, Math.round(Number(acct.postTier) || 0))),
+          updatedAt: Number(acct.updatedAt) || Date.now()
+        };
+      }
+
+      function sortLeaderboard(list) {
+        return (Array.isArray(list) ? list : [])
+          .filter(x => x && x.username && x.name)
+          .slice()
+          .sort((a, b) => {
+            const dp = (Number(b.totalPoints) || 0) - (Number(a.totalPoints) || 0);
+            if (dp !== 0) return dp;
+            const da = (Number(b.avgScore) || 0) - (Number(a.avgScore) || 0);
+            if (da !== 0) return da;
+            const dc = (Number(b.completedCount) || 0) - (Number(a.completedCount) || 0);
+            if (dc !== 0) return dc;
+            return String(a.name || '').localeCompare(String(b.name || ''), 'vi');
+          });
+      }
+
+      function detachAccountListener() {
+        if (accountRef && accountCb) {
+          try { accountRef.off('value', accountCb); } catch (e) {}
+        }
+        accountRef = null;
+        accountCb = null;
+        watchedUsername = '';
+      }
 
       function detachIncomingListener() {
         if (incomingRef && incomingCb) {
@@ -9194,13 +9533,22 @@
           if (ref.onDisconnect) {
             try { ref.onDisconnect().remove(); } catch (e) {}
           }
+          const act = ALLOWED_ACTIVITIES[currentActor.activity] ? currentActor.activity : 'idle';
+          const actLabel = String(currentActor.activityLabel || '').slice(0, 80);
+          const nowMs = Date.now();
           ref.set({
             key: currentActor.key,
             safeKey: nextSafe,
+            username: normalizeUsernameKey(currentActor.username || ''),
             name: String(currentActor.name || '').slice(0, 100),
             className: String(currentActor.className || '5A3').slice(0, 12),
             role: currentActor.role === 'Giáo viên' ? 'Giáo viên' : 'Học sinh',
-            at: Date.now()
+            activity: act,
+            activityLabel: actLabel,
+            stars: Math.max(0, Math.round(Number(currentActor.stars) || 0)),
+            totalPoints: Math.max(0, Math.round(Number(currentActor.totalPoints) || 0)),
+            updatedAt: nowMs,
+            at: nowMs
           }).catch(() => {});
           presenceSafeKey = nextSafe;
         } catch (e) {}
@@ -9261,6 +9609,7 @@
           if (fbDb && activeCfgSig === sig) {
             writePresenceNow();
             bindIncomingForActor();
+            this.watchAccount(currentActor && currentActor.username ? currentActor.username : '');
             return true;
           }
           await this.disconnect();
@@ -9307,9 +9656,10 @@
             const users = raw && typeof raw === 'object'
               ? Object.values(raw).filter(u => u && u.key && u.name && !isGuestKey(u.key))
               : [];
+            const rankAct = u => (u.role === 'Giáo viên' ? 0 : (u.activity === 'exam' ? 1 : (u.activity === 'practice' ? 2 : (u.activity === 'review' ? 3 : 4))));
             users.sort((a, b) => {
-              if (a.role === 'Giáo viên' && b.role !== 'Giáo viên') return -1;
-              if (b.role === 'Giáo viên' && a.role !== 'Giáo viên') return 1;
+              const ra = rankAct(a) - rankAct(b);
+              if (ra !== 0) return ra;
               return String(a.name).localeCompare(String(b.name), 'vi');
             });
             if (typeof syncHooks.onOnline === 'function') syncHooks.onOnline(users);
@@ -9325,7 +9675,19 @@
           };
           configRef.on('value', configCb);
 
+          leaderboardRef = fbDb.ref('dttt_leaderboard');
+          leaderboardCb = snap => {
+            const raw = snap && snap.val ? snap.val() : null;
+            const list = raw && typeof raw === 'object' ? Object.values(raw).filter(Boolean) : [];
+            const sorted = sortLeaderboard(list);
+            if (typeof syncHooks.onLeaderboard === 'function') syncHooks.onLeaderboard(sorted);
+          };
+          leaderboardRef.on('value', leaderboardCb, err => {
+            if (typeof syncHooks.onLeaderboardError === 'function') syncHooks.onLeaderboardError(normalizeFbErr(err));
+          });
+
           bindIncomingForActor();
+          this.watchAccount(currentActor && currentActor.username ? currentActor.username : '');
           return true;
         },
 
@@ -9340,7 +9702,9 @@
           if (postsRef && postsCb) { try { postsRef.off('value', postsCb); } catch (e) {} }
           if (onlineRef && onlineCb) { try { onlineRef.off('value', onlineCb); } catch (e) {} }
           if (configRef && configCb) { try { configRef.off('value', configCb); } catch (e) {} }
-          connectedRef = connectedCb = postsRef = postsCb = onlineRef = onlineCb = configRef = configCb = null;
+          if (leaderboardRef && leaderboardCb) { try { leaderboardRef.off('value', leaderboardCb); } catch (e) {} }
+          detachAccountListener();
+          connectedRef = connectedCb = postsRef = postsCb = onlineRef = onlineCb = configRef = configCb = leaderboardRef = leaderboardCb = null;
           fbDb = null;
           fbStorage = null;
           activeCfgSig = '';
@@ -9352,15 +9716,47 @@
           }
         },
 
-        setActor(actor) {
-          const prevKey = currentActor ? currentActor.key : '';
-          const prevName = currentActor ? currentActor.name : '';
+        setActor(actor, force) {
+          const prev = currentActor || {};
+          const next = actor || {};
+          const changed = !!force ||
+            prev.key !== next.key ||
+            prev.name !== next.name ||
+            prev.className !== next.className ||
+            prev.role !== next.role ||
+            prev.activity !== next.activity ||
+            prev.activityLabel !== next.activityLabel ||
+            Number(prev.stars || 0) !== Number(next.stars || 0) ||
+            Number(prev.totalPoints || 0) !== Number(next.totalPoints || 0) ||
+            prev.username !== next.username;
           currentActor = actor || null;
           if (!fbDb) return;
-          if (!actor || actor.key !== prevKey || actor.name !== prevName) {
+          if (!actor || changed) {
             writePresenceNow();
             bindIncomingForActor();
+            if (prev.username !== next.username) {
+              this.watchAccount(next.username || '');
+            }
           }
+        },
+
+        watchAccount(username) {
+          const u = normalizeUsernameKey(username);
+          if (!fbDb || !u) {
+            detachAccountListener();
+            return;
+          }
+          if (watchedUsername === u && accountRef) return;
+          detachAccountListener();
+          watchedUsername = u;
+          accountRef = fbDb.ref('dttt_accounts/' + u);
+          accountCb = snap => {
+            const val = snap && snap.val ? snap.val() : null;
+            if (typeof syncHooks.onAccountUpdate === 'function') syncHooks.onAccountUpdate(u, val);
+          };
+          accountRef.on('value', accountCb, err => {
+            if (typeof syncHooks.onLeaderboardError === 'function') syncHooks.onLeaderboardError(normalizeFbErr(err));
+          });
         },
 
         async testConnection(cfg) {
@@ -9526,6 +9922,240 @@
         async setAllowCalls(allow) {
           if (!fbDb) return;
           await fbDb.ref('dttt_config/allowCalls').set(!!allow);
+        },
+
+        async getAccount(username) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          if (!u) return null;
+          try {
+            const snap = await fbDb.ref('dttt_accounts/' + u).once('value');
+            return snap && snap.val ? snap.val() : null;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async upsertLeaderboard(acct) {
+          if (!fbDb) return null;
+          const entry = buildLeaderboardEntry(acct);
+          if (!entry) return null;
+          try {
+            await fbDb.ref('dttt_leaderboard/' + entry.username).set(entry);
+            return entry;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async registerAccount(acct) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(acct && acct.username);
+          if (!u) throw new Error('Tên đăng nhập không hợp lệ.');
+          const nowMs = Date.now();
+          const full = {
+            username: u,
+            name: String(acct.name || '').trim().slice(0, 60),
+            className: /^5A[1-4]$/.test(String(acct.className || '')) ? String(acct.className) : '5A3',
+            pwHash: String(acct.pwHash || ''),
+            stars: Math.max(0, Math.round(Number(acct.stars) || 0)),
+            totalPoints: Math.max(0, Math.round(Number(acct.totalPoints) || 0)),
+            completedCount: Math.max(0, Math.round(Number(acct.completedCount) || 0)),
+            practiceCount: Math.max(0, Math.round(Number(acct.practiceCount) || 0)),
+            examCount: Math.max(0, Math.round(Number(acct.examCount) || 0)),
+            scoreSum: Number(acct.scoreSum) || 0,
+            avgScore: roundOne(acct.avgScore || 0),
+            postTier: Math.min(3, Math.max(0, Math.round(Number(acct.postTier) || 0))),
+            renameCount: Math.max(0, Math.round(Number(acct.renameCount) || 0)),
+            postCounts: (acct.postCounts && typeof acct.postCounts === 'object') ? acct.postCounts : {},
+            lastPostAt: Number(acct.lastPostAt) || 0,
+            createdAt: nowMs,
+            updatedAt: nowMs
+          };
+          try {
+            const ref = fbDb.ref('dttt_accounts/' + u);
+            const res = await ref.transaction(cur => (cur ? undefined : full));
+            if (!res || !res.committed) {
+              const e = new Error('Tên đăng nhập này đã có người sử dụng. Em hãy chọn tên khác nhé!');
+              e.code = 'USERNAME_TAKEN';
+              throw e;
+            }
+            const saved = (res.snapshot && res.snapshot.val) ? (res.snapshot.val() || full) : full;
+            await this.upsertLeaderboard(saved);
+            return saved;
+          } catch (err) {
+            if (err && err.code === 'USERNAME_TAKEN') throw err;
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async updateAccount(username, patch) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          if (!u || !patch || typeof patch !== 'object') return null;
+          try {
+            const clean = stripUndefined(Object.assign({}, patch, { updatedAt: Date.now() }));
+            delete clean.username;
+            await fbDb.ref('dttt_accounts/' + u).update(clean);
+            const updated = await this.getAccount(u);
+            if (updated) await this.upsertLeaderboard(updated);
+            return updated;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async deleteAccount(username) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          if (!u) return false;
+          try {
+            await fbDb.ref('dttt_accounts/' + u).remove();
+            await fbDb.ref('dttt_leaderboard/' + u).remove();
+            await fbDb.ref('dttt_online/' + safeFbKey('u__' + u)).remove().catch(() => {});
+            return true;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async awardPoints(username, info) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          if (!u) return null;
+          const opts = info || {};
+          const dStars = Math.round(Number(opts.deltaStars) || 0);
+          const dTotal = Math.round(Number(opts.deltaTotal) || 0);
+          const isExam = !!opts.isExam;
+          const score10 = Number(opts.score10) || 0;
+          const countsAsAttempt = opts.countsAsAttempt !== false;
+          try {
+            const ref = fbDb.ref('dttt_accounts/' + u);
+            const res = await ref.transaction(cur => {
+              if (!cur || typeof cur !== 'object') return cur;
+              const next = Object.assign({}, cur);
+              next.stars = Math.max(0, Math.round((Number(cur.stars) || 0) + dStars));
+              next.totalPoints = Math.max(0, Math.round((Number(cur.totalPoints) || 0) + dTotal));
+              if (countsAsAttempt) {
+                next.completedCount = (Number(cur.completedCount) || 0) + 1;
+                if (isExam) next.examCount = (Number(cur.examCount) || 0) + 1;
+                else next.practiceCount = (Number(cur.practiceCount) || 0) + 1;
+                next.scoreSum = Math.round(((Number(cur.scoreSum) || ((Number(cur.avgScore) || 0) * (Number(cur.completedCount) || 0))) + score10) * 100) / 100;
+                next.avgScore = roundOne(next.scoreSum / next.completedCount);
+              }
+              next.updatedAt = Date.now();
+              return next;
+            });
+            const updated = res && res.snapshot && res.snapshot.val ? res.snapshot.val() : null;
+            if (updated) await this.upsertLeaderboard(updated);
+            return updated;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async recordPost(username, dateKey, nowMs) {
+          if (!fbDb) return null;
+          const u = normalizeUsernameKey(username);
+          if (!u || !dateKey) return null;
+          const ts = Number(nowMs) || Date.now();
+          try {
+            const ref = fbDb.ref('dttt_accounts/' + u);
+            const res = await ref.transaction(cur => {
+              if (!cur || typeof cur !== 'object') return cur;
+              const next = Object.assign({}, cur);
+              const pc = (cur.postCounts && typeof cur.postCounts === 'object') ? Object.assign({}, cur.postCounts) : {};
+              pc[dateKey] = (Number(pc[dateKey]) || 0) + 1;
+              // Giu toi da 7 ngay gan nhat
+              const keys = Object.keys(pc).sort();
+              while (keys.length > 7) delete pc[keys.shift()];
+              next.postCounts = pc;
+              next.lastPostAt = ts;
+              next.updatedAt = ts;
+              return next;
+            });
+            return res && res.snapshot && res.snapshot.val ? res.snapshot.val() : null;
+          } catch (err) {
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async renameAccount(username, newName, cost) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          const nm = String(newName || '').trim().slice(0, 60);
+          const price = Math.max(0, Math.round(Number(cost) || 0));
+          if (!u || nm.length < 2) throw new Error('Tên hiển thị cần ít nhất 2 ký tự.');
+          let failReason = '';
+          try {
+            const ref = fbDb.ref('dttt_accounts/' + u);
+            const res = await ref.transaction(cur => {
+              if (!cur || typeof cur !== 'object') { failReason = 'NOT_FOUND'; return undefined; }
+              if ((Number(cur.stars) || 0) < price) { failReason = 'INSUFFICIENT_POINTS'; return undefined; }
+              const next = Object.assign({}, cur);
+              next.stars = Math.max(0, Math.round((Number(cur.stars) || 0) - price));
+              next.name = nm;
+              next.renameCount = (Number(cur.renameCount) || 0) + 1;
+              next.updatedAt = Date.now();
+              return next;
+            });
+            if (!res || !res.committed) {
+              const e = new Error(failReason === 'INSUFFICIENT_POINTS' ? 'Chưa đủ điểm khả dụng để đổi tên.' : 'Không tìm thấy tài khoản.');
+              e.code = failReason || 'FAILED';
+              throw e;
+            }
+            const updated = res.snapshot && res.snapshot.val ? res.snapshot.val() : null;
+            if (updated) await this.upsertLeaderboard(updated);
+            return updated;
+          } catch (err) {
+            if (err && (err.code === 'INSUFFICIENT_POINTS' || err.code === 'NOT_FOUND')) throw err;
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async upgradePostTier(username, nextTier, cost) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const u = normalizeUsernameKey(username);
+          const tier = Math.min(3, Math.max(1, Math.round(Number(nextTier) || 1)));
+          const price = Math.max(0, Math.round(Number(cost) || 0));
+          if (!u) throw new Error('Tài khoản không hợp lệ.');
+          let failReason = '';
+          try {
+            const ref = fbDb.ref('dttt_accounts/' + u);
+            const res = await ref.transaction(cur => {
+              if (!cur || typeof cur !== 'object') { failReason = 'NOT_FOUND'; return undefined; }
+              const curTier = Math.max(0, Math.round(Number(cur.postTier) || 0));
+              if (curTier >= tier) { failReason = 'ALREADY_UNLOCKED'; return undefined; }
+              if (curTier !== tier - 1) { failReason = 'WRONG_TIER_ORDER'; return undefined; }
+              if ((Number(cur.stars) || 0) < price) { failReason = 'INSUFFICIENT_POINTS'; return undefined; }
+              const next = Object.assign({}, cur);
+              next.stars = Math.max(0, Math.round((Number(cur.stars) || 0) - price));
+              next.postTier = tier;
+              next.updatedAt = Date.now();
+              return next;
+            });
+            if (!res || !res.committed) {
+              const map = {
+                INSUFFICIENT_POINTS: 'Chưa đủ điểm khả dụng để nâng cấp.',
+                ALREADY_UNLOCKED: 'Tài khoản đã mở cấp này rồi.',
+                WRONG_TIER_ORDER: 'Cần mở lần lượt từng cấp đăng bài.'
+              };
+              const e = new Error(map[failReason] || 'Không thể nâng cấp lúc này.');
+              e.code = failReason || 'FAILED';
+              throw e;
+            }
+            const updated = res.snapshot && res.snapshot.val ? res.snapshot.val() : null;
+            if (updated) await this.upsertLeaderboard(updated);
+            return updated;
+          } catch (err) {
+            if (err && ['INSUFFICIENT_POINTS', 'ALREADY_UNLOCKED', 'WRONG_TIER_ORDER', 'NOT_FOUND'].includes(err.code)) throw err;
+            throw normalizeFbErr(err);
+          }
+        },
+
+        async teacherBonusPoints(username, delta) {
+          const d = Math.round(Number(delta) || 0);
+          return this.awardPoints(username, { deltaStars: d, deltaTotal: d, countsAsAttempt: false });
         }
       };
 
@@ -9758,11 +10388,15 @@
           }
           const me = callHooks.getActor();
           if (!me || isGuestKey(me.key)) {
-            callHooks.onToast('Em hãy nhập họ tên của mình trước khi gọi cho bạn nhé!', 'warn');
+            callHooks.onToast('Em hãy đăng nhập tài khoản trước khi gọi cho bạn nhé!', 'warn');
             return false;
           }
           if (!target || !target.key || safeFbKey(target.key) === safeFbKey(me.key)) {
             callHooks.onToast('Em không thể tự gọi cho chính mình.', 'info');
+            return false;
+          }
+          if (target.activity === 'exam') {
+            callHooks.onToast('Bạn này đang làm bài thi thử, em hãy gọi lại sau nhé!', 'warn');
             return false;
           }
           if (callState.status !== 'idle') {
@@ -10052,6 +10686,8 @@
         encodeConfigParam,
         decodeConfigParam,
         loadFirebaseSdk,
+        buildLeaderboardEntry,
+        sortLeaderboard,
         FirebaseSync,
         CallManager
       };
@@ -10132,9 +10768,84 @@
       return 'h1_' + (h >>> 0).toString(16).padStart(8, '0');
     }
 
+    const LOCAL_ACCOUNTS_KEY = 'dttt_vanphu_v72_local_accounts';
+    const RENAME_COST = 50;
+    const POST_TIERS = [
+      { tier: 0, name: 'Tân binh', cost: 0, daily: 2, cooldownMin: 10 },
+      { tier: 1, name: 'Năng nổ', cost: 60, daily: 4, cooldownMin: 5 },
+      { tier: 2, name: 'Sôi nổi', cost: 150, daily: 8, cooldownMin: 2 },
+      { tier: 3, name: 'Ngôi sao lớp 5', cost: 300, daily: 15, cooldownMin: 1 }
+    ];
+    const FIREBASE_RULES_JSON = "{\n  \"rules\": {\n    \".read\": false,\n    \".write\": false,\n    \"dttt_posts\": {\n      \".read\": true,\n      \"$postId\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'author', 'time']) && newData.child('id').val() === $postId && newData.child('author').isString() && newData.child('author').val().length <= 120 && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 3000)))\"\n      }\n    },\n    \"dttt_online\": {\n      \".read\": true,\n      \"$uid\": {\n        \".write\": true,\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['key', 'name']) && newData.child('name').isString() && newData.child('name').val().length <= 120 && (!newData.child('activity').exists() || (newData.child('activity').isString() && newData.child('activity').val().matches(/^(idle|practice|exam|review|social)$/))))\"\n      }\n    },\n    \"dttt_accounts\": {\n      \".read\": false,\n      \"$username\": {\n        \".read\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'pwHash']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('pwHash').isString() && newData.child('pwHash').val().matches(/^a1_[0-9a-f]{8}$/))\"\n      }\n    },\n    \"dttt_leaderboard\": {\n      \".read\": true,\n      \"$username\": {\n        \".write\": \"$username.matches(/^[a-z0-9_]{3,24}$/)\",\n        \".validate\": \"!newData.exists() || (newData.hasChildren(['username', 'name', 'className', 'totalPoints']) && newData.child('username').val() === $username && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 60 && newData.child('className').isString() && newData.child('className').val().matches(/^5A[1-4]$/) && newData.child('totalPoints').isNumber() && !newData.child('pwHash').exists())\"\n      }\n    },\n    \"dttt_calls\": {\n      \"$toKey\": {\n        \".read\": true,\n        \"$callId\": {\n          \".write\": true,\n          \".validate\": \"!newData.exists() || (newData.hasChildren(['id', 'fromKey', 'toKey', 'status']) && newData.child('status').isString() && newData.child('status').val().matches(/^(ringing|active|declined|ended|busy|missed)$/))\"\n        }\n      }\n    },\n    \"dttt_scores\": {\n      \".read\": false,\n      \"$scoreId\": {\n        \".write\": \"newData.exists() && !data.exists()\",\n        \".validate\": \"newData.hasChildren(['name', 'className', 'score10']) && newData.child('name').isString() && newData.child('name').val().length <= 120\"\n      }\n    },\n    \"dttt_config\": {\n      \".read\": true,\n      \"allowCalls\": {\n        \".write\": true,\n        \".validate\": \"newData.isBoolean()\"\n      }\n    },\n    \"dttt_meta\": {\n      \".read\": true,\n      \"seeded\": {\n        \".write\": \"!data.exists()\",\n        \".validate\": \"newData.isBoolean()\"\n      }\n    }\n  }\n}";
+
+    function normalizeUsername(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    }
+    function hashAccountPw(username, rawPw) {
+      const u = normalizeUsername(username);
+      const s = 'vp_acct_v72#' + u + '#' + String(rawPw == null ? '' : rawPw);
+      let h = 0x811c9dc5;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return 'a1_' + (h >>> 0).toString(16).padStart(8, '0');
+    }
+    function sanitizeAuthForStorage(acct) {
+      if (!acct || typeof acct !== 'object') return null;
+      const u = String(acct.username || '').trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,24}$/.test(u)) return null;
+      const nm = String(acct.name || '').trim().slice(0, 60);
+      if (nm.length < 2) return null;
+      const cls = ['5A1', '5A2', '5A3', '5A4'].includes(acct.className) ? acct.className : '5A3';
+      return {
+        username: u,
+        name: nm,
+        className: cls,
+        stars: Math.max(0, Math.round(Number(acct.stars) || 0)),
+        totalPoints: Math.max(0, Math.round(Number(acct.totalPoints) || 0)),
+        completedCount: Math.max(0, Math.round(Number(acct.completedCount) || 0)),
+        practiceCount: Math.max(0, Math.round(Number(acct.practiceCount) || 0)),
+        examCount: Math.max(0, Math.round(Number(acct.examCount) || 0)),
+        scoreSum: Number(acct.scoreSum) || 0,
+        avgScore: Math.round((Number(acct.avgScore) || 0) * 10) / 10,
+        postTier: Math.min(3, Math.max(0, Math.round(Number(acct.postTier) || 0))),
+        renameCount: Math.max(0, Math.round(Number(acct.renameCount) || 0)),
+        postCounts: (acct.postCounts && typeof acct.postCounts === 'object') ? acct.postCounts : {},
+        lastPostAt: Number(acct.lastPostAt) || 0,
+        syncedRemote: !!acct.syncedRemote
+      };
+    }
+    function loadLocalAccounts() {
+      const raw = safeGet(LOCAL_ACCOUNTS_KEY);
+      if (!raw) return {};
+      try {
+        const d = JSON.parse(raw);
+        return (d && typeof d === 'object') ? d : {};
+      } catch (e) { return {}; }
+    }
+    function saveLocalAccounts(map) {
+      safeSet(LOCAL_ACCOUNTS_KEY, JSON.stringify(map || {}));
+    }
+    function getTodayDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     const state = {
       view: 'home',
       student: { name: '', grade: 5, className: '5A3', stars: 0, streak: 0 },
+      auth: null,
+      leaderboard: [],
+      onlineFilter: 'all',
+      lbClassFilter: 'all',
+      liveActivity: { activity: 'idle', label: 'Đang online' },
+      accountModalTab: 'login',
+      accountBusy: false,
+      fbRulesWarned: false,
       settings: { ttsEnabled: true, ttsRate: 1.0, projectorMode: false },
       teacher: { pinHash: DEFAULT_PIN_HASH, unlocked: false, examOpen: true, showExamAnswers: true, strictMode: true, maxViolations: 3, retakeCooldownMin: 10, requireRuleReview: true, v64AnsMigrated: true, scriptUrl: '', firebaseConfig: null, fbUseStorage: false, allowStudentCalls: true },
       askedSignatures: [],
@@ -10203,6 +10914,15 @@
         if (d.student) Object.assign(state.student, d.student);
         state.student.grade = 5;
         if (!CLASS_LISTS[5].includes(state.student.className)) state.student.className = '5A3';
+        state.auth = d.auth ? sanitizeAuthForStorage(d.auth) : null;
+        if (state.auth) {
+          state.student.name = state.auth.name;
+          state.student.className = state.auth.className;
+          state.student.stars = state.auth.stars;
+        } else {
+          state.student.name = '';
+          state.student.stars = 0;
+        }
         if (d.settings) Object.assign(state.settings, d.settings);
         if (d.teacher) {
           state.teacher.pinHash = d.teacher.pinHash || (d.teacher.pin ? hashPin(d.teacher.pin) : DEFAULT_PIN_HASH);
@@ -10231,6 +10951,7 @@
     function savePersistedState() {
       safeSet(STORAGE_KEY, JSON.stringify({
         student: state.student,
+        auth: state.auth ? sanitizeAuthForStorage(state.auth) : null,
         settings: state.settings,
         teacher: {
           pinHash: state.teacher.pinHash,
@@ -10494,41 +11215,295 @@
       }
     }
 
-    function ensureStudentName() {
-      const inp = document.getElementById('inputStudentName');
-      if (inp && inp.value.trim()) {
-        state.student.name = inp.value.trim();
-        state.student.grade = 5;
-        const clsSel = document.getElementById('selectStudentClass');
-        if (clsSel && clsSel.value) state.student.className = clsSel.value;
-        savePersistedState();
-        updateHomeStats();
-      }
-      const hasName = !!(state.student.name && state.student.name.trim().length >= 2);
-      return hasName || !!state.teacher.unlocked || !!state.previewSession;
+    function isStudentLoggedIn() {
+      return !!(state.auth && typeof state.auth.username === 'string' && /^[a-z0-9_]{3,24}$/.test(state.auth.username));
     }
+    function canActAsUser() {
+      return isStudentLoggedIn() || !!state.teacher.unlocked;
+    }
+    function applyAuthSession(acct, syncedRemote) {
+      const clean = sanitizeAuthForStorage(acct);
+      if (clean) {
+        if (typeof syncedRemote === 'boolean') clean.syncedRemote = syncedRemote;
+        state.auth = clean;
+        state.student.name = clean.name;
+        state.student.className = clean.className;
+        state.student.stars = clean.stars;
+        state.previewSession = false;
+      } else {
+        state.auth = null;
+        state.student.name = '';
+        state.student.stars = 0;
+        state.previewSession = false;
+      }
+      savePersistedState();
+      updateHomeStats();
+      renderGlobalLiveStrip();
+      renderHomeLiveBoard();
+      if (state.view === 'social') renderSocialModal();
+      if (document.getElementById('accountModal') && !document.getElementById('accountModal').classList.contains('hidden')) {
+        renderAccountModal();
+      }
+      if (state.teacher.unlocked) renderTeacherAccounts();
+      syncFirebaseActorPresence(true);
+    }
+    function refreshLocalLeaderboardIfNeeded() {
+      const fbApi = getFbApi();
+      if (getSocialBackend() === 'firebase' && fbApi && fbApi.FirebaseSync && fbApi.FirebaseSync.isReady()) return;
+      const map = loadLocalAccounts();
+      const entries = Object.values(map).map(a => fbApi && fbApi.buildLeaderboardEntry ? fbApi.buildLeaderboardEntry(a) : null).filter(Boolean);
+      state.leaderboard = fbApi && fbApi.sortLeaderboard ? fbApi.sortLeaderboard(entries) : entries;
+    }
+    function getMyLeaderboardRank() {
+      if (!isStudentLoggedIn()) return null;
+      const idx = (state.leaderboard || []).findIndex(x => x && x.username === state.auth.username);
+      return idx >= 0 ? idx + 1 : null;
+    }
+    function getPostTierObj(tierIdx) {
+      const i = Math.min(POST_TIERS.length - 1, Math.max(0, Math.round(Number(tierIdx) || 0)));
+      return POST_TIERS[i];
+    }
+    function getPostQuotaStatus() {
+      if (state.teacher.unlocked) {
+        return { unlimited: true, allowed: true, needLogin: false, tier: POST_TIERS[3], usedToday: 0, daily: Infinity, remainToday: Infinity, waitSec: 0, waitMin: 0 };
+      }
+      if (!isStudentLoggedIn()) {
+        return { unlimited: false, allowed: false, needLogin: true, tier: POST_TIERS[0], usedToday: 0, daily: POST_TIERS[0].daily, remainToday: POST_TIERS[0].daily, waitSec: 0, waitMin: 0 };
+      }
+      const tier = getPostTierObj(state.auth.postTier);
+      const today = getTodayDateKey();
+      const usedToday = Math.max(0, Math.round(Number((state.auth.postCounts && state.auth.postCounts[today]) || 0)));
+      const lastPostAt = Number(state.auth.lastPostAt) || 0;
+      const waitMs = lastPostAt > 0 ? Math.max(0, tier.cooldownMin * 60000 - (Date.now() - lastPostAt)) : 0;
+      const waitSec = Math.ceil(waitMs / 1000);
+      const waitMin = Math.ceil(waitMs / 60000);
+      return {
+        unlimited: false,
+        allowed: usedToday < tier.daily && waitMs === 0,
+        needLogin: false,
+        tier,
+        usedToday,
+        daily: tier.daily,
+        remainToday: Math.max(0, tier.daily - usedToday),
+        waitSec,
+        waitMin
+      };
+    }
+    function checkPostQuotaOrToast() {
+      const q = getPostQuotaStatus();
+      if (q.unlimited || q.allowed) return true;
+      if (q.needLogin) {
+        openAccountModal('login', 'Vui lòng đăng nhập hoặc tạo tài khoản để đăng bài.');
+        return false;
+      }
+      if (q.usedToday >= q.daily) {
+        showToast(`Hôm nay em đã đăng đủ ${q.daily}/${q.daily} bài (${q.tier.name}). Hãy tích điểm để nâng cấp tần suất đăng bài!`, 'warn');
+        openAccountModal('shop', `Em đã đạt giới hạn ${q.daily} bài/ngày của ${q.tier.name}. Nâng cấp để đăng nhiều hơn!`);
+        return false;
+      }
+      const waitTxt = q.waitSec >= 60 ? `${q.waitMin} phút` : `${q.waitSec} giây`;
+      showToast(`Vui lòng chờ ${waitTxt} nữa mới đăng bài tiếp (hoặc nâng cấp trong Cửa hàng điểm).`, 'warn');
+      return false;
+    }
+    function recordPostQuotaAfterSuccess() {
+      if (state.teacher.unlocked || !isStudentLoggedIn()) return;
+      const today = getTodayDateKey();
+      const nowMs = Date.now();
+      const pc = Object.assign({}, state.auth.postCounts || {});
+      pc[today] = (Number(pc[today]) || 0) + 1;
+      state.auth.postCounts = pc;
+      state.auth.lastPostAt = nowMs;
+      savePersistedState();
+      renderHomeAuthCard();
+      renderSocialQuotaBar();
+      const fbApi = getFbApi();
+      if (getSocialBackend() === 'firebase' && fbApi && fbApi.FirebaseSync && fbApi.FirebaseSync.isReady() && state.auth.syncedRemote) {
+        fbApi.FirebaseSync.recordPost(state.auth.username, today, nowMs).catch(() => {});
+      } else {
+        const map = loadLocalAccounts();
+        const cur = map[state.auth.username];
+        if (cur) {
+          cur.postCounts = pc;
+          cur.lastPostAt = nowMs;
+          cur.updatedAt = nowMs;
+          saveLocalAccounts(map);
+        }
+      }
+    }
+    function computeEarnedPoints({ mode, score10, isRetry = false, isRetake = false, isPreview = false }) {
+      if (isPreview) return 0;
+      const sc = Number(score10) || 0;
+      if (sc <= 0) return 0;
+      if (mode === 'practice') {
+        if (isRetry) return 0;
+        if (sc >= 8) return 15;
+        if (sc >= 5) return 10;
+        return 5;
+      }
+      // exam
+      if (isRetake) {
+        return sc >= 8 ? 5 : 2;
+      }
+      if (sc >= 9) return 30;
+      if (sc >= 8) return 25;
+      if (sc >= 5) return 18;
+      return 8;
+    }
+    function awardPointsToCurrentAccount({ deltaStars, deltaTotal, isExam, score10, countsAsAttempt = true }) {
+      if (!isStudentLoggedIn()) return;
+      const a = state.auth;
+      const dS = Math.round(Number(deltaStars) || 0);
+      const dT = Math.round(Number(deltaTotal) || 0);
+      a.stars = Math.max(0, (Number(a.stars) || 0) + dS);
+      a.totalPoints = Math.max(0, (Number(a.totalPoints) || 0) + dT);
+      if (countsAsAttempt) {
+        a.completedCount = (Number(a.completedCount) || 0) + 1;
+        if (isExam) a.examCount = (Number(a.examCount) || 0) + 1;
+        else a.practiceCount = (Number(a.practiceCount) || 0) + 1;
+        a.scoreSum = Math.round(((Number(a.scoreSum) || 0) + (Number(score10) || 0)) * 100) / 100;
+        a.avgScore = roundDec(a.scoreSum / a.completedCount, 1);
+      }
+      state.student.stars = a.stars;
+      savePersistedState();
+      const fbApi = getFbApi();
+      if (getSocialBackend() === 'firebase' && fbApi && fbApi.FirebaseSync && fbApi.FirebaseSync.isReady() && a.syncedRemote) {
+        fbApi.FirebaseSync.awardPoints(a.username, {
+          deltaStars: dS, deltaTotal: dT, isExam: !!isExam, score10: Number(score10) || 0, countsAsAttempt
+        }).catch(err => {
+          if (err && err.code === 'PERMISSION_DENIED') notifyFbRulesNeeded();
+        });
+      } else {
+        const map = loadLocalAccounts();
+        if (map[a.username]) {
+          Object.assign(map[a.username], {
+            stars: a.stars, totalPoints: a.totalPoints, completedCount: a.completedCount,
+            practiceCount: a.practiceCount, examCount: a.examCount, scoreSum: a.scoreSum,
+            avgScore: a.avgScore, updatedAt: Date.now()
+          });
+          saveLocalAccounts(map);
+        }
+        refreshLocalLeaderboardIfNeeded();
+      }
+      updateHomeStats();
+      renderGlobalLiveStrip();
+      renderHomeLiveBoard();
+      syncFirebaseActorPresence(true);
+    }
+    function notifyFbRulesNeeded() {
+      if (state.fbRulesWarned) return;
+      state.fbRulesWarned = true;
+      showToast('Firebase chưa cập nhật Rules mới (dttt_accounts / dttt_leaderboard). Thầy mở Giáo viên → "Chép Rules Firebase mới" và dán vào Realtime Database → Rules → Publish!', 'error');
+    }
+    function computeLiveActivity() {
+      if (state.view === 'exam-take' && state.activeExam) {
+        const t = (state.activeExam.exam && state.activeExam.exam.title) ? state.activeExam.exam.title.slice(0, 38) : 'Đề thi thử';
+        return { activity: 'exam', label: t };
+      }
+      if (state.view === 'practice-play' && state.activePractice) {
+        const sub = getSubject(state.activePractice.subject);
+        const sc = (state.activePractice.scopeTxt || 'Ôn tập').slice(0, 26);
+        return { activity: 'practice', label: `${sub ? sub.name : 'Ôn tập'} · ${sc}` };
+      }
+      if (state.view === 'practice-review') {
+        const sub = state.prViewMeta ? getSubject(state.prViewMeta.subject) : null;
+        return { activity: 'review', label: sub ? sub.name : 'Quy tắc & ghi nhớ' };
+      }
+      if (state.view === 'social') return { activity: 'social', label: 'Góc Giao lưu' };
+      return { activity: 'idle', label: 'Đang online' };
+    }
+    function setAccountError(msg) {
+      const box = document.getElementById('accErrorBox');
+      if (!box) return;
+      if (msg) { box.textContent = msg; box.classList.remove('hidden'); }
+      else { box.textContent = ''; box.classList.add('hidden'); }
+    }
+    function openAccountModal(tab = 'login', notice = '') {
+      state.accountModalTab = (tab === 'register' || tab === 'shop') ? tab : 'login';
+      const modal = document.getElementById('accountModal');
+      const nEl = document.getElementById('accountModalNotice');
+      if (nEl) {
+        if (notice) { nEl.textContent = notice; nEl.classList.remove('hidden'); }
+        else { nEl.textContent = ''; nEl.classList.add('hidden'); }
+      }
+      setAccountError('');
+      renderAccountModal();
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.getElementById('mobileMenuDrawer') && document.getElementById('mobileMenuDrawer').classList.add('hidden');
+        refreshIcons();
+        setTimeout(() => {
+          const focusId = state.accountModalTab === 'register' ? 'accRegUser' : (state.accountModalTab === 'login' ? 'accLoginUser' : '');
+          const el = focusId ? document.getElementById(focusId) : null;
+          if (el) el.focus();
+        }, 40);
+      }
+    }
+    function renderAccountModal() {
+      const tab = state.accountModalTab || 'login';
+      document.querySelectorAll('.acc-tab-btn').forEach(btn => {
+        const act = btn.dataset.accTab === tab;
+        btn.className = `acc-tab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition ${act ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+      });
+      const pLog = document.getElementById('accPaneLogin');
+      const pReg = document.getElementById('accPaneRegister');
+      const pShop = document.getElementById('accPaneShop');
+      if (pLog) pLog.classList.toggle('hidden', tab !== 'login');
+      if (pReg) pReg.classList.toggle('hidden', tab !== 'register');
+      if (pShop) pShop.classList.toggle('hidden', tab !== 'shop');
 
-    function requireStudentName(onReady) {
-      if (ensureStudentName()) {
+      const logged = isStudentLoggedIn();
+      const sGuard = document.getElementById('shopGuestGuard');
+      const sCont = document.getElementById('shopContent');
+      if (sGuard) sGuard.classList.toggle('hidden', logged);
+      if (sCont) sCont.classList.toggle('hidden', !logged);
+      if (logged) {
+        const a = state.auth;
+        const sp = document.getElementById('shopBalanceSpend');
+        const tot = document.getElementById('shopBalanceTotal');
+        const rInp = document.getElementById('shopRenameInput');
+        if (sp) sp.textContent = `${a.stars} ⭐`;
+        if (tot) tot.textContent = `${a.totalPoints} ⭐`;
+        if (rInp && !rInp.value) rInp.placeholder = `Hiện tại: ${a.name}`;
+        const curTier = Math.max(0, Math.round(Number(a.postTier) || 0));
+        const tList = document.getElementById('shopTierList');
+        if (tList) {
+          tList.innerHTML = POST_TIERS.map(t => {
+            const owned = t.tier <= curTier;
+            const isNext = t.tier === curTier + 1;
+            const canAfford = a.stars >= t.cost;
+            let rightHtml = '';
+            if (owned) {
+              rightHtml = `<span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-[11px] font-extrabold shrink-0">${t.tier === curTier ? '✓ Đang dùng' : 'Đã mở'}</span>`;
+            } else if (isNext) {
+              rightHtml = `<button type="button" data-upgrade-tier="${t.tier}" ${canAfford ? '' : 'disabled'} class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition shrink-0 ${canAfford ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-200 text-slate-500 cursor-not-allowed'}">Nâng cấp (${t.cost}⭐)</button>`;
+            } else {
+              rightHtml = `<span class="px-2 py-1 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-bold shrink-0">Cần Cấp ${t.tier - 1}</span>`;
+            }
+            return `<div class="flex items-center justify-between gap-2 rounded-2xl border p-3 ${t.tier === curTier ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'}">
+              <div class="leading-tight min-w-0">
+                <div class="font-extrabold text-xs text-slate-900">Cấp ${t.tier}: ${esc(t.name)}${t.cost > 0 ? ` <span class="text-amber-700">(${t.cost}⭐)</span>` : ' <span class="text-slate-400">(Miễn phí)</span>'}</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Tối đa <strong>${t.daily} bài/ngày</strong> · Chờ <strong>${t.cooldownMin} phút</strong> giữa 2 bài</div>
+              </div>
+              ${rightHtml}
+            </div>`;
+          }).join('');
+        }
+      }
+    }
+    function requireAccount(onReady, tab = 'login', notice = 'Vui lòng đăng nhập hoặc tạo tài khoản học sinh để bắt đầu!') {
+      if (canActAsUser()) {
         if (typeof onReady === 'function') onReady();
         return true;
       }
       state.pendingStartAction = typeof onReady === 'function' ? onReady : null;
-      const modal = document.getElementById('namePromptModal');
-      const mName = document.getElementById('modalStudentName');
-      const mCls = document.getElementById('modalStudentClass');
-      const mErr = document.getElementById('modalNameError');
-      if (mName) mName.value = state.student.name || '';
-      if (mCls) mCls.value = CLASS_LISTS[5].includes(state.student.className) ? state.student.className : '5A3';
-      if (mErr) mErr.classList.add('hidden');
-      if (modal) {
-        modal.classList.remove('hidden');
-        setTimeout(() => { if (mName) mName.focus(); }, 40);
-        refreshIcons();
-      } else {
-        showToast('Em hãy nhập Họ và tên trước khi bắt đầu làm bài nhé!', 'warn');
-      }
+      openAccountModal(tab, notice);
       return false;
+    }
+    function ensureStudentName() {
+      return canActAsUser();
+    }
+    function requireStudentName(onReady) {
+      return requireAccount(onReady, 'login', 'Bắt buộc đăng nhập hoặc tạo tài khoản học sinh mới được làm bài!');
     }
 
     // ==================== 13. DIEU HUONG VIEW & MODAL ====================
@@ -10575,6 +11550,10 @@
       if (viewName !== 'practice-play' && viewName !== 'exam-take') {
         document.getElementById('floatingCalc').classList.add('hidden');
       }
+      const strip = document.getElementById('globalLiveStrip');
+      if (strip) strip.classList.toggle('hidden', viewName === 'exam-take');
+      state.liveActivity = computeLiveActivity();
+      syncFirebaseActorPresence(true);
       if (viewName === 'home') renderHome();
       if (viewName === 'practice-setup') renderPracticeSetup();
       if (viewName === 'exam-hub') renderExamHub();
@@ -10613,6 +11592,8 @@
 
     // ==================== 13B. CHONG NHO DAP AN & XAO TRON ====================
     function getStudentKey() {
+      if (isStudentLoggedIn()) return `u__${state.auth.username}`;
+      if (state.teacher.unlocked) return 'gv__admin';
       const nm = normText(state.student.name || '');
       const cls = normText(state.student.className || '5a3');
       return nm ? `${nm}__${cls}` : '';
@@ -10822,22 +11803,18 @@
       state.student.grade = 5;
       populateClassSelect(5, state.student.className);
 
-      const greet = document.getElementById('studentGreetingBanner');
       const gText = document.getElementById('studentGreetingText');
-      if (state.student.name) {
-        greet.classList.remove('hidden');
-        gText.textContent = `Xin chào ${state.student.name} — Lớp ${state.student.className}!`;
-      } else {
-        greet.classList.add('hidden');
-      }
+      if (gText) gText.textContent = state.student.name ? `Xin chào ${state.student.name} — Lớp ${state.student.className}!` : '';
+      renderHomeAuthCard();
 
-      const mine = state.submissions;
-      document.getElementById('statDoneCount').textContent = String(mine.length);
-      document.getElementById('statStars').textContent = `${state.student.stars} ⭐`;
-      if (mine.length > 0) {
-        const avg = mine.reduce((s, x) => s + (Number(x.score10) || 0), 0) / mine.length;
-        document.getElementById('statAvgScore').textContent = fmtVN(roundDec(avg, 1));
+      if (isStudentLoggedIn()) {
+        const a = state.auth;
+        document.getElementById('statDoneCount').textContent = String(a.completedCount || 0);
+        document.getElementById('statStars').textContent = `${a.stars || 0} ⭐`;
+        document.getElementById('statAvgScore').textContent = (a.completedCount > 0) ? fmtVN(roundDec(a.avgScore || 0, 1)) : '—';
       } else {
+        document.getElementById('statDoneCount').textContent = '0';
+        document.getElementById('statStars').textContent = '0 ⭐';
         document.getElementById('statAvgScore').textContent = '—';
       }
       document.getElementById('homeGradePill').textContent = 'Chương trình Lớp 5 · KNTT';
@@ -10845,9 +11822,180 @@
       document.getElementById('socialBadge').textContent = String(state.socialPosts.length);
     }
 
+    function renderActivityPill(u) {
+      if (!u) return '';
+      if (u.role === 'Giáo viên') {
+        return '<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Giáo viên</span>';
+      }
+      const act = u.activity || 'idle';
+      const lbl = u.activityLabel ? ` · ${esc(String(u.activityLabel).slice(0, 26))}` : '';
+      if (act === 'exam') return `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">📝 Đang thi${lbl}</span>`;
+      if (act === 'practice') return `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">✍️ Đang ôn${lbl}</span>`;
+      if (act === 'review') return `<span class="px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold">📖 Xem quy tắc</span>`;
+      if (act === 'social') return `<span class="px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">💬 Giao lưu</span>`;
+      return '<span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">🟢 Online</span>';
+    }
+
+    function renderHomeAuthCard() {
+      const guest = document.getElementById('homeAuthGuestBox');
+      const userBox = document.getElementById('homeAuthUserBox');
+      const stripBtn = document.getElementById('btnLiveStripAuth');
+      const logged = isStudentLoggedIn();
+      if (guest) guest.classList.toggle('hidden', logged);
+      if (userBox) userBox.classList.toggle('hidden', !logged);
+      if (logged) {
+        const a = state.auth;
+        const rank = getMyLeaderboardRank();
+        const tier = getPostTierObj(a.postTier);
+        const av = document.getElementById('homeUserAvatar');
+        const nm = document.getElementById('homeUserName');
+        const mt = document.getElementById('homeUserMeta');
+        const qt = document.getElementById('homeUserQuota');
+        if (av) av.textContent = (a.name || 'H').charAt(0).toUpperCase();
+        if (nm) nm.textContent = a.name;
+        if (mt) mt.textContent = `@${a.username} · Lớp ${a.className} · ${rank ? `Hạng #${rank}` : 'Chưa có hạng'} · Tổng ${a.totalPoints}⭐`;
+        if (qt) {
+          const qs = getPostQuotaStatus();
+          qt.textContent = `Đăng bài: Cấp ${tier.tier} (${tier.name}) · Hôm nay ${qs.usedToday}/${tier.daily} bài · Chờ ${tier.cooldownMin}p`;
+        }
+        if (stripBtn) stripBtn.textContent = `${a.name.split(' ').slice(-1)[0]} · ${a.stars}⭐`;
+      } else if (state.teacher.unlocked) {
+        if (stripBtn) stripBtn.textContent = 'GV đang mở khóa';
+      } else {
+        if (stripBtn) stripBtn.textContent = 'Đăng nhập';
+      }
+    }
+
+    function renderGlobalLiveStrip() {
+      const strip = document.getElementById('globalLiveStrip');
+      if (strip) strip.classList.toggle('hidden', state.view === 'exam-take');
+      const users = state.socialOnlineUsers || [];
+      const working = users.filter(u => u && (u.activity === 'practice' || u.activity === 'exam')).length;
+      const oEl = document.getElementById('liveStripOnline');
+      const wEl = document.getElementById('liveStripWorking');
+      const tEl = document.getElementById('liveStripTop3');
+      if (oEl) oEl.textContent = String(users.length);
+      if (wEl) wEl.textContent = String(working);
+      if (tEl) {
+        const top3 = (state.leaderboard || []).slice(0, 3);
+        const medals = ['🥇', '🥈', '🥉'];
+        if (!top3.length) {
+          tEl.textContent = 'Chưa có học sinh trên bảng xếp hạng';
+        } else {
+          tEl.textContent = top3.map((u, i) => `${medals[i]} ${u.name} (${u.totalPoints}⭐)`).join(' · ');
+        }
+      }
+      renderHomeAuthCard();
+    }
+
+    function renderHomeLiveBoard() {
+      // 1. Online & working card
+      const users = state.socialOnlineUsers || [];
+      const workingUsers = users.filter(u => u && (u.activity === 'practice' || u.activity === 'exam'));
+      const oCnt = document.getElementById('homeOnlineCount');
+      const wCnt = document.getElementById('homeWorkingCount');
+      if (oCnt) oCnt.textContent = `${users.length} online`;
+      if (wCnt) wCnt.textContent = `${workingUsers.length} đang làm`;
+      const fAll = document.getElementById('homeOnlineFilterAll');
+      const fWork = document.getElementById('homeOnlineFilterWork');
+      if (fAll && fWork) {
+        const isWork = state.onlineFilter === 'working';
+        fAll.className = `px-3 py-1 rounded-full text-xs font-extrabold transition ${!isWork ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        fWork.className = `px-3 py-1 rounded-full text-xs font-extrabold transition ${isWork ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+      }
+      const oList = document.getElementById('homeOnlineList');
+      if (oList) {
+        const backend = getSocialBackend();
+        if (backend !== 'firebase') {
+          oList.innerHTML = '<div class="text-xs text-slate-500 bg-slate-50 rounded-2xl p-3 border border-slate-200 text-center">Bật <strong>Firebase</strong> trong mục Giáo viên để xem học sinh online và đang làm bài theo thời gian thực.</div>';
+        } else {
+          const shown = state.onlineFilter === 'working' ? workingUsers : users;
+          if (!shown.length) {
+            oList.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 rounded-2xl p-4 border border-dashed border-slate-200 text-center">${state.onlineFilter === 'working' ? 'Hiện chưa có bạn nào đang làm bài.' : 'Chưa có tài khoản nào đang trực tuyến.'}</div>`;
+          } else {
+            const fbApi = getFbApi();
+            const me = getSocialActor();
+            const meSafe = fbApi.safeFbKey(me.key);
+            const meGuest = fbApi.isGuestKey(me.key);
+            const callsAllowed = state.socialRemoteAllowCalls !== false;
+            oList.innerHTML = shown.map(u => {
+              const isMe = fbApi.safeFbKey(u.key) === meSafe;
+              const isExam = u.activity === 'exam';
+              const canCall = callsAllowed && !meGuest && !isMe && !isExam;
+              const avCls = u.role === 'Giáo viên' ? 'bg-brand-600' : (isExam ? 'bg-rose-600' : (u.activity === 'practice' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600'));
+              return `<div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-8 h-8 rounded-full ${avCls} text-white font-black text-xs flex items-center justify-center shrink-0">${esc((u.name || 'H').charAt(0).toUpperCase())}</div>
+                  <div class="min-w-0 leading-tight space-y-0.5">
+                    <div class="text-xs font-extrabold text-slate-900 truncate">${esc(u.name)}${isMe ? ' <span class="text-slate-400 font-semibold">(Bạn)</span>' : ''}</div>
+                    <div class="flex flex-wrap items-center gap-1">${renderActivityPill(u)}</div>
+                  </div>
+                </div>
+                ${canCall ? `<div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-call-audio="${esc(u.key)}" class="w-7 h-7 rounded-full bg-emerald-100 hover:bg-emerald-500 hover:text-white text-emerald-800 text-xs flex items-center justify-center transition" title="Gọi thoại">📞</button>
+                  <button type="button" data-call-video="${esc(u.key)}" class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-600 hover:text-white text-blue-800 text-xs flex items-center justify-center transition" title="Gọi video">📹</button>
+                </div>` : ''}
+              </div>`;
+            }).join('');
+          }
+        }
+      }
+
+      // 2. Leaderboard card
+      const allLb = state.leaderboard || [];
+      const clsFilter = state.lbClassFilter || 'all';
+      const sel = document.getElementById('homeLbClassFilter');
+      if (sel && sel.value !== clsFilter) sel.value = clsFilter;
+      const filtered = clsFilter === 'all' ? allLb : allLb.filter(x => x && x.className === clsFilter);
+      const totalSubs = filtered.reduce((s, x) => s + (Number(x.completedCount) || 0), 0);
+      const sumEl = document.getElementById('homeLbSummary');
+      if (sumEl) sumEl.textContent = `${filtered.length} tài khoản · ${totalSubs} lượt làm · Tự động cập nhật`;
+      const tbody = document.getElementById('homeLeaderboardBody');
+      const mineBox = document.getElementById('homeLeaderboardMine');
+      const myUser = isStudentLoggedIn() ? state.auth.username : '';
+      const onlineKeys = new Set((state.socialOnlineUsers || []).map(u => u && u.key));
+      if (tbody) {
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-6 text-center text-slate-500">Chưa có học sinh nào trên bảng xếp hạng. Tạo tài khoản và làm bài để lên Top đầu nhé!</td></tr>';
+        } else {
+          tbody.innerHTML = filtered.slice(0, 10).map((u, i) => {
+            const isMe = myUser && u.username === myUser;
+            const isOn = onlineKeys.has('u__' + u.username);
+            const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
+            return `<tr class="${isMe ? 'bg-amber-50/90' : (i % 2 === 1 ? 'bg-slate-50/50' : '')}">
+              <td class="px-3 py-2 text-center font-black text-slate-900">${medal}</td>
+              <td class="px-3 py-2 font-extrabold text-slate-900">
+                <span class="inline-flex items-center gap-1.5">
+                  ${isOn ? '<span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Đang online"></span>' : ''}
+                  <span>${esc(u.name)}</span>
+                  ${isMe ? '<span class="px-1.5 py-0.2 rounded bg-amber-200 text-amber-950 text-[10px] font-black">Bạn</span>' : ''}
+                </span>
+              </td>
+              <td class="px-2 py-2 text-center font-bold text-slate-600">${esc(u.className)}</td>
+              <td class="px-3 py-2 text-center font-black text-emerald-700">${u.totalPoints || 0} ⭐</td>
+              <td class="px-2 py-2 text-center font-bold text-blue-700">${u.completedCount > 0 ? fmtVN(roundDec(u.avgScore || 0, 1)) : '—'}</td>
+              <td class="px-2 py-2 text-center font-semibold text-slate-600">${u.completedCount || 0}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+      if (mineBox) {
+        const myIdx = myUser ? filtered.findIndex(x => x && x.username === myUser) : -1;
+        if (myIdx >= 10) {
+          const u = filtered[myIdx];
+          mineBox.innerHTML = `<span>Thứ hạng của em: <strong>#${myIdx + 1}</strong> · ${esc(u.name)} (${esc(u.className)})</span><span><strong>${u.totalPoints || 0} ⭐</strong> · TB ${u.completedCount > 0 ? fmtVN(roundDec(u.avgScore || 0, 1)) : '—'} · ${u.completedCount || 0} lượt</span>`;
+          mineBox.classList.remove('hidden');
+        } else {
+          mineBox.classList.add('hidden');
+        }
+      }
+    }
+
     function renderHome() {
       updateCountdown();
       updateHomeStats();
+      renderGlobalLiveStrip();
+      renderHomeLiveBoard();
 
       // Kiểm tra bài thi nháp đang dở
       const draftRaw = safeGet(DRAFT_KEY);
@@ -11882,8 +13030,7 @@
     }
 
     function launchPracticeWithQuestions({ grade, subject, scopeTxt, mode, questions, isRetry = false, pracCfg = null }) {
-      const hasName = !!(state.student.name && state.student.name.trim().length >= 2);
-      const isPreview = !hasName;
+      const isPreview = !isStudentLoggedIn();
       const prepared = questions.map(q => q._alreadyPrepared ? q : prepareQuestionForAttempt(q, isRetry));
       if (!isPreview && !isRetry) {
         prepared.forEach(q => {
@@ -11911,7 +13058,7 @@
       return window.__DTTT_LESSON_RULES || { LESSON_RULES: [], getRulesForPractice: () => [] };
     }
     function isRuleReviewBypass() {
-      return !!(state.teacher.unlocked || !(state.student.name && state.student.name.trim().length >= 2));
+      return !!state.teacher.unlocked;
     }
     function getPrScopeLabel(meta) {
       if (!meta) return '';
@@ -12373,8 +13520,7 @@
       const score10 = max > 0 ? roundDec((earned / max) * 10, 1) : 0;
       const isPreview = !!ap.isPreview;
       const isRetry = !!ap.isRetry;
-      const bonus = (isPreview || isRetry) ? 0 : Math.round(score10);
-      if (!isPreview && !isRetry) state.student.stars += bonus;
+      const bonus = computeEarnedPoints({ mode: 'practice', score10, isRetry, isPreview });
       const sub = getSubject(ap.subject);
       const elapsed = Math.round((Date.now() - ap.startTime) / 1000);
       const title = `Ôn ${sub.name} ${ap.grade} (${ap.scopeTxt})`;
@@ -12386,7 +13532,17 @@
         };
         state.submissions.unshift(rec);
         recordWeakTopicsFromItems(items, isPreview, ap.subject);
+        awardPointsToCurrentAccount({
+          deltaStars: bonus,
+          deltaTotal: bonus,
+          isExam: false,
+          score10,
+          countsAsAttempt: !isRetry
+        });
         savePersistedState();
+        if (bonus > 0) {
+          showToast(`+${bonus} điểm tích lũy! (Khả dụng: ${state.auth.stars}⭐ · Xếp hạng: ${state.auth.totalPoints}⭐)`, 'success');
+        }
       }
 
       state.lastResult = {
@@ -12519,12 +13675,11 @@
       }
       const baseEx = (resumeData && resumeData.examSnapshot) || ALL_EXAMS.find(e => e.id === examId);
       if (!baseEx) return;
-      if (!resumeData && !skipNameCheck && !ensureStudentName()) {
-        requireStudentName(() => startExam(examId, null, true, opts));
+      if (!canActAsUser()) {
+        requireStudentName(() => startExam(examId, resumeData, true, opts));
         return;
       }
-      const hasName = !!(state.student.name && state.student.name.trim().length >= 2);
-      const isPreview = !hasName || !!opts.isPrint;
+      const isPreview = !isStudentLoggedIn() || !!opts.isPrint;
       const st = (!isPreview && !resumeData) ? getExamRetakeStatus(baseEx.id) : { blocked: false, locked: false, remainMin: 0, att: null };
 
       // Chống học sinh vừa xem đáp án đã bấm làm lại ngay
@@ -12906,8 +14061,8 @@
       const attemptNo = prevAtt ? prevAtt.attempts + 1 : 1;
       const isRetake = attemptNo > 1;
       const officialScore = prevAtt ? prevAtt.firstScore : score10;
-      const bonus = (isPreview || isRetake) ? 0 : Math.max(2, Math.round(score10));
-      if (!isPreview && !isRetake) state.student.stars += bonus;
+      const scoreForPoints = (ex.isVietnamese && totalPossible === 7) ? roundDec((autoEarned / 7) * 10, 1) : score10;
+      const bonus = computeEarnedPoints({ mode: 'exam', score10: scoreForPoints, isRetake, isPreview });
 
       const rec = {
         id: `sub_${Date.now()}`, examId: ex.id, time: nowLabel(),
@@ -12928,7 +14083,17 @@
           };
         }
         state.submissions.unshift(rec);
+        awardPointsToCurrentAccount({
+          deltaStars: bonus,
+          deltaTotal: bonus,
+          isExam: true,
+          score10: scoreForPoints,
+          countsAsAttempt: !isRetake
+        });
         savePersistedState();
+        if (bonus > 0) {
+          showToast(`+${bonus} điểm tích lũy! (Khả dụng: ${state.auth.stars}⭐ · Xếp hạng: ${state.auth.totalPoints}⭐)`, 'success');
+        }
 
         if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady()) {
           getFbApi().FirebaseSync.saveScore(rec);
@@ -13019,7 +14184,7 @@
             <div class="bg-brand-50 border-2 border-brand-300 rounded-2xl px-6 py-3 text-center shrink-0">
               <div id="resTotalScoreLabel" class="text-xs font-bold text-brand-700 uppercase">${mainLabel}</div>
               <div id="resTotalScoreText" class="text-3xl font-black text-brand-800">${displayMain}</div>
-              <div class="text-[11px] font-bold text-amber-700 mt-0.5">${r.isPreview ? 'Xem thử · không lưu điểm' : (r.isRetake || r.isRetry) ? 'Luyện lại · không cộng thêm sao' : `Thưởng +${r.bonusStars} ⭐`}</div>
+              <div class="text-[11px] font-bold text-amber-700 mt-0.5">${r.isPreview ? 'Xem thử · không lưu điểm' : r.bonusStars > 0 ? `Thưởng +${r.bonusStars} ⭐${r.isRetake ? ' (Luyện lại)' : ''}` : (r.isRetry ? 'Luyện lại câu sai · không cộng điểm' : 'Đúng ít nhất 1 câu để nhận điểm')}</div>
             </div>
           </div>
 
@@ -13583,7 +14748,7 @@
       const meGuest = fbApi.isGuestKey(me.key);
       const meSafe = fbApi.safeFbKey(me.key);
       const guestBanner = meGuest
-        ? '<div class="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 mb-1.5">Nhập họ tên của em ở khung trên (hoặc Trang chủ) để hiện trực tuyến và gọi điện cho bạn bè.</div>'
+        ? '<div class="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 mb-1.5">Đăng nhập tài khoản học sinh để hiện trực tuyến và gọi điện cho bạn bè.</div>'
         : '';
       if (!users.length) {
         listEl.innerHTML = guestBanner + '<div class="text-[11px] text-slate-500 text-center py-3">Chưa có bạn nào khác đang mở trang.</div>';
@@ -13591,17 +14756,18 @@
       }
       listEl.innerHTML = guestBanner + users.map(u => {
         const isMe = fbApi.safeFbKey(u.key) === meSafe;
-        const canCallPeer = callsAllowed && !meGuest && !isMe;
-        const avCls = u.role === 'Giáo viên' ? 'bg-brand-600' : 'bg-emerald-600';
+        const isExam = u.activity === 'exam';
+        const canCallPeer = callsAllowed && !meGuest && !isMe && !isExam;
+        const avCls = u.role === 'Giáo viên' ? 'bg-brand-600' : (isExam ? 'bg-rose-600' : (u.activity === 'practice' ? 'bg-amber-500 text-slate-950' : 'bg-emerald-600'));
         return `<div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
           <div class="flex items-center gap-2 min-w-0">
             <div class="relative w-7 h-7 rounded-full ${avCls} text-white font-black text-[11px] flex items-center justify-center shrink-0">
               ${esc((u.name || 'H').charAt(0).toUpperCase())}
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isExam ? 'bg-rose-500' : 'bg-emerald-400'} border-2 border-white"></span>
             </div>
-            <div class="min-w-0 leading-tight">
+            <div class="min-w-0 leading-tight space-y-0.5">
               <div class="text-[11px] font-extrabold text-slate-800 truncate">${esc(u.name)}${isMe ? ' <span class="text-slate-400 font-semibold">(Bạn)</span>' : ''}</div>
-              ${u.role === 'Giáo viên' ? '<div class="text-[9px] font-extrabold text-emerald-700">Giáo viên</div>' : ''}
+              <div>${renderActivityPill(u)}</div>
             </div>
           </div>
           ${canCallPeer ? `<div class="flex items-center gap-1 shrink-0">
@@ -13616,8 +14782,18 @@
       if (getSocialBackend() !== 'firebase') return;
       const run = () => {
         const actor = getSocialActor();
-        getFbApi().FirebaseSync.setActor(Object.assign({}, actor, { className: state.student.className || '5A3' }));
+        const act = computeLiveActivity();
+        state.liveActivity = act;
+        getFbApi().FirebaseSync.setActor(Object.assign({}, actor, {
+          className: (state.auth && state.auth.className) || state.student.className || '5A3',
+          activity: act.activity,
+          activityLabel: act.label,
+          stars: isStudentLoggedIn() ? (state.auth.stars || 0) : 0,
+          totalPoints: isStudentLoggedIn() ? (state.auth.totalPoints || 0) : 0
+        }), !!immediate);
         if (state.view === 'social') renderSocialOnlineList();
+        renderHomeLiveBoard();
+        renderGlobalLiveStrip();
       };
       if (fbPresenceTimer) { clearTimeout(fbPresenceTimer); fbPresenceTimer = null; }
       if (immediate) run();
@@ -13649,7 +14825,14 @@
           onToast: (msg, type) => showToast(msg, type || 'info')
         });
       }
-      const actor = Object.assign({}, getSocialActor(), { className: state.student.className || '5A3' });
+      const curAct = computeLiveActivity();
+      const actor = Object.assign({}, getSocialActor(), {
+        className: (state.auth && state.auth.className) || state.student.className || '5A3',
+        activity: curAct.activity,
+        activityLabel: curAct.label,
+        stars: isStudentLoggedIn() ? (state.auth.stars || 0) : 0,
+        totalPoints: isStudentLoggedIn() ? (state.auth.totalPoints || 0) : 0
+      });
       try {
         await fbApi.FirebaseSync.connect(cfg, {
           needStorage: canUseFirebaseStorage(),
@@ -13684,7 +14867,48 @@
           onOnline: users => {
             state.socialOnlineUsers = Array.isArray(users) ? users : [];
             renderSocialOnlineList();
+            renderGlobalLiveStrip();
+            renderHomeLiveBoard();
+            if (state.teacher.unlocked) renderTeacherAccounts();
             if (state.view === 'social') renderSocialSyncUI();
+          },
+          onLeaderboard: list => {
+            state.leaderboard = Array.isArray(list) ? list : [];
+            renderGlobalLiveStrip();
+            renderHomeLiveBoard();
+            if (state.view === 'social' && state.socialTab === 'rank') renderSocialModal();
+            if (state.teacher.unlocked) renderTeacherAccounts();
+          },
+          onLeaderboardError: err => {
+            if (err && err.code === 'PERMISSION_DENIED') notifyFbRulesNeeded();
+          },
+          onAccountUpdate: (u, val) => {
+            if (!isStudentLoggedIn() || state.auth.username !== u) return;
+            if (!val) {
+              if (state.auth.syncedRemote) {
+                applyAuthSession(null);
+                showToast('Tài khoản của em vừa được giáo viên xóa hoặc cập nhật lại.', 'warn');
+              }
+              return;
+            }
+            const clean = sanitizeAuthForStorage(val);
+            if (!clean) return;
+            clean.syncedRemote = true;
+            const changed = JSON.stringify(clean) !== JSON.stringify(state.auth);
+            if (changed) {
+              state.auth = clean;
+              state.student.name = clean.name;
+              state.student.className = clean.className;
+              state.student.stars = clean.stars;
+              savePersistedState();
+              updateHomeStats();
+              renderGlobalLiveStrip();
+              renderHomeLiveBoard();
+              if (state.view === 'social') renderSocialModal();
+              if (document.getElementById('accountModal') && !document.getElementById('accountModal').classList.contains('hidden')) {
+                renderAccountModal();
+              }
+            }
           },
           onConfig: c => {
             if (c && typeof c.allowCalls === 'boolean') {
@@ -13843,12 +15067,13 @@
     }
     function getSocialActor() {
       if (state.teacher.unlocked) {
-        return { name: 'Thầy Chinh · GVCN 5A3', key: 'gv__admin', role: 'Giáo viên' };
+        return { name: 'Thầy Chinh · GVCN 5A3', key: 'gv__admin', role: 'Giáo viên', username: '' };
       }
-      const nm = (state.student.name || '').trim();
-      const cls = state.student.className || '5A3';
-      if (nm) return { name: `${nm} (${cls})`, key: getStudentKey() || `${normText(nm)}__${normText(cls)}`, role: 'Học sinh' };
-      return { name: `Học sinh (${cls})`, key: 'guest__' + normText(cls), role: 'Học sinh' };
+      if (isStudentLoggedIn()) {
+        const a = state.auth;
+        return { name: `${a.name} (${a.className})`, key: `u__${a.username}`, role: 'Học sinh', username: a.username, className: a.className };
+      }
+      return { name: 'Khách (chưa đăng nhập)', key: 'guest__5a3', role: 'Học sinh', username: '' };
     }
     function normalizeSocialPost(p) {
       if (!p || typeof p !== 'object') return null;
@@ -13929,6 +15154,20 @@
         btn.textContent = playing ? '⏸' : '▶';
       });
     }
+    function renderSocialQuotaBar() {
+      const bar = document.getElementById('socialQuotaBar');
+      if (!bar) return;
+      const q = getPostQuotaStatus();
+      if (q.unlimited) {
+        bar.innerHTML = '<span class="text-emerald-700">📝 Chế độ Giáo viên: Không giới hạn số bài đăng.</span>';
+      } else if (q.needLogin) {
+        bar.innerHTML = '<span class="text-amber-800">🔒 Đăng nhập tài khoản để đăng bài (mặc định 2 bài/ngày).</span><button type="button" data-open-acc-tab="login" class="text-blue-700 hover:underline font-extrabold">Đăng nhập →</button>';
+      } else {
+        const waitTxt = q.waitSec > 0 ? ` · Chờ còn ${q.waitSec >= 60 ? q.waitMin + 'p' : q.waitSec + 's'}` : ` · Chờ ${q.tier.cooldownMin}p`;
+        const tone = q.remainToday === 0 ? 'text-rose-700' : 'text-slate-700';
+        bar.innerHTML = `<span class="${tone}">📝 Hôm nay: <strong>${q.usedToday}/${q.daily}</strong> bài (${esc(q.tier.name)})${waitTxt}</span><button type="button" data-open-acc-tab="shop" class="text-amber-700 hover:underline font-extrabold">Nâng cấp ↗</button>`;
+      }
+    }
     function openSocialLightbox(url, fallbackUrl = '') {
       if (!url) return;
       const lb = document.getElementById('socialLightbox');
@@ -13999,10 +15238,20 @@
       // Profile sidebar
       const prof = document.getElementById('socialProfileSummary');
       if (prof) {
-        prof.innerHTML = `Đang đăng/bình luận với tên: <strong class="text-slate-900">${esc(actor.name)}</strong>${actor.role === 'Giáo viên' ? ' <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">GV</span>' : ''}`;
+        if (state.teacher.unlocked) {
+          prof.innerHTML = `Đang tương tác: <strong class="text-slate-900">${esc(actor.name)}</strong> <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">GV</span>`;
+        } else if (isStudentLoggedIn()) {
+          const a = state.auth;
+          prof.innerHTML = `Tài khoản: <strong class="text-slate-900">${esc(a.name)} (${esc(a.className)})</strong><div class="text-[11px] text-emerald-700 font-bold mt-0.5">@${esc(a.username)} · Khả dụng ${a.stars}⭐ · XH ${a.totalPoints}⭐</div>`;
+        } else {
+          prof.innerHTML = '<span class="text-amber-800 font-bold">Chưa đăng nhập.</span> Em hãy đăng nhập hoặc tạo tài khoản để đăng bài, thả icon và bình luận.';
+        }
       }
+      const btnAuth = document.getElementById('btnSocialOpenAuth');
+      if (btnAuth) btnAuth.textContent = isStudentLoggedIn() ? 'Chuyển TK' : 'Đăng nhập';
       const qCls = document.getElementById('socialQuickClass');
       if (qCls && state.student.className) qCls.value = state.student.className;
+      renderSocialQuotaBar();
 
       // Category pills
       const cats = state.teacher.unlocked ? [{ id: 'Thông báo', icon: '📢' }, ...api.CATEGORIES] : api.CATEGORIES;
@@ -14352,19 +15601,24 @@
       }
 
       if (rankPane) {
-        if (state.submissions.length === 0) {
-          rankPane.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">Chưa có bài nộp nào trên thiết bị này. Hoàn thành một lượt ôn tập hoặc thi thử để ghi tên lên bảng xếp hạng!</div>';
+        const lb = state.leaderboard || [];
+        const myU = isStudentLoggedIn() ? state.auth.username : '';
+        if (!lb.length) {
+          rankPane.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">Chưa có học sinh nào trên bảng xếp hạng. Tạo tài khoản và hoàn thành bài ôn luyện hoặc thi thử để ghi danh nhé!</div>';
         } else {
-          const sorted = [...state.submissions].sort((a, b) => b.score10 - a.score10).slice(0, 10);
-          rankPane.innerHTML = `<h4 class="font-extrabold text-sm text-slate-900 mb-3">🏆 Top điểm cao trên thiết bị này</h4>
+          rankPane.innerHTML = `<div class="flex items-center justify-between gap-2 mb-3">
+              <h4 class="font-extrabold text-sm text-slate-900">🏆 Bảng xếp hạng học sinh tự động</h4>
+              <span class="text-[11px] font-bold text-slate-500">${lb.length} tài khoản</span>
+            </div>
             <div class="overflow-x-auto"><table class="w-full text-xs text-left">
-              <thead class="bg-slate-100 font-bold"><tr><th class="px-3 py-2">#</th><th class="px-3 py-2">Họ tên</th><th class="px-3 py-2">Lớp</th><th class="px-3 py-2">Bài làm</th><th class="px-3 py-2 text-center">Điểm</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">${sorted.map((s, i) => `<tr>
-                <td class="px-3 py-2 font-black">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
-                <td class="px-3 py-2 font-bold">${esc(s.name)}</td>
-                <td class="px-3 py-2">${esc(s.className)}</td>
-                <td class="px-3 py-2">${esc(s.title)}</td>
-                <td class="px-3 py-2 text-center font-black text-brand-700">${fmtVN(s.score10)}</td>
+              <thead class="bg-slate-100 font-bold"><tr><th class="px-3 py-2 text-center">#</th><th class="px-3 py-2">Họ tên</th><th class="px-2 py-2 text-center">Lớp</th><th class="px-3 py-2 text-center">Điểm XH</th><th class="px-2 py-2 text-center">TB</th><th class="px-2 py-2 text-center">Lượt</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${lb.slice(0, 25).map((s, i) => `<tr class="${myU && s.username === myU ? 'bg-amber-50' : ''}">
+                <td class="px-3 py-2 text-center font-black">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+                <td class="px-3 py-2 font-bold">${esc(s.name)}${myU && s.username === myU ? ' <span class="px-1 rounded bg-amber-200 text-amber-950 text-[10px] font-black">Bạn</span>' : ''}</td>
+                <td class="px-2 py-2 text-center">${esc(s.className)}</td>
+                <td class="px-3 py-2 text-center font-black text-brand-700">${s.totalPoints || 0} ⭐</td>
+                <td class="px-2 py-2 text-center font-bold text-blue-700">${s.completedCount > 0 ? fmtVN(roundDec(s.avgScore || 0, 1)) : '—'}</td>
+                <td class="px-2 py-2 text-center text-slate-600">${s.completedCount || 0}</td>
               </tr>`).join('')}</tbody>
             </table></div>`;
         }
@@ -14379,6 +15633,11 @@
 
     async function publishSocialPost() {
       if (state.socialBusy) return;
+      if (!canActAsUser()) {
+        requireAccount(() => publishSocialPost(), 'login', 'Hãy đăng nhập hoặc tạo tài khoản trước khi đăng bài!');
+        return;
+      }
+      if (!checkPostQuotaOrToast()) return;
       const api = getSocialApi();
       const inp = document.getElementById('socialPostInput');
       const txt = inp ? inp.value.trim() : '';
@@ -14517,6 +15776,7 @@
           state.socialFilter = 'all';
           state.socialTab = 'feed';
           api.SocialMusicPlayer.stop();
+          recordPostQuotaAfterSuccess();
           renderSocialComposer();
           showToast('Đã đăng bài tức thì lên bảng tin chung của cả lớp!', 'success');
         } catch (err) {
@@ -14596,6 +15856,7 @@
           api.SocialMusicPlayer.stop();
           state.socialSyncState = 'online';
           state.socialLastSync = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          recordPostQuotaAfterSuccess();
           applyRemotePost(res.post);
           showToast('Đã đăng bài lên bảng tin chung của cả lớp!', 'success');
         } catch (err) {
@@ -14657,6 +15918,7 @@
       state.socialFilter = 'all';
       state.socialTab = 'feed';
       api.SocialMusicPlayer.stop();
+      recordPostQuotaAfterSuccess();
       savePersistedState();
       renderSocialModal();
       showToast('Đã đăng bài lên Góc Giao lưu!', 'success');
@@ -14731,6 +15993,7 @@
       }
       const tdCqBadge = document.getElementById('tdCustomQBadge');
       if (tdCqBadge) tdCqBadge.textContent = `${state.customQuestions.length} câu đã lưu`;
+      renderTeacherAccounts();
 
       const tbody = document.getElementById('teacherSubmissionsBody');
       if (state.submissions.length === 0) {
@@ -14747,6 +16010,39 @@
           </tr>
         `).join('');
       }
+    }
+
+    function renderTeacherAccounts() {
+      const sum = document.getElementById('teacherOnlineSummary');
+      const tbody = document.getElementById('teacherAccountsBody');
+      const users = state.socialOnlineUsers || [];
+      const working = users.filter(u => u && (u.activity === 'practice' || u.activity === 'exam')).length;
+      const lb = state.leaderboard || [];
+      if (sum) sum.textContent = `${users.length} online · ${working} đang làm bài · ${lb.length} tài khoản`;
+      if (!tbody) return;
+      if (!lb.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-5 text-center text-slate-500">Chưa có tài khoản học sinh nào được tạo.</td></tr>';
+        return;
+      }
+      const onlineMap = new Map(users.filter(u => u && u.key).map(u => [u.key, u]));
+      tbody.innerHTML = lb.map((u, i) => {
+        const on = onlineMap.get('u__' + u.username);
+        const statusTxt = on ? (on.activity === 'exam' ? '📝 Thi' : on.activity === 'practice' ? '✍️ Ôn' : '🟢 On') : '';
+        return `<tr>
+          <td class="px-3 py-2 font-black">${i + 1}</td>
+          <td class="px-3 py-2">
+            <div class="font-extrabold text-slate-900">${esc(u.name)} ${statusTxt ? `<span class="text-[10px] font-bold text-emerald-700">${statusTxt}</span>` : ''}</div>
+            <div class="text-[10px] text-slate-500">@${esc(u.username)} · Cấp ${u.postTier || 0}</div>
+          </td>
+          <td class="px-2 py-2 text-center font-bold">${esc(u.className)}</td>
+          <td class="px-2 py-2 text-center font-black text-emerald-700">${u.totalPoints || 0}⭐</td>
+          <td class="px-2 py-2 text-center">${u.completedCount || 0}</td>
+          <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-teacher-bonus="${esc(u.username)}" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold transition">+20đ</button>
+            <button type="button" data-teacher-del-acc="${esc(u.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold transition">Xóa TK</button>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
     function downloadFile(filename, content, mime) {
@@ -14928,18 +16224,10 @@
       // Student profile inputs
       const nameInp = document.getElementById('inputStudentName');
       nameInp.addEventListener('input', () => {
-        nameInp.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500');
-        state.student.name = nameInp.value.trim();
-        if (state.student.name.length >= 2) state.previewSession = false;
-        savePersistedState();
-        updateHomeStats();
-        syncFirebaseActorPresence(false);
+        if (!isStudentLoggedIn()) return;
       });
-      document.getElementById('selectStudentClass').addEventListener('change', e => {
-        state.student.className = e.target.value;
-        savePersistedState();
-        updateHomeStats();
-        syncFirebaseActorPresence(true);
+      document.getElementById('selectStudentClass').addEventListener('change', () => {
+        if (!isStudentLoggedIn()) return;
       });
       document.getElementById('btnSpeakGreet').addEventListener('click', () => {
         if (state.student.name) speakVN(`Xin chào ${state.student.name}, học sinh lớp ${state.student.className} Trường Tiểu học Văn Phú! Chúc em học thật tốt!`, true);
@@ -15211,29 +16499,8 @@
 
       // Name prompt modal
       const submitNameModal = () => {
-        const mName = document.getElementById('modalStudentName');
-        const mCls = document.getElementById('modalStudentClass');
-        const mErr = document.getElementById('modalNameError');
-        const val = mName ? mName.value.trim() : '';
-        if (val.length < 2) {
-          if (mErr) mErr.classList.remove('hidden');
-          if (mName) mName.focus();
-          return;
-        }
-        state.student.name = val;
-        state.student.className = (mCls && mCls.value) || '5A3';
-        state.previewSession = false;
-        const mainName = document.getElementById('inputStudentName');
-        const mainCls = document.getElementById('selectStudentClass');
-        if (mainName) mainName.value = val;
-        if (mainCls) mainCls.value = state.student.className;
-        savePersistedState();
-        updateHomeStats();
-        syncFirebaseActorPresence(true);
         closeModal('namePromptModal');
-        const cb = state.pendingStartAction;
-        state.pendingStartAction = null;
-        if (typeof cb === 'function') cb();
+        openAccountModal('register', 'Vui lòng tạo tài khoản hoặc đăng nhập để bắt đầu làm bài!');
       };
       const btnNmSub = document.getElementById('btnNameModalSubmit');
       if (btnNmSub) btnNmSub.addEventListener('click', submitNameModal);
@@ -15252,11 +16519,14 @@
       });
       const btnNmPrev = document.getElementById('btnNameModalPreview');
       if (btnNmPrev) btnNmPrev.addEventListener('click', () => {
-        state.previewSession = true;
         closeModal('namePromptModal');
-        const cb = state.pendingStartAction;
-        state.pendingStartAction = null;
-        if (typeof cb === 'function') cb();
+        if (state.teacher.unlocked) {
+          const cb = state.pendingStartAction;
+          state.pendingStartAction = null;
+          if (typeof cb === 'function') cb();
+        } else {
+          openAccountModal('login', 'Chế độ xem thử chỉ dành cho giáo viên đã mở khóa PIN. Học sinh vui lòng đăng nhập tài khoản!');
+        }
       });
 
       // Confirm modal
@@ -15374,32 +16644,7 @@
       });
 
       const doQuickSwitchUser = () => {
-        const qName = document.getElementById('socialQuickName');
-        const qCls = document.getElementById('socialQuickClass');
-        const nm = qName ? qName.value.trim() : '';
-        if (nm.length < 2) {
-          showToast('Em hãy nhập họ tên từ 2 ký tự trở lên nhé!', 'warn');
-          if (qName) qName.focus();
-          return;
-        }
-        const cls = (qCls && qCls.value) || state.student.className || '5A3';
-        state.student.name = nm;
-        state.student.grade = 5;
-        state.student.className = cls;
-        state.previewSession = false;
-        if (state.teacher.unlocked) { state.teacher.unlocked = false; if (state.socialDraft && state.socialDraft.category === 'Thông báo') state.socialDraft.category = 'Chia sẻ'; }
-        const mainName = document.getElementById('inputStudentName');
-        const mainCls = document.getElementById('selectStudentClass');
-        if (mainName) mainName.value = nm;
-        if (mainCls) mainCls.value = cls;
-        if (qName) qName.value = '';
-        state.socialOpenReactPost = null;
-        state.socialReplyTo = null;
-        savePersistedState();
-        updateHomeStats();
-        syncFirebaseActorPresence(true);
-        renderSocialModal();
-        showToast(`Đã chuyển sang tài khoản ${nm} (${cls})!`, 'success');
+        openAccountModal('login', 'Hãy đăng nhập tài khoản khác hoặc đổi tên bằng 50 điểm trong Cửa hàng điểm!');
       };
       const btnSw = document.getElementById('btnSocialSwitchUser');
       if (btnSw) btnSw.addEventListener('click', doQuickSwitchUser);
@@ -15434,6 +16679,10 @@
       });
 
       const addSocialComment = (pid, rawText) => {
+        if (!canActAsUser()) {
+          requireAccount(null, 'login', 'Hãy đăng nhập hoặc tạo tài khoản để bình luận!');
+          return;
+        }
         const txt = String(rawText || '').trim();
         if (!txt) return;
         const p = state.socialPosts.find(x => x.id === pid);
@@ -15467,6 +16716,10 @@
         }
       };
       const sendSocialReply = (pid, cid) => {
+        if (!canActAsUser()) {
+          requireAccount(null, 'login', 'Hãy đăng nhập hoặc tạo tài khoản để trả lời bình luận!');
+          return;
+        }
         const inp = document.getElementById(`rpl_${cid}`);
         const txt = inp ? inp.value.trim() : '';
         if (!txt) return;
@@ -15526,6 +16779,8 @@
         if (hashPin(v) === state.teacher.pinHash) {
           state.teacher.unlocked = true;
           syncFirebaseActorPresence(true);
+          renderGlobalLiveStrip();
+          renderHomeLiveBoard();
           renderTeacherModal();
           if (state.view === 'exam-hub') renderExamHub();
           if (state.view === 'social') renderSocialModal();
@@ -15543,6 +16798,8 @@
         state.teacher.unlocked = false;
         if (state.socialDraft && state.socialDraft.category === 'Thông báo') state.socialDraft.category = 'Chia sẻ';
         syncFirebaseActorPresence(true);
+        renderGlobalLiveStrip();
+        renderHomeLiveBoard();
         renderTeacherModal();
         if (state.view === 'exam-hub') renderExamHub();
         if (state.view === 'social') renderSocialModal();
@@ -15692,6 +16949,10 @@
         state.socialPendingRemote = null;
         savePersistedState();
         await connectFirebaseIfConfigured();
+        state.leaderboard = [];
+        refreshLocalLeaderboardIfNeeded();
+        renderGlobalLiveStrip();
+        renderHomeLiveBoard();
         renderTeacherModal();
         if (getSocialSyncUrl()) {
           syncSocialFeed({ silent: false, force: true });
@@ -16037,7 +17298,7 @@
         }
         if (e.target.closest('#btnCopyZaloResult')) { copyText(buildZaloReportText(), 'Đã sao chép kết quả! Em dán vào nhóm Zalo lớp nhé.'); return; }
         if (e.target.closest('#btnPrintResult')) { window.print(); return; }
-        if (e.target.closest('#btnRetryWrongPractice')) { retryWrongPractice(); return; }
+        if (e.target.closest('#btnRetryWrongPractice')) { requireAccount(() => retryWrongPractice()); return; }
         if (e.target.closest('#btnReviewRulesFromResult') && state.lastResult) {
           const r = state.lastResult;
           const cfg = r.pracCfg || { subject: r.subject || 'toan', scope: 'week', week: CURRENT_WEEK, themeId: 'all', scopeTxt: r.scopeTxt || '' };
@@ -16045,6 +17306,7 @@
           return;
         }
         if (e.target.closest('#btnGenNewPracticeSame') && state.lastResult) {
+          if (!canActAsUser()) { requireAccount(); return; }
           const r = state.lastResult;
           const cfg = r.pracCfg || { subject: r.subject || 'toan', scope: 'week', week: CURRENT_WEEK, count: 10, mode: r.pracMode || 'end', onlyConv: false, themeId: 'all', levelFilter: 'all', sourceMode: 'auto_mix', scopeTxt: `Tuần ${CURRENT_WEEK}` };
           const nextMode = cfg.sourceMode === 'bank_only' ? 'auto_mix' : (cfg.sourceMode || 'auto_mix');
@@ -16057,6 +17319,7 @@
         const nextExBtn = e.target.closest('#btnNextUnattemptedExam');
         if (nextExBtn) { startExam(nextExBtn.dataset.nextExam, null, true); return; }
         if (e.target.closest('#btnGenNewToanFromResult')) {
+          if (!canActAsUser()) { requireAccount(); return; }
           if (!state.teacher.examOpen && !state.teacher.unlocked) {
             showToast('Giáo viên hiện đang khóa phòng thi thử!', 'error');
             return;
@@ -16069,6 +17332,8 @@
           return;
         }
         if (e.target.closest('#btnShareSocialResult') && state.lastResult) {
+          if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để chia sẻ thành tích!'); return; }
+          if (!checkPostQuotaOrToast()) return;
           const actor = getSocialActor();
           const evalCtx = getResultEvalContext(state.lastResult);
           const victoryMusic = evalCtx.evalScore10 >= 8
@@ -16090,14 +17355,14 @@
             }, payloadPost);
             Promise.resolve(getFbApi().FirebaseSync.isReady() ? true : connectFirebaseIfConfigured())
               .then(() => getFbApi().FirebaseSync.createPost(fbPost))
-              .then(() => showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'))
+              .then(() => { recordPostQuotaAfterSuccess(); showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'); })
               .catch(() => showToast('Không gửi được thành tích lên Firebase.', 'warn'));
             switchView('social');
           } else if (syncUrl) {
             state.socialFilter = 'all';
             state.socialTab = 'feed';
             getSocialApi().SocialCloud.call(syncUrl, Object.assign({ action: 'social_create', post: payloadPost }, getTeacherPinPayload()))
-              .then(r => { if (r && r.post) applyRemotePost(r.post); showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'); })
+              .then(r => { recordPostQuotaAfterSuccess(); if (r && r.post) applyRemotePost(r.post); showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'); })
               .catch(() => showToast('Không gửi được thành tích lên máy chủ lớp.', 'warn'));
             switchView('social');
           } else {
@@ -16107,6 +17372,7 @@
             }, payloadPost)));
             state.socialFilter = 'all';
             state.socialTab = 'feed';
+            recordPostQuotaAfterSuccess();
             savePersistedState();
             switchView('social');
             showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng!' : 'Đã chia sẻ thành tích lên Góc Giao lưu!', 'success');
@@ -16330,6 +17596,7 @@
         }
         const rc = e.target.closest('[data-react]');
         if (rc) {
+          if (!canActAsUser()) { state.socialOpenReactPost = null; requireAccount(null, 'login', 'Hãy đăng nhập hoặc tạo tài khoản để thả cảm xúc!'); return; }
           const val = rc.dataset.react || '';
           const sep = val.lastIndexOf(':');
           const pid = val.slice(0, sep);
@@ -16395,6 +17662,7 @@
         }
         const lc = e.target.closest('[data-like-cmt]');
         if (lc) {
+          if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập hoặc tạo tài khoản để thích bình luận!'); return; }
           const val = lc.dataset.likeCmt || '';
           const sep = val.indexOf(':');
           const pid = val.slice(0, sep);
@@ -16480,6 +17748,7 @@
 
         const callBtn = e.target.closest('[data-call-audio], [data-call-video]');
         if (callBtn) {
+          if (!canActAsUser()) { requireAccount(null, 'login', 'Hãy đăng nhập tài khoản để gọi điện cho bạn bè!'); return; }
           const isVid = callBtn.hasAttribute('data-call-video');
           const targetKey = isVid ? callBtn.dataset.callVideo : callBtn.dataset.callAudio;
           const peer = (state.socialOnlineUsers || []).find(u => u && u.key === targetKey);
@@ -16642,6 +17911,356 @@
           }
         }
       });
+
+      // ---- v72: Tài khoản, Cửa hàng điểm, Trực tuyến & Bảng xếp hạng ----
+      const onClickId = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      onClickId('btnOpenLogin', () => openAccountModal('login'));
+      onClickId('btnOpenRegister', () => openAccountModal('register'));
+      onClickId('btnOpenPointsShop', () => openAccountModal('shop'));
+      onClickId('btnSocialOpenAuth', () => openAccountModal('login'));
+      onClickId('btnSocialOpenShop', () => openAccountModal('shop'));
+      onClickId('btnLiveStripAuth', () => openAccountModal(isStudentLoggedIn() ? 'shop' : 'login'));
+      onClickId('btnSwitchToRegister', () => { setAccountError(''); state.accountModalTab = 'register'; renderAccountModal(); });
+      onClickId('btnShopGoLogin', () => { setAccountError(''); state.accountModalTab = 'login'; renderAccountModal(); });
+      onClickId('btnAccountModalClose', () => {
+        state.pendingStartAction = null;
+        closeModal('accountModal');
+      });
+      onClickId('btnStudentLogout', () => {
+        openConfirm('Đăng xuất tài khoản?', 'Em sẽ rời khỏi tài khoản hiện tại trên máy này. Dữ liệu điểm và thứ hạng vẫn được giữ nguyên.', () => {
+          const oldName = state.auth ? state.auth.name : '';
+          applyAuthSession(null);
+          showToast(oldName ? `Đã đăng xuất khỏi ${oldName}.` : 'Đã đăng xuất.', 'info');
+        }, 'Đăng xuất');
+      });
+      onClickId('btnJumpLeaderboard', () => {
+        if (state.view !== 'home') switchView('home');
+        setTimeout(() => {
+          const lb = document.getElementById('homeLiveBoard');
+          if (lb && lb.scrollIntoView) lb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+      onClickId('homeOnlineFilterAll', () => { state.onlineFilter = 'all'; renderHomeLiveBoard(); });
+      onClickId('homeOnlineFilterWork', () => { state.onlineFilter = 'working'; renderHomeLiveBoard(); });
+      const lbSel = document.getElementById('homeLbClassFilter');
+      if (lbSel) lbSel.addEventListener('change', e => {
+        state.lbClassFilter = e.target.value || 'all';
+        renderHomeLiveBoard();
+      });
+      onClickId('btnCopyFbRules', () => {
+        copyText(FIREBASE_RULES_JSON, 'Đã sao chép Rules Firebase v72! Dán vào Realtime Database → Rules → Publish.');
+      });
+
+      const ensureFbReadyForAccount = async () => {
+        if (getSocialBackend() !== 'firebase') return false;
+        const fbApi = getFbApi();
+        if (fbApi.FirebaseSync.isReady()) return true;
+        try {
+          await connectFirebaseIfConfigured();
+        } catch (e) {}
+        return fbApi.FirebaseSync.isReady();
+      };
+
+      const finishPendingAfterAuth = () => {
+        closeModal('accountModal');
+        const cb = state.pendingStartAction;
+        state.pendingStartAction = null;
+        if (typeof cb === 'function') cb();
+      };
+
+      const loginForm = document.getElementById('accPaneLogin');
+      if (loginForm) loginForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (state.accountBusy) return;
+        setAccountError('');
+        const rawU = (document.getElementById('accLoginUser') || {}).value || '';
+        const rawP = (document.getElementById('accLoginPass') || {}).value || '';
+        const u = rawU.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,24}$/.test(u)) {
+          setAccountError('Tên đăng nhập gồm 3–24 ký tự chữ thường (a-z), số (0-9) hoặc dấu gạch dưới (_).');
+          return;
+        }
+        if (rawP.length < 4) {
+          setAccountError('Mật khẩu cần ít nhất 4 ký tự.');
+          return;
+        }
+        const pwHash = hashAccountPw(u, rawP);
+        const btn = document.getElementById('btnAccLoginSubmit');
+        state.accountBusy = true;
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang đăng nhập...'; }
+        try {
+          const useFb = await ensureFbReadyForAccount();
+          let acct = null;
+          let synced = false;
+          if (useFb) {
+            try {
+              acct = await getFbApi().FirebaseSync.getAccount(u);
+              synced = true;
+            } catch (err) {
+              if (err && err.code === 'PERMISSION_DENIED') {
+                setAccountError('Firebase chưa cập nhật Rules mới (dttt_accounts / dttt_leaderboard). Thầy vui lòng mở mục Giáo viên → bấm "Chép Rules Firebase mới", dán vào Firebase → Realtime Database → Rules rồi bấm Publish.');
+                notifyFbRulesNeeded();
+                return;
+              }
+              throw err;
+            }
+          } else {
+            const map = loadLocalAccounts();
+            acct = map[u] || null;
+          }
+          if (!acct) {
+            setAccountError(`Không tìm thấy tài khoản "@${u}". Em hãy kiểm tra lại hoặc chuyển sang tab Tạo tài khoản.`);
+            return;
+          }
+          if (acct.pwHash !== pwHash) {
+            setAccountError('Mật khẩu chưa đúng. Em hãy thử lại nhé!');
+            return;
+          }
+          if (document.getElementById('accLoginPass')) document.getElementById('accLoginPass').value = '';
+          applyAuthSession(acct, synced);
+          if (!synced) {
+            refreshLocalLeaderboardIfNeeded();
+            renderGlobalLiveStrip();
+            renderHomeLiveBoard();
+          }
+          showToast(`Chào mừng ${acct.name} (${acct.className}) quay lại!`, 'success');
+          finishPendingAfterAuth();
+        } catch (err) {
+          setAccountError(`Không đăng nhập được: ${(err && err.message) || 'Lỗi mạng'}`);
+        } finally {
+          state.accountBusy = false;
+          if (btn) { btn.disabled = false; btn.textContent = 'Đăng nhập ngay'; }
+        }
+      });
+
+      const regForm = document.getElementById('accPaneRegister');
+      if (regForm) regForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (state.accountBusy) return;
+        setAccountError('');
+        const rawU = ((document.getElementById('accRegUser') || {}).value || '').trim().toLowerCase();
+        const rawNm = ((document.getElementById('accRegName') || {}).value || '').trim();
+        const rawCls = (document.getElementById('accRegClass') || {}).value || '5A3';
+        const rawP = (document.getElementById('accRegPass') || {}).value || '';
+        const rawP2 = (document.getElementById('accRegPass2') || {}).value || '';
+        if (!/^[a-z0-9_]{3,24}$/.test(rawU)) {
+          setAccountError('Tên đăng nhập chỉ được dùng 3–24 ký tự a-z, số 0-9 và dấu gạch dưới (_), không dấu, không khoảng trắng.');
+          return;
+        }
+        if (rawNm.length < 2 || rawNm.length > 50) {
+          setAccountError('Họ và tên hiển thị cần từ 2 đến 50 ký tự.');
+          return;
+        }
+        if (!['5A1', '5A2', '5A3', '5A4'].includes(rawCls)) {
+          setAccountError('Vui lòng chọn lớp từ 5A1 đến 5A4.');
+          return;
+        }
+        if (rawP.length < 4) {
+          setAccountError('Mật khẩu cần ít nhất 4 ký tự.');
+          return;
+        }
+        if (rawP !== rawP2) {
+          setAccountError('Hai ô mật khẩu chưa khớp nhau.');
+          return;
+        }
+        const pwHash = hashAccountPw(rawU, rawP);
+        const nowMs = Date.now();
+        const newAcct = {
+          username: rawU, name: rawNm, className: rawCls, pwHash,
+          stars: 0, totalPoints: 0, completedCount: 0, practiceCount: 0, examCount: 0,
+          scoreSum: 0, avgScore: 0, postTier: 0, renameCount: 0, postCounts: {}, lastPostAt: 0,
+          createdAt: nowMs, updatedAt: nowMs
+        };
+        const btn = document.getElementById('btnAccRegSubmit');
+        state.accountBusy = true;
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang tạo tài khoản...'; }
+        try {
+          const useFb = await ensureFbReadyForAccount();
+          let saved = newAcct;
+          let synced = false;
+          if (useFb) {
+            try {
+              saved = await getFbApi().FirebaseSync.registerAccount(newAcct);
+              synced = true;
+            } catch (err) {
+              if (err && err.code === 'PERMISSION_DENIED') {
+                setAccountError('Firebase chưa cập nhật Rules mới (dttt_accounts / dttt_leaderboard). Thầy vui lòng mở mục Giáo viên → bấm "Chép Rules Firebase mới", dán vào Firebase → Realtime Database → Rules rồi bấm Publish.');
+                notifyFbRulesNeeded();
+                return;
+              }
+              if (err && err.code === 'USERNAME_TAKEN') {
+                setAccountError(`Tên đăng nhập "@${rawU}" đã có người dùng. Em hãy chọn tên khác nhé!`);
+                return;
+              }
+              throw err;
+            }
+          } else {
+            const map = loadLocalAccounts();
+            if (map[rawU]) {
+              setAccountError(`Tên đăng nhập "@${rawU}" đã tồn tại trên máy này. Em hãy chọn tên khác nhé!`);
+              return;
+            }
+            map[rawU] = newAcct;
+            saveLocalAccounts(map);
+            refreshLocalLeaderboardIfNeeded();
+          }
+          ['accRegPass', 'accRegPass2'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+          applyAuthSession(saved, synced);
+          showToast(synced ? `Tạo tài khoản @${rawU} thành công! Bắt đầu ôn luyện để tích điểm nhé!` : `Tạo tài khoản @${rawU} (chế độ lưu trên máy này)!`, 'success');
+          finishPendingAfterAuth();
+        } catch (err) {
+          setAccountError(`Không tạo được tài khoản: ${(err && err.message) || 'Lỗi mạng'}`);
+        } finally {
+          state.accountBusy = false;
+          if (btn) { btn.disabled = false; btn.textContent = 'Tạo tài khoản & Bắt đầu'; }
+        }
+      });
+
+      onClickId('btnShopRename', async () => {
+        if (!isStudentLoggedIn() || state.accountBusy) return;
+        setAccountError('');
+        const inp = document.getElementById('shopRenameInput');
+        const newName = inp ? inp.value.trim() : '';
+        if (newName.length < 2 || newName.length > 50) {
+          setAccountError('Tên hiển thị mới cần từ 2 đến 50 ký tự.');
+          return;
+        }
+        if (newName === state.auth.name) {
+          setAccountError('Tên mới đang giống tên hiện tại.');
+          return;
+        }
+        if ((state.auth.stars || 0) < RENAME_COST) {
+          setAccountError(`Em cần ${RENAME_COST} điểm khả dụng để đổi tên (hiện có ${state.auth.stars || 0}⭐). Hãy làm thêm bài để tích điểm nhé!`);
+          return;
+        }
+        state.accountBusy = true;
+        try {
+          if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady() && state.auth.syncedRemote) {
+            const updated = await getFbApi().FirebaseSync.renameAccount(state.auth.username, newName, RENAME_COST);
+            if (updated) applyAuthSession(updated, true);
+          } else {
+            const map = loadLocalAccounts();
+            const cur = map[state.auth.username];
+            if (!cur || (cur.stars || 0) < RENAME_COST) {
+              setAccountError('Chưa đủ điểm khả dụng.');
+              return;
+            }
+            cur.stars = Math.max(0, (cur.stars || 0) - RENAME_COST);
+            cur.name = newName;
+            cur.renameCount = (cur.renameCount || 0) + 1;
+            cur.updatedAt = Date.now();
+            saveLocalAccounts(map);
+            refreshLocalLeaderboardIfNeeded();
+            applyAuthSession(cur, false);
+          }
+          if (inp) inp.value = '';
+          showToast(`Đã đổi tên thành "${newName}" (-${RENAME_COST}⭐ khả dụng; tổng điểm xếp hạng giữ nguyên)!`, 'success');
+        } catch (err) {
+          setAccountError((err && err.message) || 'Không đổi được tên lúc này.');
+        } finally {
+          state.accountBusy = false;
+        }
+      });
+
+      document.addEventListener('click', async e => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        const accTab = t.closest('[data-acc-tab]');
+        if (accTab) {
+          setAccountError('');
+          state.accountModalTab = accTab.dataset.accTab || 'login';
+          renderAccountModal();
+          return;
+        }
+        const openTab = t.closest('[data-open-acc-tab]');
+        if (openTab) {
+          openAccountModal(openTab.dataset.openAccTab || 'login');
+          return;
+        }
+        const upBtn = t.closest('[data-upgrade-tier]');
+        if (upBtn && !upBtn.disabled) {
+          if (!isStudentLoggedIn() || state.accountBusy) return;
+          const nextTier = Number(upBtn.dataset.upgradeTier);
+          const tierObj = getPostTierObj(nextTier);
+          if ((state.auth.stars || 0) < tierObj.cost) {
+            setAccountError(`Em cần ${tierObj.cost}⭐ để mở Cấp ${tierObj.tier} (${tierObj.name}).`);
+            return;
+          }
+          setAccountError('');
+          state.accountBusy = true;
+          try {
+            if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady() && state.auth.syncedRemote) {
+              const updated = await getFbApi().FirebaseSync.upgradePostTier(state.auth.username, tierObj.tier, tierObj.cost);
+              if (updated) applyAuthSession(updated, true);
+            } else {
+              const map = loadLocalAccounts();
+              const cur = map[state.auth.username];
+              if (!cur || (cur.stars || 0) < tierObj.cost || (cur.postTier || 0) !== tierObj.tier - 1) {
+                setAccountError('Không đủ điều kiện nâng cấp.');
+                return;
+              }
+              cur.stars = Math.max(0, (cur.stars || 0) - tierObj.cost);
+              cur.postTier = tierObj.tier;
+              cur.updatedAt = Date.now();
+              saveLocalAccounts(map);
+              refreshLocalLeaderboardIfNeeded();
+              applyAuthSession(cur, false);
+            }
+            showToast(`Chúc mừng! Đã lên Cấp ${tierObj.tier}: ${tierObj.name} (${tierObj.daily} bài/ngày · chờ ${tierObj.cooldownMin}p)!`, 'success');
+          } catch (err) {
+            setAccountError((err && err.message) || 'Không nâng cấp được lúc này.');
+          } finally {
+            state.accountBusy = false;
+          }
+          return;
+        }
+        const bonusBtn = t.closest('[data-teacher-bonus]');
+        if (bonusBtn && state.teacher.unlocked) {
+          const u = bonusBtn.dataset.teacherBonus;
+          try {
+            if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady()) {
+              await getFbApi().FirebaseSync.teacherBonusPoints(u, 20);
+            } else {
+              const map = loadLocalAccounts();
+              if (map[u]) {
+                map[u].stars = (Number(map[u].stars) || 0) + 20;
+                map[u].totalPoints = (Number(map[u].totalPoints) || 0) + 20;
+                map[u].updatedAt = Date.now();
+                saveLocalAccounts(map);
+                refreshLocalLeaderboardIfNeeded();
+                if (isStudentLoggedIn() && state.auth.username === u) applyAuthSession(map[u], false);
+                else { renderGlobalLiveStrip(); renderHomeLiveBoard(); renderTeacherAccounts(); }
+              }
+            }
+            showToast(`Đã thưởng +20 điểm cho @${u}!`, 'success');
+          } catch (err) {
+            showToast(`Không cộng được điểm: ${(err && err.message) || 'Lỗi'}`, 'error');
+          }
+          return;
+        }
+        const delBtn = t.closest('[data-teacher-del-acc]');
+        if (delBtn && state.teacher.unlocked) {
+          const u = delBtn.dataset.teacherDelAcc;
+          openConfirm(`Xóa tài khoản @${u}?`, 'Tài khoản này và thứ hạng tương ứng sẽ bị xóa khỏi hệ thống. Hành động không thể hoàn tác.', async () => {
+            try {
+              if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady()) {
+                await getFbApi().FirebaseSync.deleteAccount(u);
+              } else {
+                const map = loadLocalAccounts();
+                delete map[u];
+                saveLocalAccounts(map);
+                refreshLocalLeaderboardIfNeeded();
+                if (isStudentLoggedIn() && state.auth.username === u) applyAuthSession(null);
+                else { renderGlobalLiveStrip(); renderHomeLiveBoard(); renderTeacherAccounts(); }
+              }
+              showToast(`Đã xóa tài khoản @${u}.`, 'info');
+            } catch (err) {
+              showToast(`Không xóa được tài khoản: ${(err && err.message) || 'Lỗi'}`, 'error');
+            }
+          }, 'Xóa tài khoản');
+          return;
+        }
+      });
     }
 
     // ==================== 24. KHOI DONG ====================
@@ -16695,6 +18314,7 @@
       if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
         window.speechSynthesis.onvoiceschanged = () => {};
       }
+      refreshLocalLeaderboardIfNeeded();
       switchView('home');
       if (getSocialBackend() === 'firebase') connectFirebaseIfConfigured();
       else if (getSocialSyncUrl()) syncSocialFeed({ silent: true });
