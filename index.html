@@ -997,7 +997,7 @@
           <span class="w-11 h-11 rounded-2xl bg-white text-[#1877f2] font-black flex items-center justify-center text-xl shadow-sm shrink-0">V</span>
           <div class="min-w-0">
             <h2 class="font-black text-base sm:text-xl leading-tight truncate">Góc Giao Lưu &amp; Đăng Bài</h2>
-            <p class="text-xs text-blue-100 truncate">Đăng ảnh, video, status nền màu, chèn nhạc nền &amp; thả icon tương tác cùng bạn bè Lớp 5</p>
+            <p class="text-xs text-blue-100 truncate">Đăng ảnh, video, status nền màu, chèn nhạc nền, thả icon &amp; gọi điện cùng bạn bè Lớp 5</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
@@ -1092,10 +1092,21 @@
             <!-- Thanh lọc danh mục & sắp xếp -->
             <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div id="socialFilterBar" class="flex flex-wrap gap-1"></div>
-              <select id="socialSortSelect" aria-label="Sắp xếp bài viết" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 shrink-0">
-                <option value="new">Mới nhất</option>
-                <option value="popular">Nhiều tương tác</option>
-              </select>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <select id="socialSortSelect" aria-label="Sắp xếp bài viết" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+                  <option value="new">Mới nhất</option>
+                  <option value="popular">Nhiều tương tác</option>
+                </select>
+                <button type="button" id="btnRefreshSocial" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 hover:text-blue-700 text-xs font-bold text-slate-700 inline-flex items-center gap-1 transition" title="Tải lại bài viết mới nhất">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Làm mới</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Trạng thái đồng bộ cả lớp -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div id="socialSyncStatus" class="text-[11px] font-bold text-slate-500">⚪ Chỉ lưu trên thiết bị này</div>
+              <button type="button" id="btnSocialLoadNew" class="hidden px-3 py-1 rounded-full bg-[#1877f2] hover:bg-blue-700 text-white text-[11px] font-extrabold shadow-sm transition">✨ Có cập nhật mới · Bấm xem</button>
             </div>
 
             <!-- Danh sách bài đăng -->
@@ -1127,6 +1138,18 @@
             </div>
           </div>
 
+          <div id="socialOnlineCard" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                Bạn bè trực tuyến &amp; Gọi điện
+              </div>
+              <span id="socialOnlineCount" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0 online</span>
+            </div>
+            <div id="socialCallPolicyBadge" class="hidden text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">Giáo viên hiện đang tạm tắt tính năng gọi điện.</div>
+            <div id="socialOnlineList" class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
+          </div>
+
           <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
@@ -1141,7 +1164,7 @@
             <div class="font-extrabold flex items-center gap-1.5">
               <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0"></i> Lưu ý khi giao lưu
             </div>
-            <p class="leading-relaxed text-[11px] text-blue-900">Ảnh, video và nhạc tải lên được lưu trực tiếp trên trình duyệt của thiết bị này (hỗ trợ tối đa 4 ảnh, video ≤ 25 MB, nhạc ≤ 10 MB). Giáo viên mở khóa PIN có quyền xóa bất kì bài viết hoặc bình luận nào.</p>
+            <p id="socialInfoNote" class="leading-relaxed text-[11px] text-blue-900">Ảnh, video và nhạc tải lên được lưu trực tiếp trên trình duyệt của thiết bị này (hỗ trợ tối đa 4 ảnh, video ≤ 25 MB, nhạc ≤ 10 MB). Giáo viên mở khóa PIN có quyền xóa bất kì bài viết hoặc bình luận nào.</p>
           </div>
         </aside>
       </div>
@@ -1201,7 +1224,61 @@
     <button type="button" id="btnCloseLightbox" class="absolute top-4 right-4 p-2 rounded-full bg-white/15 hover:bg-white/30 text-white transition" aria-label="Đóng ảnh">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
-    <img id="socialLightboxImg" src="" alt="Ảnh phóng to" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl">
+    <img id="socialLightboxImg" src="" alt="Ảnh phóng to" referrerpolicy="no-referrer" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl">
+  </div>
+
+  <!-- 6C. MODAL CUỘC GỌI ĐẾN (WEBRTC) -->
+  <div id="socialCallIncomingModal" class="no-print hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-white rounded-3xl w-full max-w-xs p-6 shadow-2xl border border-slate-700 text-center space-y-5">
+      <div class="flex flex-col items-center gap-3">
+        <div class="relative">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-3xl font-black shadow-lg" id="callIncAvatar">H</div>
+          <span class="absolute -inset-1.5 rounded-full border-2 border-emerald-400 animate-ping opacity-60 pointer-events-none"></span>
+        </div>
+        <div>
+          <div id="callIncMode" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Cuộc gọi thoại đến...</div>
+          <h4 id="callIncName" class="text-lg font-black mt-1 break-words">Bạn học Lớp 5</h4>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" id="btnCallDecline" class="py-2.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+          ✕ Từ chối
+        </button>
+        <button type="button" id="btnCallAccept" class="py-2.5 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+          📞 Nghe máy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6D. MODAL ĐANG GỌI THOẠI / VIDEO (WEBRTC) -->
+  <div id="socialCallActiveModal" class="no-print hidden fixed inset-0 z-[70] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-slate-900 text-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col">
+      <div class="px-4 py-3 bg-slate-950/70 flex items-center justify-between gap-2 border-b border-slate-800">
+        <div class="min-w-0">
+          <div id="callPeerName" class="font-black text-sm sm:text-base truncate">Bạn học Lớp 5</div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-300">
+            <span id="callStatusBadge" class="font-bold text-emerald-400">Đang gọi...</span>
+            <span id="callTimer" class="font-mono font-bold text-slate-200 hidden">00:00</span>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-200 shrink-0">WebRTC trực tiếp</span>
+      </div>
+      <div class="relative bg-slate-950 min-h-[280px] sm:min-h-[360px] flex items-center justify-center overflow-hidden">
+        <video id="callRemoteVideo" autoplay playsinline class="hidden w-full h-full max-h-[60vh] object-cover"></video>
+        <audio id="callRemoteAudio" autoplay playsinline class="hidden"></audio>
+        <div id="callAudioAvatar" class="flex flex-col items-center gap-3 py-10">
+          <div id="callAudioAvatarLetter" class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl font-black shadow-xl">H</div>
+          <div id="callAudioSub" class="text-xs text-slate-300 font-semibold">Đang chờ bạn nghe máy...</div>
+        </div>
+        <video id="callLocalVideo" autoplay playsinline muted class="hidden absolute bottom-3 right-3 w-28 sm:w-36 aspect-video rounded-2xl object-cover border-2 border-white/70 shadow-xl bg-slate-800"></video>
+      </div>
+      <div class="px-4 py-4 bg-slate-950/80 flex items-center justify-center gap-3 border-t border-slate-800 flex-wrap">
+        <button type="button" id="btnCallToggleMic" class="px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">🎤 Tắt mic</button>
+        <button type="button" id="btnCallToggleCam" class="hidden px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">📷 Tắt cam</button>
+        <button type="button" id="btnCallHangup" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition shadow-lg">📵 Kết thúc</button>
+      </div>
+    </div>
   </div>
 
   <!-- 7. MODAL: 12 BÀI THƠ VÈ VUI HỌC TẬP -->
@@ -1393,11 +1470,39 @@
                 <button type="button" id="btnResetExamAttempts" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200">Mở lại lượt thi</button>
                 <button type="button" id="btnClearSubmissions" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">Xóa bảng điểm</button>
               </div>
-              <div class="pt-1">
-                <label for="inputScriptUrl" class="block text-[11px] font-semibold text-slate-600 mb-1">URL Google Apps Script Web App (nếu tự host, để trống khi chạy cục bộ):</label>
+              <div class="pt-1.5 mt-1 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inputFirebaseConfig" class="text-[11px] font-extrabold text-amber-800">🔥 Firebase (Đồng bộ tức thì &amp; Gọi điện — khuyên dùng):</label>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">Spark 0đ</span>
+                </div>
+                <textarea id="inputFirebaseConfig" rows="3" placeholder="Dán JSON hoặc đoạn const firebaseConfig = { apiKey: &quot;...&quot;, databaseURL: &quot;https://...firebasedatabase.app&quot; };" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] font-mono leading-snug focus:outline-none focus:ring-2 focus:ring-amber-400/40"></textarea>
+                <div class="space-y-1">
+                  <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="chkAllowStudentCalls" checked class="rounded border-slate-300 text-emerald-600">
+                    <span>Cho phép học sinh gọi thoại/video cho nhau (tự ngắt khi vào thi)</span>
+                  </label>
+                  <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="chkFbUseStorage" class="rounded border-slate-300 text-amber-600">
+                    <span>Dùng Firebase Storage cho video/nhạc MP3 (chỉ bật nếu đã nâng gói Blaze)</span>
+                  </label>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="btnSaveFirebaseConfig" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">Lưu Firebase</button>
+                  <button type="button" id="btnTestFirebaseConfig" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[11px] font-bold">Kiểm tra Firebase</button>
+                  <button type="button" id="btnClearFirebaseConfig" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 text-[11px] font-bold">Tắt Firebase</button>
+                </div>
+                <div id="firebaseConfigHint" class="text-[10px] text-slate-500 leading-snug">Chưa cấu hình Firebase. Xem tệp hướng dẫn cài 5 bước (miễn phí, không cần thẻ).</div>
+              </div>
+              <div class="pt-1.5 mt-1 border-t border-slate-100 space-y-1.5">
+                <label for="inputScriptUrl" class="block text-[11px] font-semibold text-slate-600">URL Google Apps Script Web App (tùy chọn — dùng riêng hoặc kết hợp Firebase để lưu video/nhạc lên Google Drive 15 GB miễn phí):</label>
                 <div class="flex gap-1.5">
                   <input type="url" id="inputScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
-                  <button type="button" id="btnSaveScriptUrl" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Lưu</button>
+                  <button type="button" id="btnSaveScriptUrl" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Lưu</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="btnTestScriptUrl" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[11px] font-bold">Kiểm tra kết nối</button>
+                  <button type="button" id="btnCopyClassLink" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-[11px] font-bold">Chép link gửi HS</button>
+                  <span id="scriptUrlHint" class="text-[10px] text-slate-500">Để trống để lưu cục bộ trên máy này.</span>
                 </div>
               </div>
             </div>
@@ -8808,15 +8913,1157 @@
         isPlaying(key) { return activeKey === key; }
       };
 
+      // Dong bo da thiet bi qua Google Apps Script + Google Sheets + Google Drive
+      function isValidScriptUrl(u) {
+        return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(u || '').trim());
+      }
+      function getDriveImgUrl(id, sz = 1600) {
+        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(String(id || ''))}&sz=w${sz}`;
+      }
+      function getDriveImgFallbackUrl(id, sz = 1600) {
+        return `https://lh3.googleusercontent.com/d/${encodeURIComponent(String(id || ''))}=w${sz}`;
+      }
+      function getDrivePreviewUrl(id) {
+        return `https://drive.google.com/file/d/${encodeURIComponent(String(id || ''))}/preview`;
+      }
+      function getDriveViewUrl(id) {
+        return `https://drive.google.com/file/d/${encodeURIComponent(String(id || ''))}/view`;
+      }
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          try {
+            if (blob && typeof blob._mockBase64 === 'string') { resolve(blob._mockBase64); return; }
+            const r = new FileReader();
+            r.onload = () => {
+              const res = String(r.result || '');
+              const idx = res.indexOf(',');
+              resolve(idx >= 0 ? res.slice(idx + 1) : res);
+            };
+            r.onerror = () => reject(new Error('Không đọc được tệp.'));
+            r.readAsDataURL(blob);
+          } catch (e) { reject(e); }
+        });
+      }
+      const SocialCloud = {
+        async ping(url) {
+          if (!isValidScriptUrl(url)) throw new Error('URL Apps Script không hợp lệ.');
+          const endpoint = String(url).trim() + '?action=ping&t=' + Date.now();
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || 'Máy chủ không phản hồi.');
+          return data;
+        },
+        async listPosts(url) {
+          if (!isValidScriptUrl(url)) throw new Error('URL Apps Script không hợp lệ.');
+          const endpoint = String(url).trim() + '?action=social_list&t=' + Date.now();
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || 'Không tải được bảng tin.');
+          return Array.isArray(data.posts) ? data.posts : [];
+        },
+        async call(url, payload) {
+          if (!isValidScriptUrl(url)) throw new Error('URL Apps Script không hợp lệ.');
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload || {})
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || 'Lỗi đồng bộ máy chủ.');
+          return data;
+        }
+      };
+
       window.__DTTT_SOCIAL = {
         REACTIONS, CATEGORIES, STATUS_BGS, EMOJIS, MUSIC_TRACKS,
-        SocialMediaDB, SocialMusicPlayer, compressImageFile
+        SocialMediaDB, SocialMusicPlayer, compressImageFile,
+        isValidScriptUrl, getDriveImgUrl, getDriveImgFallbackUrl,
+        getDrivePreviewUrl, getDriveViewUrl, blobToBase64, SocialCloud
+      };
+    })();
+
+    // ==================== 2I. FIREBASE REALTIME DB & GOI DIEN WEBRTC ====================
+    (function () {
+      const FB_SDK_VER = '12.6.0';
+      const FB_SDK_APP = 'https://cdn.jsdelivr.net/npm/firebase@' + FB_SDK_VER + '/firebase-app-compat.js';
+      const FB_SDK_DB = 'https://cdn.jsdelivr.net/npm/firebase@' + FB_SDK_VER + '/firebase-database-compat.js';
+      const FB_SDK_STORAGE = 'https://cdn.jsdelivr.net/npm/firebase@' + FB_SDK_VER + '/firebase-storage-compat.js';
+      const ALLOWED_CFG_KEYS = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+      const DB_URL_RE = /^https:\/\/[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:firebaseio\.com|firebasedatabase\.app)\/?$/;
+      const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+
+      const loadedScripts = new Map();
+
+      function safeFbKey(raw) {
+        return String(raw || '').replace(/[.#$\[\]\/]/g, '_').replace(/\s+/g, '_').slice(0, 64) || 'unknown';
+      }
+
+      function isGuestKey(key) {
+        return !key || String(key).startsWith('guest__');
+      }
+
+      function isValidDatabaseUrl(u) {
+        return DB_URL_RE.test(String(u || '').trim());
+      }
+
+      function sanitizeConfigObj(obj) {
+        if (!obj || typeof obj !== 'object') return null;
+        const out = {};
+        for (const k of ALLOWED_CFG_KEYS) {
+          if (typeof obj[k] === 'string' && obj[k].trim()) {
+            out[k] = obj[k].trim();
+          }
+        }
+        if (!out.databaseURL || !isValidDatabaseUrl(out.databaseURL)) return null;
+        out.databaseURL = out.databaseURL.replace(/\/+$/, '');
+        return out;
+      }
+
+      // Phan tich cau hinh Firebase tu JSON hoac doan ma JS (khong dung eval/Function)
+      function parseFirebaseConfig(raw) {
+        if (!raw) return null;
+        if (typeof raw === 'object') return sanitizeConfigObj(raw);
+        const text = String(raw).trim();
+        if (!text) return null;
+        try {
+          const parsed = JSON.parse(text);
+          const clean = sanitizeConfigObj(parsed);
+          if (clean) return clean;
+        } catch (e) {}
+        const stripped = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/.*$/gm, '$1');
+        const extracted = {};
+        for (const key of ALLOWED_CFG_KEYS) {
+          const re = new RegExp('(?:^|[{,\\s])["\']?' + key + '["\']?\\s*:\\s*(?:"([^"\\\\]*(?:\\\\.[^"\\\\]*)*)"|\'([^\'\\\\]*(?:\\\\.[^\'\\\\]*)*)\')');
+          const m = stripped.match(re);
+          if (m) {
+            const val = (m[1] !== undefined ? m[1] : m[2] || '').replace(/\\(["'\\])/g, '$1').trim();
+            if (val) extracted[key] = val;
+          }
+        }
+        return sanitizeConfigObj(extracted);
+      }
+
+      function encodeConfigParam(cfg) {
+        const clean = sanitizeConfigObj(cfg);
+        if (!clean) return '';
+        try {
+          const json = JSON.stringify(clean);
+          const utf8 = unescape(encodeURIComponent(json));
+          return btoa(utf8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeConfigParam(str) {
+        const raw = String(str || '').trim();
+        if (!raw || raw.length > 4000) return null;
+        try {
+          let b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const json = decodeURIComponent(escape(atob(b64)));
+          return parseFirebaseConfig(json);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function toArray(val) {
+        if (Array.isArray(val)) return val.filter(x => x != null);
+        if (val && typeof val === 'object') return Object.values(val).filter(x => x != null);
+        return [];
+      }
+
+      function loadScriptOnce(src) {
+        if (loadedScripts.has(src)) return loadedScripts.get(src);
+        const p = new Promise((resolve, reject) => {
+          try {
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = () => resolve(true);
+            s.onerror = () => {
+              loadedScripts.delete(src);
+              reject(new Error('Không tải được thư viện Firebase.'));
+            };
+            (document.head || document.documentElement).appendChild(s);
+          } catch (err) {
+            loadedScripts.delete(src);
+            reject(err);
+          }
+        });
+        loadedScripts.set(src, p);
+        return p;
+      }
+
+      async function loadFirebaseSdk(needStorage) {
+        const hasApp = !!(window.firebase && typeof window.firebase.initializeApp === 'function');
+        const hasDb = !!(hasApp && typeof window.firebase.database === 'function');
+        const hasSt = !!(hasApp && typeof window.firebase.storage === 'function');
+        if (!hasApp) await loadScriptOnce(FB_SDK_APP);
+        if (!hasDb && !(window.firebase && typeof window.firebase.database === 'function')) {
+          await loadScriptOnce(FB_SDK_DB);
+        }
+        if (needStorage && !hasSt && !(window.firebase && typeof window.firebase.storage === 'function')) {
+          await loadScriptOnce(FB_SDK_STORAGE);
+        }
+        if (!window.firebase || typeof window.firebase.initializeApp !== 'function' || typeof window.firebase.database !== 'function') {
+          throw new Error('Thư viện Firebase chưa sẵn sàng.');
+        }
+        return window.firebase;
+      }
+
+      function stripUndefined(obj) {
+        if (obj === undefined) return null;
+        if (obj === null || typeof obj !== 'object') return obj;
+        if (Array.isArray(obj)) return obj.map(stripUndefined).filter(x => x !== null && x !== undefined);
+        const out = {};
+        for (const k of Object.keys(obj)) {
+          if (obj[k] !== undefined) out[k] = stripUndefined(obj[k]);
+        }
+        return out;
+      }
+
+      function sanitizeForRtdbPost(post) {
+        const clean = stripUndefined(post) || {};
+        if (clean.userReactions && typeof clean.userReactions === 'object') {
+          const ur = {};
+          for (const k of Object.keys(clean.userReactions)) {
+            ur[safeFbKey(k)] = clean.userReactions[k];
+          }
+          clean.userReactions = ur;
+        }
+        return clean;
+      }
+
+      // ---- 1. FIREBASE SYNC ----
+      let fbApp = null;
+      let fbDb = null;
+      let fbStorage = null;
+      let activeCfgSig = '';
+      let activeNeedStorage = false;
+      let currentActor = null;
+      let presenceSafeKey = '';
+      let incomingSafeKey = '';
+      let incomingRef = null;
+      let incomingCb = null;
+      let connectedRef = null;
+      let connectedCb = null;
+      let postsRef = null;
+      let postsCb = null;
+      let onlineRef = null;
+      let onlineCb = null;
+      let configRef = null;
+      let configCb = null;
+      let seedAttempted = false;
+      let syncHooks = {};
+
+      function detachIncomingListener() {
+        if (incomingRef && incomingCb) {
+          try { incomingRef.off('child_added', incomingCb); } catch (e) {}
+        }
+        incomingRef = null;
+        incomingCb = null;
+        incomingSafeKey = '';
+      }
+
+      function clearPresenceNode(oldSafeKey) {
+        if (!fbDb || !oldSafeKey) return;
+        try {
+          const r = fbDb.ref('dttt_online/' + oldSafeKey);
+          if (r.onDisconnect) {
+            try { r.onDisconnect().cancel(); } catch (e) {}
+          }
+          r.remove().catch(() => {});
+        } catch (e) {}
+      }
+
+      function writePresenceNow() {
+        if (!fbDb || !currentActor) return;
+        const nextSafe = isGuestKey(currentActor.key) ? '' : safeFbKey(currentActor.key);
+        if (presenceSafeKey && presenceSafeKey !== nextSafe) {
+          clearPresenceNode(presenceSafeKey);
+          presenceSafeKey = '';
+        }
+        if (!nextSafe) return;
+        try {
+          const ref = fbDb.ref('dttt_online/' + nextSafe);
+          if (ref.onDisconnect) {
+            try { ref.onDisconnect().remove(); } catch (e) {}
+          }
+          ref.set({
+            key: currentActor.key,
+            safeKey: nextSafe,
+            name: String(currentActor.name || '').slice(0, 100),
+            className: String(currentActor.className || '5A3').slice(0, 12),
+            role: currentActor.role === 'Giáo viên' ? 'Giáo viên' : 'Học sinh',
+            at: Date.now()
+          }).catch(() => {});
+          presenceSafeKey = nextSafe;
+        } catch (e) {}
+      }
+
+      function bindIncomingForActor() {
+        if (!fbDb || !currentActor || isGuestKey(currentActor.key)) {
+          detachIncomingListener();
+          return;
+        }
+        const safe = safeFbKey(currentActor.key);
+        if (incomingSafeKey === safe && incomingRef) return;
+        detachIncomingListener();
+        incomingSafeKey = safe;
+        incomingRef = fbDb.ref('dttt_calls/' + safe);
+        incomingCb = snap => {
+          const val = snap && snap.val ? snap.val() : null;
+          if (!val) return;
+          if (!val.id && snap.key) val.id = snap.key;
+          if (typeof syncHooks.onIncomingCall === 'function') {
+            syncHooks.onIncomingCall(val);
+          }
+        };
+        incomingRef.on('child_added', incomingCb);
+      }
+
+      async function seedInitialPostsIfNeeded(initialPosts) {
+        if (!fbDb || seedAttempted || !Array.isArray(initialPosts) || !initialPosts.length) return;
+        seedAttempted = true;
+        try {
+          const metaRef = fbDb.ref('dttt_meta/seeded');
+          const res = await metaRef.transaction(cur => (cur ? undefined : true));
+          if (res && res.committed && res.snapshot && res.snapshot.val() === true) {
+            const snap = await fbDb.ref('dttt_posts').limitToLast(1).once('value');
+            if (!snap || !snap.val()) {
+              for (let i = 0; i < initialPosts.length; i++) {
+                const p = Object.assign({}, initialPosts[i], { createdAt: i + 1 });
+                await fbDb.ref('dttt_posts/' + safeFbKey(p.id)).set(sanitizeForRtdbPost(p));
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      const FirebaseSync = {
+        isReady() { return !!fbDb; },
+        hasStorage() { return !!(fbStorage && activeNeedStorage); },
+        getDb() { return fbDb; },
+
+        async connect(cfg, opts) {
+          const clean = sanitizeConfigObj(cfg);
+          if (!clean) throw new Error('Cấu hình Firebase không hợp lệ (thiếu databaseURL).');
+          const options = opts || {};
+          const needStorage = !!(options.needStorage && clean.storageBucket);
+          syncHooks = options;
+          currentActor = options.actor || null;
+          const sig = JSON.stringify(clean) + '|st:' + (needStorage ? '1' : '0');
+          if (fbDb && activeCfgSig === sig) {
+            writePresenceNow();
+            bindIncomingForActor();
+            return true;
+          }
+          await this.disconnect();
+          if (typeof options.onStatus === 'function') options.onStatus('syncing');
+          const fb = await loadFirebaseSdk(needStorage);
+          const appName = 'dttt_vp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          fbApp = fb.initializeApp(clean, appName);
+          fbDb = fbApp.database();
+          fbStorage = (needStorage && typeof fbApp.storage === 'function') ? fbApp.storage() : null;
+          activeCfgSig = sig;
+          activeNeedStorage = needStorage;
+          seedAttempted = false;
+
+          connectedRef = fbDb.ref('.info/connected');
+          connectedCb = snap => {
+            const ok = !!(snap && snap.val && snap.val());
+            if (ok) {
+              writePresenceNow();
+              if (typeof syncHooks.onStatus === 'function') syncHooks.onStatus('online');
+            } else {
+              if (typeof syncHooks.onStatus === 'function') syncHooks.onStatus('syncing');
+            }
+          };
+          connectedRef.on('value', connectedCb);
+
+          postsRef = fbDb.ref('dttt_posts').limitToLast(60);
+          postsCb = snap => {
+            const raw = snap && snap.val ? snap.val() : null;
+            const list = raw && typeof raw === 'object' ? Object.values(raw).filter(Boolean) : [];
+            if (!list.length && Array.isArray(syncHooks.initialPosts)) {
+              seedInitialPostsIfNeeded(syncHooks.initialPosts);
+            }
+            list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            if (typeof syncHooks.onStatus === 'function') syncHooks.onStatus('online');
+            if (typeof syncHooks.onPosts === 'function') syncHooks.onPosts(list);
+          };
+          postsRef.on('value', postsCb, err => {
+            if (typeof syncHooks.onStatus === 'function') syncHooks.onStatus('error', err);
+          });
+
+          onlineRef = fbDb.ref('dttt_online');
+          onlineCb = snap => {
+            const raw = snap && snap.val ? snap.val() : null;
+            const users = raw && typeof raw === 'object'
+              ? Object.values(raw).filter(u => u && u.key && u.name && !isGuestKey(u.key))
+              : [];
+            users.sort((a, b) => {
+              if (a.role === 'Giáo viên' && b.role !== 'Giáo viên') return -1;
+              if (b.role === 'Giáo viên' && a.role !== 'Giáo viên') return 1;
+              return String(a.name).localeCompare(String(b.name), 'vi');
+            });
+            if (typeof syncHooks.onOnline === 'function') syncHooks.onOnline(users);
+          };
+          onlineRef.on('value', onlineCb);
+
+          configRef = fbDb.ref('dttt_config/allowCalls');
+          configCb = snap => {
+            const val = snap && snap.val ? snap.val() : null;
+            if (typeof syncHooks.onConfig === 'function') {
+              syncHooks.onConfig({ allowCalls: val === null ? true : !!val });
+            }
+          };
+          configRef.on('value', configCb);
+
+          bindIncomingForActor();
+          return true;
+        },
+
+        async disconnect() {
+          CallManager.endCall('disconnect');
+          detachIncomingListener();
+          if (presenceSafeKey) {
+            clearPresenceNode(presenceSafeKey);
+            presenceSafeKey = '';
+          }
+          if (connectedRef && connectedCb) { try { connectedRef.off('value', connectedCb); } catch (e) {} }
+          if (postsRef && postsCb) { try { postsRef.off('value', postsCb); } catch (e) {} }
+          if (onlineRef && onlineCb) { try { onlineRef.off('value', onlineCb); } catch (e) {} }
+          if (configRef && configCb) { try { configRef.off('value', configCb); } catch (e) {} }
+          connectedRef = connectedCb = postsRef = postsCb = onlineRef = onlineCb = configRef = configCb = null;
+          fbDb = null;
+          fbStorage = null;
+          activeCfgSig = '';
+          activeNeedStorage = false;
+          if (fbApp) {
+            const oldApp = fbApp;
+            fbApp = null;
+            try { if (typeof oldApp.delete === 'function') await oldApp.delete(); } catch (e) {}
+          }
+        },
+
+        setActor(actor) {
+          const prevKey = currentActor ? currentActor.key : '';
+          const prevName = currentActor ? currentActor.name : '';
+          currentActor = actor || null;
+          if (!fbDb) return;
+          if (!actor || actor.key !== prevKey || actor.name !== prevName) {
+            writePresenceNow();
+            bindIncomingForActor();
+          }
+        },
+
+        async testConnection(cfg) {
+          const clean = sanitizeConfigObj(cfg);
+          if (!clean) throw new Error('Thiếu hoặc sai định dạng databaseURL Firebase.');
+          const fb = await loadFirebaseSdk(false);
+          const tmpName = 'dttt_test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+          const tmpApp = fb.initializeApp(clean, tmpName);
+          const tmpDb = tmpApp.database();
+          try {
+            await Promise.race([
+              tmpDb.ref('dttt_config').once('value'),
+              new Promise((_, rej) => setTimeout(() => rej(new Error('Hết thời gian kết nối (8 giây). Kiểm tra lại databaseURL và Rules.')), 8000))
+            ]);
+            return true;
+          } finally {
+            try { if (typeof tmpApp.delete === 'function') await tmpApp.delete(); } catch (e) {}
+          }
+        },
+
+        async uploadToStorage(blob, path, contentType) {
+          if (!fbStorage) throw new Error('Chưa bật Firebase Storage.');
+          const ref = fbStorage.ref().child(path);
+          const snap = await ref.put(blob, contentType ? { contentType } : undefined);
+          const url = await (snap && snap.ref && snap.ref.getDownloadURL ? snap.ref.getDownloadURL() : ref.getDownloadURL());
+          return { url, storagePath: path };
+        },
+
+        async deleteFromStorage(storagePath) {
+          if (!fbStorage || !storagePath) return;
+          try { await fbStorage.ref().child(storagePath).delete(); } catch (e) {}
+        },
+
+        async createPost(post) {
+          if (!fbDb) throw new Error('Chưa kết nối Firebase.');
+          const pid = safeFbKey(post.id || ('post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)));
+          const full = Object.assign({}, post, {
+            id: pid,
+            createdAt: Number(post.createdAt) || Date.now()
+          });
+          await fbDb.ref('dttt_posts/' + pid).set(sanitizeForRtdbPost(full));
+          return full;
+        },
+
+        async toggleReaction(postId, actorKey, kind) {
+          if (!fbDb || !postId || !kind) return;
+          const aKey = safeFbKey(actorKey);
+          const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
+          await ref.transaction(cur => {
+            if (!cur || typeof cur !== 'object') return cur;
+            const likes = Object.assign({ like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 }, cur.likes || {});
+            const ur = (cur.userReactions && typeof cur.userReactions === 'object') ? Object.assign({}, cur.userReactions) : {};
+            const prev = ur[aKey] || ur[actorKey];
+            if (prev === kind) {
+              likes[kind] = Math.max(0, (Number(likes[kind]) || 0) - 1);
+              delete ur[aKey];
+              if (ur[actorKey]) delete ur[actorKey];
+            } else {
+              if (prev) likes[prev] = Math.max(0, (Number(likes[prev]) || 0) - 1);
+              likes[kind] = (Number(likes[kind]) || 0) + 1;
+              if (ur[actorKey] && actorKey !== aKey) delete ur[actorKey];
+              ur[aKey] = kind;
+            }
+            cur.likes = likes;
+            cur.userReactions = ur;
+            return cur;
+          });
+        },
+
+        async addComment(postId, commentObj) {
+          if (!fbDb || !postId || !commentObj) return;
+          const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
+          await ref.transaction(cur => {
+            if (!cur || typeof cur !== 'object') return cur;
+            const cmts = toArray(cur.comments);
+            cmts.push(stripUndefined(commentObj));
+            cur.comments = cmts;
+            return cur;
+          });
+        },
+
+        async toggleCommentLike(postId, cmtId, actorKey) {
+          if (!fbDb || !postId || !cmtId) return;
+          const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
+          await ref.transaction(cur => {
+            if (!cur || typeof cur !== 'object') return cur;
+            const cmts = toArray(cur.comments);
+            const c = cmts.find(x => x && x.id === cmtId);
+            if (!c) return cur;
+            const ul = toArray(c.userLikes);
+            const idx = ul.indexOf(actorKey);
+            if (idx >= 0) {
+              ul.splice(idx, 1);
+              c.likes = Math.max(0, (Number(c.likes) || 0) - 1);
+            } else {
+              ul.push(actorKey);
+              c.likes = (Number(c.likes) || 0) + 1;
+            }
+            c.userLikes = ul;
+            cur.comments = cmts;
+            return cur;
+          });
+        },
+
+        async addReply(postId, cmtId, replyObj) {
+          if (!fbDb || !postId || !cmtId || !replyObj) return;
+          const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
+          await ref.transaction(cur => {
+            if (!cur || typeof cur !== 'object') return cur;
+            const cmts = toArray(cur.comments);
+            const c = cmts.find(x => x && x.id === cmtId);
+            if (!c) return cur;
+            const reps = toArray(c.replies);
+            reps.push(stripUndefined(replyObj));
+            c.replies = reps;
+            cur.comments = cmts;
+            return cur;
+          });
+        },
+
+        async deleteComment(postId, cmtId, actorKey, isTeacher) {
+          if (!fbDb || !postId || !cmtId) return;
+          const ref = fbDb.ref('dttt_posts/' + safeFbKey(postId));
+          await ref.transaction(cur => {
+            if (!cur || typeof cur !== 'object') return cur;
+            const cmts = toArray(cur.comments);
+            const target = cmts.find(x => x && x.id === cmtId);
+            if (!target) return cur;
+            if (!isTeacher && target.authorKey !== actorKey) return cur;
+            cur.comments = cmts.filter(x => x && x.id !== cmtId);
+            return cur;
+          });
+        },
+
+        async deletePost(post) {
+          if (!fbDb || !post || !post.id) return;
+          await fbDb.ref('dttt_posts/' + safeFbKey(post.id)).remove();
+          if (fbStorage) {
+            const imgs = Array.isArray(post.images) ? post.images : [];
+            for (const im of imgs) {
+              if (im && typeof im === 'object' && im.storagePath) await this.deleteFromStorage(im.storagePath);
+            }
+            if (post.video && post.video.storagePath) await this.deleteFromStorage(post.video.storagePath);
+            if (post.music && post.music.storagePath) await this.deleteFromStorage(post.music.storagePath);
+          }
+        },
+
+        async saveScore(rec) {
+          if (!fbDb || !rec) return;
+          try {
+            await fbDb.ref('dttt_scores').push({
+              name: String(rec.name || '').slice(0, 100),
+              className: String(rec.className || '5A3').slice(0, 12),
+              title: String(rec.title || '').slice(0, 160),
+              mode: String(rec.mode || 'exam').slice(0, 20),
+              score10: Number(rec.score10) || 0,
+              time: String(rec.time || '').slice(0, 40),
+              createdAt: Date.now()
+            });
+          } catch (e) {}
+        },
+
+        async setAllowCalls(allow) {
+          if (!fbDb) return;
+          await fbDb.ref('dttt_config/allowCalls').set(!!allow);
+        }
+      };
+
+      // ---- 2. WEBRTC CALL MANAGER ----
+      let callHooks = {
+        getActor: () => null,
+        isCallAllowed: () => true,
+        canReceiveCalls: () => true,
+        onBeforeCall: () => {},
+        onStateChange: () => {},
+        onToast: () => {}
+      };
+
+      let callState = {
+        status: 'idle', // idle | calling | ringing | active
+        role: '',       // caller | callee
+        callId: '',
+        toSafe: '',
+        peerName: '',
+        peerKey: '',
+        mode: 'audio',
+        micMuted: false,
+        camOff: false,
+        startedAt: 0,
+        elapsedSec: 0,
+        localStream: null,
+        remoteStream: null
+      };
+
+      let pc = null;
+      let activeCallRef = null;
+      let statusRef = null;
+      let statusCb = null;
+      let answerRef = null;
+      let answerCb = null;
+      let candRef = null;
+      let candCb = null;
+      let pendingIce = [];
+      let remoteDescReady = false;
+      let pendingOffer = null;
+      let ringTimer = null;
+      let ringTimeout = null;
+      let durTimer = null;
+      let ringCtx = null;
+      const seenCallIds = new Set();
+
+      function stopRingtone() {
+        if (ringTimer) { clearInterval(ringTimer); ringTimer = null; }
+      }
+
+      function playChimePattern(kind) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!ringCtx) ringCtx = new AC();
+          if (ringCtx.state === 'suspended' && ringCtx.resume) ringCtx.resume().catch(() => {});
+          const now = ringCtx.currentTime + 0.02;
+          const notes = kind === 'ringing' ? [523.25, 659.25, 783.99, 659.25] : [440, 440];
+          const vol = kind === 'ringing' ? 0.08 : 0.035;
+          notes.forEach((f, idx) => {
+            const osc = ringCtx.createOscillator();
+            const g = ringCtx.createGain();
+            osc.type = 'sine';
+            const t0 = now + idx * (kind === 'ringing' ? 0.18 : 0.45);
+            const dur = kind === 'ringing' ? 0.16 : 0.32;
+            osc.frequency.setValueAtTime(f, t0);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(g);
+            g.connect(ringCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
+      function startRingtone(kind) {
+        stopRingtone();
+        playChimePattern(kind);
+        ringTimer = setInterval(() => playChimePattern(kind), kind === 'ringing' ? 2200 : 2800);
+      }
+
+      function emitCallState() {
+        if (typeof callHooks.onStateChange === 'function') {
+          try { callHooks.onStateChange(Object.assign({}, callState)); } catch (e) {}
+        }
+      }
+
+      function startDurationTimer() {
+        if (durTimer) clearInterval(durTimer);
+        callState.startedAt = Date.now();
+        callState.elapsedSec = 0;
+        durTimer = setInterval(() => {
+          if (callState.status !== 'active') { clearInterval(durTimer); durTimer = null; return; }
+          callState.elapsedSec = Math.max(0, Math.floor((Date.now() - callState.startedAt) / 1000));
+          emitCallState();
+        }, 1000);
+      }
+
+      async function flushPendingIce() {
+        if (!pc || !remoteDescReady) return;
+        const list = pendingIce.slice();
+        pendingIce = [];
+        for (const c of list) {
+          try {
+            const cand = typeof window.RTCIceCandidate === 'function' ? new window.RTCIceCandidate(c) : c;
+            await pc.addIceCandidate(cand);
+          } catch (e) {}
+        }
+      }
+
+      function addRemoteCandidate(c) {
+        if (!c) return;
+        if (pc && remoteDescReady) {
+          try {
+            const cand = typeof window.RTCIceCandidate === 'function' ? new window.RTCIceCandidate(c) : c;
+            Promise.resolve(pc.addIceCandidate(cand)).catch(() => {});
+          } catch (e) {}
+        } else {
+          pendingIce.push(c);
+        }
+      }
+
+      function stopStream(st) {
+        if (!st || typeof st.getTracks !== 'function') return;
+        try { st.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+      }
+
+      function mapMediaError(err) {
+        const name = err && err.name ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          return 'Em chưa cấp quyền sử dụng micro/camera. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép nhé!';
+        }
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          return 'Không tìm thấy micro hoặc camera trên thiết bị này.';
+        }
+        if (name === 'NotReadableError') {
+          return 'Micro/camera đang được ứng dụng khác sử dụng.';
+        }
+        return 'Không mở được micro/camera: ' + ((err && err.message) || 'Lỗi thiết bị.');
+      }
+
+      function cleanupCallResources(writeStatus) {
+        stopRingtone();
+        if (ringTimeout) { clearTimeout(ringTimeout); ringTimeout = null; }
+        if (durTimer) { clearInterval(durTimer); durTimer = null; }
+        if (statusRef && statusCb) { try { statusRef.off('value', statusCb); } catch (e) {} }
+        if (answerRef && answerCb) { try { answerRef.off('value', answerCb); } catch (e) {} }
+        if (candRef && candCb) { try { candRef.off('child_added', candCb); } catch (e) {} }
+        statusRef = statusCb = answerRef = answerCb = candRef = candCb = null;
+
+        const ref = activeCallRef;
+        activeCallRef = null;
+        if (ref) {
+          if (ref.onDisconnect) { try { ref.onDisconnect().cancel(); } catch (e) {} }
+          if (writeStatus) {
+            try { ref.update({ status: writeStatus }).catch(() => {}); } catch (e) {}
+          }
+        }
+        if (pc) {
+          try { pc.onicecandidate = null; pc.ontrack = null; pc.onconnectionstatechange = null; pc.close(); } catch (e) {}
+          pc = null;
+        }
+        stopStream(callState.localStream);
+        pendingIce = [];
+        remoteDescReady = false;
+        pendingOffer = null;
+        callState = {
+          status: 'idle', role: '', callId: '', toSafe: '', peerName: '', peerKey: '',
+          mode: 'audio', micMuted: false, camOff: false, startedAt: 0, elapsedSec: 0,
+          localStream: null, remoteStream: null
+        };
+        emitCallState();
+      }
+
+      function attachPeerHandlers(peerConn, outCandPath) {
+        peerConn.onicecandidate = ev => {
+          if (ev && ev.candidate && activeCallRef) {
+            const payload = typeof ev.candidate.toJSON === 'function' ? ev.candidate.toJSON() : ev.candidate;
+            try { activeCallRef.child(outCandPath).push(payload).catch(() => {}); } catch (e) {}
+          }
+        };
+        peerConn.ontrack = ev => {
+          let st = (ev && ev.streams && ev.streams[0]) || callState.remoteStream;
+          if (!st && typeof window.MediaStream === 'function') st = new window.MediaStream();
+          if (st && ev && ev.track && typeof st.addTrack === 'function' && !(ev.streams && ev.streams[0])) {
+            try { st.addTrack(ev.track); } catch (e) {}
+          }
+          if (st) {
+            callState.remoteStream = st;
+            emitCallState();
+          }
+        };
+        peerConn.onconnectionstatechange = () => {
+          const cs = peerConn.connectionState;
+          if (cs === 'failed') {
+            callHooks.onToast('Không thể kết nối trực tiếp cuộc gọi (mạng hiện tại có thể chặn cuộc gọi ngang hàng).', 'warn');
+            cleanupCallResources('ended');
+          } else if (cs === 'closed' && callState.status !== 'idle') {
+            cleanupCallResources(null);
+          }
+        };
+      }
+
+      const CallManager = {
+        configure(hooks) {
+          callHooks = Object.assign({}, callHooks, hooks || {});
+        },
+        getState() {
+          return Object.assign({}, callState);
+        },
+        isBusy() {
+          return callState.status !== 'idle';
+        },
+        isSupported() {
+          return typeof window.RTCPeerConnection === 'function'
+            && !!(navigator && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function');
+        },
+
+        async startCall(target, mode) {
+          const callMode = mode === 'video' ? 'video' : 'audio';
+          if (!FirebaseSync.isReady()) {
+            callHooks.onToast('Cần kết nối Firebase mới gọi điện trực tuyến được nhé!', 'warn');
+            return false;
+          }
+          if (!callHooks.isCallAllowed()) {
+            callHooks.onToast('Giáo viên đang tạm tắt tính năng gọi điện giữa học sinh.', 'warn');
+            return false;
+          }
+          const me = callHooks.getActor();
+          if (!me || isGuestKey(me.key)) {
+            callHooks.onToast('Em hãy nhập họ tên của mình trước khi gọi cho bạn nhé!', 'warn');
+            return false;
+          }
+          if (!target || !target.key || safeFbKey(target.key) === safeFbKey(me.key)) {
+            callHooks.onToast('Em không thể tự gọi cho chính mình.', 'info');
+            return false;
+          }
+          if (callState.status !== 'idle') {
+            callHooks.onToast('Em đang ở trong một cuộc gọi khác.', 'warn');
+            return false;
+          }
+          if (!this.isSupported()) {
+            callHooks.onToast('Trình duyệt hiện tại chưa hỗ trợ gọi điện (cần mở qua HTTPS như GitHub Pages và cấp quyền micro/camera).', 'warn');
+            return false;
+          }
+
+          callHooks.onBeforeCall();
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+              video: callMode === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false
+            });
+          } catch (err) {
+            callHooks.onToast(mapMediaError(err), 'error');
+            return false;
+          }
+
+          const db = FirebaseSync.getDb();
+          if (!db) { stopStream(stream); return false; }
+
+          const callId = 'call_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const toSafe = safeFbKey(target.key);
+          const meSafe = safeFbKey(me.key);
+          seenCallIds.add(callId);
+
+          activeCallRef = db.ref('dttt_calls/' + toSafe + '/' + callId);
+          pc = new window.RTCPeerConnection({ iceServers: ICE_SERVERS });
+          if (stream && typeof stream.getTracks === 'function') {
+            stream.getTracks().forEach(t => pc.addTrack(t, stream));
+          }
+          attachPeerHandlers(pc, 'callerCandidates');
+
+          callState = {
+            status: 'calling', role: 'caller', callId, toSafe,
+            peerName: target.name || 'Bạn học', peerKey: target.key,
+            mode: callMode, micMuted: false, camOff: false,
+            startedAt: 0, elapsedSec: 0, localStream: stream, remoteStream: null
+          };
+          emitCallState();
+          startRingtone('calling');
+
+          try {
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            if (!activeCallRef) return false;
+            await activeCallRef.set({
+              id: callId,
+              fromKey: me.key,
+              fromSafe: meSafe,
+              fromName: String(me.name || 'Học sinh').slice(0, 100),
+              toKey: target.key,
+              toSafe,
+              toName: String(target.name || 'Học sinh').slice(0, 100),
+              mode: callMode,
+              status: 'ringing',
+              offer: { type: offer.type, sdp: offer.sdp },
+              createdAt: Date.now()
+            });
+            if (activeCallRef.onDisconnect) {
+              try { activeCallRef.onDisconnect().update({ status: 'ended' }); } catch (e) {}
+            }
+          } catch (err) {
+            callHooks.onToast('Không thể gửi tín hiệu cuộc gọi: ' + ((err && err.message) || 'Lỗi mạng.'), 'error');
+            cleanupCallResources(null);
+            return false;
+          }
+
+          statusRef = activeCallRef.child('status');
+          statusCb = snap => {
+            const st = snap && snap.val ? snap.val() : null;
+            if (st === 'declined') {
+              callHooks.onToast(`${callState.peerName} đã từ chối cuộc gọi.`, 'info');
+              cleanupCallResources(null);
+            } else if (st === 'busy') {
+              callHooks.onToast(`${callState.peerName} đang bận hoặc đang làm bài thi.`, 'info');
+              cleanupCallResources(null);
+            } else if (st === 'ended' || st === 'missed') {
+              callHooks.onToast('Cuộc gọi đã kết thúc.', 'info');
+              cleanupCallResources(null);
+            }
+          };
+          statusRef.on('value', statusCb);
+
+          answerRef = activeCallRef.child('answer');
+          answerCb = async snap => {
+            const ans = snap && snap.val ? snap.val() : null;
+            if (!ans || !pc || remoteDescReady) return;
+            try {
+              const desc = typeof window.RTCSessionDescription === 'function' ? new window.RTCSessionDescription(ans) : ans;
+              await pc.setRemoteDescription(desc);
+              remoteDescReady = true;
+              await flushPendingIce();
+              if (ringTimeout) { clearTimeout(ringTimeout); ringTimeout = null; }
+              stopRingtone();
+              callState.status = 'active';
+              startDurationTimer();
+              emitCallState();
+            } catch (e) {
+              cleanupCallResources('ended');
+            }
+          };
+          answerRef.on('value', answerCb);
+
+          candRef = activeCallRef.child('calleeCandidates');
+          candCb = snap => {
+            const c = snap && snap.val ? snap.val() : null;
+            if (c) addRemoteCandidate(c);
+          };
+          candRef.on('child_added', candCb);
+
+          ringTimeout = setTimeout(() => {
+            if (callState.status === 'calling') {
+              callHooks.onToast(`Không thấy ${callState.peerName} nghe máy.`, 'info');
+              cleanupCallResources('missed');
+            }
+          }, 35000);
+
+          return true;
+        },
+
+        handleIncoming(callObj) {
+          if (!callObj || !callObj.id || callObj.status !== 'ringing') return;
+          if (seenCallIds.has(callObj.id)) return;
+          seenCallIds.add(callObj.id);
+          const createdAt = Number(callObj.createdAt) || 0;
+          if (createdAt && (Date.now() - createdAt) > 60000) return;
+          const me = callHooks.getActor();
+          if (!me || isGuestKey(me.key)) return;
+          const mySafe = safeFbKey(me.key);
+          if (callObj.fromSafe === mySafe || safeFbKey(callObj.fromKey) === mySafe) return;
+
+          const db = FirebaseSync.getDb();
+          if (!db) return;
+          const ref = db.ref('dttt_calls/' + mySafe + '/' + callObj.id);
+
+          if (!callHooks.isCallAllowed()) {
+            try { ref.update({ status: 'declined' }).catch(() => {}); } catch (e) {}
+            return;
+          }
+          if (!callHooks.canReceiveCalls() || callState.status !== 'idle') {
+            try { ref.update({ status: 'busy' }).catch(() => {}); } catch (e) {}
+            return;
+          }
+
+          activeCallRef = ref;
+          pendingOffer = callObj.offer || null;
+          callState = {
+            status: 'ringing', role: 'callee', callId: callObj.id, toSafe: mySafe,
+            peerName: callObj.fromName || 'Bạn học', peerKey: callObj.fromKey || '',
+            mode: callObj.mode === 'video' ? 'video' : 'audio',
+            micMuted: false, camOff: false, startedAt: 0, elapsedSec: 0,
+            localStream: null, remoteStream: null
+          };
+          emitCallState();
+          startRingtone('ringing');
+
+          statusRef = activeCallRef.child('status');
+          statusCb = snap => {
+            const st = snap && snap.val ? snap.val() : null;
+            if (st === 'ended' || st === 'missed' || st === 'declined' || st === 'busy') {
+              if (callState.status === 'ringing' || callState.status === 'active') {
+                callHooks.onToast('Cuộc gọi đã kết thúc.', 'info');
+                cleanupCallResources(null);
+              }
+            }
+          };
+          statusRef.on('value', statusCb);
+        },
+
+        async acceptCall() {
+          if (callState.status !== 'ringing' || !activeCallRef || !pendingOffer) return false;
+          if (!callHooks.isCallAllowed()) {
+            this.declineCall();
+            callHooks.onToast('Giáo viên vừa tắt tính năng gọi điện.', 'warn');
+            return false;
+          }
+          if (!this.isSupported()) {
+            callHooks.onToast('Trình duyệt hiện tại chưa hỗ trợ gọi điện (cần mở qua HTTPS).', 'warn');
+            this.declineCall();
+            return false;
+          }
+          stopRingtone();
+          callHooks.onBeforeCall();
+
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+              video: callState.mode === 'video' ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false
+            });
+          } catch (err) {
+            callHooks.onToast(mapMediaError(err), 'error');
+            cleanupCallResources('declined');
+            return false;
+          }
+
+          if (!activeCallRef || !pendingOffer) { stopStream(stream); return false; }
+
+          try {
+            pc = new window.RTCPeerConnection({ iceServers: ICE_SERVERS });
+            if (stream && typeof stream.getTracks === 'function') {
+              stream.getTracks().forEach(t => pc.addTrack(t, stream));
+            }
+            attachPeerHandlers(pc, 'calleeCandidates');
+            const offerDesc = typeof window.RTCSessionDescription === 'function'
+              ? new window.RTCSessionDescription(pendingOffer)
+              : pendingOffer;
+            await pc.setRemoteDescription(offerDesc);
+            remoteDescReady = true;
+
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            await activeCallRef.update({
+              answer: { type: answer.type, sdp: answer.sdp },
+              status: 'active'
+            });
+            if (activeCallRef.onDisconnect) {
+              try { activeCallRef.onDisconnect().update({ status: 'ended' }); } catch (e) {}
+            }
+
+            candRef = activeCallRef.child('callerCandidates');
+            candCb = snap => {
+              const c = snap && snap.val ? snap.val() : null;
+              if (c) addRemoteCandidate(c);
+            };
+            candRef.on('child_added', candCb);
+            await flushPendingIce();
+
+            callState.localStream = stream;
+            callState.status = 'active';
+            startDurationTimer();
+            emitCallState();
+            return true;
+          } catch (err) {
+            stopStream(stream);
+            callHooks.onToast('Không thể kết nối cuộc gọi.', 'error');
+            cleanupCallResources('ended');
+            return false;
+          }
+        },
+
+        declineCall() {
+          if (callState.status !== 'ringing') return false;
+          cleanupCallResources('declined');
+          return true;
+        },
+
+        endCall(reason) {
+          if (callState.status === 'idle') return false;
+          const writeStatus = reason === 'remote' ? null : (reason === 'missed' ? 'missed' : 'ended');
+          cleanupCallResources(writeStatus);
+          if (reason === 'exam') {
+            callHooks.onToast('Đã tự động kết thúc cuộc gọi khi vào phòng thi.', 'info');
+          }
+          return true;
+        },
+
+        toggleMic() {
+          if (!callState.localStream || typeof callState.localStream.getAudioTracks !== 'function') return false;
+          callState.micMuted = !callState.micMuted;
+          callState.localStream.getAudioTracks().forEach(t => { t.enabled = !callState.micMuted; });
+          emitCallState();
+          return callState.micMuted;
+        },
+
+        toggleCam() {
+          if (callState.mode !== 'video' || !callState.localStream || typeof callState.localStream.getVideoTracks !== 'function') return false;
+          callState.camOff = !callState.camOff;
+          callState.localStream.getVideoTracks().forEach(t => { t.enabled = !callState.camOff; });
+          emitCallState();
+          return callState.camOff;
+        }
+      };
+
+      window.__DTTT_FB = {
+        FB_SDK_VER,
+        safeFbKey,
+        isGuestKey,
+        isValidDatabaseUrl,
+        parseFirebaseConfig,
+        encodeConfigParam,
+        decodeConfigParam,
+        loadFirebaseSdk,
+        FirebaseSync,
+        CallManager
       };
     })();
 
     // ==================== 11. TRANG THAI & LUU TRU AN TOAN ====================
     const STORAGE_KEY = 'dttt_vanphu_v61_g5_state';
     const DRAFT_KEY = 'dttt_vanphu_v61_g5_draft';
+    // Giáo viên dán URL https://script.google.com/macros/s/.../exec vào đây nếu muốn gắn cố định cho cả lớp
+    const DEFAULT_SCRIPT_URL = '';
+    // Giáo viên có thể dán đối tượng firebaseConfig (hoặc gửi lại để gắn cố định) vào đây
+    const DEFAULT_FIREBASE_CONFIG = null;
 
     function safeGet(key) {
       try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -8880,7 +10127,7 @@
       view: 'home',
       student: { name: '', grade: 5, className: '5A3', stars: 0, streak: 0 },
       settings: { ttsEnabled: true, ttsRate: 1.0, projectorMode: false },
-      teacher: { pinHash: DEFAULT_PIN_HASH, unlocked: false, examOpen: true, showExamAnswers: true, strictMode: true, maxViolations: 3, retakeCooldownMin: 10, requireRuleReview: true, v64AnsMigrated: true, scriptUrl: '' },
+      teacher: { pinHash: DEFAULT_PIN_HASH, unlocked: false, examOpen: true, showExamAnswers: true, strictMode: true, maxViolations: 3, retakeCooldownMin: 10, requireRuleReview: true, v64AnsMigrated: true, scriptUrl: '', firebaseConfig: null, fbUseStorage: false, allowStudentCalls: true },
       askedSignatures: [],
       submissions: [],
       examAttempts: {},
@@ -8907,6 +10154,15 @@
       socialOpenReactPost: null,
       socialReplyTo: null,
       socialDraft: { category: 'Chia sẻ', bg: 'none', images: [], video: null, music: null },
+      socialSyncState: 'local',
+      socialLastSync: '',
+      socialSyncTimer: null,
+      socialPendingRemote: null,
+      socialLastHash: '',
+      socialOpenAudioPost: null,
+      socialBusy: false,
+      socialOnlineUsers: [],
+      socialRemoteAllowCalls: true,
       resultOnlyWrong: false,
       // Active sessions
       activePractice: null,
@@ -8948,6 +10204,10 @@
           state.teacher.retakeCooldownMin = typeof d.teacher.retakeCooldownMin === 'number' ? d.teacher.retakeCooldownMin : 10;
           state.teacher.requireRuleReview = typeof d.teacher.requireRuleReview === 'boolean' ? d.teacher.requireRuleReview : true;
           state.teacher.scriptUrl = d.teacher.scriptUrl || '';
+          state.teacher.firebaseConfig = d.teacher.firebaseConfig && window.__DTTT_FB ? window.__DTTT_FB.parseFirebaseConfig(d.teacher.firebaseConfig) : (d.teacher.firebaseConfig || null);
+          state.teacher.fbUseStorage = !!d.teacher.fbUseStorage;
+          state.teacher.allowStudentCalls = typeof d.teacher.allowStudentCalls === 'boolean' ? d.teacher.allowStudentCalls : true;
+          state.socialRemoteAllowCalls = state.teacher.allowStudentCalls;
           state.teacher.unlocked = false; // Luôn khóa PIN khi mở lại
         }
         if (Array.isArray(d.askedSignatures)) state.askedSignatures = d.askedSignatures.slice(-1000);
@@ -8971,13 +10231,21 @@
           strictMode: state.teacher.strictMode,
           retakeCooldownMin: state.teacher.retakeCooldownMin,
           requireRuleReview: state.teacher.requireRuleReview,
-          scriptUrl: state.teacher.scriptUrl
+          scriptUrl: state.teacher.scriptUrl,
+          firebaseConfig: state.teacher.firebaseConfig || null,
+          fbUseStorage: !!state.teacher.fbUseStorage,
+          allowStudentCalls: state.teacher.allowStudentCalls !== false
         },
         askedSignatures: state.askedSignatures.slice(-1000),
         submissions: state.submissions,
         examAttempts: state.examAttempts,
         weakTopics: state.weakTopics,
-        socialPosts: state.socialPosts,
+        socialPosts: (state.socialPosts || []).slice(0, 40).map(p => {
+          if (!p || !Array.isArray(p.images) || !p.images.some(im => im && typeof im === 'object' && im.dataUrl && im.dataUrl.length > 20000)) return p;
+          return Object.assign({}, p, {
+            images: p.images.map(im => (im && typeof im === 'object' && im.dataUrl && im.dataUrl.length > 20000) ? Object.assign({}, im, { dataUrl: '', pendingRemote: true }) : im)
+          });
+        }),
         customQuestions: state.customQuestions
       }));
     }
@@ -9274,7 +10542,12 @@
         state.prSpeakingId = null;
         if (state.resultVoicePlaying) setResultVoiceBtnState(false);
       }
+      if (viewName === 'exam-take' && window.__DTTT_FB && window.__DTTT_FB.CallManager && window.__DTTT_FB.CallManager.isBusy()) {
+        window.__DTTT_FB.CallManager.endCall('exam');
+      }
       if (prevView === 'social' && viewName !== 'social') {
+        stopSocialPolling();
+        state.socialOpenAudioPost = null;
         stopAllSocialMedia();
         state.socialOpenReactPost = null;
       }
@@ -9297,7 +10570,15 @@
       if (viewName === 'practice-setup') renderPracticeSetup();
       if (viewName === 'exam-hub') renderExamHub();
       if (viewName === 'library') renderLibrary();
-      if (viewName === 'social') renderSocialModal();
+      if (viewName === 'social') {
+        renderSocialModal();
+        if (getSocialBackend() === 'firebase') {
+          connectFirebaseIfConfigured();
+        } else if (getSocialSyncUrl()) {
+          syncSocialFeed({ silent: false, force: false });
+          startSocialPolling();
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       refreshIcons();
     }
@@ -11640,6 +12921,9 @@
         state.submissions.unshift(rec);
         savePersistedState();
 
+        if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady()) {
+          getFbApi().FirebaseSync.saveScore(rec);
+        }
         // Đồng bộ Google Apps Script tùy chọn (chỉ chạy khi GV đã chủ động dán URL https://)
         if (state.teacher.scriptUrl && state.teacher.scriptUrl.startsWith('https://script.google.com/')) {
           try {
@@ -12144,8 +13428,409 @@
         REACTIONS: [], CATEGORIES: [], STATUS_BGS: [], EMOJIS: [], MUSIC_TRACKS: [],
         SocialMediaDB: { saveBlob: async () => {}, getBlobUrl: async () => '', getCachedUrl: () => '', deleteBlob: async () => {} },
         SocialMusicPlayer: { stop: () => {}, playPreset: () => false, playCustomUrl: () => false, getActiveKey: () => null, isPlaying: () => false },
-        compressImageFile: async f => f
+        compressImageFile: async f => f,
+        isValidScriptUrl: () => false,
+        getDriveImgUrl: () => '', getDriveImgFallbackUrl: () => '',
+        getDrivePreviewUrl: () => '', getDriveViewUrl: () => '',
+        blobToBase64: async () => '',
+        SocialCloud: { ping: async () => ({}), listPosts: async () => [], call: async () => ({}) }
       };
+    }
+    function getSocialSyncUrl() {
+      const u = String(state.teacher.scriptUrl || '').trim();
+      return getSocialApi().isValidScriptUrl(u) ? u : '';
+    }
+    function getTeacherPinPayload() {
+      return { isTeacher: !!state.teacher.unlocked, pinHash: state.teacher.unlocked ? state.teacher.pinHash : '' };
+    }
+    function getFbApi() {
+      return window.__DTTT_FB || {
+        safeFbKey: k => String(k || ''),
+        isGuestKey: k => !k || String(k).startsWith('guest__'),
+        parseFirebaseConfig: () => null,
+        encodeConfigParam: () => '',
+        decodeConfigParam: () => null,
+        FirebaseSync: {
+          isReady: () => false, hasStorage: () => false, connect: async () => false, disconnect: async () => {},
+          setActor: () => {}, testConnection: async () => false, uploadToStorage: async () => ({}),
+          createPost: async () => ({}), toggleReaction: async () => {}, addComment: async () => {},
+          toggleCommentLike: async () => {}, addReply: async () => {}, deleteComment: async () => {},
+          deletePost: async () => {}, saveScore: async () => {}, setAllowCalls: async () => {}
+        },
+        CallManager: {
+          configure: () => {}, isBusy: () => false, isSupported: () => false,
+          startCall: async () => false, handleIncoming: () => {}, acceptCall: async () => false,
+          declineCall: () => false, endCall: () => false, toggleMic: () => false, toggleCam: () => false
+        }
+      };
+    }
+    function getFirebaseConfig() {
+      return getFbApi().parseFirebaseConfig(state.teacher.firebaseConfig);
+    }
+    function getSocialBackend() {
+      if (getFirebaseConfig()) return 'firebase';
+      if (getSocialSyncUrl()) return 'apps_script';
+      return 'local';
+    }
+    function canUseFirebaseStorage() {
+      const cfg = getFirebaseConfig();
+      return !!(cfg && cfg.storageBucket && state.teacher.fbUseStorage);
+    }
+    function canUploadHeavyMedia() {
+      const b = getSocialBackend();
+      if (b === 'local' || b === 'apps_script') return true;
+      return canUseFirebaseStorage() || !!getSocialSyncUrl();
+    }
+    function formatCallTimer(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+    function renderCallOverlay(cs) {
+      const incM = document.getElementById('socialCallIncomingModal');
+      const actM = document.getElementById('socialCallActiveModal');
+      if (!cs || cs.status === 'idle') {
+        if (incM) incM.classList.add('hidden');
+        if (actM) actM.classList.add('hidden');
+        ['callRemoteVideo', 'callRemoteAudio', 'callLocalVideo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.srcObject) { try { el.srcObject = null; } catch (e) {} }
+        });
+        return;
+      }
+      if (cs.status === 'ringing') {
+        if (actM) actM.classList.add('hidden');
+        if (incM) incM.classList.remove('hidden');
+        const av = document.getElementById('callIncAvatar');
+        const nm = document.getElementById('callIncName');
+        const md = document.getElementById('callIncMode');
+        if (av) av.textContent = (cs.peerName || 'H').charAt(0).toUpperCase();
+        if (nm) nm.textContent = cs.peerName || 'Bạn học Lớp 5';
+        if (md) md.textContent = cs.mode === 'video' ? '📹 Cuộc gọi video đến...' : '📞 Cuộc gọi thoại đến...';
+        return;
+      }
+      if (incM) incM.classList.add('hidden');
+      if (actM) actM.classList.remove('hidden');
+      const pNm = document.getElementById('callPeerName');
+      const stB = document.getElementById('callStatusBadge');
+      const tmr = document.getElementById('callTimer');
+      const rVid = document.getElementById('callRemoteVideo');
+      const rAud = document.getElementById('callRemoteAudio');
+      const lVid = document.getElementById('callLocalVideo');
+      const aAv = document.getElementById('callAudioAvatar');
+      const aLet = document.getElementById('callAudioAvatarLetter');
+      const aSub = document.getElementById('callAudioSub');
+      const bMic = document.getElementById('btnCallToggleMic');
+      const bCam = document.getElementById('btnCallToggleCam');
+      if (pNm) pNm.textContent = cs.peerName || 'Bạn học Lớp 5';
+      if (stB) stB.textContent = cs.status === 'active' ? (cs.mode === 'video' ? 'Đang gọi video' : 'Đang gọi thoại') : 'Đang đổ chuông...';
+      if (tmr) {
+        tmr.classList.toggle('hidden', cs.status !== 'active');
+        if (cs.status === 'active') tmr.textContent = formatCallTimer(cs.elapsedSec);
+      }
+      const isVid = cs.mode === 'video';
+      const hasRemote = !!cs.remoteStream;
+      if (rVid) {
+        rVid.classList.toggle('hidden', !(isVid && hasRemote));
+        if (rVid.srcObject !== (cs.remoteStream || null)) { try { rVid.srcObject = cs.remoteStream || null; } catch (e) {} }
+      }
+      if (rAud) {
+        if (rAud.srcObject !== (cs.remoteStream || null)) { try { rAud.srcObject = cs.remoteStream || null; } catch (e) {} }
+      }
+      if (lVid) {
+        lVid.classList.toggle('hidden', !(isVid && cs.localStream && !cs.camOff));
+        if (lVid.srcObject !== (cs.localStream || null)) { try { lVid.srcObject = cs.localStream || null; } catch (e) {} }
+      }
+      if (aAv) aAv.classList.toggle('hidden', isVid && hasRemote);
+      if (aLet) aLet.textContent = (cs.peerName || 'H').charAt(0).toUpperCase();
+      if (aSub) aSub.textContent = cs.status === 'active' ? 'Đang kết nối âm thanh trực tiếp...' : 'Đang chờ bạn nghe máy...';
+      if (bMic) {
+        bMic.textContent = cs.micMuted ? '🔇 Bật mic' : '🎤 Tắt mic';
+        bMic.className = `px-4 py-2.5 rounded-full text-xs font-extrabold transition ${cs.micMuted ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white'}`;
+      }
+      if (bCam) {
+        bCam.classList.toggle('hidden', !isVid);
+        bCam.textContent = cs.camOff ? '🚫 Bật cam' : '📷 Tắt cam';
+        bCam.className = `${isVid ? '' : 'hidden '}px-4 py-2.5 rounded-full text-xs font-extrabold transition ${cs.camOff ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white'}`;
+      }
+    }
+    function renderSocialOnlineList() {
+      const cntEl = document.getElementById('socialOnlineCount');
+      const polEl = document.getElementById('socialCallPolicyBadge');
+      const listEl = document.getElementById('socialOnlineList');
+      if (!listEl) return;
+      const backend = getSocialBackend();
+      const fbApi = getFbApi();
+      const users = backend === 'firebase' ? (state.socialOnlineUsers || []) : [];
+      if (cntEl) cntEl.textContent = `${users.length} online`;
+      const callsAllowed = state.socialRemoteAllowCalls !== false;
+      if (polEl) polEl.classList.toggle('hidden', backend !== 'firebase' || callsAllowed);
+      if (backend !== 'firebase') {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-500 leading-relaxed bg-slate-50 rounded-xl p-2.5 border border-slate-100">Cần bật <strong>Firebase</strong> (miễn phí 0đ) trong mục <strong>Giáo viên</strong> để xem bạn bè đang trực tuyến và gọi thoại/video cho nhau.</div>';
+        return;
+      }
+      const me = getSocialActor();
+      const meGuest = fbApi.isGuestKey(me.key);
+      const meSafe = fbApi.safeFbKey(me.key);
+      const guestBanner = meGuest
+        ? '<div class="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 mb-1.5">Nhập họ tên của em ở khung trên (hoặc Trang chủ) để hiện trực tuyến và gọi điện cho bạn bè.</div>'
+        : '';
+      if (!users.length) {
+        listEl.innerHTML = guestBanner + '<div class="text-[11px] text-slate-500 text-center py-3">Chưa có bạn nào khác đang mở trang.</div>';
+        return;
+      }
+      listEl.innerHTML = guestBanner + users.map(u => {
+        const isMe = fbApi.safeFbKey(u.key) === meSafe;
+        const canCallPeer = callsAllowed && !meGuest && !isMe;
+        const avCls = u.role === 'Giáo viên' ? 'bg-brand-600' : 'bg-emerald-600';
+        return `<div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="relative w-7 h-7 rounded-full ${avCls} text-white font-black text-[11px] flex items-center justify-center shrink-0">
+              ${esc((u.name || 'H').charAt(0).toUpperCase())}
+              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+            </div>
+            <div class="min-w-0 leading-tight">
+              <div class="text-[11px] font-extrabold text-slate-800 truncate">${esc(u.name)}${isMe ? ' <span class="text-slate-400 font-semibold">(Bạn)</span>' : ''}</div>
+              ${u.role === 'Giáo viên' ? '<div class="text-[9px] font-extrabold text-emerald-700">Giáo viên</div>' : ''}
+            </div>
+          </div>
+          ${canCallPeer ? `<div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-call-audio="${esc(u.key)}" class="w-7 h-7 rounded-full bg-emerald-100 hover:bg-emerald-500 hover:text-white text-emerald-800 text-xs flex items-center justify-center transition" title="Gọi thoại ${esc(u.name)}" aria-label="Gọi thoại ${esc(u.name)}">📞</button>
+            <button type="button" data-call-video="${esc(u.key)}" class="w-7 h-7 rounded-full bg-blue-100 hover:bg-blue-600 hover:text-white text-blue-800 text-xs flex items-center justify-center transition" title="Gọi video ${esc(u.name)}" aria-label="Gọi video ${esc(u.name)}">📹</button>
+          </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    let fbPresenceTimer = null;
+    function syncFirebaseActorPresence(immediate) {
+      if (getSocialBackend() !== 'firebase') return;
+      const run = () => {
+        const actor = getSocialActor();
+        getFbApi().FirebaseSync.setActor(Object.assign({}, actor, { className: state.student.className || '5A3' }));
+        if (state.view === 'social') renderSocialOnlineList();
+      };
+      if (fbPresenceTimer) { clearTimeout(fbPresenceTimer); fbPresenceTimer = null; }
+      if (immediate) run();
+      else fbPresenceTimer = setTimeout(run, 450);
+    }
+    let callMgrConfigured = false;
+    async function connectFirebaseIfConfigured() {
+      const fbApi = getFbApi();
+      const cfg = getFirebaseConfig();
+      if (!cfg) {
+        state.socialOnlineUsers = [];
+        await fbApi.FirebaseSync.disconnect();
+        if (state.view === 'social') renderSocialOnlineList();
+        renderSocialSyncUI();
+        return false;
+      }
+      stopSocialPolling();
+      if (!callMgrConfigured) {
+        callMgrConfigured = true;
+        fbApi.CallManager.configure({
+          getActor: () => getSocialActor(),
+          isCallAllowed: () => state.socialRemoteAllowCalls !== false,
+          canReceiveCalls: () => state.socialRemoteAllowCalls !== false && state.view !== 'exam-take' && !fbApi.isGuestKey(getSocialActor().key),
+          onBeforeCall: () => {
+            stopAllSocialMedia();
+            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          },
+          onStateChange: cs => renderCallOverlay(cs),
+          onToast: (msg, type) => showToast(msg, type || 'info')
+        });
+      }
+      const actor = Object.assign({}, getSocialActor(), { className: state.student.className || '5A3' });
+      try {
+        await fbApi.FirebaseSync.connect(cfg, {
+          needStorage: canUseFirebaseStorage(),
+          initialPosts: INITIAL_POSTS,
+          actor,
+          onStatus: st => {
+            state.socialSyncState = st;
+            if (st === 'online') {
+              state.socialLastSync = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+            }
+            renderSocialSyncUI();
+          },
+          onPosts: rawList => {
+            const posts = (rawList || []).map(normalizeSocialPost).filter(Boolean);
+            posts.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            const nextHash = JSON.stringify(posts);
+            if (nextHash !== state.socialLastHash) {
+              if (state.socialLastHash && state.view === 'social' && isUserBusyInSocial()) {
+                state.socialPendingRemote = posts;
+              } else {
+                state.socialPosts = posts;
+                state.socialPendingRemote = null;
+                state.socialLastHash = nextHash;
+                savePersistedState();
+                if (state.view === 'social') renderSocialModal();
+              }
+            }
+            const sb = document.getElementById('socialBadge');
+            if (sb) sb.textContent = String(state.socialPosts.length);
+            renderSocialSyncUI();
+          },
+          onOnline: users => {
+            state.socialOnlineUsers = Array.isArray(users) ? users : [];
+            renderSocialOnlineList();
+            if (state.view === 'social') renderSocialSyncUI();
+          },
+          onConfig: c => {
+            if (c && typeof c.allowCalls === 'boolean') {
+              state.socialRemoteAllowCalls = c.allowCalls;
+              if (!c.allowCalls && fbApi.CallManager.isBusy()) {
+                fbApi.CallManager.endCall('disabled');
+                showToast('Giáo viên vừa tắt tính năng gọi điện.', 'warn');
+              }
+              renderSocialOnlineList();
+            }
+          },
+          onIncomingCall: callObj => {
+            fbApi.CallManager.handleIncoming(callObj);
+          }
+        });
+        return true;
+      } catch (err) {
+        state.socialSyncState = 'error';
+        renderSocialSyncUI();
+        return false;
+      }
+    }
+    function renderSocialSyncUI() {
+      const backend = getSocialBackend();
+      const url = getSocialSyncUrl();
+      const stEl = document.getElementById('socialSyncStatus');
+      const loadBtn = document.getElementById('btnSocialLoadNew');
+      const noteEl = document.getElementById('socialInfoNote');
+      const refBtn = document.getElementById('btnRefreshSocial');
+      if (refBtn) refBtn.classList.toggle('hidden', backend !== 'apps_script');
+      if (stEl) {
+        if (backend === 'firebase') {
+          if (state.socialSyncState === 'syncing') {
+            stEl.className = 'text-[11px] font-bold text-blue-600';
+            stEl.textContent = '🔵 Đang kết nối Firebase lớp học...';
+          } else if (state.socialSyncState === 'error') {
+            stEl.className = 'text-[11px] font-bold text-amber-700';
+            stEl.textContent = '🟠 Tạm mất kết nối Firebase · Kiểm tra mạng hoặc Rules';
+          } else {
+            stEl.className = 'text-[11px] font-bold text-emerald-700';
+            stEl.textContent = `🟢 Firebase · Trực tuyến tức thì (${(state.socialOnlineUsers || []).length} online)`;
+          }
+        } else if (!url) {
+          stEl.className = 'text-[11px] font-bold text-slate-500';
+          stEl.textContent = '⚪ Chỉ lưu trên máy này · Giáo viên mở mục "Giáo viên" để bật đồng bộ cả lớp';
+        } else if (state.socialSyncState === 'syncing') {
+          stEl.className = 'text-[11px] font-bold text-blue-600';
+          stEl.textContent = '🔵 Đang đồng bộ bảng tin cả lớp...';
+        } else if (state.socialSyncState === 'error') {
+          stEl.className = 'text-[11px] font-bold text-amber-700';
+          stEl.textContent = '🟠 Tạm mất kết nối máy chủ · Đang hiển thị bản lưu gần nhất';
+        } else {
+          stEl.className = 'text-[11px] font-bold text-emerald-700';
+          stEl.textContent = `🟢 Trực tuyến · Cả lớp cùng thấy${state.socialLastSync ? ' (cập nhật lúc ' + state.socialLastSync + ')' : ''}`;
+        }
+      }
+      if (loadBtn) {
+        loadBtn.classList.toggle('hidden', !Array.isArray(state.socialPendingRemote));
+      }
+      if (noteEl) {
+        if (backend === 'firebase') {
+          const mediaMode = canUseFirebaseStorage()
+            ? 'hỗ trợ chữ, tối đa 4 ảnh, video ≤ 25 MB và nhạc MP3 qua Firebase Storage'
+            : (url
+              ? 'hỗ trợ chữ, tối đa 4 ảnh, video ≤ 15 MB và nhạc ≤ 8 MB qua Google Drive miễn phí'
+              : 'gói Spark miễn phí hỗ trợ chữ, status nền màu, tối đa 4 ảnh nén nhẹ và 6 bản nhạc sẵn (muốn đăng video/MP3, GV gắn thêm URL Apps Script hoặc bật Storage Blaze)');
+          noteEl.textContent = `Đang đồng bộ tức thì qua Firebase: ${mediaMode}. Học sinh có thể gọi thoại/video khi mở web qua HTTPS và cấp quyền micro/camera. Giáo viên mở khóa PIN có quyền xóa bài viết hoặc tắt gọi điện.`;
+        } else if (url) {
+          noteEl.textContent = 'Đang kết nối máy chủ Google Apps Script: mọi học sinh mở web đều thấy bài viết, ảnh, video và tương tác của nhau (tối đa 4 ảnh, video ≤ 15 MB, nhạc ≤ 8 MB; tự cập nhật mỗi 15 giây). Giáo viên mở khóa PIN có quyền xóa bất kì bài viết hoặc bình luận nào.';
+        } else {
+          noteEl.textContent = 'Hiện chưa gắn máy chủ đồng bộ nên bài viết chỉ lưu trên trình duyệt của thiết bị này (tối đa 4 ảnh, video ≤ 25 MB, nhạc ≤ 10 MB). Để cả lớp cùng thấy và gọi điện cho nhau, giáo viên mở mục Giáo viên và dán cấu hình Firebase (hoặc URL Apps Script).';
+        }
+      }
+    }
+    function isUserBusyInSocial() {
+      const lb = document.getElementById('socialLightbox');
+      if (lb && !lb.classList.contains('hidden')) return true;
+      if (state.socialOpenAudioPost) return true;
+      const ae = document.activeElement;
+      if (ae && ae.tagName && ae.tagName.toLowerCase() === 'input') {
+        const id = ae.id || '';
+        if ((id.startsWith('cmt_') || id.startsWith('rpl_')) && String(ae.value || '').trim()) return true;
+      }
+      const list = document.getElementById('socialPostsList');
+      if (list && list.querySelectorAll) {
+        const inputs = list.querySelectorAll('input[id^="cmt_"], input[id^="rpl_"]');
+        for (const inp of inputs) { if (String(inp.value || '').trim()) return true; }
+      }
+      return false;
+    }
+    function applyRemotePost(updated) {
+      const norm = normalizeSocialPost(updated);
+      if (!norm) return;
+      const idx = state.socialPosts.findIndex(x => x.id === norm.id);
+      if (idx >= 0) state.socialPosts[idx] = norm;
+      else state.socialPosts.unshift(norm);
+      try { state.socialLastHash = JSON.stringify(state.socialPosts); } catch (e) {}
+      savePersistedState();
+      if (state.view === 'social') renderSocialModal();
+      const sb = document.getElementById('socialBadge');
+      if (sb) sb.textContent = String(state.socialPosts.length);
+    }
+    async function syncSocialFeed(opts = {}) {
+      const url = getSocialSyncUrl();
+      if (!url) {
+        state.socialSyncState = 'local';
+        state.socialPendingRemote = null;
+        renderSocialSyncUI();
+        return;
+      }
+      if (!opts.silent) {
+        state.socialSyncState = 'syncing';
+        renderSocialSyncUI();
+      }
+      try {
+        const rawPosts = await getSocialApi().SocialCloud.listPosts(url);
+        const posts = rawPosts.map(normalizeSocialPost).filter(Boolean);
+        const nextHash = JSON.stringify(posts);
+        const changed = nextHash !== state.socialLastHash;
+        state.socialSyncState = 'online';
+        state.socialLastSync = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        if (changed) {
+          if (opts.silent && !opts.force && state.socialLastHash && isUserBusyInSocial()) {
+            state.socialPendingRemote = posts;
+          } else {
+            state.socialPosts = posts;
+            state.socialPendingRemote = null;
+            state.socialLastHash = nextHash;
+            savePersistedState();
+            if (state.view === 'social') renderSocialModal();
+          }
+        }
+        const sb = document.getElementById('socialBadge');
+        if (sb) sb.textContent = String(state.socialPosts.length);
+        renderSocialSyncUI();
+      } catch (err) {
+        state.socialSyncState = 'error';
+        renderSocialSyncUI();
+        if (!opts.silent) showToast('Không thể kết nối máy chủ lớp học, đang xem bản lưu gần nhất.', 'warn');
+      }
+    }
+    function startSocialPolling() {
+      stopSocialPolling();
+      if (!getSocialSyncUrl()) return;
+      state.socialSyncTimer = setInterval(() => {
+        if (state.view === 'social' && !document.hidden && getSocialSyncUrl() && !state.socialBusy) {
+          syncSocialFeed({ silent: true });
+        }
+      }, 15000);
+    }
+    function stopSocialPolling() {
+      if (state.socialSyncTimer) {
+        clearInterval(state.socialSyncTimer);
+        state.socialSyncTimer = null;
+      }
     }
     function getSocialActor() {
       if (state.teacher.unlocked) {
@@ -12160,33 +13845,35 @@
       if (!p || typeof p !== 'object') return null;
       const likes = Object.assign({ like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 }, p.likes || {});
       const userReactions = (p.userReactions && typeof p.userReactions === 'object') ? p.userReactions : {};
-      const comments = Array.isArray(p.comments) ? p.comments.map((c, idx) => ({
+      const asArr = v => Array.isArray(v) ? v.filter(x => x != null) : (v && typeof v === 'object' ? Object.values(v).filter(x => x != null) : []);
+      const comments = asArr(p.comments).map((c, idx) => ({
         id: c.id || `c_${p.id}_${idx}`,
         author: c.author || 'Học sinh',
         authorKey: c.authorKey || '',
         time: c.time || '',
         text: c.text || '',
         likes: Number(c.likes) || 0,
-        userLikes: Array.isArray(c.userLikes) ? c.userLikes : [],
-        replies: Array.isArray(c.replies) ? c.replies.map((rp, rIdx) => ({
+        userLikes: asArr(c.userLikes),
+        replies: asArr(c.replies).map((rp, rIdx) => ({
           id: rp.id || `r_${p.id}_${idx}_${rIdx}`,
           author: rp.author || 'Học sinh',
           authorKey: rp.authorKey || '',
           time: rp.time || '',
           text: rp.text || ''
-        })) : []
-      })) : [];
+        }))
+      }));
       return {
         id: p.id || `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         author: p.author || 'Học sinh TH Văn Phú',
         authorKey: p.authorKey || '',
         role: p.role || 'Học sinh',
         time: p.time || nowLabel(),
+        createdAt: Number(p.createdAt) || 0,
         category: p.category || p.badge || 'Chia sẻ',
         badge: p.badge || p.category || 'Chia sẻ',
         bg: p.bg || 'none',
         text: p.text || '',
-        images: Array.isArray(p.images) ? p.images : [],
+        images: asArr(p.images),
         video: p.video || null,
         music: p.music || null,
         likes,
@@ -12196,6 +13883,15 @@
     }
     function stopAllSocialMedia() {
       getSocialApi().SocialMusicPlayer.stop();
+      if (state.socialOpenAudioPost) {
+        state.socialOpenAudioPost = null;
+        if (state.view === 'social') {
+          const list = document.getElementById('socialPostsList');
+          if (list && list.querySelectorAll) {
+            list.querySelectorAll('[data-drive-audio-slot]').forEach(el => { el.innerHTML = ''; el.classList.add('hidden'); });
+          }
+        }
+      }
       const root = document.getElementById('view-social');
       if (root && root.querySelectorAll) {
         root.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
@@ -12206,7 +13902,8 @@
       const api = getSocialApi();
       const act = api.SocialMusicPlayer.getActiveKey();
       document.querySelectorAll('[data-play-music]').forEach(btn => {
-        const playing = act === 'post:' + btn.dataset.playMusic;
+        const pid = btn.dataset.playMusic;
+        const playing = act === 'post:' + pid || state.socialOpenAudioPost === pid;
         btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
         const ic = btn.querySelector('.m-play-icon');
         if (ic) ic.textContent = playing ? '⏸' : '▶';
@@ -12223,11 +13920,15 @@
         btn.textContent = playing ? '⏸' : '▶';
       });
     }
-    function openSocialLightbox(url) {
+    function openSocialLightbox(url, fallbackUrl = '') {
       if (!url) return;
       const lb = document.getElementById('socialLightbox');
       const img = document.getElementById('socialLightboxImg');
-      if (img) img.src = url;
+      if (img) {
+        img.dataset.fbUsed = '';
+        img.dataset.fbUrl = fallbackUrl || '';
+        img.src = url;
+      }
       if (lb) lb.classList.remove('hidden');
       refreshIcons();
     }
@@ -12238,13 +13939,24 @@
       if (img) img.src = '';
     }
     function hydrateSocialMedia() {
-      const { SocialMediaDB } = getSocialApi();
+      const api = getSocialApi();
+      const { SocialMediaDB } = api;
       document.querySelectorAll('[data-media-img]').forEach(img => {
         const mid = img.dataset.mediaImg;
         const cached = SocialMediaDB.getCachedUrl(mid);
         if (cached) { if (img.src !== cached) img.src = cached; return; }
         SocialMediaDB.getBlobUrl(mid).then(url => {
           if (url && document.body.contains(img)) img.src = url;
+        });
+      });
+      document.querySelectorAll('[data-drive-img]').forEach(img => {
+        if (img.dataset.fbBound) return;
+        img.dataset.fbBound = '1';
+        img.addEventListener('error', () => {
+          if (img.dataset.fbUsed) return;
+          img.dataset.fbUsed = '1';
+          const did = img.dataset.driveImg;
+          if (did) img.src = api.getDriveImgFallbackUrl(did, 1600);
         });
       });
       document.querySelectorAll('[data-media-vid]').forEach(vid => {
@@ -12456,7 +14168,7 @@
             const hasMedia = (p.images && p.images.length > 0) || !!p.video;
             const bgObj = (!hasMedia && p.bg && p.bg !== 'none') ? api.STATUS_BGS.find(b => b.id === p.bg) : null;
             const canDel = state.teacher.unlocked || (p.authorKey && p.authorKey === actor.key && !p.id.startsWith('post_init_'));
-            const myReact = p.userReactions[actor.key] || '';
+            const myReact = p.userReactions[actor.key] || p.userReactions[getFbApi().safeFbKey(actor.key)] || '';
             const myReactObj = api.REACTIONS.find(r => r.key === myReact);
             const totR = totalReactions(p);
             const totC = totalComments(p);
@@ -12465,17 +14177,44 @@
               .sort((a, b) => (p.likes[b.key] || 0) - (p.likes[a.key] || 0))
               .slice(0, 3);
             const trayOpen = state.socialOpenReactPost === p.id;
-            const isPlaying = api.SocialMusicPlayer.isPlaying('post:' + p.id);
+            const isDriveAudioOpen = state.socialOpenAudioPost === p.id && p.music && p.music.type === 'custom' && p.music.driveId;
+            const isPlaying = api.SocialMusicPlayer.isPlaying('post:' + p.id) || !!isDriveAudioOpen;
 
             let mediaHtml = '';
             if (p.images && p.images.length > 0) {
               const gCls = p.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
               const hCls = p.images.length === 1 ? 'max-h-[420px] object-contain bg-slate-950' : 'h-48 sm:h-56 object-cover';
-              mediaHtml = `<div class="grid ${gCls} gap-1.5 rounded-2xl overflow-hidden">${p.images.map((mid, i) => `
-                <button type="button" data-zoom-img="${esc(mid)}" class="block w-full overflow-hidden bg-slate-100 focus:outline-none ${p.images.length === 3 && i === 0 ? 'col-span-2' : ''}">
-                  <img data-media-img="${esc(mid)}" src="${esc(api.SocialMediaDB.getCachedUrl(mid) || '')}" alt="Ảnh bài viết" class="w-full ${hCls} hover:opacity-95 transition">
-                </button>
-              `).join('')}</div>`;
+              mediaHtml = `<div class="grid ${gCls} gap-1.5 rounded-2xl overflow-hidden">${p.images.map((item, i) => {
+                const isDrive = item && typeof item === 'object' && item.driveId;
+                const isDirect = item && typeof item === 'object' && (item.url || item.dataUrl);
+                if (item && typeof item === 'object' && item.pendingRemote && !isDirect) {
+                  return `<div class="w-full ${hCls} bg-slate-100 flex items-center justify-center text-xs font-semibold text-slate-400 ${p.images.length === 3 && i === 0 ? 'col-span-2' : ''}">📷 Đang tải ảnh...</div>`;
+                }
+                const zoomKey = isDrive ? ('drive:' + item.driveId) : (isDirect ? (`post:${p.id}:${i}`) : String(item));
+                const directSrc = isDirect ? (item.url || item.dataUrl) : '';
+                const imgAttrs = isDrive
+                  ? `data-drive-img="${esc(item.driveId)}" src="${esc(api.getDriveImgUrl(item.driveId, 1200))}" referrerpolicy="no-referrer" loading="lazy"`
+                  : (isDirect
+                    ? `src="${esc(directSrc)}" loading="lazy"`
+                    : `data-media-img="${esc(item)}" src="${esc(api.SocialMediaDB.getCachedUrl(item) || '')}"`);
+                return `<button type="button" data-zoom-img="${esc(zoomKey)}" class="block w-full overflow-hidden bg-slate-100 focus:outline-none ${p.images.length === 3 && i === 0 ? 'col-span-2' : ''}">
+                  <img ${imgAttrs} alt="Ảnh bài viết" class="w-full ${hCls} hover:opacity-95 transition">
+                </button>`;
+              }).join('')}</div>`;
+            } else if (p.video && p.video.driveId) {
+              mediaHtml = `<div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+                <div class="relative w-full aspect-video">
+                  <iframe src="${esc(api.getDrivePreviewUrl(p.video.driveId))}" title="Video bài viết" class="absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="px-3 py-1.5 bg-slate-900 flex items-center justify-between text-[11px] text-slate-300">
+                  <span class="truncate">🎬 ${esc(p.video.name || 'Video chia sẻ')}</span>
+                  <a href="${esc(api.getDriveViewUrl(p.video.driveId))}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-bold shrink-0 ml-2">Mở trên Drive</a>
+                </div>
+              </div>`;
+            } else if (p.video && p.video.url) {
+              mediaHtml = `<div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+                <video src="${esc(p.video.url)}" controls playsinline preload="metadata" class="w-full max-h-[440px] object-contain"></video>
+              </div>`;
             } else if (p.video && p.video.id) {
               mediaHtml = `<div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
                 <video data-media-vid="${esc(p.video.id)}" src="${esc(api.SocialMediaDB.getCachedUrl(p.video.id) || '')}" controls playsinline preload="metadata" class="w-full max-h-[440px] object-contain"></video>
@@ -12486,22 +14225,28 @@
             if (p.music) {
               const tObj = p.music.type === 'preset' ? api.MUSIC_TRACKS.find(t => t.id === p.music.trackId) : null;
               const grad = tObj ? tObj.color : 'from-pink-500 to-rose-600';
-              musicHtml = `<div class="social-music-bar bg-slate-900 text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <button type="button" data-play-music="${esc(p.id)}" aria-pressed="${isPlaying ? 'true' : 'false'}" class="w-8 h-8 rounded-full bg-gradient-to-br ${grad} text-white font-bold text-xs shrink-0 flex items-center justify-center shadow hover:scale-105 transition" aria-label="Phát hoặc dừng nhạc nền">
-                    <span class="m-play-icon">${isPlaying ? '⏸' : '▶'}</span>
-                  </button>
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold truncate">🎵 ${esc(p.music.title)}</div>
-                    <div class="text-[10px] text-slate-300 truncate">${p.music.type === 'preset' ? (tObj ? esc(tObj.mood) : 'Nhạc nền vui học') : 'Nhạc tải từ thiết bị'}</div>
+              const subLbl = p.music.type === 'preset'
+                ? (tObj ? tObj.mood : 'Nhạc nền vui học')
+                : (p.music.driveId ? 'Nhạc chia sẻ qua Google Drive' : (p.music.url ? 'Nhạc chia sẻ trực tuyến' : 'Nhạc tải từ thiết bị'));
+              musicHtml = `<div class="social-music-bar bg-slate-900 text-white rounded-xl px-3 py-2 space-y-2">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" data-play-music="${esc(p.id)}" aria-pressed="${isPlaying ? 'true' : 'false'}" class="w-8 h-8 rounded-full bg-gradient-to-br ${grad} text-white font-bold text-xs shrink-0 flex items-center justify-center shadow hover:scale-105 transition" aria-label="Phát hoặc dừng nhạc nền">
+                      <span class="m-play-icon">${isPlaying ? '⏸' : '▶'}</span>
+                    </button>
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold truncate">🎵 ${esc(p.music.title)}</div>
+                      <div class="text-[10px] text-slate-300 truncate">${esc(subLbl)}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <div class="social-eq flex items-end gap-0.5 h-3 ${isPlaying ? '' : 'hidden'}" aria-hidden="true">
+                      <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                    </div>
+                    <div class="social-disc w-8 h-8 rounded-full bg-gradient-to-br ${grad} border-2 border-slate-700 flex items-center justify-center text-xs shadow ${isPlaying ? 'vinyl-spin' : ''}" aria-hidden="true">💿</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <div class="social-eq flex items-end gap-0.5 h-3 ${isPlaying ? '' : 'hidden'}" aria-hidden="true">
-                    <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                  </div>
-                  <div class="social-disc w-8 h-8 rounded-full bg-gradient-to-br ${grad} border-2 border-slate-700 flex items-center justify-center text-xs shadow ${isPlaying ? 'vinyl-spin' : ''}" aria-hidden="true">💿</div>
-                </div>
+                ${p.music.driveId ? `<div data-drive-audio-slot="${esc(p.id)}" class="${isDriveAudioOpen ? '' : 'hidden'}">${isDriveAudioOpen ? `<iframe src="${esc(api.getDrivePreviewUrl(p.music.driveId))}" title="Phát nhạc nền" class="w-full h-14 rounded-lg border-0 bg-slate-800" allow="autoplay"></iframe>` : ''}</div>` : ''}
               </div>`;
             }
 
@@ -12617,11 +14362,14 @@
       }
       const sb = document.getElementById('socialBadge');
       if (sb) sb.textContent = String(state.socialPosts.length);
+      renderSocialSyncUI();
+      renderSocialOnlineList();
       hydrateSocialMedia();
       refreshIcons();
     }
 
     async function publishSocialPost() {
+      if (state.socialBusy) return;
       const api = getSocialApi();
       const inp = document.getElementById('socialPostInput');
       const txt = inp ? inp.value.trim() : '';
@@ -12631,6 +14379,225 @@
         return;
       }
       const actor = getSocialActor();
+      const safeCat = (d.category === 'Thông báo' && !state.teacher.unlocked) ? 'Chia sẻ' : (d.category || 'Chia sẻ');
+      const syncUrl = getSocialSyncUrl();
+      const btn = document.getElementById('btnCreateSocialPost');
+      const setBtn = (label, disabled) => {
+        if (btn) { btn.textContent = label; btn.disabled = !!disabled; btn.classList.toggle('opacity-60', !!disabled); }
+      };
+
+      if (getSocialBackend() === 'firebase') {
+        const fbApi = getFbApi();
+        const useSt = canUseFirebaseStorage();
+        const useDrive = !!syncUrl;
+        if (d.video && d.video.blob) {
+          if (!useSt && !useDrive) {
+            showToast('Firebase gói Spark miễn phí chỉ hỗ trợ chữ, ảnh và 6 bản nhạc sẵn. Để đăng video, GV gắn thêm URL Google Apps Script (Drive 15 GB miễn phí) hoặc bật Firebase Storage (gói Blaze).', 'warn');
+            return;
+          }
+          const limV = useSt ? 25 : 15;
+          if (d.video.blob.size > limV * 1024 * 1024) {
+            showToast(`Video tối đa ${limV} MB, em hãy chọn video ngắn hơn nhé!`, 'warn');
+            return;
+          }
+        }
+        if (d.music && d.music.type === 'custom' && d.music.blob) {
+          if (!useSt && !useDrive) {
+            showToast('Firebase gói Spark miễn phí chỉ hỗ trợ 6 bản nhạc sẵn. Để đăng nhạc MP3 riêng, GV gắn thêm URL Google Apps Script hoặc bật Firebase Storage (gói Blaze).', 'warn');
+            return;
+          }
+          const limA = useSt ? 12 : 8;
+          if (d.music.blob.size > limA * 1024 * 1024) {
+            showToast(`Tệp nhạc tối đa ${limA} MB, em hãy chọn tệp nhỏ hơn nhé!`, 'warn');
+            return;
+          }
+        }
+        state.socialBusy = true;
+        setBtn('Đang kết nối...', true);
+        try {
+          if (!fbApi.FirebaseSync.isReady()) {
+            const ok = await connectFirebaseIfConfigured();
+            if (!ok || !fbApi.FirebaseSync.isReady()) throw new Error('Chưa kết nối được Firebase.');
+          }
+          const pid = `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const outImgs = [];
+          let totalInlineBytes = 0;
+          for (let i = 0; i < d.images.length; i++) {
+            setBtn(`Đang xử lý ảnh ${i + 1}/${d.images.length}...`, true);
+            if (useSt && fbApi.FirebaseSync.hasStorage()) {
+              const up = await fbApi.FirebaseSync.uploadToStorage(d.images[i].blob, `dttt_media/${pid}/img_${i + 1}.jpg`, d.images[i].blob.type || 'image/jpeg');
+              outImgs.push({ url: up.url, storagePath: up.storagePath, name: `anh_${i + 1}.jpg` });
+            } else if (useDrive) {
+              const b64 = await api.blobToBase64(d.images[i].blob);
+              const up = await api.SocialCloud.call(syncUrl, {
+                action: 'social_upload', kind: 'image',
+                filename: `anh_${i + 1}.jpg`, mimeType: d.images[i].blob.type || 'image/jpeg', dataBase64: b64
+              });
+              outImgs.push({ driveId: up.id, name: up.name || `anh_${i + 1}.jpg` });
+            } else {
+              let smallBlob = await api.compressImageFile(d.images[i].blob, 800, 0.65);
+              let b64 = await api.blobToBase64(smallBlob);
+              if (b64.length * 0.75 > 350 * 1024) {
+                smallBlob = await api.compressImageFile(d.images[i].blob, 600, 0.52);
+                b64 = await api.blobToBase64(smallBlob);
+              }
+              const estBytes = Math.round(b64.length * 0.75);
+              if (estBytes > 350 * 1024) {
+                throw new Error(`Ảnh ${i + 1} quá nặng (>${Math.round(estBytes / 1024)} KB, giới hạn 350 KB/ảnh trên Spark).`);
+              }
+              totalInlineBytes += estBytes;
+              if (totalInlineBytes > 1200 * 1024) {
+                throw new Error('Tổng dung lượng ảnh vượt quá 1,2 MB trên gói Spark miễn phí. Hãy chọn ít ảnh hơn.');
+              }
+              const mime = (smallBlob && smallBlob.type && smallBlob.type.startsWith('image/')) ? smallBlob.type : 'image/jpeg';
+              outImgs.push({ dataUrl: `data:${mime};base64,${b64}`, name: `anh_${i + 1}.jpg` });
+            }
+          }
+          let outVid = null;
+          if (d.video && d.video.blob) {
+            setBtn('Đang tải video...', true);
+            if (useSt && fbApi.FirebaseSync.hasStorage()) {
+              const upv = await fbApi.FirebaseSync.uploadToStorage(d.video.blob, `dttt_media/${pid}/video.mp4`, d.video.blob.type || 'video/mp4');
+              outVid = { url: upv.url, storagePath: upv.storagePath, name: d.video.name || 'video.mp4' };
+            } else if (useDrive) {
+              const b64v = await api.blobToBase64(d.video.blob);
+              const upv = await api.SocialCloud.call(syncUrl, {
+                action: 'social_upload', kind: 'video',
+                filename: d.video.name || 'video.mp4', mimeType: d.video.blob.type || 'video/mp4', dataBase64: b64v
+              });
+              outVid = { driveId: upv.id, name: d.video.name || upv.name || 'video.mp4' };
+            }
+          }
+          let outMusic = null;
+          if (d.music) {
+            if (d.music.type === 'preset') {
+              outMusic = { type: 'preset', trackId: d.music.trackId, title: d.music.title };
+            } else if (d.music.blob) {
+              setBtn('Đang tải nhạc...', true);
+              if (useSt && fbApi.FirebaseSync.hasStorage()) {
+                const upa = await fbApi.FirebaseSync.uploadToStorage(d.music.blob, `dttt_media/${pid}/audio.mp3`, d.music.blob.type || 'audio/mpeg');
+                outMusic = { type: 'custom', url: upa.url, storagePath: upa.storagePath, title: d.music.title };
+              } else if (useDrive) {
+                const b64a = await api.blobToBase64(d.music.blob);
+                const upa = await api.SocialCloud.call(syncUrl, {
+                  action: 'social_upload', kind: 'audio',
+                  filename: (d.music.title || 'nhac') + '.mp3', mimeType: d.music.blob.type || 'audio/mpeg', dataBase64: b64a
+                });
+                outMusic = { type: 'custom', driveId: upa.id, title: d.music.title };
+              }
+            }
+          }
+          setBtn('Đang đăng bài...', true);
+          await fbApi.FirebaseSync.createPost({
+            id: pid,
+            author: actor.name, authorKey: actor.key, role: actor.role,
+            time: nowLabel(), createdAt: Date.now(),
+            category: safeCat, badge: safeCat,
+            bg: (outImgs.length || outVid) ? 'none' : (d.bg || 'none'),
+            text: txt, images: outImgs, video: outVid, music: outMusic,
+            likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
+            userReactions: {}, comments: []
+          });
+          try {
+            d.images.forEach(im => { if (im && im.url) URL.revokeObjectURL(im.url); });
+            if (d.video && d.video.url) URL.revokeObjectURL(d.video.url);
+          } catch (e) {}
+          if (inp) inp.value = '';
+          state.socialDraft = { category: safeCat, bg: 'none', images: [], video: null, music: null };
+          state.socialOpenPanel = null;
+          state.socialFilter = 'all';
+          state.socialTab = 'feed';
+          api.SocialMusicPlayer.stop();
+          renderSocialComposer();
+          showToast('Đã đăng bài tức thì lên bảng tin chung của cả lớp!', 'success');
+        } catch (err) {
+          showToast(`Không đăng được bài lên Firebase: ${err && err.message ? err.message : 'Lỗi mạng'}`, 'error');
+        } finally {
+          state.socialBusy = false;
+          setBtn('Đăng bài', false);
+        }
+        return;
+      }
+
+      if (syncUrl) {
+        if (d.video && d.video.blob && d.video.blob.size > 15 * 1024 * 1024) {
+          showToast('Video đồng bộ cho cả lớp tối đa 15 MB, em hãy chọn video ngắn hơn nhé!', 'warn');
+          return;
+        }
+        if (d.music && d.music.type === 'custom' && d.music.blob && d.music.blob.size > 8 * 1024 * 1024) {
+          showToast('Tệp nhạc đồng bộ cho cả lớp tối đa 8 MB, em hãy chọn tệp nhỏ hơn nhé!', 'warn');
+          return;
+        }
+        state.socialBusy = true;
+        setBtn('Đang chuẩn bị...', true);
+        try {
+          const uploadedImgs = [];
+          for (let i = 0; i < d.images.length; i++) {
+            setBtn(`Đang tải ảnh ${i + 1}/${d.images.length}...`, true);
+            const b64 = await api.blobToBase64(d.images[i].blob);
+            const up = await api.SocialCloud.call(syncUrl, {
+              action: 'social_upload', kind: 'image',
+              filename: `anh_${i + 1}.jpg`, mimeType: d.images[i].blob.type || 'image/jpeg', dataBase64: b64
+            });
+            uploadedImgs.push({ driveId: up.id, name: up.name || `anh_${i + 1}.jpg` });
+          }
+          let uploadedVid = null;
+          if (d.video && d.video.blob) {
+            setBtn('Đang tải video...', true);
+            const b64v = await api.blobToBase64(d.video.blob);
+            const upv = await api.SocialCloud.call(syncUrl, {
+              action: 'social_upload', kind: 'video',
+              filename: d.video.name || 'video.mp4', mimeType: d.video.blob.type || 'video/mp4', dataBase64: b64v
+            });
+            uploadedVid = { driveId: upv.id, name: d.video.name || upv.name || 'video.mp4' };
+          }
+          let uploadedMusic = null;
+          if (d.music) {
+            if (d.music.type === 'preset') {
+              uploadedMusic = { type: 'preset', trackId: d.music.trackId, title: d.music.title };
+            } else if (d.music.blob) {
+              setBtn('Đang tải nhạc...', true);
+              const b64a = await api.blobToBase64(d.music.blob);
+              const upa = await api.SocialCloud.call(syncUrl, {
+                action: 'social_upload', kind: 'audio',
+                filename: (d.music.title || 'nhac') + '.mp3', mimeType: d.music.blob.type || 'audio/mpeg', dataBase64: b64a
+              });
+              uploadedMusic = { type: 'custom', driveId: upa.id, title: d.music.title };
+            }
+          }
+          setBtn('Đang đăng bài...', true);
+          const res = await api.SocialCloud.call(syncUrl, Object.assign({
+            action: 'social_create',
+            post: {
+              author: actor.name, authorKey: actor.key, role: actor.role,
+              category: safeCat, badge: safeCat,
+              bg: (uploadedImgs.length || uploadedVid) ? 'none' : (d.bg || 'none'),
+              text: txt, images: uploadedImgs, video: uploadedVid, music: uploadedMusic
+            }
+          }, getTeacherPinPayload()));
+          try {
+            d.images.forEach(im => { if (im && im.url) URL.revokeObjectURL(im.url); });
+            if (d.video && d.video.url) URL.revokeObjectURL(d.video.url);
+          } catch (e) {}
+          if (inp) inp.value = '';
+          state.socialDraft = { category: safeCat, bg: 'none', images: [], video: null, music: null };
+          state.socialOpenPanel = null;
+          state.socialFilter = 'all';
+          state.socialTab = 'feed';
+          api.SocialMusicPlayer.stop();
+          state.socialSyncState = 'online';
+          state.socialLastSync = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          applyRemotePost(res.post);
+          showToast('Đã đăng bài lên bảng tin chung của cả lớp!', 'success');
+        } catch (err) {
+          showToast(`Không đăng được bài lên máy chủ: ${err && err.message ? err.message : 'Lỗi mạng'}`, 'error');
+        } finally {
+          state.socialBusy = false;
+          setBtn('Đăng bài', false);
+        }
+        return;
+      }
+
       const pid = `post_${Date.now()}`;
       const savedImgIds = [];
       for (let i = 0; i < d.images.length; i++) {
@@ -12660,8 +14627,8 @@
         authorKey: actor.key,
         role: actor.role,
         time: nowLabel(),
-        category: (d.category === 'Thông báo' && !state.teacher.unlocked) ? 'Chia sẻ' : (d.category || 'Chia sẻ'),
-        badge: (d.category === 'Thông báo' && !state.teacher.unlocked) ? 'Chia sẻ' : (d.category || 'Chia sẻ'),
+        category: safeCat,
+        badge: safeCat,
         bg: (savedImgIds.length || savedVid) ? 'none' : (d.bg || 'none'),
         text: txt,
         images: savedImgIds,
@@ -12676,7 +14643,7 @@
         if (d.video && d.video.url) URL.revokeObjectURL(d.video.url);
       } catch (e) {}
       if (inp) inp.value = '';
-      state.socialDraft = { category: d.category || 'Chia sẻ', bg: 'none', images: [], video: null, music: null };
+      state.socialDraft = { category: safeCat, bg: 'none', images: [], video: null, music: null };
       state.socialOpenPanel = null;
       state.socialFilter = 'all';
       state.socialTab = 'feed';
@@ -12729,7 +14696,26 @@
       if (state.view === 'practice-review') updatePracticeReviewGate();
       document.getElementById('rangeTtsRate').value = String(state.settings.ttsRate);
       document.getElementById('ttsRateVal').textContent = `${state.settings.ttsRate.toFixed(2).replace(/\.00$/, '.0')}x`;
+      const fbTa = document.getElementById('inputFirebaseConfig');
+      const fbCfg = getFirebaseConfig();
+      if (fbTa) fbTa.value = fbCfg ? JSON.stringify(fbCfg, null, 2) : '';
+      const chkSt = document.getElementById('chkFbUseStorage');
+      if (chkSt) chkSt.checked = !!state.teacher.fbUseStorage;
+      const chkCall = document.getElementById('chkAllowStudentCalls');
+      if (chkCall) chkCall.checked = state.socialRemoteAllowCalls !== false && state.teacher.allowStudentCalls !== false;
+      const fbHint = document.getElementById('firebaseConfigHint');
+      if (fbHint) {
+        fbHint.textContent = fbCfg
+          ? `🟢 Đã cấu hình Firebase (${fbCfg.projectId || 'Realtime DB'}).${canUseFirebaseStorage() ? ' Dùng Firebase Storage.' : (getSocialSyncUrl() ? ' Kết hợp Google Drive cho video/nhạc.' : ' Chế độ Spark (ảnh + 6 nhạc sẵn).')}`
+          : 'Chưa cấu hình Firebase. Xem tệp hướng dẫn cài 5 bước (miễn phí, không cần thẻ).';
+      }
       document.getElementById('inputScriptUrl').value = state.teacher.scriptUrl;
+      const sHint = document.getElementById('scriptUrlHint');
+      if (sHint) {
+        sHint.textContent = getSocialSyncUrl()
+          ? (fbCfg ? '🟢 Đã gắn (hỗ trợ lưu video/nhạc lên Google Drive 15 GB).' : '🟢 Đã cấu hình đồng bộ cả lớp.')
+          : (fbCfg ? 'Để trống nếu không cần tải video/MP3 qua Drive.' : 'Để trống để lưu cục bộ trên máy này.');
+      }
       const tdSubSel = document.getElementById('tdGenSubject');
       if (tdSubSel && !tdSubSel.options.length) {
         tdSubSel.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
@@ -12938,11 +14924,13 @@
         if (state.student.name.length >= 2) state.previewSession = false;
         savePersistedState();
         updateHomeStats();
+        syncFirebaseActorPresence(false);
       });
       document.getElementById('selectStudentClass').addEventListener('change', e => {
         state.student.className = e.target.value;
         savePersistedState();
         updateHomeStats();
+        syncFirebaseActorPresence(true);
       });
       document.getElementById('btnSpeakGreet').addEventListener('click', () => {
         if (state.student.name) speakVN(`Xin chào ${state.student.name}, học sinh lớp ${state.student.className} Trường Tiểu học Văn Phú! Chúc em học thật tốt!`, true);
@@ -13232,6 +15220,7 @@
         if (mainCls) mainCls.value = state.student.className;
         savePersistedState();
         updateHomeStats();
+        syncFirebaseActorPresence(true);
         closeModal('namePromptModal');
         const cb = state.pendingStartAction;
         state.pendingStartAction = null;
@@ -13306,8 +15295,13 @@
         const f = e.target.files && e.target.files[0];
         e.target.value = '';
         if (!f) return;
-        if (f.size > 25 * 1024 * 1024) {
-          showToast('Video vượt quá 25 MB, em hãy chọn video ngắn hơn nhé!', 'warn');
+        if (!canUploadHeavyMedia()) {
+          showToast('Firebase gói Spark miễn phí chỉ hỗ trợ ảnh và 6 bản nhạc sẵn. Để đăng video, GV gắn thêm URL Apps Script (Drive 15 GB miễn phí) hoặc bật Firebase Storage (Blaze).', 'warn');
+          return;
+        }
+        const maxMb = getSocialBackend() === 'firebase' ? (canUseFirebaseStorage() ? 25 : 15) : (getSocialSyncUrl() ? 15 : 25);
+        if (f.size > maxMb * 1024 * 1024) {
+          showToast(`Video vượt quá ${maxMb} MB, em hãy chọn video ngắn hơn nhé!`, 'warn');
           return;
         }
         const d = state.socialDraft;
@@ -13327,8 +15321,13 @@
         const f = e.target.files && e.target.files[0];
         e.target.value = '';
         if (!f) return;
-        if (f.size > 10 * 1024 * 1024) {
-          showToast('Tệp nhạc vượt quá 10 MB, em hãy chọn tệp nhỏ hơn nhé!', 'warn');
+        if (!canUploadHeavyMedia()) {
+          showToast('Firebase gói Spark miễn phí chỉ hỗ trợ 6 bản nhạc sẵn. Để tải nhạc MP3 riêng, GV gắn thêm URL Apps Script hoặc bật Firebase Storage (Blaze).', 'warn');
+          return;
+        }
+        const maxMbA = getSocialBackend() === 'firebase' ? (canUseFirebaseStorage() ? 12 : 8) : (getSocialSyncUrl() ? 8 : 10);
+        if (f.size > maxMbA * 1024 * 1024) {
+          showToast(`Tệp nhạc vượt quá ${maxMbA} MB, em hãy chọn tệp nhỏ hơn nhé!`, 'warn');
           return;
         }
         const title = (f.name || 'Nhạc tải lên').replace(/\.[^.]+$/, '') || 'Nhạc tải lên';
@@ -13389,6 +15388,7 @@
         state.socialReplyTo = null;
         savePersistedState();
         updateHomeStats();
+        syncFirebaseActorPresence(true);
         renderSocialModal();
         showToast(`Đã chuyển sang tài khoản ${nm} (${cls})!`, 'success');
       };
@@ -13401,6 +15401,28 @@
 
       const btnCloseLb = document.getElementById('btnCloseLightbox');
       if (btnCloseLb) btnCloseLb.addEventListener('click', closeSocialLightbox);
+      const lbImg = document.getElementById('socialLightboxImg');
+      if (lbImg) lbImg.addEventListener('error', () => {
+        if (!lbImg.dataset.fbUsed && lbImg.dataset.fbUrl) {
+          lbImg.dataset.fbUsed = '1';
+          lbImg.src = lbImg.dataset.fbUrl;
+        }
+      });
+
+      const btnRefSocial = document.getElementById('btnRefreshSocial');
+      if (btnRefSocial) btnRefSocial.addEventListener('click', () => {
+        syncSocialFeed({ silent: false, force: true });
+      });
+      const btnLoadNew = document.getElementById('btnSocialLoadNew');
+      if (btnLoadNew) btnLoadNew.addEventListener('click', () => {
+        if (Array.isArray(state.socialPendingRemote)) {
+          state.socialPosts = state.socialPendingRemote;
+          state.socialPendingRemote = null;
+          try { state.socialLastHash = JSON.stringify(state.socialPosts); } catch (e) {}
+          savePersistedState();
+          renderSocialModal();
+        }
+      });
 
       const addSocialComment = (pid, rawText) => {
         const txt = String(rawText || '').trim();
@@ -13409,7 +15431,7 @@
         if (!p) return;
         const actor = getSocialActor();
         if (!Array.isArray(p.comments)) p.comments = [];
-        p.comments.push({
+        const newCmt = {
           id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
           author: actor.name,
           authorKey: actor.key,
@@ -13418,9 +15440,22 @@
           likes: 0,
           userLikes: [],
           replies: []
-        });
+        };
+        p.comments.push(newCmt);
         savePersistedState();
         renderSocialModal();
+        if (getSocialBackend() === 'firebase') {
+          getFbApi().FirebaseSync.addComment(pid, newCmt)
+            .catch(() => showToast('Không gửi được bình luận lên Firebase.', 'warn'));
+        } else {
+          const syncUrl = getSocialSyncUrl();
+          if (syncUrl) {
+            getSocialApi().SocialCloud.call(syncUrl, {
+              action: 'social_comment', postId: pid, author: actor.name, actorKey: actor.key, text: txt
+            }).then(r => { if (r && r.post) applyRemotePost(r.post); })
+              .catch(() => { showToast('Không gửi được bình luận lên máy chủ.', 'warn'); syncSocialFeed({ silent: true, force: true }); });
+          }
+        }
       };
       const sendSocialReply = (pid, cid) => {
         const inp = document.getElementById(`rpl_${cid}`);
@@ -13431,16 +15466,29 @@
         if (!c) return;
         const actor = getSocialActor();
         if (!Array.isArray(c.replies)) c.replies = [];
-        c.replies.push({
+        const newRep = {
           id: `r_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
           author: actor.name,
           authorKey: actor.key,
           time: nowLabel(),
           text: txt
-        });
+        };
+        c.replies.push(newRep);
         state.socialReplyTo = null;
         savePersistedState();
         renderSocialModal();
+        if (getSocialBackend() === 'firebase') {
+          getFbApi().FirebaseSync.addReply(pid, cid, newRep)
+            .catch(() => showToast('Không gửi được trả lời lên Firebase.', 'warn'));
+        } else {
+          const syncUrl = getSocialSyncUrl();
+          if (syncUrl) {
+            getSocialApi().SocialCloud.call(syncUrl, {
+              action: 'social_reply', postId: pid, cmtId: cid, author: actor.name, actorKey: actor.key, text: txt
+            }).then(r => { if (r && r.post) applyRemotePost(r.post); })
+              .catch(() => { showToast('Không gửi được trả lời lên máy chủ.', 'warn'); syncSocialFeed({ silent: true, force: true }); });
+          }
+        }
       };
       const spList = document.getElementById('socialPostsList');
       if (spList) spList.addEventListener('keydown', e => {
@@ -13468,6 +15516,7 @@
         const v = document.getElementById('teacherPinInput').value.trim();
         if (hashPin(v) === state.teacher.pinHash) {
           state.teacher.unlocked = true;
+          syncFirebaseActorPresence(true);
           renderTeacherModal();
           if (state.view === 'exam-hub') renderExamHub();
           if (state.view === 'social') renderSocialModal();
@@ -13484,6 +15533,7 @@
       document.getElementById('btnTeacherLockOut').addEventListener('click', () => {
         state.teacher.unlocked = false;
         if (state.socialDraft && state.socialDraft.category === 'Thông báo') state.socialDraft.category = 'Chia sẻ';
+        syncFirebaseActorPresence(true);
         renderTeacherModal();
         if (state.view === 'exam-hub') renderExamHub();
         if (state.view === 'social') renderSocialModal();
@@ -13569,17 +15619,185 @@
       document.getElementById('btnSaveNewPin').addEventListener('click', () => {
         const np = document.getElementById('inputNewPin').value.trim();
         if (np.length < 4) { showToast('Mã PIN mới phải có ít nhất 4 kí tự!', 'warn'); return; }
-        state.teacher.pinHash = hashPin(np);
+        const oldHash = state.teacher.pinHash;
+        const newHash = hashPin(np);
+        state.teacher.pinHash = newHash;
         document.getElementById('inputNewPin').value = '';
         savePersistedState();
+        const syncUrl = getSocialSyncUrl();
+        if (syncUrl) {
+          getSocialApi().SocialCloud.call(syncUrl, { action: 'update_pin', oldPinHash: oldHash, newPinHash: newHash })
+            .catch(() => showToast('Đã đổi PIN trên máy này, nhưng chưa đồng bộ lên máy chủ.', 'warn'));
+        }
         showToast('Đã đổi mã PIN thành công!', 'success');
       });
+      const btnSaveFb = document.getElementById('btnSaveFirebaseConfig');
+      if (btnSaveFb) btnSaveFb.addEventListener('click', async () => {
+        const raw = (document.getElementById('inputFirebaseConfig') || {}).value || '';
+        const parsed = getFbApi().parseFirebaseConfig(raw);
+        if (!parsed) {
+          showToast('Cấu hình Firebase chưa hợp lệ (cần có databaseURL dạng https://...firebasedatabase.app).', 'warn');
+          return;
+        }
+        state.teacher.firebaseConfig = parsed;
+        const chkSt = document.getElementById('chkFbUseStorage');
+        const chkCall = document.getElementById('chkAllowStudentCalls');
+        state.teacher.fbUseStorage = !!(chkSt && chkSt.checked);
+        state.teacher.allowStudentCalls = chkCall ? !!chkCall.checked : true;
+        state.socialRemoteAllowCalls = state.teacher.allowStudentCalls;
+        state.socialLastHash = '';
+        state.socialPendingRemote = null;
+        savePersistedState();
+        renderTeacherModal();
+        showToast('Đã lưu Firebase! Đang kết nối bảng tin trực tuyến...', 'success');
+        const ok = await connectFirebaseIfConfigured();
+        if (ok && getFbApi().FirebaseSync.isReady()) {
+          getFbApi().FirebaseSync.setAllowCalls(state.teacher.allowStudentCalls).catch(() => {});
+        }
+        renderSocialSyncUI();
+      });
+      const btnTestFb = document.getElementById('btnTestFirebaseConfig');
+      if (btnTestFb) btnTestFb.addEventListener('click', async () => {
+        const raw = (document.getElementById('inputFirebaseConfig') || {}).value || '';
+        const parsed = getFbApi().parseFirebaseConfig(raw) || getFirebaseConfig();
+        if (!parsed) {
+          showToast('Hãy dán cấu hình Firebase (có databaseURL) trước khi kiểm tra!', 'warn');
+          return;
+        }
+        const hint = document.getElementById('firebaseConfigHint');
+        if (hint) hint.textContent = '🔵 Đang kiểm tra kết nối Firebase...';
+        try {
+          await getFbApi().FirebaseSync.testConnection(parsed);
+          if (hint) hint.textContent = '🟢 Kết nối Firebase Realtime Database thành công!';
+          showToast('Kết nối Firebase thành công!', 'success');
+        } catch (err) {
+          if (hint) hint.textContent = '🔴 Kết nối thất bại. Kiểm tra lại databaseURL và tab Rules.';
+          showToast(`Không kết nối được Firebase: ${err && err.message ? err.message : 'Lỗi mạng'}`, 'error');
+        }
+      });
+      const btnClrFb = document.getElementById('btnClearFirebaseConfig');
+      if (btnClrFb) btnClrFb.addEventListener('click', async () => {
+        state.teacher.firebaseConfig = null;
+        state.teacher.fbUseStorage = false;
+        state.socialLastHash = '';
+        state.socialPendingRemote = null;
+        savePersistedState();
+        await connectFirebaseIfConfigured();
+        renderTeacherModal();
+        if (getSocialSyncUrl()) {
+          syncSocialFeed({ silent: false, force: true });
+          if (state.view === 'social') startSocialPolling();
+          showToast('Đã tắt Firebase (chuyển về Google Apps Script).', 'info');
+        } else {
+          state.socialSyncState = 'local';
+          renderSocialSyncUI();
+          showToast('Đã tắt Firebase (chỉ lưu cục bộ).', 'info');
+        }
+      });
+      const chkAllowCall = document.getElementById('chkAllowStudentCalls');
+      if (chkAllowCall) chkAllowCall.addEventListener('change', e => {
+        const allow = !!e.target.checked;
+        state.teacher.allowStudentCalls = allow;
+        state.socialRemoteAllowCalls = allow;
+        savePersistedState();
+        if (getSocialBackend() === 'firebase' && getFbApi().FirebaseSync.isReady()) {
+          getFbApi().FirebaseSync.setAllowCalls(allow).catch(() => {});
+        }
+        if (!allow && getFbApi().CallManager.isBusy()) getFbApi().CallManager.endCall('disabled');
+        renderSocialOnlineList();
+        showToast(allow ? 'Đã bật quyền gọi điện giữa học sinh!' : 'Đã tạm khóa gọi điện giữa học sinh!', allow ? 'success' : 'warn');
+      });
+      const chkUseSt = document.getElementById('chkFbUseStorage');
+      if (chkUseSt) chkUseSt.addEventListener('change', async e => {
+        state.teacher.fbUseStorage = !!e.target.checked;
+        savePersistedState();
+        if (getFirebaseConfig()) await connectFirebaseIfConfigured();
+        renderTeacherModal();
+        renderSocialSyncUI();
+      });
+
+      const bAcc = document.getElementById('btnCallAccept');
+      if (bAcc) bAcc.addEventListener('click', () => { getFbApi().CallManager.acceptCall(); });
+      const bDec = document.getElementById('btnCallDecline');
+      if (bDec) bDec.addEventListener('click', () => { getFbApi().CallManager.declineCall(); });
+      const bHng = document.getElementById('btnCallHangup');
+      if (bHng) bHng.addEventListener('click', () => { getFbApi().CallManager.endCall('user'); });
+      const bMic = document.getElementById('btnCallToggleMic');
+      if (bMic) bMic.addEventListener('click', () => { getFbApi().CallManager.toggleMic(); });
+      const bCam = document.getElementById('btnCallToggleCam');
+      if (bCam) bCam.addEventListener('click', () => { getFbApi().CallManager.toggleCam(); });
+
       document.getElementById('btnSaveScriptUrl').addEventListener('click', () => {
         const u = document.getElementById('inputScriptUrl').value.trim();
-        if (u && !u.startsWith('https://')) { showToast('URL phải bắt đầu bằng https://', 'warn'); return; }
+        if (u && !getSocialApi().isValidScriptUrl(u)) {
+          showToast('URL phải có dạng https://script.google.com/macros/s/.../exec', 'warn');
+          return;
+        }
         state.teacher.scriptUrl = u;
         savePersistedState();
-        showToast(u ? 'Đã lưu URL đồng bộ Apps Script!' : 'Đã tắt đồng bộ Apps Script.', 'success');
+        renderTeacherModal();
+        if (getSocialBackend() === 'firebase') {
+          renderSocialSyncUI();
+          showToast(u ? 'Đã gắn thêm Google Apps Script (hỗ trợ lưu video/nhạc lên Drive 15 GB miễn phí)!' : 'Đã gỡ URL Apps Script phụ.', 'success');
+          return;
+        }
+        state.socialLastHash = '';
+        state.socialPendingRemote = null;
+        if (u) {
+          showToast('Đã lưu URL đồng bộ! Đang tải bảng tin cả lớp...', 'success');
+          syncSocialFeed({ silent: false, force: true });
+          if (state.view === 'social') startSocialPolling();
+        } else {
+          stopSocialPolling();
+          state.socialSyncState = 'local';
+          renderSocialSyncUI();
+          showToast('Đã tắt đồng bộ Apps Script (chỉ lưu cục bộ).', 'info');
+        }
+      });
+      const btnTestSu = document.getElementById('btnTestScriptUrl');
+      if (btnTestSu) btnTestSu.addEventListener('click', async () => {
+        const u = document.getElementById('inputScriptUrl').value.trim();
+        if (!getSocialApi().isValidScriptUrl(u)) {
+          showToast('Hãy dán đúng URL https://script.google.com/macros/s/.../exec trước khi kiểm tra!', 'warn');
+          return;
+        }
+        const hint = document.getElementById('scriptUrlHint');
+        if (hint) hint.textContent = '🔵 Đang kiểm tra...';
+        try {
+          await getSocialApi().SocialCloud.ping(u);
+          if (hint) hint.textContent = '🟢 Kết nối thành công!';
+          showToast('Kết nối Google Apps Script thành công!', 'success');
+        } catch (err) {
+          if (hint) hint.textContent = '🔴 Kết nối thất bại.';
+          showToast('Không kết nối được. Hãy kiểm tra quyền triển khai "Bất kỳ ai" (Anyone).', 'error');
+        }
+      });
+      const btnCopyLink = document.getElementById('btnCopyClassLink');
+      if (btnCopyLink) btnCopyLink.addEventListener('click', () => {
+        const fbRaw = (document.getElementById('inputFirebaseConfig') || {}).value || '';
+        const fbCfg = getFbApi().parseFirebaseConfig(fbRaw) || getFirebaseConfig();
+        const uRaw = ((document.getElementById('inputScriptUrl') || {}).value || state.teacher.scriptUrl || '').trim();
+        const u = getSocialApi().isValidScriptUrl(uRaw) ? uRaw : '';
+        if (!fbCfg && !u) {
+          showToast('Hãy lưu cấu hình Firebase hoặc URL Apps Script trước khi tạo link gửi học sinh!', 'warn');
+          return;
+        }
+        const proto = window.location && window.location.protocol;
+        const href = window.location && window.location.href ? window.location.href : '';
+        if (proto === 'https:' && !href.includes('srcdoc')) {
+          const baseHref = href.split('?')[0].split('#')[0];
+          const qs = [];
+          if (fbCfg) {
+            const enc = getFbApi().encodeConfigParam(fbCfg);
+            if (enc) qs.push('fb=' + encodeURIComponent(enc));
+            const chkSt = document.getElementById('chkFbUseStorage');
+            if ((chkSt && chkSt.checked) || state.teacher.fbUseStorage) qs.push('fbst=1');
+          }
+          if (u) qs.push('api=' + encodeURIComponent(u));
+          copyText(`${baseHref}?${qs.join('&')}`, 'Đã sao chép link lớp học! Thầy gửi link này vào nhóm Zalo là cả lớp tự kết nối.');
+        } else {
+          showToast('Hãy mở web trên GitHub Pages để tạo link gắn sẵn cấu hình, hoặc gửi firebaseConfig để gắn cố định vào index.html.', 'info');
+        }
       });
       document.getElementById('btnExportCsv').addEventListener('click', () => {
         const header = 'Thoi gian,Ho va ten,Lop,Bai lam,Che do,Lan lam,Diem,Roi tab\n';
@@ -13847,28 +16065,43 @@
           const victoryMusic = evalCtx.evalScore10 >= 8
             ? { type: 'preset', trackId: 'victory', title: 'Giai Điệu Chiến Thắng' }
             : null;
-          state.socialPosts.unshift(normalizeSocialPost({
-            id: `post_${Date.now()}`,
-            author: actor.name,
-            authorKey: actor.key,
-            role: actor.role,
-            time: nowLabel(),
-            category: 'Thành tích',
-            badge: 'Thành tích mới',
-            bg: 'none',
-            text: buildZaloReportText(),
-            images: [],
-            video: null,
-            music: victoryMusic,
-            likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
-            userReactions: {},
-            comments: []
-          }));
-          state.socialFilter = 'all';
-          state.socialTab = 'feed';
-          savePersistedState();
-          switchView('social');
-          showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng!' : 'Đã chia sẻ thành tích lên Góc Giao lưu!', 'success');
+          const payloadPost = {
+            author: actor.name, authorKey: actor.key, role: actor.role,
+            category: 'Thành tích', badge: 'Thành tích mới', bg: 'none',
+            text: buildZaloReportText(), images: [], video: null, music: victoryMusic
+          };
+          const syncUrl = getSocialSyncUrl();
+          if (getSocialBackend() === 'firebase') {
+            state.socialFilter = 'all';
+            state.socialTab = 'feed';
+            const fbPost = Object.assign({
+              id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              time: nowLabel(), createdAt: Date.now(),
+              likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 }, userReactions: {}, comments: []
+            }, payloadPost);
+            Promise.resolve(getFbApi().FirebaseSync.isReady() ? true : connectFirebaseIfConfigured())
+              .then(() => getFbApi().FirebaseSync.createPost(fbPost))
+              .then(() => showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'))
+              .catch(() => showToast('Không gửi được thành tích lên Firebase.', 'warn'));
+            switchView('social');
+          } else if (syncUrl) {
+            state.socialFilter = 'all';
+            state.socialTab = 'feed';
+            getSocialApi().SocialCloud.call(syncUrl, Object.assign({ action: 'social_create', post: payloadPost }, getTeacherPinPayload()))
+              .then(r => { if (r && r.post) applyRemotePost(r.post); showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng lên bảng tin lớp!' : 'Đã chia sẻ thành tích lên bảng tin lớp!', 'success'); })
+              .catch(() => showToast('Không gửi được thành tích lên máy chủ lớp.', 'warn'));
+            switchView('social');
+          } else {
+            state.socialPosts.unshift(normalizeSocialPost(Object.assign({
+              id: `post_${Date.now()}`, time: nowLabel(),
+              likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 }, userReactions: {}, comments: []
+            }, payloadPost)));
+            state.socialFilter = 'all';
+            state.socialTab = 'feed';
+            savePersistedState();
+            switchView('social');
+            showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng!' : 'Đã chia sẻ thành tích lên Góc Giao lưu!', 'success');
+          }
           return;
         }
         const rf = e.target.closest('[data-res-filter]');
@@ -13935,6 +16168,7 @@
             api.SocialMusicPlayer.stop();
           } else {
             if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (err) {} }
+            if (state.socialOpenAudioPost) stopAllSocialMedia();
             const ok = api.SocialMusicPlayer.playPreset(tid, key, syncMusicPlayingUI);
             if (!ok) showToast('Trình duyệt không hỗ trợ phát nhạc nền.', 'warn');
           }
@@ -13966,6 +16200,13 @@
           const api = getSocialApi();
           const pid = pmBtn.dataset.playMusic;
           const key = 'post:' + pid;
+          if (state.socialOpenAudioPost === pid) {
+            state.socialOpenAudioPost = null;
+            const slot = document.querySelector(`[data-drive-audio-slot="${pid}"]`);
+            if (slot) { slot.innerHTML = ''; slot.classList.add('hidden'); }
+            syncMusicPlayingUI();
+            return;
+          }
           if (api.SocialMusicPlayer.isPlaying(key)) {
             api.SocialMusicPlayer.stop();
             syncMusicPlayingUI();
@@ -13974,9 +16215,27 @@
           const p = state.socialPosts.find(x => x.id === pid);
           if (!p || !p.music) return;
           if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (err) {} }
+          if (state.socialOpenAudioPost) {
+            const oldSlot = document.querySelector(`[data-drive-audio-slot="${state.socialOpenAudioPost}"]`);
+            if (oldSlot) { oldSlot.innerHTML = ''; oldSlot.classList.add('hidden'); }
+            state.socialOpenAudioPost = null;
+          }
           if (p.music.type === 'preset') {
             const ok = api.SocialMusicPlayer.playPreset(p.music.trackId, key, syncMusicPlayingUI);
             if (!ok) showToast('Trình duyệt không hỗ trợ phát nhạc nền.', 'warn');
+            syncMusicPlayingUI();
+          } else if (p.music.type === 'custom' && p.music.driveId) {
+            api.SocialMusicPlayer.stop();
+            state.socialOpenAudioPost = pid;
+            const slot = document.querySelector(`[data-drive-audio-slot="${pid}"]`);
+            if (slot) {
+              slot.innerHTML = `<iframe src="${esc(api.getDrivePreviewUrl(p.music.driveId))}" title="Phát nhạc nền" class="w-full h-14 rounded-lg border-0 bg-slate-800" allow="autoplay"></iframe>`;
+              slot.classList.remove('hidden');
+            }
+            syncMusicPlayingUI();
+          } else if (p.music.type === 'custom' && p.music.url) {
+            const ok = api.SocialMusicPlayer.playCustomUrl(p.music.url, key, syncMusicPlayingUI);
+            if (!ok) showToast('Không thể phát tệp nhạc này.', 'warn');
             syncMusicPlayingUI();
           } else if (p.music.type === 'custom' && p.music.audioId) {
             api.SocialMediaDB.getBlobUrl(p.music.audioId).then(url => {
@@ -13990,8 +16249,23 @@
         }
         const zImg = e.target.closest('[data-zoom-img]');
         if (zImg) {
-          const mid = zImg.dataset.zoomImg;
+          const mid = zImg.dataset.zoomImg || '';
           const api = getSocialApi();
+          if (mid.startsWith('drive:')) {
+            const did = mid.slice(6);
+            openSocialLightbox(api.getDriveImgUrl(did, 2000), api.getDriveImgFallbackUrl(did, 2000));
+            return;
+          }
+          if (mid.startsWith('post:')) {
+            const parts = mid.split(':');
+            const idx = Number(parts.pop());
+            const pid = parts.slice(1).join(':');
+            const p = state.socialPosts.find(x => x.id === pid);
+            const item = p && Array.isArray(p.images) ? p.images[idx] : null;
+            const src = item && typeof item === 'object' ? (item.url || item.dataUrl || '') : '';
+            if (src) openSocialLightbox(src);
+            return;
+          }
           const cached = api.SocialMediaDB.getCachedUrl(mid);
           if (cached) openSocialLightbox(cached);
           else api.SocialMediaDB.getBlobUrl(mid).then(u => { if (u) openSocialLightbox(u); });
@@ -14004,18 +16278,37 @@
           const actor = getSocialActor();
           const canDel = p && (state.teacher.unlocked || (p.authorKey && p.authorKey === actor.key && !p.id.startsWith('post_init_')));
           if (!canDel) return;
-          openConfirm('Xóa bài viết này?', 'Bài viết cùng ảnh, video, nhạc đính kèm và các bình luận sẽ bị xóa khỏi thiết bị này.', () => {
+          const backend = getSocialBackend();
+          const syncUrl = getSocialSyncUrl();
+          const confirmMsg = backend === 'firebase'
+            ? 'Bài viết sẽ bị xóa khỏi bảng tin chung của cả lớp trên Firebase.'
+            : (syncUrl
+              ? 'Bài viết cùng ảnh, video, nhạc đính kèm sẽ bị xóa khỏi bảng tin chung của cả lớp (và chuyển vào thùng rác Google Drive).'
+              : 'Bài viết cùng ảnh, video, nhạc đính kèm và các bình luận sẽ bị xóa khỏi thiết bị này.');
+          openConfirm('Xóa bài viết này?', confirmMsg, () => {
             const api = getSocialApi();
             if (api.SocialMusicPlayer.isPlaying('post:' + pid)) api.SocialMusicPlayer.stop();
-            (p.images || []).forEach(mid => api.SocialMediaDB.deleteBlob(mid));
+            if (state.socialOpenAudioPost === pid) state.socialOpenAudioPost = null;
+            (p.images || []).forEach(mid => { if (typeof mid === 'string') api.SocialMediaDB.deleteBlob(mid); });
             if (p.video && p.video.id) api.SocialMediaDB.deleteBlob(p.video.id);
             if (p.music && p.music.type === 'custom' && p.music.audioId) api.SocialMediaDB.deleteBlob(p.music.audioId);
             state.socialPosts = state.socialPosts.filter(x => x.id !== pid);
             if (state.socialOpenReactPost === pid) state.socialOpenReactPost = null;
             if (state.socialReplyTo && state.socialReplyTo.postId === pid) state.socialReplyTo = null;
+            try { state.socialLastHash = JSON.stringify(state.socialPosts); } catch (e) {}
             savePersistedState();
             renderSocialModal();
-            showToast('Đã xóa bài viết!', 'info');
+            if (backend === 'firebase') {
+              getFbApi().FirebaseSync.deletePost(p)
+                .then(() => showToast('Đã xóa bài viết khỏi bảng tin lớp!', 'info'))
+                .catch(err => showToast(err && err.message ? err.message : 'Không xóa được bài trên Firebase.', 'warn'));
+            } else if (syncUrl) {
+              api.SocialCloud.call(syncUrl, Object.assign({ action: 'social_delete_post', postId: pid, actorKey: actor.key }, getTeacherPinPayload()))
+                .then(() => showToast('Đã xóa bài viết khỏi bảng tin lớp!', 'info'))
+                .catch(err => { showToast(err && err.message ? err.message : 'Không xóa được bài trên máy chủ.', 'warn'); syncSocialFeed({ silent: true, force: true }); });
+            } else {
+              showToast('Đã xóa bài viết!', 'info');
+            }
           }, 'Xóa bài');
           return;
         }
@@ -14049,6 +16342,16 @@
             state.socialOpenReactPost = null;
             savePersistedState();
             renderSocialModal();
+            if (getSocialBackend() === 'firebase') {
+              getFbApi().FirebaseSync.toggleReaction(pid, actor.key, kind).catch(() => {});
+            } else {
+              const syncUrl = getSocialSyncUrl();
+              if (syncUrl) {
+                getSocialApi().SocialCloud.call(syncUrl, { action: 'social_react', postId: pid, actorKey: actor.key, kind })
+                  .then(r => { if (r && r.post) applyRemotePost(r.post); })
+                  .catch(() => syncSocialFeed({ silent: true, force: true }));
+              }
+            }
           }
           return;
         }
@@ -14102,6 +16405,16 @@
             }
             savePersistedState();
             renderSocialModal();
+            if (getSocialBackend() === 'firebase') {
+              getFbApi().FirebaseSync.toggleCommentLike(pid, cid, actor.key).catch(() => {});
+            } else {
+              const syncUrl = getSocialSyncUrl();
+              if (syncUrl) {
+                getSocialApi().SocialCloud.call(syncUrl, { action: 'social_like_comment', postId: pid, cmtId: cid, actorKey: actor.key })
+                  .then(r => { if (r && r.post) applyRemotePost(r.post); })
+                  .catch(() => syncSocialFeed({ silent: true, force: true }));
+              }
+            }
           }
           return;
         }
@@ -14141,8 +16454,28 @@
             if (state.socialReplyTo && state.socialReplyTo.cmtId === cid) state.socialReplyTo = null;
             savePersistedState();
             renderSocialModal();
-            showToast('Đã xóa bình luận.', 'info');
+            if (getSocialBackend() === 'firebase') {
+              getFbApi().FirebaseSync.deleteComment(pid, cid, actor.key, !!state.teacher.unlocked)
+                .then(() => showToast('Đã xóa bình luận.', 'info'))
+                .catch(() => showToast('Không xóa được bình luận trên Firebase.', 'warn'));
+            } else if (getSocialSyncUrl()) {
+              getSocialApi().SocialCloud.call(getSocialSyncUrl(), Object.assign({ action: 'social_delete_comment', postId: pid, cmtId: cid, actorKey: actor.key }, getTeacherPinPayload()))
+                .then(r => { if (r && r.post) applyRemotePost(r.post); showToast('Đã xóa bình luận.', 'info'); })
+                .catch(() => { showToast('Không xóa được bình luận trên máy chủ.', 'warn'); syncSocialFeed({ silent: true, force: true }); });
+            } else {
+              showToast('Đã xóa bình luận.', 'info');
+            }
           }
+          return;
+        }
+
+        const callBtn = e.target.closest('[data-call-audio], [data-call-video]');
+        if (callBtn) {
+          const isVid = callBtn.hasAttribute('data-call-video');
+          const targetKey = isVid ? callBtn.dataset.callVideo : callBtn.dataset.callAudio;
+          const peer = (state.socialOnlineUsers || []).find(u => u && u.key === targetKey);
+          if (peer) getFbApi().CallManager.startCall(peer, isVid ? 'video' : 'audio');
+          else showToast('Bạn này vừa rời khỏi trang.', 'info');
           return;
         }
 
@@ -14303,8 +16636,49 @@
     }
 
     // ==================== 24. KHOI DONG ====================
+    function initSocialSyncConfig() {
+      const api = getSocialApi();
+      const fbApi = getFbApi();
+      let changed = false;
+      try {
+        const search = (window.location && window.location.search) ? window.location.search : '';
+        if (search && typeof URLSearchParams === 'function') {
+          const params = new URLSearchParams(search);
+          const apiParam = params.get('api');
+          if (apiParam && api.isValidScriptUrl(apiParam)) {
+            state.teacher.scriptUrl = apiParam.trim();
+            changed = true;
+          }
+          const fbParam = params.get('fb');
+          if (fbParam) {
+            const decoded = fbApi.decodeConfigParam(fbParam);
+            if (decoded) {
+              state.teacher.firebaseConfig = decoded;
+              if (params.get('fbst') === '1') state.teacher.fbUseStorage = true;
+              else if (params.get('fbst') === '0') state.teacher.fbUseStorage = false;
+              changed = true;
+            }
+          }
+          if (changed) {
+            savePersistedState();
+            if (window.history && window.history.replaceState && window.location.protocol === 'https:') {
+              window.history.replaceState({}, document.title || '', window.location.pathname + (window.location.hash || ''));
+            }
+          }
+        }
+      } catch (e) {}
+      if (!state.teacher.scriptUrl && DEFAULT_SCRIPT_URL && api.isValidScriptUrl(DEFAULT_SCRIPT_URL)) {
+        state.teacher.scriptUrl = DEFAULT_SCRIPT_URL.trim();
+      }
+      if (!state.teacher.firebaseConfig && DEFAULT_FIREBASE_CONFIG) {
+        const defCfg = fbApi.parseFirebaseConfig(DEFAULT_FIREBASE_CONFIG);
+        if (defCfg) state.teacher.firebaseConfig = defCfg;
+      }
+    }
+
     function init() {
       loadPersistedState();
+      initSocialSyncConfig();
       populateClassSelect(state.student.grade, state.student.className);
       applyDisplaySettings();
       bindAllEvents();
@@ -14313,6 +16687,8 @@
         window.speechSynthesis.onvoiceschanged = () => {};
       }
       switchView('home');
+      if (getSocialBackend() === 'firebase') connectFirebaseIfConfigured();
+      else if (getSocialSyncUrl()) syncSocialFeed({ silent: true });
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
