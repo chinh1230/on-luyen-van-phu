@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dau-truong-45-v56-fb-fix1';
+const CACHE_NAME = 'dau-truong-45-v58-more-q-1acc';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
