@@ -5923,6 +5923,14 @@
 
         <!-- Form Tạo tài khoản -->
         <div id="accountRegisterView" style="display:none;">
+          <div id="deviceRegLockBanner" style="display:none;background:#fef2f2;border:2px solid #ef4444;border-radius:12px;padding:12px 14px;margin-bottom:12px;color:#991b1b;font-size:0.9rem;font-weight:700;line-height:1.5;">
+            <div style="font-weight:900;font-size:0.96rem;margin-bottom:4px;">🔒 Mỗi máy điện thoại chỉ được tạo 1 tài khoản!</div>
+            <div id="deviceRegLockMsg">Thiết bị này đã tạo tài khoản rồi. Em hãy chuyển sang thẻ <strong>🔑 Đăng nhập</strong> để dùng tài khoản đã tạo nhé!</div>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-eco-publish" style="background:#2563eb;padding:7px 14px;font-size:0.84rem;" onclick="switchAccountTab('login')">🔑 Sang Đăng nhập ngay</button>
+              <button type="button" class="btn-song-ctrl teacher-only-ui" style="background:#059669;padding:7px 12px;font-size:0.82rem;" onclick="teacherResetDeviceRegLock()">🔓 Mở khóa máy này (Chỉ GV)</button>
+            </div>
+          </div>
           <div class="voice-setting-group" style="margin-bottom:8px;">
             <div class="voice-setting-label"><span>👤 Tên đăng nhập (không dấu, viết liền):</span></div>
             <input type="text" id="regUsernameInput" class="voice-select-box" placeholder="Ví dụ: khoi5a3 hoặc nam4a1" maxlength="25" />
@@ -5946,7 +5954,7 @@
             <div id="avatarPickerGrid" class="avatar-picker-grid"></div>
           </div>
           <div id="regErrorMsg" class="student-name-error" style="margin-bottom:10px;"></div>
-          <button type="button" class="btn-eco-publish" style="width:100%;padding:11px;font-size:0.98rem;" onclick="handleStudentRegister()">🎉 Tạo tài khoản &amp; Tham gia ngay</button>
+          <button type="button" class="btn-eco-publish" style="width:100%;padding:11px;font-size:0.98rem;" id="btnSubmitStudentReg" onclick="handleStudentRegister()">🎉 Tạo tài khoản &amp; Tham gia ngay</button>
         </div>
 
         <!-- Giao diện Hồ sơ khi đã đăng nhập -->
@@ -6574,7 +6582,10 @@
         </label>
       </div>
 
-      <button class="btn-start" onclick="isMatrixExamMode=false; startNewRound(true)">▶️ BẮT ĐẦU ÔN TẬP (TUẦN 1 – 35)</button>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
+        <button class="btn-start" onclick="isMatrixExamMode=false; isGeometryAreaDrill=false; startNewRound(true)">▶️ BẮT ĐẦU ÔN TẬP (TUẦN 1 – 35)</button>
+        <button type="button" class="btn-secondary-start" style="background:linear-gradient(135deg,#059669,#047857);padding:12px 24px;font-size:1.02rem;" onclick="startGeometryAreaDrill()" title="Luyện tập chuyên sâu tính diện tích các hình với số liệu đổi mới 100% mỗi lượt">📐 ÔN CHUYÊN ĐỀ: DIỆN TÍCH CÁC HÌNH</button>
+      </div>
 
       <!-- PHẦN 2 (Ở DƯỚI): BỘ ĐỀ KIỂM TRA THỬ ĐỊNH KÌ CHUẨN MA TRẬN TẤT CẢ CÁC MÔN -->
       <div class="matrix-mode-panel" style="margin-top:18px;">
@@ -14281,14 +14292,591 @@
     }
 
     // 5. Xây dựng bộ câu hỏi MỚI HOÀN TOÀN (dù chọn chỉ 1 tuần hay cả mốc kiểm tra, mỗi lượt ôn đều không giống nhau)
+    let isGeometryAreaDrill = false;
+
+    function startGeometryAreaDrill() {
+      isMatrixExamMode = false;
+      isGeometryAreaDrill = true;
+      selectedSubject = 'toan';
+      renderSubjectGrid();
+      updateConfigSummary();
+      startNewRound(true);
+    }
+
+    // ==================== BỘ SINH CÂU HỎI TÍNH DIỆN TÍCH CÁC HÌNH (ĐỔI SỐ LIỆU KHÔNG GIỚI HẠN) ====================
+    function makeUniqueNumOptions(correctStr, distractorStrs, unit = '') {
+      const suffix = unit ? ' ' + unit : '';
+      const opts = [correctStr + suffix];
+      const used = new Set([correctStr]);
+      for (const d of distractorStrs) {
+        if (d && !used.has(d)) {
+          used.add(d);
+          opts.push(d + suffix);
+        }
+        if (opts.length >= 4) break;
+      }
+      let extra = 2;
+      while (opts.length < 4) {
+        const baseNum = parseFloat(correctStr.replace(/\s/g, '').replace(',', '.')) || 10;
+        const cand = fmtVN(+(baseNum + extra * 3.5).toFixed(2));
+        if (!used.has(cand)) {
+          used.add(cand);
+          opts.push(cand + suffix);
+        }
+        extra++;
+      }
+      return opts;
+    }
+
+    function generateDynamicAreaMath(grade, weekNum) {
+      const wLabel = getSemesterTag(weekNum || 14);
+      const results = [];
+
+      if (grade === 4) {
+        // 1. Diện tích hình chữ nhật (số liệu đa dạng)
+        const d1 = randInt(12, 35);
+        const r1 = randInt(5, d1 - 3);
+        const s1 = d1 * r1;
+        results.push({
+          grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 14, week: wLabel,
+          level: "Mức 1 – Nhận biết", topic: "Diện tích hình chữ nhật", isDynamic: true, isAreaQuestion: true,
+          question: `Một mảnh đất hình chữ nhật có chiều dài ${d1} m và chiều rộng ${r1} m. Diện tích mảnh đất đó là:`,
+          options: makeUniqueNumOptions(`${s1}`, [`${(d1 + r1) * 2}`, `${d1 + r1}`, `${s1 + d1}`, `${s1 - r1}`], "m²"),
+          correctIndex: 0,
+          explanation: `Diện tích hình chữ nhật = chiều dài × chiều rộng = ${d1} × ${r1} = ${s1} (m²).`
+        });
+
+        // 2. Diện tích hình vuông (biết cạnh hoặc biết chu vi)
+        const cSq = randInt(6, 24);
+        const sSq = cSq * cSq;
+        const pSq = cSq * 4;
+        if (randInt(0, 1) === 0) {
+          results.push({
+            grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 14, week: wLabel,
+            level: "Mức 1 – Nhận biết", topic: "Diện tích hình vuông", isDynamic: true, isAreaQuestion: true,
+            question: `Một viên gạch hoa hình vuông có cạnh dài ${cSq} cm. Diện tích của viên gạch hoa đó là:`,
+            options: makeUniqueNumOptions(`${sSq}`, [`${pSq}`, `${cSq * 2}`, `${sSq + cSq}`, `${sSq - cSq}`], "cm²"),
+            correctIndex: 0,
+            explanation: `Diện tích hình vuông = cạnh × cạnh = ${cSq} × ${cSq} = ${sSq} (cm²).`
+          });
+        } else {
+          results.push({
+            grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 15, week: wLabel,
+            level: "Mức 2 – Thông hiểu", topic: "Diện tích hình vuông", isDynamic: true, isAreaQuestion: true,
+            question: `Một mảnh vườn hình vuông có chu vi là ${pSq} m. Diện tích mảnh vườn hình vuông đó là:`,
+            options: makeUniqueNumOptions(`${sSq}`, [`${pSq * 2}`, `${cSq * 2}`, `${sSq + 16}`, `${pSq}`], "m²"),
+            correctIndex: 0,
+            explanation: `Cạnh hình vuông = ${pSq} : 4 = ${cSq} (m). Diện tích = ${cSq} × ${cSq} = ${sSq} (m²).`
+          });
+        }
+
+        // 3. Diện tích hình chữ nhật khác đơn vị (m và dm)
+        const dDm = randInt(3, 9);
+        const rCm = randInt(12, 28);
+        const sDm2 = (dDm * 10) * rCm;
+        results.push({
+          grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 16, week: wLabel,
+          level: "Mức 2 – Thông hiểu", topic: "Diện tích hình chữ nhật", isDynamic: true, isAreaQuestion: true,
+          question: `Một tấm bảng hình chữ nhật có chiều dài ${dDm} m và chiều rộng ${rCm} dm. Diện tích tấm bảng đó là:`,
+          options: makeUniqueNumOptions(`${sDm2}`, [`${dDm * rCm}`, `${(dDm * 10 + rCm) * 2}`, `${sDm2 + 100}`, `${sDm2 / 2}`], "dm²"),
+          correctIndex: 0,
+          explanation: `Đổi ${dDm} m = ${dDm * 10} dm. Diện tích = ${dDm * 10} × ${rCm} = ${sDm2} (dm²).`
+        });
+
+        // 4. Diện tích hình chữ nhật từ Chu vi & Hiệu dài – rộng
+        const w4 = randInt(5, 14);
+        const diff4 = randInt(2, 8);
+        const l4 = w4 + diff4;
+        const p4 = (l4 + w4) * 2;
+        const s4 = l4 * w4;
+        results.push({
+          grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 30, week: wLabel,
+          level: "Mức 3 – Vận dụng", topic: "Diện tích hình chữ nhật", isDynamic: true, isAreaQuestion: true,
+          question: `Một sân chơi hình chữ nhật có chu vi ${p4} m, chiều dài hơn chiều rộng ${diff4} m. Diện tích sân chơi đó là:`,
+          options: makeUniqueNumOptions(`${s4}`, [`${s4 + 12}`, `${l4 + w4}`, `${s4 * 2}`, `${s4 - 10}`], "m²"),
+          correctIndex: 0,
+          explanation: `Nửa chu vi = ${p4} : 2 = ${l4 + w4} (m). Chiều dài = (${l4 + w4} + ${diff4}) : 2 = ${l4} (m); chiều rộng = ${w4} (m). Diện tích = ${l4} × ${w4} = ${s4} (m²).`
+        });
+
+        // 5. Bài toán lát gạch nền phòng học
+        const tileC = [4, 5][randInt(0, 1)]; // dm
+        const roomL = tileC * randInt(2, 3); // m -> *10 dm
+        const roomW = tileC * randInt(1, 2); // m -> *10 dm
+        const tilesCount = ((roomL * 10) * (roomW * 10)) / (tileC * tileC);
+        results.push({
+          grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 32, week: wLabel,
+          level: "Mức 3 – Vận dụng", topic: "Diện tích & Lát gạch", isDynamic: true, isAreaQuestion: true,
+          question: `Người ta lát nền một phòng học hình chữ nhật dài ${roomL} m, rộng ${roomW} m bằng các viên gạch hình vuông cạnh ${tileC} dm. Số viên gạch cần dùng là:`,
+          options: makeUniqueNumOptions(`${tilesCount}`, [`${tilesCount / 10}`, `${tilesCount * 2}`, `${roomL * roomW}`, `${tilesCount + 50}`], "viên"),
+          correctIndex: 0,
+          explanation: `Diện tích nền = ${roomL} × ${roomW} = ${roomL * roomW} m² = ${roomL * roomW * 100} dm². Diện tích 1 viên gạch = ${tileC} × ${tileC} = ${tileC * tileC} dm². Số viên gạch = ${roomL * roomW * 100} : ${tileC * tileC} = ${tilesCount} (viên).`
+        });
+
+        // 6. Diện tích hình ghép 2 hình chữ nhật
+        const a1 = randInt(8, 16), b1 = randInt(4, 9);
+        const a2 = randInt(5, 12), b2 = randInt(3, 7);
+        const sGhep4 = a1 * b1 + a2 * b2;
+        results.push({
+          grade: 4, subject: "toan", subjectName: "Toán", weekNum: weekNum || 34, week: wLabel,
+          level: "Mức 2 – Thông hiểu", topic: "Diện tích hình ghép", isDynamic: true, isAreaQuestion: true,
+          question: `Một mảnh vườn được ghép bởi hai hình chữ nhật: phần thứ nhất dài ${a1} m, rộng ${b1} m; phần thứ hai dài ${a2} m, rộng ${b2} m. Tổng diện tích mảnh vườn đó là:`,
+          options: makeUniqueNumOptions(`${sGhep4}`, [`${a1 * b1}`, `${sGhep4 + 15}`, `${(a1 + a2) * (b1 + b2)}`, `${sGhep4 - 10}`], "m²"),
+          correctIndex: 0,
+          explanation: `Diện tích phần 1 = ${a1} × ${b1} = ${a1 * b1} (m²); phần 2 = ${a2} × ${b2} = ${a2 * b2} (m²). Tổng diện tích = ${a1 * b1} + ${a2 * b2} = ${sGhep4} (m²).`
+        });
+
+        return results;
+      }
+
+      // ==================== KHỐI 5: 10 DẠNG TÍNH DIỆN TÍCH CÁC HÌNH ====================
+      // 1. Diện tích hình tam giác (cùng đơn vị, nguyên hoặc thập phân)
+      const tBase = randInt(7, 26);
+      const tHeight = randInt(4, 18);
+      const tArea = (tBase * tHeight) / 2;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 12, week: wLabel,
+        level: "Mức 1 – Nhận biết", topic: "Diện tích hình tam giác", isDynamic: true, isAreaQuestion: true,
+        question: `Một hình tam giác có độ dài đáy ${tBase} cm và chiều cao ${tHeight} cm. Diện tích hình tam giác đó là:`,
+        options: makeUniqueNumOptions(fmtVN(tArea), [fmtVN(tBase * tHeight), fmtVN(tBase + tHeight), fmtVN(tArea + 6), fmtVN(tArea / 2)], "cm²"),
+        correctIndex: 0,
+        explanation: `Diện tích hình tam giác S = (${tBase} × ${tHeight}) : 2 = ${fmtVN(tArea)} (cm²).`
+      });
+
+      // 2. Diện tích hình tam giác (khác đơn vị dm và cm — bẫy hay gặp)
+      const tdBaseDm = randInt(4, 15);
+      const tdHeightCm = randInt(2, 9) * 10; // 20..90 cm = 2..9 dm
+      const tdHeightDm = tdHeightCm / 10;
+      const tdAreaDm = (tdBaseDm * tdHeightDm) / 2;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 12, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình tam giác", isDynamic: true, isAreaQuestion: true,
+        question: `Một hình tam giác có độ dài đáy ${tdBaseDm} dm và chiều cao ${tdHeightCm} cm. Diện tích của hình tam giác đó (theo đơn vị dm²) là:`,
+        options: makeUniqueNumOptions(fmtVN(tdAreaDm), [fmtVN(tdAreaDm * 10), fmtVN(tdBaseDm * tdHeightDm), fmtVN(tdAreaDm * 100), fmtVN(tdBaseDm + tdHeightDm)], "dm²"),
+        correctIndex: 0,
+        explanation: `Đổi ${tdHeightCm} cm = ${tdHeightDm} dm. Diện tích S = (${tdBaseDm} × ${tdHeightDm}) : 2 = ${fmtVN(tdAreaDm)} (dm²).`
+      });
+
+      // 3. Bài toán ngược hình tam giác: Biết diện tích & đáy -> Tìm chiều cao
+      const revBase = randInt(8, 24);
+      const revH = randInt(5, 16);
+      const revS = (revBase * revH) / 2;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 13, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình tam giác", isDynamic: true, isAreaQuestion: true,
+        question: `Một hình tam giác có diện tích ${fmtVN(revS)} cm² và độ dài đáy là ${revBase} cm. Chiều cao tương ứng của hình tam giác đó là:`,
+        options: makeUniqueNumOptions(`${revH}`, [`${fmtVN(revH / 2)}`, `${revH * 2}`, `${revH + 3}`, `${revH + 5}`], "cm"),
+        correctIndex: 0,
+        explanation: `Chiều cao hình tam giác h = (S × 2) : đáy = (${fmtVN(revS)} × 2) : ${revBase} = ${revH} (cm).`
+      });
+
+      // 4. Diện tích hình thang (cơ bản)
+      const trBig = randInt(14, 34);
+      const trSmall = randInt(6, trBig - 4);
+      const trH = randInt(5, 16);
+      const trArea = ((trBig + trSmall) * trH) / 2;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 13, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình thang", isDynamic: true, isAreaQuestion: true,
+        question: `Một hình thang có đáy lớn ${trBig} m, đáy bé ${trSmall} m và chiều cao ${trH} m. Diện tích của hình thang đó là:`,
+        options: makeUniqueNumOptions(fmtVN(trArea), [fmtVN((trBig + trSmall) * trH), fmtVN((trBig - trSmall) * trH), fmtVN(trArea + 12), fmtVN(trArea - 8)], "m²"),
+        correctIndex: 0,
+        explanation: `Diện tích hình thang S = (${trBig} + ${trSmall}) × ${trH} : 2 = ${fmtVN(trArea)} (m²).`
+      });
+
+      // 5. Diện tích hình thang (đáy bé bằng phân số của đáy lớn + thực tế)
+      const trMult = randInt(5, 12);
+      const thBig = trMult * 4; // chia hết cho 4
+      const thSmall = trMult * 3; // 3/4 đáy lớn
+      const thH = randInt(10, 24);
+      const thArea = ((thBig + thSmall) * thH) / 2;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 13, week: wLabel,
+        level: "Mức 3 – Vận dụng", topic: "Diện tích hình thang", isDynamic: true, isAreaQuestion: true,
+        question: `Một thửa ruộng hình thang có đáy lớn ${thBig} m, đáy bé bằng 3/4 đáy lớn và chiều cao ${thH} m. Diện tích thửa ruộng hình thang đó là:`,
+        options: makeUniqueNumOptions(fmtVN(thArea), [fmtVN(thArea * 2), fmtVN(thBig * thH), fmtVN(thArea + 40), fmtVN(thArea - 30)], "m²"),
+        correctIndex: 0,
+        explanation: `Đáy bé = ${thBig} × 3/4 = ${thSmall} (m). Diện tích S = (${thBig} + ${thSmall}) × ${thH} : 2 = ${fmtVN(thArea)} (m²).`
+      });
+
+      // 6. Diện tích hình tròn (biết bán kính r)
+      const rCir = [2, 3, 4, 5, 6, 7, 8, 9, 10, 2.5, 3.5][randInt(0, 10)];
+      const sCir = +(rCir * rCir * 3.14).toFixed(2);
+      const cCir = +(rCir * 2 * 3.14).toFixed(2);
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 14, week: wLabel,
+        level: "Mức 1 – Nhận biết", topic: "Diện tích hình tròn", isDynamic: true, isAreaQuestion: true,
+        question: `Tính diện tích hình tròn có bán kính r = ${fmtVN(rCir)} cm:`,
+        options: makeUniqueNumOptions(fmtVN(sCir), [fmtVN(cCir), fmtVN(+(rCir * 3.14).toFixed(2)), fmtVN(+(sCir * 2).toFixed(2)), fmtVN(+(sCir + 3.14).toFixed(2))], "cm²"),
+        correctIndex: 0,
+        explanation: `Diện tích hình tròn S = ${fmtVN(rCir)} × ${fmtVN(rCir)} × 3,14 = ${fmtVN(sCir)} (cm²).`
+      });
+
+      // 7. Diện tích hình tròn (biết đường kính d)
+      const rFromD = randInt(2, 9);
+      const dCir = rFromD * 2;
+      const sFromD = +(rFromD * rFromD * 3.14).toFixed(2);
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 14, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình tròn", isDynamic: true, isAreaQuestion: true,
+        question: `Một mặt bàn hình tròn có đường kính d = ${dCir} dm. Diện tích của mặt bàn hình tròn đó là:`,
+        options: makeUniqueNumOptions(fmtVN(sFromD), [fmtVN(+(dCir * dCir * 3.14).toFixed(2)), fmtVN(+(dCir * 3.14).toFixed(2)), fmtVN(+(sFromD * 2).toFixed(2)), fmtVN(+(sFromD + 6.28).toFixed(2))], "dm²"),
+        correctIndex: 0,
+        explanation: `Bán kính r = ${dCir} : 2 = ${rFromD} (dm). Diện tích S = ${rFromD} × ${rFromD} × 3,14 = ${fmtVN(sFromD)} (dm²).`
+      });
+
+      // 8. Diện tích phần sân còn lại (Hình chữ nhật trừ bồn hoa hình tròn)
+      const yardL = randInt(14, 24);
+      const yardW = randInt(10, 14);
+      const flowerR = randInt(2, 4);
+      const sYard = yardL * yardW;
+      const sFlower = +(flowerR * flowerR * 3.14).toFixed(2);
+      const sRemain = +(sYard - sFlower).toFixed(2);
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 15, week: wLabel,
+        level: "Mức 3 – Vận dụng", topic: "Diện tích hình ghép", isDynamic: true, isAreaQuestion: true,
+        question: `Trong một sân trường hình chữ nhật dài ${yardL} m, rộng ${yardW} m, người ta xây một bồn hoa hình tròn bán kính ${flowerR} m. Diện tích phần sân còn lại là:`,
+        options: makeUniqueNumOptions(fmtVN(sRemain), [fmtVN(sYard), fmtVN(sFlower), fmtVN(+(sYard + sFlower).toFixed(2)), fmtVN(+(sYard - flowerR * 2 * 3.14).toFixed(2))], "m²"),
+        correctIndex: 0,
+        explanation: `Diện tích sân = ${yardL} × ${yardW} = ${sYard} (m²). Diện tích bồn hoa = ${flowerR} × ${flowerR} × 3,14 = ${fmtVN(sFlower)} (m²). Phần còn lại = ${sYard} − ${fmtVN(sFlower)} = ${fmtVN(sRemain)} (m²).`
+      });
+
+      // 9. Diện tích xung quanh & toàn phần Hình hộp chữ nhật
+      const bl = randInt(5, 14), bw = randInt(3, 8), bh = randInt(3, 9);
+      const bsxq = (bl + bw) * 2 * bh;
+      const bstp = bsxq + 2 * bl * bw;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 23, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình hộp chữ nhật", isDynamic: true, isAreaQuestion: true,
+        question: `Một hình hộp chữ nhật có chiều dài ${bl} cm, chiều rộng ${bw} cm và chiều cao ${bh} cm. Diện tích toàn phần của hình hộp chữ nhật đó là:`,
+        options: makeUniqueNumOptions(`${bstp}`, [`${bsxq}`, `${bl * bw * bh}`, `${bsxq + bl * bw}`, `${bstp + 20}`], "cm²"),
+        correctIndex: 0,
+        explanation: `S xung quanh = (${bl} + ${bw}) × 2 × ${bh} = ${bsxq} (cm²). S hai đáy = ${bl} × ${bw} × 2 = ${2 * bl * bw} (cm²). S toàn phần = ${bsxq} + ${2 * bl * bw} = ${bstp} (cm²).`
+      });
+
+      // 10. Diện tích xung quanh & toàn phần Hình lập phương (có nắp / không nắp)
+      const cubeA = randInt(3, 11);
+      const isNoLid = randInt(0, 1) === 1;
+      const cubeFaces = isNoLid ? 5 : 6;
+      const cubeS = cubeA * cubeA * cubeFaces;
+      results.push({
+        grade: 5, subject: "toan", subjectName: "Toán", weekNum: weekNum || 24, week: wLabel,
+        level: "Mức 2 – Thông hiểu", topic: "Diện tích hình lập phương", isDynamic: true, isAreaQuestion: true,
+        question: isNoLid
+          ? `Một cái hộp hình lập phương KHÔNG CÓ NẮP có cạnh ${cubeA} dm. Diện tích bìa cần dùng để làm cái hộp đó là:`
+          : `Một hình lập phương có cạnh dài ${cubeA} cm. Diện tích toàn phần của hình lập phương đó là:`,
+        options: makeUniqueNumOptions(`${cubeS}`, [`${cubeA * cubeA * 4}`, `${cubeA * cubeA * (isNoLid ? 6 : 5)}`, `${cubeA * cubeA * cubeA}`, `${cubeA * cubeA}`], isNoLid ? "dm²" : "cm²"),
+        correctIndex: 0,
+        explanation: `Diện tích 1 mặt = ${cubeA} × ${cubeA} = ${cubeA * cubeA}. Vì có ${cubeFaces} mặt bằng nhau nên diện tích = ${cubeA * cubeA} × ${cubeFaces} = ${cubeS}.`
+      });
+
+      return results;
+    }
+
+    // ==================== BỘ SINH CÂU HỎI ĐỘNG ĐA DẠNG CHO CÁC MÔN NGOÀI TOÁN (CHỐNG HỌC THUỘC LÒNG) ====================
+    function generateDynamicMultiSubjectQuestions(grade, subjectFilter) {
+      const generated = [];
+
+      // 1. Tiếng Việt: Sinh đa dạng từ kho Từ đồng nghĩa, Từ trái nghĩa, Kết từ, Từ đa nghĩa, Biện pháp tu từ
+      if (subjectFilter === 'all' || subjectFilter === 'tieng_viet') {
+        const synPairs = [
+          { word: "siêng năng", ans: "chăm chỉ, cần cù, chịu khó", wrongs: ["lười biếng, ỷ lại", "nhút nhát, rụt rè", "vội vàng, hấp tấp"] },
+          { word: "nhân hậu", ans: "hiền lành, tốt bụng, bao dung", wrongs: ["hung dữ, độc ác", "kiêu căng, ngạo mạn", "thông minh, nhanh nhẹn"] },
+          { word: "hòa bình", ans: "bình yên, thái bình, thanh bình", wrongs: ["chiến tranh, loạn lạc", "ồn ào, náo nhiệt", "vui vẻ, phấn khởi"] },
+          { word: "rộng lớn", ans: "mênh mông, bao la, bát ngát", wrongs: ["chật hẹp, nhỏ bé", "cao vút, chót vót", "sâu thẳm, thăm thẳm"] },
+          { word: "xinh đẹp", ans: "tươi đẹp, mĩ lệ, diễm lệ", wrongs: ["xấu xí, thô kệch", "nhanh nhẹn, hoạt bát", "chăm ngoan, lễ phép"] },
+          { word: "trung thực", ans: "thật thà, ngay thẳng, chân thật", wrongs: ["gian dối, lừa lọc", "khiêm tốn, giản dị", "dũng cảm, gan dạ"] }
+        ];
+        synPairs.forEach((sp, idx) => {
+          generated.push({
+            grade, subject: "tieng_viet", subjectName: "Tiếng Việt", weekNum: 4 + idx * 2, week: `Tuần ${4 + idx * 2} – HK1`,
+            level: "Mức 1 – Nhận biết", topic: "Từ đồng nghĩa", isDynamic: true,
+            question: `Dòng nào dưới đây gồm các từ đồng nghĩa với từ “${sp.word}”?`,
+            options: [sp.ans, ...sp.wrongs],
+            correctIndex: 0,
+            explanation: `Các từ "${sp.ans}" có nghĩa giống hoặc gần giống với từ "${sp.word}".`
+          });
+        });
+
+        const antPairs = [
+          { word: "đoàn kết", ans: "chia rẽ", wrongs: ["gắn bó", "yêu thương", "hòa thuận"] },
+          { word: "khiêm tốn", ans: "kiêu ngạo", wrongs: ["giản dị", "thật thà", "lễ phép"] },
+          { word: "tiết kiệm", ans: "lãng phí", wrongs: ["dành dụm", "cần cù", "chăm chỉ"] },
+          { word: "dũng cảm", ans: "hèn nhát", wrongs: ["gan dạ", "anh hùng", "kiên cường"] },
+          { word: "sáng suốt", ans: "mù quáng", wrongs: ["thông minh", "tinh anh", "nhanh trí"] }
+        ];
+        antPairs.forEach((ap, idx) => {
+          generated.push({
+            grade, subject: "tieng_viet", subjectName: "Tiếng Việt", weekNum: 10 + idx * 3, week: `Tuần ${10 + idx * 3}`,
+            level: "Mức 1 – Nhận biết", topic: "Từ trái nghĩa", isDynamic: true,
+            question: `Từ nào dưới đây trái nghĩa với từ “${ap.word}”?`,
+            options: [ap.ans, ...ap.wrongs],
+            correctIndex: 0,
+            explanation: `"${ap.ans}" có nghĩa trái ngược hoàn toàn với "${ap.word}".`
+          });
+        });
+
+        const multiMeaning = [
+          { phrase: "chân bàn", word: "chân", isTransfer: true, expl: "'Chân' trong 'chân bàn' dùng theo nghĩa chuyển (bộ phận dưới cùng nâng đỡ vật)." },
+          { phrase: "mũi thuyền", word: "mũi", isTransfer: true, expl: "'Mũi' trong 'mũi thuyền' dùng theo nghĩa chuyển (bộ phận có đầu nhọn nhô ra phía trước)." },
+          { phrase: "mắt lưới", word: "mắt", isTransfer: true, expl: "'Mắt' trong 'mắt lưới' dùng theo nghĩa chuyển (chỗ hở giống hình con mắt)." },
+          { phrase: "tay áo", word: "tay", isTransfer: true, expl: "'Tay' trong 'tay áo' dùng theo nghĩa chuyển (bộ phận của áo dùng để xỏ cánh tay vào)." },
+          { phrase: "đôi mắt sáng", word: "mắt", isTransfer: false, expl: "'Mắt' trong 'đôi mắt sáng' dùng theo nghĩa gốc (cơ quan thị giác của người/động vật)." },
+          { phrase: "bàn tay khéo léo", word: "tay", isTransfer: false, expl: "'Tay' trong 'bàn tay khéo léo' dùng theo nghĩa gốc (bộ phận cơ thể người)." }
+        ];
+        multiMeaning.forEach((mm, idx) => {
+          generated.push({
+            grade, subject: "tieng_viet", subjectName: "Tiếng Việt", weekNum: 14 + idx * 2, week: `Tuần ${14 + idx * 2}`,
+            level: "Mức 2 – Thông hiểu", topic: "Từ đa nghĩa", isDynamic: true,
+            question: `Trong cụm từ “${mm.phrase}”, từ “${mm.word}” được dùng theo nghĩa gốc hay nghĩa chuyển?`,
+            options: mm.isTransfer
+              ? ["Nghĩa chuyển", "Nghĩa gốc", "Từ đồng âm không liên quan", "Từ trái nghĩa"]
+              : ["Nghĩa gốc", "Nghĩa chuyển", "Từ đồng âm khác nghĩa", "Từ mượn nước ngoài"],
+            correctIndex: 0,
+            explanation: mm.expl
+          });
+        });
+      }
+
+      // 2. Lịch sử & Địa lí: Tự động sinh câu hỏi đảo chiều từ bảng mốc lịch sử (Hỏi Năm <-> Hỏi Sự kiện)
+      if (subjectFilter === 'all' || subjectFilter === 'lich_su_dia_li') {
+        const tlSource = grade === 4 ? historyTimelineGrade4 : historyTimeline;
+        tlSource.forEach((item, idx) => {
+          const otherTimes = shuffleArray(tlSource.filter((_, i) => i !== idx)).slice(0, 3).map((x) => x.time);
+          generated.push({
+            grade, subject: "lich_su_dia_li", subjectName: "Lịch sử & Địa lí",
+            weekNum: Math.min(34, 6 + idx * 2), week: `Tuần ${Math.min(34, 6 + idx * 2)}`,
+            level: "Mức 2 – Thông hiểu", topic: "Mốc lịch sử & Địa lí trọng tâm", isDynamic: true,
+            question: `Sự kiện / đặc điểm nổi bật: “${item.event}” gắn liền với mốc thời gian hoặc vùng miền nào dưới đây?`,
+            options: [item.time, ...otherTimes],
+            correctIndex: 0,
+            explanation: `${item.time}: ${item.event}`
+          });
+        });
+      }
+
+
+      // 3. Mở rộng thêm các dạng Toán mới (Tìm x, Đổi hỗn số, So sánh, Đổi đơn vị đo, Chu vi, Tỉ lệ)
+      if (subjectFilter === 'all' || subjectFilter === 'toan') {
+        if (grade === 5) {
+          // Dạng A: Tìm x với phép cộng/trừ/nhân/chia số thập phân
+          const xVal = +(randInt(12, 85) / 10).toFixed(1);
+          const aAdd = +(randInt(15, 65) / 10).toFixed(1);
+          const sumX = +(xVal + aAdd).toFixed(1);
+          generated.push({
+            grade: 5, subject: "toan", subjectName: "Toán", weekNum: 9, week: "Tuần 9 – HK1",
+            level: "Mức 2 – Thông hiểu", topic: "Tìm x (Số thập phân)", isDynamic: true,
+            question: `Tìm x biết: x + ${fmtVN(aAdd)} = ${fmtVN(sumX)}. Giá trị của x là:`,
+            options: makeUniqueNumOptions(fmtVN(xVal), [fmtVN(+(sumX + aAdd).toFixed(1)), fmtVN(+(xVal + 1).toFixed(1)), fmtVN(+(xVal - 0.5).toFixed(1))]),
+            correctIndex: 0,
+            explanation: `Muốn tìm số hạng chưa biết, ta lấy tổng trừ số hạng đã biết: x = ${fmtVN(sumX)} − ${fmtVN(aAdd)} = ${fmtVN(xVal)}.`
+          });
+
+          const xMul = randInt(3, 12);
+          const kMul = [0.5, 1.5, 2.5, 3.5, 4.5][randInt(0, 4)];
+          const prodX = +(xMul * kMul).toFixed(1);
+          generated.push({
+            grade: 5, subject: "toan", subjectName: "Toán", weekNum: 15, week: "Tuần 15 – HK1",
+            level: "Mức 2 – Thông hiểu", topic: "Tìm x (Số thập phân)", isDynamic: true,
+            question: `Tìm x biết: x × ${fmtVN(kMul)} = ${fmtVN(prodX)}. Giá trị của x là:`,
+            options: makeUniqueNumOptions(`${xMul}`, [`${xMul + 2}`, `${fmtVN(prodX * kMul)}`, `${xMul * 10}`]),
+            correctIndex: 0,
+            explanation: `Muốn tìm thừa số chưa biết, ta lấy tích chia cho thừa số đã biết: x = ${fmtVN(prodX)} : ${fmtVN(kMul)} = ${xMul}.`
+          });
+
+          // Dạng B: Chuyển hỗn số thành số thập phân
+          const whole = randInt(2, 19);
+          const fracList = [
+            { n: 1, d: 2, dec: 0.5 }, { n: 1, d: 4, dec: 0.25 }, { n: 3, d: 4, dec: 0.75 },
+            { n: 1, d: 5, dec: 0.2 }, { n: 2, d: 5, dec: 0.4 }, { n: 3, d: 5, dec: 0.6 }, { n: 4, d: 5, dec: 0.8 }
+          ];
+          const fr = fracList[randInt(0, fracList.length - 1)];
+          const decAns = +(whole + fr.dec).toFixed(2);
+          generated.push({
+            grade: 5, subject: "toan", subjectName: "Toán", weekNum: 4, week: "Tuần 4 – HK1",
+            level: "Mức 1 – Nhận biết", topic: "Hỗn số và Số thập phân", isDynamic: true,
+            question: `Viết hỗn số ${whole} và ${fr.n}/${fr.d} dưới dạng số thập phân ta được:`,
+            options: makeUniqueNumOptions(fmtVN(decAns), [fmtVN(+(whole + fr.n / 10).toFixed(2)), fmtVN(+(whole + fr.d / 10).toFixed(2)), fmtVN(+(decAns + 0.1).toFixed(2))]),
+            correctIndex: 0,
+            explanation: `Ta có ${fr.n}/${fr.d} = ${fmtVN(fr.dec)}, nên hỗn số ${whole} và ${fr.n}/${fr.d} viết là ${fmtVN(decAns)}.`
+          });
+
+          // Dạng C: Đổi đơn vị đo khối lượng / độ dài sang số thập phân
+          const kgInt = randInt(2, 18);
+          const gVal = randInt(15, 95);
+          const kgDec = +(kgInt + gVal / 1000).toFixed(3);
+          generated.push({
+            grade: 5, subject: "toan", subjectName: "Toán", weekNum: 7, week: "Tuần 7 – HK1",
+            level: "Mức 1 – Nhận biết", topic: "Đơn vị đo khối lượng", isDynamic: true,
+            question: `Số thích hợp điền vào chỗ chấm để ${kgInt} kg ${gVal} g = ...... kg là:`,
+            options: makeUniqueNumOptions(fmtVN(kgDec), [fmtVN(+(kgInt + gVal / 100).toFixed(2)), fmtVN(+(kgInt + gVal / 10).toFixed(1)), `${kgInt * 1000 + gVal}`]),
+            correctIndex: 0,
+            explanation: `Vì 1 kg = 1000 g nên ${gVal} g = ${fmtVN(gVal / 1000)} kg. Vậy ${kgInt} kg ${gVal} g = ${fmtVN(kgDec)} kg.`
+          });
+
+          // Dạng D: Tính chu vi hình tròn (biết bán kính hoặc đường kính)
+          const rP = randInt(3, 12);
+          const cP = +(rP * 2 * 3.14).toFixed(2);
+          generated.push({
+            grade: 5, subject: "toan", subjectName: "Toán", weekNum: 14, week: "Tuần 14 – HK1",
+            level: "Mức 1 – Nhận biết", topic: "Chu vi hình tròn", isDynamic: true,
+            question: `Một hình tròn có bán kính r = ${rP} cm. Chu vi của hình tròn đó là:`,
+            options: makeUniqueNumOptions(fmtVN(cP), [fmtVN(+(rP * 3.14).toFixed(2)), fmtVN(+(rP * rP * 3.14).toFixed(2)), fmtVN(+(cP + 3.14).toFixed(2))], "cm"),
+            correctIndex: 0,
+            explanation: `Chu vi hình tròn C = r × 2 × 3,14 = ${rP} × 2 × 3,14 = ${fmtVN(cP)} (cm).`
+          });
+        } else {
+          // Lớp 4: Tìm x, Chu vi hình chữ nhật, So sánh phân số
+          const x4 = randInt(120, 450);
+          const b4 = randInt(85, 290);
+          const s4x = x4 + b4;
+          generated.push({
+            grade: 4, subject: "toan", subjectName: "Toán", weekNum: 9, week: "Tuần 9 – HK1",
+            level: "Mức 1 – Nhận biết", topic: "Tìm thành phần chưa biết", isDynamic: true,
+            question: `Tìm x biết: x + ${b4} = ${s4x}. Giá trị của x là:`,
+            options: makeUniqueNumOptions(`${x4}`, [`${s4x + b4}`, `${x4 + 10}`, `${x4 - 10}`]),
+            correctIndex: 0,
+            explanation: `x = ${s4x} − ${b4} = ${x4}.`
+          });
+
+          const cd4 = randInt(14, 30), cr4 = randInt(6, cd4 - 3);
+          const cv4 = (cd4 + cr4) * 2;
+          generated.push({
+            grade: 4, subject: "toan", subjectName: "Toán", weekNum: 14, week: "Tuần 14 – HK1",
+            level: "Mức 1 – Nhận biết", topic: "Chu vi hình chữ nhật", isDynamic: true,
+            question: `Một thửa ruộng hình chữ nhật có chiều dài ${cd4} m và chiều rộng ${cr4} m. Chu vi của thửa ruộng đó là:`,
+            options: makeUniqueNumOptions(`${cv4}`, [`${cd4 + cr4}`, `${cd4 * cr4}`, `${cv4 + 6}`], "m"),
+            correctIndex: 0,
+            explanation: `Chu vi hình chữ nhật = (${cd4} + ${cr4}) × 2 = ${cv4} (m).`
+          });
+        }
+      }
+
+      // 4. Bổ sung thêm câu hỏi Khoa học, Tin học, Công nghệ, Đạo đức đa dạng
+      if (subjectFilter === 'all' || subjectFilter === 'khoa_hoc') {
+        generated.push(
+          {
+            grade, subject: "khoa_hoc", subjectName: "Khoa học", weekNum: 18, week: "Tuần 18 – HK1",
+            level: "Mức 2 – Thông hiểu", topic: "Bảo vệ tài nguyên nước", isDynamic: true,
+            question: "Hành động nào dưới đây giúp tiết kiệm và bảo vệ nguồn nước sạch hiệu quả nhất?",
+            options: ["Khóa vòi nước ngay sau khi dùng và không xả rác xuống sông suối", "Mở vòi nước chảy liên tục trong suốt lúc đánh răng", "Rửa xe và giặt quần áo ngay đầu nguồn nước sinh hoạt", "Đổ trực tiếp dầu mỡ thừa xuống cống thoát nước"],
+            correctIndex: 0, explanation: "Sử dụng nước tiết kiệm và không xả chất thải ra nguồn nước giúp bảo vệ nguồn nước sạch."
+          },
+          {
+            grade, subject: "khoa_hoc", subjectName: "Khoa học", weekNum: 26, week: "Tuần 26 – Giữa HK2",
+            level: "Mức 2 – Thông hiểu", topic: "Dinh dưỡng hợp lí", isDynamic: true,
+            question: "Nhóm thực phẩm nào dưới đây giàu chất đạm giúp xây dựng và đổi mới cơ thể?",
+            options: ["Thịt, cá, trứng, sữa và các loại đậu", "Đường cát trắng và kẹo ngọt", "Nước lọc và muối tinh", "Dầu ăn và mỡ động vật"],
+            correctIndex: 0, explanation: "Thịt, cá, trứng, sữa, đậu đỗ là nguồn cung cấp chất đạm (protein) dồi dào."
+          }
+        );
+      }
+
+      if (subjectFilter === 'all' || subjectFilter === 'tin_hoc') {
+        generated.push(
+          {
+            grade, subject: "tin_hoc", subjectName: "Tin học", weekNum: 18, week: "Tuần 18 – HK1",
+            level: "Mức 2 – Thông hiểu", topic: "Mật khẩu an toàn", isDynamic: true,
+            question: "Mật khẩu nào dưới đây có độ bảo mật an toàn nhất cho tài khoản học tập trực tuyến?",
+            options: ["Kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt (từ 8 kí tự trở lên)", "Chỉ gồm dãy số liên tiếp như 123456", "Chỉ ghi ngày tháng năm sinh của bản thân", "Ghi tên thật viết thường không có số"],
+            correctIndex: 0, explanation: "Mật khẩu mạnh cần đủ dài và kết hợp nhiều loại kí tự để tránh bị đoán ra."
+          }
+        );
+      }
+
+      if (subjectFilter === 'all' || subjectFilter === 'dao_duc') {
+        generated.push(
+          {
+            grade, subject: "dao_duc", subjectName: "Đạo đức", weekNum: 19, week: "Tuần 19 – Giữa HK2",
+            level: "Mức 2 – Thông hiểu", topic: "Hợp tác nhóm", isDynamic: true,
+            question: "Khi làm việc nhóm trong lớp, thái độ nào giúp cả nhóm hoàn thành nhiệm vụ nhanh và hiệu quả nhất?",
+            options: ["Phân công công việc rõ ràng, lắng nghe và hỗ trợ lẫn nhau", "Chỉ để một bạn học giỏi nhất làm hết toàn bộ bài tập", "Tranh cãi gay gắt không ai chịu lắng nghe ý kiến của nhau", "Ngồi nói chuyện riêng và chờ các bạn khác làm xong"],
+            correctIndex: 0, explanation: "Biết phân công hợp lí, tôn trọng và hỗ trợ nhau là chìa khóa thành công của làm việc nhóm."
+          }
+        );
+      }
+
+      return generated;
+    }
+
+    // Gom toàn bộ kho câu hỏi tĩnh từ cả allSubjectsBank + các bộ đề Ma trận để kho câu hỏi không bao giờ bị ít
+    function getExpandedStaticPoolForPractice(grade, subjectFilter) {
+      const raw = [
+        ...allSubjectsBank.filter((q) => q.grade === grade && (subjectFilter === 'all' || q.subject === subjectFilter))
+      ];
+      const subIds = subjectFilter === 'all'
+        ? ['toan', 'tieng_viet', 'khoa_hoc', 'lich_su_dia_li', 'tin_hoc', 'cong_nghe', 'dao_duc']
+        : [subjectFilter];
+      subIds.forEach((sid) => {
+        const list = getMatrixExamsForGradeAndSubject(grade, sid);
+        list.forEach((ex) => {
+          if (ex && Array.isArray(ex.bank)) {
+            ex.bank.forEach((q) => {
+              // Không trộn câu đọc hiểu có đoạn văn dài vào chế độ ôn thường nếu đang trộn tất cả môn
+              if (subjectFilter === 'all' && q.readingPassage) return;
+              raw.push(q);
+            });
+          }
+        });
+      });
+      return raw;
+    }
+
     function buildFreshQuestionSet(count) {
       const studentSeenSet = getStudentSeenSet();
       const strictlyBlockedSet = new Set([...violatedQuestionSignatures]);
+      const combinedSeenSet = new Set([...askedQuestionSignatures, ...studentSeenSet, ...strictlyBlockedSet]);
+
+      // CHẾ ĐỘ LUYỆN CHUYÊN ĐỀ: TÍNH DIỆN TÍCH CÁC HÌNH (100% CÂU DIỆN TÍCH SỐ LIỆU MỚI MỖI LƯỢT)
+      if (isGeometryAreaDrill && !isMatrixExamMode) {
+        const areaPool = [];
+        for (let loop = 0; loop < 10; loop++) {
+          areaPool.push(...generateDynamicAreaMath(selectedGrade, randInt(12, 26)));
+        }
+        const picked = [];
+        const seenBatch = new Set();
+        for (const q of shuffleForStudent(areaPool)) {
+          const sig = getQuestionSignature(q);
+          if (seenBatch.has(sig) || combinedSeenSet.has(sig)) continue;
+          seenBatch.add(sig);
+          picked.push(q);
+          if (picked.length >= count) break;
+        }
+        if (picked.length < count) {
+          for (const q of shuffleForStudent(areaPool)) {
+            const sig = getQuestionSignature(q);
+            if (seenBatch.has(sig)) continue;
+            seenBatch.add(sig);
+            picked.push(q);
+            if (picked.length >= count) break;
+          }
+        }
+        const finalArea = interleaveQuestionsAntiCluster(picked.slice(0, count));
+        finalArea.forEach((q) => askedQuestionSignatures.add(getQuestionSignature(q)));
+        recordStudentSeenQuestions(finalArea);
+        saveAskedHistory();
+        updateConfigSummary();
+        return finalArea.map((q) => {
+          const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
+          const shuffledOpts = shuffleForStudent(indexedOpts);
+          return { ...q, options: shuffledOpts.map((o) => o.text), correctIndex: shuffledOpts.findIndex((o) => o.isCorrect) };
+        });
+      }
 
       if (isMatrixExamMode) {
         const list = getMatrixExamsForGradeAndSubject(selectedGrade, matrixExamSubject);
-        // Gom toàn bộ câu hỏi của tất cả các đề cùng môn + ngân hàng mở rộng để mỗi học sinh có bộ đề riêng & không trùng câu đã làm/vi phạm
         let allMatrixCandidates = [];
+        if (matrixExamSubject === 'toan') {
+          // Sinh nhiều câu Toán động (bao gồm cả Tính diện tích các hình) để mỗi học sinh có bộ đề riêng & không học thuộc
+          for (let loop = 0; loop < 8; loop++) {
+            const w1 = randInt(1, 9);
+            const w2 = randInt(10, 16);
+            allMatrixCandidates.push(
+              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w1) : generateDynamicMathForWeek(w1)),
+              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w2) : generateDynamicMathForWeek(w2)),
+              ...generateDynamicAreaMath(selectedGrade, w2)
+            );
+          }
+        }
         list.forEach((ex) => {
           if (ex && Array.isArray(ex.bank)) {
             allMatrixCandidates.push(...ex.bank);
@@ -14297,18 +14885,9 @@
         const all35Set = new Set(Array.from({ length: 35 }, (_, i) => i + 1));
         allMatrixCandidates.push(
           ...allSubjectsBank.filter((q) => q.grade === selectedGrade && q.subject === matrixExamSubject),
-          ...generateDynamicNonMathQuestions(selectedGrade, matrixExamSubject, all35Set)
+          ...generateDynamicNonMathQuestions(selectedGrade, matrixExamSubject, all35Set),
+          ...generateDynamicMultiSubjectQuestions(selectedGrade, matrixExamSubject)
         );
-        if (matrixExamSubject === 'toan') {
-          for (let loop = 0; loop < 6; loop++) {
-            const w1 = randInt(1, 9);
-            const w2 = randInt(10, 16);
-            allMatrixCandidates.push(
-              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w1) : generateDynamicMathForWeek(w1)),
-              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w2) : generateDynamicMathForWeek(w2))
-            );
-          }
-        }
 
         const deduped = [];
         const dedupSigs = new Set();
@@ -14321,23 +14900,43 @@
           }
         }
 
-        // Ưu tiên 1: Câu hoàn toàn mới (không nằm trong câu vi phạm VÀ học sinh chưa từng làm)
+        // Ưu tiên 1: Câu hoàn toàn mới (chưa từng làm & không nằm trong đề vi phạm)
         const tier1 = deduped.filter((q) => {
           const sig = getQuestionSignature(q);
           return !strictlyBlockedSet.has(sig) && !studentSeenSet.has(sig);
         });
-        // Ưu tiên 2: Câu không nằm trong đề vừa vi phạm (nếu kho tĩnh ít câu)
         const tier2 = deduped.filter((q) => {
           const sig = getQuestionSignature(q);
           return !strictlyBlockedSet.has(sig) && studentSeenSet.has(sig);
         });
-        // Ưu tiên 3: Dự phòng cuối cùng nếu vẫn thiếu
         const tier3 = deduped.filter((q) => strictlyBlockedSet.has(getQuestionSignature(q)));
 
-        let picked = [...tier1, ...tier2, ...tier3].slice(0, count);
-        picked = shuffleForStudent(picked);
+        let picked = [];
+        const pickedSigs = new Set();
+        // Nếu là Toán: đảm bảo có ít nhất 3 câu Tính diện tích các hình mới tinh trong đề 10 câu
+        if (matrixExamSubject === 'toan') {
+          const areaTier1 = tier1.filter((q) => q.isAreaQuestion || (q.topic || '').toLowerCase().includes('diện tích'));
+          for (const aq of areaTier1) {
+            const sig = getQuestionSignature(aq);
+            if (!pickedSigs.has(sig)) {
+              pickedSigs.add(sig);
+              picked.push(aq);
+            }
+            if (picked.length >= Math.max(3, Math.floor(count * 0.3))) break;
+          }
+        }
 
-        // Lưu lịch sử câu đã giao cho học sinh này
+        for (const q of [...tier1, ...tier2, ...tier3]) {
+          if (picked.length >= count) break;
+          const sig = getQuestionSignature(q);
+          if (!pickedSigs.has(sig)) {
+            pickedSigs.add(sig);
+            picked.push(q);
+          }
+        }
+
+        picked = interleaveQuestionsAntiCluster(shuffleForStudent(picked));
+
         recordStudentSeenQuestions(picked);
         picked.forEach((q) => askedQuestionSignatures.add(getQuestionSignature(q)));
         saveAskedHistory();
@@ -14348,9 +14947,9 @@
           return { ...q, options: shuffledOpts.map((o) => o.text), correctIndex: shuffledOpts.findIndex((o) => o.isCorrect) };
         });
       }
-      const chosenWeeksArr = Array.from(selectedWeeks).sort((a, b) => a - b);
 
-      // Xác định phạm vi ôn tập mở rộng trong cùng mốc kiểm tra (dùng khi chọn 1 tuần hoặc ít tuần mà cần nhiều câu không trùng)
+      // ==================== CHẾ ĐỘ ÔN TẬP THÔNG THƯỜNG (TUẦN 1 - 35) ====================
+      const chosenWeeksArr = Array.from(selectedWeeks).sort((a, b) => a - b);
       const milestoneWeeksSet = new Set(chosenWeeksArr);
       chosenWeeksArr.forEach((w) => {
         const range = getMilestoneRangeForWeek(w);
@@ -14361,22 +14960,20 @@
       const milestoneWeeksArr = Array.from(milestoneWeeksSet);
       const all35WeeksSet = new Set(Array.from({ length: 35 }, (_, i) => i + 1));
 
-      // Nhóm 1 (Ưu tiên cao nhất): Câu hỏi tĩnh + động ĐÚNG tuần đã chọn
-      const exactStatic = allSubjectsBank.filter(
-        (q) =>
-          q.grade === selectedGrade &&
-          (selectedSubject === 'all' || q.subject === selectedSubject) &&
-          selectedWeeks.has(q.weekNum)
-      );
+      // Gộp toàn bộ kho câu hỏi tĩnh (bao gồm cả câu từ kho đề Ma trận để tránh lặp)
+      const expandedStaticAll = getExpandedStaticPoolForPractice(selectedGrade, selectedSubject);
+      const exactStatic = expandedStaticAll.filter((q) => selectedWeeks.has(q.weekNum));
       const exactNonMathDynamic = generateDynamicNonMathQuestions(selectedGrade, selectedSubject, selectedWeeks);
+      const multiSubjectDynamic = generateDynamicMultiSubjectQuestions(selectedGrade, selectedSubject);
 
-      // Sinh phong phú câu Toán động (4 dạng khác nhau mỗi tuần × nhiều vòng số liệu ngẫu nhiên)
+      // Sinh phong phú câu Toán động + câu Tính diện tích các hình mới hoàn toàn
       let exactMathDynamic = [];
+      let freshAreaDynamic = [];
       if (selectedSubject === 'toan' || selectedSubject === 'all') {
-        const targetMathCount = selectedSubject === 'toan' ? count * 3 : Math.ceil(count * 1.5);
+        const targetMathCount = selectedSubject === 'toan' ? count * 4 : Math.ceil(count * 1.6);
         let loops = 0;
-        while (exactMathDynamic.length < targetMathCount && loops < 20) {
-          for (const w of shuffleArray(chosenWeeksArr)) {
+        while (exactMathDynamic.length < targetMathCount && loops < 18) {
+          for (const w of shuffleForStudent(chosenWeeksArr)) {
             const gen = selectedGrade === 4
               ? generateDynamicMathGrade4ForWeek(w)
               : generateDynamicMathForWeek(w);
@@ -14384,22 +14981,21 @@
           }
           loops++;
         }
+        for (let al = 0; al < 6; al++) {
+          const refW = chosenWeeksArr[randInt(0, chosenWeeksArr.length - 1)] || 14;
+          freshAreaDynamic.push(...generateDynamicAreaMath(selectedGrade, refW));
+        }
       }
 
-      // Nhóm 2 (Ôn tập lũy tiến trong cùng mốc kiểm tra nếu chọn 1 tuần / ít tuần)
-      const milestoneStatic = allSubjectsBank.filter(
-        (q) =>
-          q.grade === selectedGrade &&
-          (selectedSubject === 'all' || q.subject === selectedSubject) &&
-          milestoneWeeksSet.has(q.weekNum) &&
-          !selectedWeeks.has(q.weekNum)
+      const milestoneStatic = expandedStaticAll.filter(
+        (q) => milestoneWeeksSet.has(q.weekNum) && !selectedWeeks.has(q.weekNum)
       );
       const milestoneNonMathDynamic = generateDynamicNonMathQuestions(selectedGrade, selectedSubject, milestoneWeeksSet)
         .filter((q) => !selectedWeeks.has(q.weekNum));
 
       let milestoneMathDynamic = [];
       if (selectedSubject === 'toan' || selectedSubject === 'all') {
-        for (const w of shuffleArray(milestoneWeeksArr).slice(0, 6)) {
+        for (const w of shuffleForStudent(milestoneWeeksArr).slice(0, 6)) {
           const gen = selectedGrade === 4
             ? generateDynamicMathGrade4ForWeek(w)
             : generateDynamicMathForWeek(w);
@@ -14407,29 +15003,25 @@
         }
       }
 
-      // Nhóm 3 (Dự phòng toàn năm cùng khối & môn nếu các môn ít câu đã làm hết trong mốc)
-      const otherStatic = allSubjectsBank.filter(
-        (q) =>
-          q.grade === selectedGrade &&
-          (selectedSubject === 'all' || q.subject === selectedSubject) &&
-          !milestoneWeeksSet.has(q.weekNum)
-      );
+      const otherStatic = expandedStaticAll.filter((q) => !milestoneWeeksSet.has(q.weekNum));
       const otherNonMathDynamic = generateDynamicNonMathQuestions(selectedGrade, selectedSubject, all35WeeksSet)
         .filter((q) => !milestoneWeeksSet.has(q.weekNum));
 
-      // Gom ứng viên theo thứ tự ưu tiên: Đúng tuần -> Cùng mốc kiểm tra -> Toàn năm cùng môn
-      // Để tránh 100% câu đều là Toán khi chọn "Tất cả các môn", trộn cân bằng câu tĩnh + phi-Toán + Toán động
-      const tier1 = shuffleArray([
+      // Ưu tiên mạnh câu động sinh mới để học sinh không bao giờ học vẹt nhớ đáp án
+      const tier1 = shuffleForStudent([
+        ...shuffleForStudent(freshAreaDynamic).slice(0, selectedSubject === 'toan' ? Math.max(8, count) : 4),
+        ...shuffleForStudent(exactMathDynamic).slice(0, selectedSubject === 'toan' ? count * 2 : Math.max(6, Math.ceil(count * 0.5))),
         ...exactStatic,
         ...exactNonMathDynamic,
-        ...shuffleArray(exactMathDynamic).slice(0, selectedSubject === 'toan' ? count * 2 : Math.max(6, Math.ceil(count * 0.6)))
+        ...multiSubjectDynamic.filter((q) => selectedWeeks.has(q.weekNum))
       ]);
-      const tier2 = shuffleArray([
+      const tier2 = shuffleForStudent([
         ...milestoneStatic,
         ...milestoneNonMathDynamic,
-        ...shuffleArray(milestoneMathDynamic).slice(0, selectedSubject === 'toan' ? count : 5)
+        ...multiSubjectDynamic.filter((q) => !selectedWeeks.has(q.weekNum)),
+        ...shuffleForStudent(milestoneMathDynamic).slice(0, selectedSubject === 'toan' ? count : 5)
       ]);
-      const tier3 = shuffleArray([
+      const tier3 = shuffleForStudent([
         ...otherStatic,
         ...otherNonMathDynamic
       ]);
@@ -14442,9 +15034,10 @@
 
       function appendFreshFrom(pool, enforceHistory = true, enforceTopicCap = true) {
         for (const q of pool) {
+          if (!q || !q.question) continue;
           const sig = getQuestionSignature(q);
           if (seenInBatch.has(sig)) continue;
-          if (enforceHistory && askedQuestionSignatures.has(sig)) continue;
+          if (enforceHistory && combinedSeenSet.has(sig)) continue;
 
           const tKey = getNormalizedTopicKey(q);
           const curCount = topicCounts[tKey] || 0;
@@ -14461,48 +15054,78 @@
         return false;
       }
 
-      // Lọc tuyệt đối không trùng lịch sử đã hỏi + giới hạn tối đa mỗi dạng bài (Tính thuận tiện tối đa 1–2 câu)
-      if (!appendFreshFrom(tier1, true, true)) {
-        if (!appendFreshFrom(tier2, true, true)) {
-          appendFreshFrom(tier3, true, true);
+      // Đảm bảo khi ôn Môn Toán (hoặc Tất cả các môn) luôn có câu Tính diện tích các hình mới tinh
+      if (selectedSubject === 'toan' && freshAreaDynamic.length > 0) {
+        const minAreaCount = Math.max(3, Math.floor(count * 0.35));
+        for (const aq of shuffleForStudent(freshAreaDynamic)) {
+          const sig = getQuestionSignature(aq);
+          if (seenInBatch.has(sig) || combinedSeenSet.has(sig)) continue;
+          const tKey = getNormalizedTopicKey(aq);
+          if ((topicCounts[tKey] || 0) >= 2) continue;
+          seenInBatch.add(sig);
+          topicCounts[tKey] = (topicCounts[tKey] || 0) + 1;
+          freshCandidates.push(aq);
+          if (freshCandidates.length >= minAreaCount) break;
+        }
+      } else if (selectedSubject === 'all' && freshAreaDynamic.length > 0) {
+        const minAreaAll = count <= 10 ? 2 : 3;
+        for (const aq of shuffleForStudent(freshAreaDynamic)) {
+          const sig = getQuestionSignature(aq);
+          if (seenInBatch.has(sig) || combinedSeenSet.has(sig)) continue;
+          seenInBatch.add(sig);
+          const tKey = getNormalizedTopicKey(aq);
+          topicCounts[tKey] = (topicCounts[tKey] || 0) + 1;
+          freshCandidates.push(aq);
+          if (freshCandidates.length >= minAreaAll) break;
         }
       }
 
-      // Nếu đã hỏi gần hết kho câu hỏi của môn đó, làm mới bộ nhớ lịch sử
-      // nhưng VẪN giữ loại trừ toàn bộ câu vừa mới hỏi ở lượt liền kề trước đó!
+      if (freshCandidates.length < count) {
+        if (!appendFreshFrom(tier1, true, true)) {
+          if (!appendFreshFrom(tier2, true, true)) {
+            appendFreshFrom(tier3, true, true);
+          }
+        }
+      }
+
+      // Nếu học sinh đã ôn hết kho câu hỏi tĩnh, làm mới lịch sử nhưng VẪN chặn toàn bộ câu của lượt liền trước
+      // và sinh thêm đợt Toán + Diện tích mới tinh!
       if (freshCandidates.length < count) {
         const lastRoundSigs = new Set(activeQuestions.map((q) => getQuestionSignature(q)));
+        combinedSeenSet.clear();
         askedQuestionSignatures.clear();
-        lastRoundSigs.forEach((s) => askedQuestionSignatures.add(s));
+        lastRoundSigs.forEach((s) => {
+          combinedSeenSet.add(s);
+          askedQuestionSignatures.add(s);
+        });
+        strictlyBlockedSet.forEach((s) => combinedSeenSet.add(s));
 
-        // Sinh thêm 1 đợt Toán số liệu mới tinh hoàn toàn
         if (selectedSubject === 'toan' || selectedSubject === 'all') {
           const freshMath = [];
-          for (let i = 0; i < 8; i++) {
-            for (const w of shuffleArray(chosenWeeksArr)) {
-              freshMath.push(...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w) : generateDynamicMathForWeek(w)));
-            }
+          for (let i = 0; i < 6; i++) {
+            const w = chosenWeeksArr[randInt(0, chosenWeeksArr.length - 1)] || 14;
+            freshMath.push(
+              ...(selectedGrade === 4 ? generateDynamicMathGrade4ForWeek(w) : generateDynamicMathForWeek(w)),
+              ...generateDynamicAreaMath(selectedGrade, w)
+            );
           }
-          appendFreshFrom(shuffleArray(freshMath), true, true);
+          appendFreshFrom(shuffleForStudent(freshMath), true, true);
         }
 
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier1), true, true);
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier2), true, true);
-        if (freshCandidates.length < count) appendFreshFrom(shuffleArray(tier3), true, true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleForStudent(tier1), true, true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleForStudent(tier2), true, true);
+        if (freshCandidates.length < count) appendFreshFrom(shuffleForStudent(tier3), true, true);
       }
 
-      // Dự phòng cuối cùng nếu phạm vi quá hẹp
       if (freshCandidates.length < count) {
-        appendFreshFrom(shuffleArray([...tier1, ...tier2, ...tier3]), false, true);
+        appendFreshFrom(shuffleForStudent([...tier1, ...tier2, ...tier3]), false, true);
       }
       if (freshCandidates.length < count) {
-        appendFreshFrom(shuffleArray([...tier1, ...tier2, ...tier3]), false, false);
+        appendFreshFrom(shuffleForStudent([...tier1, ...tier2, ...tier3]), false, false);
       }
 
-      // Sắp xếp xen kẽ thông minh: không bao giờ đặt 2 câu cùng dạng bài (hoặc cùng kiểu) đứng liền kề nhau
       const finalSelected = interleaveQuestionsAntiCluster(freshCandidates.slice(0, count));
 
-      // Lưu dấu vân tay các câu của lượt này vào lịch sử & localStorage
       finalSelected.forEach((q) => {
         askedQuestionSignatures.add(getQuestionSignature(q));
       });
@@ -14510,13 +15133,12 @@
       saveAskedHistory();
       updateConfigSummary();
 
-      // Trộn ngẫu nhiên thứ tự 4 phương án A, B, C, D của từng câu
       return finalSelected.map((q) => {
         const indexedOpts = q.options.map((text, idx) => ({
           text,
           isCorrect: idx === q.correctIndex
         }));
-        const shuffledOpts = shuffleArray(indexedOpts);
+        const shuffledOpts = shuffleForStudent(indexedOpts);
         return {
           ...q,
           options: shuffledOpts.map((o) => o.text),
@@ -14781,7 +15403,7 @@
       document.getElementById('badgeStudent').textContent = `👤 ${studentFullName}`;
       document.getElementById('badgeGrade').textContent = `🎒 Khối ${selectedGrade}`;
       document.getElementById('badgeSubject').textContent = `${subMeta.icon} ${subMeta.name}`;
-      document.getElementById('badgeScope').textContent = isMatrixExamMode && currentMatrixExamTitle ? `🎯 ${currentMatrixExamTitle}` : `📅 ${getShortScopeBadgeText()}`;
+      document.getElementById('badgeScope').textContent = isMatrixExamMode && currentMatrixExamTitle ? `🎯 ${currentMatrixExamTitle}` : (isGeometryAreaDrill ? '📐 Chuyên đề: Diện tích các hình' : `📅 ${getShortScopeBadgeText()}`);
       document.getElementById('startScreen').style.display = 'none';
       const fbNavHide = document.getElementById('fbTopNavBar'); if (fbNavHide) fbNavHide.style.display = 'none';
       document.getElementById('summaryScreen').style.display = 'none';
@@ -14804,6 +15426,7 @@
     }
 
     function resetGame() {
+      isGeometryAreaDrill = false;
       if (isQuizActiveNow()) {
         const ok = confirm('🚨 CẢNH BÁO PHẠM QUY: Em đang làm bài kiểm tra! Nếu thoát ra lúc này, hệ thống sẽ đánh dấu em PHẠM QUY (0 điểm) và báo ngay về máy Giáo viên. Em có chắc muốn thoát không?');
         if (!ok) return;
@@ -17126,6 +17749,7 @@ ${matchedFormula.poem}`;
     }
 
     function switchAccountTab(tab) {
+      if (tab === 'register' || tabName === 'register') refreshDeviceRegLockUI();
       const lView = document.getElementById('accountLoginView');
       const rView = document.getElementById('accountRegisterView');
       const bL = document.getElementById('tabAccLoginBtn');
@@ -17195,7 +17819,151 @@ ${matchedFormula.poem}`;
       el.classList.toggle('show', !!msg);
     }
 
+    const DEVICE_ID_KEY = "dau_truong_device_uid_v1";
+    const DEVICE_REG_LOCK_KEY = "dau_truong_device_created_acc_v1";
+
+    function setPersistentCookie(name, value, days = 1800) {
+      try {
+        const d = new Date();
+        d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
+        document.cookie = name + "=" + encodeURIComponent(value) + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+      } catch (e) {}
+    }
+
+    function getPersistentCookie(name) {
+      try {
+        const prefix = name + "=";
+        const parts = document.cookie.split(';');
+        for (let p of parts) {
+          p = p.trim();
+          if (p.indexOf(prefix) === 0) return decodeURIComponent(p.substring(prefix.length));
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    function getOrCreateDeviceId() {
+      let id = "";
+      try { id = localStorage.getItem(DEVICE_ID_KEY) || ""; } catch (e) {}
+      if (!id) id = getPersistentCookie(DEVICE_ID_KEY);
+      if (!id) {
+        id = "dev_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      }
+      try { localStorage.setItem(DEVICE_ID_KEY, id); } catch (e) {}
+      setPersistentCookie(DEVICE_ID_KEY, id, 1800);
+      return id;
+    }
+
+    function getLocalDeviceCreatedAccount() {
+      let raw = "";
+      try { raw = localStorage.getItem(DEVICE_REG_LOCK_KEY) || ""; } catch (e) {}
+      if (!raw) raw = getPersistentCookie(DEVICE_REG_LOCK_KEY);
+      if (!raw) return null;
+      try {
+        const obj = JSON.parse(raw);
+        if (obj && obj.username) return obj;
+      } catch (e) {
+        if (raw.length >= 2) return { username: raw, fullName: raw };
+      }
+      return null;
+    }
+
+    function markDeviceAccountCreated(accObj) {
+      if (!accObj || !accObj.username) return;
+      const payload = {
+        username: accObj.username,
+        fullName: accObj.fullName || accObj.username,
+        className: accObj.className || '',
+        createdAt: accObj.createdAt || Date.now()
+      };
+      const str = JSON.stringify(payload);
+      try { localStorage.setItem(DEVICE_REG_LOCK_KEY, str); } catch (e) {}
+      setPersistentCookie(DEVICE_REG_LOCK_KEY, str, 1800);
+      const fbUrl = getChatFirebaseUrl();
+      const devId = getOrCreateDeviceId();
+      if (fbUrl && devId) {
+        fetch(`${fbUrl}/device_registry/${encodeURIComponent(devId)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+    }
+
+    async function checkDeviceAlreadyRegisteredOnline() {
+      const localLocked = getLocalDeviceCreatedAccount();
+      if (localLocked) return localLocked;
+      const fbUrl = getChatFirebaseUrl();
+      const devId = getOrCreateDeviceId();
+      if (!fbUrl || !devId) return null;
+      try {
+        const res = await fetch(`${fbUrl}/device_registry/${encodeURIComponent(devId)}.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.username) {
+            const str = JSON.stringify(data);
+            try { localStorage.setItem(DEVICE_REG_LOCK_KEY, str); } catch (e) {}
+            setPersistentCookie(DEVICE_REG_LOCK_KEY, str, 1800);
+            return data;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function refreshDeviceRegLockUI() {
+      const banner = document.getElementById('deviceRegLockBanner');
+      const msgEl = document.getElementById('deviceRegLockMsg');
+      const submitBtn = document.getElementById('btnSubmitStudentReg');
+      if (!banner) return;
+
+      const existing = await checkDeviceAlreadyRegisteredOnline();
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      if (existing && !isTeacher) {
+        banner.style.display = 'block';
+        if (msgEl) {
+          msgEl.innerHTML = `Thiết bị này đã tạo tài khoản <strong>@${escapeHtmlSafe(existing.username)}</strong> (${escapeHtmlSafe(existing.fullName || '')}). Mỗi máy chỉ được tạo duy nhất 1 tài khoản, không được tạo tài khoản thứ 2!`;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.5';
+          submitBtn.style.cursor = 'not-allowed';
+        }
+      } else {
+        banner.style.display = 'none';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+        }
+      }
+    }
+
+    async function teacherResetDeviceRegLock() {
+      if (!document.body.classList.contains('teacher-unlocked')) return;
+      if (!confirm('Mở khóa cho phép thiết bị này tạo tài khoản mới?')) return;
+      try { localStorage.removeItem(DEVICE_REG_LOCK_KEY); } catch (e) {}
+      setPersistentCookie(DEVICE_REG_LOCK_KEY, '', -1);
+      const fbUrl = getChatFirebaseUrl();
+      const devId = getOrCreateDeviceId();
+      if (fbUrl && devId) {
+        try { await fetch(`${fbUrl}/device_registry/${encodeURIComponent(devId)}.json`, { method: 'DELETE' }); } catch (e) {}
+      }
+      refreshDeviceRegLockUI();
+      alert('✅ Đã mở khóa tạo tài khoản trên thiết bị này!');
+    }
+
     async function handleStudentRegister() {
+      const isTeacher = document.body.classList.contains('teacher-unlocked');
+      if (!isTeacher) {
+        const existingDevAcc = await checkDeviceAlreadyRegisteredOnline();
+        if (existingDevAcc) {
+          showAccountErr('regErrorMsg', `🔒 Máy này đã tạo tài khoản @${existingDevAcc.username} (${existingDevAcc.fullName || ''}). Mỗi máy chỉ được tạo 1 tài khoản duy nhất!`);
+          refreshDeviceRegLockUI();
+          playSoundWrong();
+          return;
+        }
+      }
       const rawUser = document.getElementById('regUsernameInput')?.value || '';
       const username = normalizeUsername(rawUser);
       const password = (document.getElementById('regPasswordInput')?.value || '').trim();
@@ -17259,6 +18027,7 @@ ${matchedFormula.poem}`;
         } catch (e) {}
       }
 
+      markDeviceAccountCreated(newAcc);
       saveCurrentStudentAccount(newAcc);
       playSoundCorrect();
       alert(`🎉 Chúc mừng ${fullName} đã tạo tài khoản thành công! Giờ em có thể đăng ảnh, khoe thành tích và bình luận cùng các bạn rồi nhé!`);
