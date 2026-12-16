@@ -746,6 +746,9 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="ppStreakBadge" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🔥 Chuỗi: 0</span>
           <span id="ppProgressBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold">0/10</span>
+          <button type="button" id="btnPpToggleFormulas" class="inline-flex px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 items-center gap-1 transition">
+            <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i> Công thức &amp; Ghi nhớ
+          </button>
           <button type="button" id="btnPpCalc" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold hover:bg-indigo-100 items-center gap-1">
             <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Máy tính
           </button>
@@ -761,6 +764,35 @@
           <span class="hidden sm:inline">Xanh: đã làm · Vàng: xem lại</span>
         </div>
         <div id="ppNavigator" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Nhắc nhở xem ghi nhớ & công thức khi bắt đầu làm -->
+      <div id="ppStartTipBanner" class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-amber-950">
+        <div class="flex items-start sm:items-center gap-2 min-w-0">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0"></i>
+          <span class="font-semibold leading-snug"><strong>Nhắc em:</strong> Đọc kĩ đề và vận dụng quy tắc, ghi nhớ kèm các công thức để áp dụng vào bài học. Khi cần xem thêm, bấm <button type="button" id="btnPpOpenFormulaInline" class="underline font-extrabold text-amber-900 hover:text-indigo-700">Công thức &amp; Ghi nhớ</button>.</span>
+        </div>
+        <button type="button" id="btnPpDismissTip" class="p-1 rounded-lg hover:bg-amber-200/70 text-amber-800 shrink-0" aria-label="Ẩn nhắc nhở">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Khung xem nhanh Công thức & Ghi nhớ trong lúc ôn -->
+      <div id="ppFormulaDrawer" class="hidden bg-indigo-50/60 border-2 border-indigo-200 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="sigma" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+            <span id="ppFormulaDrawerTitle" class="text-xs sm:text-sm font-black text-indigo-950 truncate">Công thức &amp; Ghi nhớ hỗ trợ</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" id="btnPpFTabScope" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white transition">Bài đang ôn</button>
+            <button type="button" id="btnPpFTabAll" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition">Bảng công thức Toán</button>
+            <button type="button" id="btnPpCloseFormulas" class="p-1 rounded-lg bg-white border border-indigo-200 hover:bg-rose-50 hover:text-rose-700 text-slate-600" aria-label="Đóng khung công thức">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+        <div id="ppFormulaDrawerBody" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
       </div>
 
       <!-- Thẻ câu hỏi hiện tại -->
@@ -8386,6 +8418,10 @@
       prReturnView: 'practice-setup',
       prViewMeta: null,
       prSpeakingId: null,
+      ppFormulaOpen: false,
+      ppFormulaTab: 'scope',
+      ppTipDismissed: false,
+      resultVoicePlaying: false,
       activeExam: null,
       lastResult: null,
       pendingMatchLeft: {},
@@ -8600,19 +8636,29 @@
       } catch (e) { /* ignore audio block */ }
     }
 
-    // Giọng đọc Tiếng Việt tự nhiên
-    function speakVN(text, force = false) {
+    // Giọng đọc Tiếng Việt tự nhiên (hỗ trợ tùy chỉnh cao độ/tốc độ theo ngữ cảnh)
+    function speakVN(text, optsOrForce = false) {
+      const opts = (typeof optsOrForce === 'object' && optsOrForce !== null) ? optsOrForce : { force: !!optsOrForce };
+      const force = !!opts.force;
       if (!force && !state.settings.ttsEnabled) return;
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(stripHtml(text));
         u.lang = 'vi-VN';
-        u.rate = state.settings.ttsRate || 1.0;
-        u.pitch = 1.04;
+        const rawRate = typeof opts.rate === 'number' ? opts.rate : (state.settings.ttsRate || 1.0);
+        const rawPitch = typeof opts.pitch === 'number' ? opts.pitch : 1.04;
+        const rawVol = typeof opts.volume === 'number' ? opts.volume : 1.0;
+        u.rate = Math.max(0.65, Math.min(1.5, rawRate));
+        u.pitch = Math.max(0.6, Math.min(1.4, rawPitch));
+        u.volume = Math.max(0.1, Math.min(1.0, rawVol));
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
         const vi = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
         if (vi) u.voice = vi;
+        if (typeof opts.onEnd === 'function') {
+          u.onend = opts.onEnd;
+          u.onerror = opts.onEnd;
+        }
         window.speechSynthesis.speak(u);
       } catch (e) { /* ignore tts error */ }
     }
@@ -8720,9 +8766,15 @@
     function switchView(viewName) {
       const prevView = state.view;
       state.view = viewName;
-      if (prevView === 'practice-review' && viewName !== 'practice-review' && 'speechSynthesis' in window) {
+      if ((prevView === 'practice-review' || prevView === 'result' || prevView === 'practice-play') && viewName !== prevView && 'speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
         state.prSpeakingId = null;
+        if (state.resultVoicePlaying) setResultVoiceBtnState(false);
+      }
+      if (viewName !== 'practice-play') {
+        state.ppFormulaOpen = false;
+        const fd = document.getElementById('ppFormulaDrawer');
+        if (fd) fd.classList.add('hidden');
       }
       document.querySelectorAll('.app-view').forEach(el => {
         el.classList.toggle('hidden', el.id !== `view-${viewName}`);
@@ -9829,6 +9881,204 @@
       return shuffle(chosen);
     }
 
+    function getResultEvalContext(r, overrideTotal = null) {
+      if (!r) return { evalScore10: 0, displayTotal: 0, isPartial: false, scoreDesc: '0 trên 10 điểm' };
+      if (r.mode === 'practice') {
+        const s = Number(overrideTotal != null ? overrideTotal : r.score10) || 0;
+        return { evalScore10: s, displayTotal: s, isPartial: false, scoreDesc: `${fmtVN(s)} trên 10 điểm` };
+      }
+      const readScore = Math.min(10, roundDec(r.autoEarned + (Number(r.manualEarned) || 0) + (r.isVietnamese ? (Number(r.readOralScore) || 0) : 0), 2));
+      const hasWriting = r.isVietnamese && r.writingScore !== '' && r.writingScore !== null && !Number.isNaN(Number(r.writingScore));
+      const writeScore = hasWriting ? Math.max(0, Math.min(10, Number(r.writingScore))) : 0;
+      const tot = overrideTotal != null ? Number(overrideTotal) : ((r.isVietnamese && hasWriting) ? roundDec((readScore + writeScore) / 2, 2) : readScore);
+      const pendingManual = (r.manualMax > 0 && !(Number(r.manualEarned) > 0)) || (r.isVietnamese && !hasWriting);
+      if (pendingManual && r.autoMax > 0) {
+        const ratio10 = roundDec((r.autoEarned / r.autoMax) * 10, 1);
+        return {
+          evalScore10: ratio10,
+          displayTotal: tot,
+          isPartial: true,
+          scoreDesc: `phần tự chấm ${fmtVN(r.autoEarned)} trên ${fmtVN(r.autoMax)} điểm (tương đương ${fmtVN(ratio10)} trên 10, chưa cộng phần tự luận hoặc viết)`
+        };
+      }
+      return { evalScore10: tot, displayTotal: tot, isPartial: false, scoreDesc: `${fmtVN(tot)} trên 10 điểm` };
+    }
+
+    function buildResultVoiceReport(r, overrideTotal = null) {
+      const ctx = getResultEvalContext(r, overrideTotal);
+      const fullName = (state.student.name && state.student.name.trim()) ? state.student.name.trim() : 'em học sinh';
+      const callName = (state.student.name && state.student.name.trim()) ? shortName(state.student.name) : 'em';
+      const subName = getSubject(r.subject).name;
+      const modeLabel = r.mode === 'exam' ? 'bài thi thử môn' : 'bài ôn tập môn';
+      const missedCnt = r.mode === 'practice' && Array.isArray(r.items)
+        ? r.items.filter(it => !it.grade.isAuto || it.grade.ratio < 0.99).length
+        : 0;
+      const missedNote = missedCnt > 0 ? `, còn sai hoặc bỏ sót ${missedCnt} câu` : '';
+      const violNote = r.violations > 0
+        ? ` Ngoài ra, trong lúc làm bài hệ thống ghi nhận ${callName} đã rời khỏi màn hình ${r.violations} lần; em cần rèn tính tự giác và trung thực hơn.`
+        : '';
+
+      if (ctx.evalScore10 >= 8) {
+        return {
+          tier: 'good',
+          evalScore10: ctx.evalScore10,
+          badge: 'Khen ngợi · Giọng nhẹ nhàng',
+          heading: 'Thông báo kết quả gửi Quý phụ huynh & Học sinh',
+          cardCls: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+          badgeCls: 'bg-emerald-600 text-white',
+          btnCls: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+          pitch: 1.14,
+          rateMult: 0.95,
+          text: `Kính thưa quý phụ huynh và em ${fullName} thân mến. Ở ${modeLabel} ${subName}, em đã đạt ${ctx.scoreDesc} — kết quả rất tốt! Thầy cô nhẹ nhàng khen ngợi tinh thần chăm chỉ, cẩn thận và khả năng vận dụng tốt quy tắc, ghi nhớ, công thức vào bài làm của ${callName}. Kính chúc mừng gia đình và mong ${callName} tiếp tục phát huy, giữ vững phong độ học tập này nhé!${violNote}`
+        };
+      }
+      if (ctx.evalScore10 >= 5) {
+        return {
+          tier: 'mid',
+          evalScore10: ctx.evalScore10,
+          badge: 'Nhắc nhở cố gắng · Giọng nghiêm túc',
+          heading: 'Nhận xét & nhắc nhở gửi Quý phụ huynh & Học sinh',
+          cardCls: 'bg-amber-50 border-amber-300 text-amber-950',
+          badgeCls: 'bg-amber-600 text-white',
+          btnCls: 'bg-amber-600 hover:bg-amber-700 text-white',
+          pitch: 0.96,
+          rateMult: 0.96,
+          text: `Kính thưa quý phụ huynh và em ${fullName}. Ở ${modeLabel} ${subName}, em đạt ${ctx.scoreDesc}${missedNote}. Kết quả này mới ở mức hoàn thành, chưa thật sự chắc chắn. ${callName} cần nghiêm túc xem lại các câu làm sai, đọc kĩ lại quy tắc, ghi nhớ và công thức trước khi làm bài, không được làm vội hay đoán mò. Kính mong quý phụ huynh dành thêm thời gian nhắc nhở, kiểm tra việc tự ôn của em mỗi tối để kết quả tiến bộ rõ rệt hơn.${violNote}`
+        };
+      }
+      return {
+        tier: 'low',
+        evalScore10: ctx.evalScore10,
+        badge: 'Nhắc nhở nghiêm khắc · Giọng nghiêm túc',
+        heading: 'Cảnh báo kết quả thấp gửi Quý phụ huynh & Học sinh',
+        cardCls: 'bg-rose-50 border-rose-300 text-rose-950',
+        badgeCls: 'bg-rose-600 text-white',
+        btnCls: 'bg-rose-600 hover:bg-rose-700 text-white',
+        pitch: 0.78,
+        rateMult: 0.90,
+        text: `Kính thưa quý phụ huynh và em ${fullName}. Ở ${modeLabel} ${subName}, em chỉ đạt ${ctx.scoreDesc}${missedNote} — kết quả này là chưa đạt và đáng báo động! ${callName} cần nghiêm túc kiểm điểm lại việc học của mình: em chưa chịu học kĩ quy tắc, ghi nhớ và công thức, làm bài còn chủ quan và cẩu thả. Nếu cứ tiếp tục lơ là như vậy, em sẽ hổng kiến thức rất nặng. Kính đề nghị quý phụ huynh hết sức chú ý, sát sao và quan tâm hơn nữa tới việc học hằng ngày của em, kiểm tra bài vở và yêu cầu em ôn lại ngay từ những kiến thức cơ bản. Xin lưu ý rõ với gia đình và em: hiện tại không khống chế học sinh ở lại lớp; nếu kết quả vẫn thấp và không đạt yêu cầu, em sẽ phải học lại lớp 5.${violNote}`
+      };
+    }
+
+    function setResultVoiceBtnState(playing) {
+      state.resultVoicePlaying = !!playing;
+      const btn = document.getElementById('btnToggleResultVoice');
+      if (!btn) return;
+      btn.innerHTML = playing
+        ? '<i data-lucide="square" class="w-3.5 h-3.5"></i> Dừng đọc'
+        : '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Đọc to kết quả';
+      refreshIcons();
+    }
+
+    function speakResultVoiceReport(r, overrideTotal = null, force = false) {
+      if (!r) return;
+      const rep = buildResultVoiceReport(r, overrideTotal);
+      if (!force && !state.settings.ttsEnabled) return;
+      if (!('speechSynthesis' in window)) return;
+      const baseRate = state.settings.ttsRate || 1.0;
+      setResultVoiceBtnState(true);
+      speakVN(rep.text, {
+        force,
+        pitch: rep.pitch,
+        rate: baseRate * rep.rateMult,
+        onEnd: () => setResultVoiceBtnState(false)
+      });
+    }
+
+    function refreshResultVoiceCard(overrideTotal = null) {
+      const r = state.lastResult;
+      if (!r) return;
+      const rep = buildResultVoiceReport(r, overrideTotal);
+      const card = document.getElementById('resVoiceCard');
+      const badge = document.getElementById('resVoiceBadge');
+      const heading = document.getElementById('resVoiceHeading');
+      const txt = document.getElementById('resVoiceText');
+      const btn = document.getElementById('btnToggleResultVoice');
+      if (card) card.className = `rounded-2xl border-2 p-4 space-y-2 ${rep.cardCls}`;
+      if (badge) { badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${rep.badgeCls}`; badge.textContent = rep.badge; }
+      if (heading) heading.textContent = rep.heading;
+      if (txt) txt.textContent = rep.text;
+      if (btn) btn.className = `no-print px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shrink-0 ${rep.btnCls}`;
+    }
+
+    function renderPracticeFormulaDrawer() {
+      const ap = state.activePractice;
+      const drawer = document.getElementById('ppFormulaDrawer');
+      const toggleBtn = document.getElementById('btnPpToggleFormulas');
+      const tipBanner = document.getElementById('ppStartTipBanner');
+      if (tipBanner) tipBanner.classList.toggle('hidden', !!state.ppTipDismissed);
+      if (!drawer || !ap) return;
+
+      drawer.classList.toggle('hidden', !state.ppFormulaOpen);
+      if (toggleBtn) {
+        toggleBtn.className = state.ppFormulaOpen
+          ? 'inline-flex px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white border border-indigo-600 text-xs font-extrabold items-center gap-1 transition shadow-sm'
+          : 'inline-flex px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 items-center gap-1 transition';
+      }
+      if (!state.ppFormulaOpen) return;
+
+      const q = ap.questions[ap.idx] || {};
+      const qSub = (ap.subject === 'mix' && q._subId) ? q._subId : (ap.subject === 'mix' ? 'toan' : ap.subject);
+      const cfg = ap.pracCfg || { scope: 'week', week: CURRENT_WEEK, themeId: 'all' };
+      const isHk1 = cfg.scope === 'hk1' || (cfg.scope === 'week' && Number(cfg.week || CURRENT_WEEK) <= 18);
+      const isMathContext = qSub === 'toan' || ap.subject === 'toan';
+
+      const tabScope = document.getElementById('btnPpFTabScope');
+      const tabAll = document.getElementById('btnPpFTabAll');
+      const titleEl = document.getElementById('ppFormulaDrawerTitle');
+      const bodyEl = document.getElementById('ppFormulaDrawerBody');
+
+      if (tabAll) tabAll.textContent = isMathContext ? (isHk1 ? 'Công thức Toán HK1' : 'Bảng công thức Toán 5') : `Tất cả ${getSubject(qSub).short}`;
+      if (tabScope && tabAll) {
+        const sAct = state.ppFormulaTab === 'scope';
+        tabScope.className = sAct
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white transition'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition';
+        tabAll.className = !sAct
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white transition'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition';
+      }
+
+      const api = getRulesApi();
+      let items = [];
+      if (state.ppFormulaTab === 'scope') {
+        if (titleEl) titleEl.textContent = `Công thức & Ghi nhớ: ${getSubject(qSub).name} (bài đang ôn)`;
+        items = api.getRulesForPractice({ subject: qSub, scope: cfg.scope || 'week', week: cfg.week || CURRENT_WEEK, themeId: cfg.themeId || 'all', showAll: false });
+      } else if (isMathContext) {
+        if (titleEl) titleEl.textContent = isHk1 ? 'Tổng hợp công thức Toán 5 (HK1)' : 'Tổng hợp công thức Toán 5 (Cả năm)';
+        items = api.getRulesForPractice({ subject: 'toan', scope: isHk1 ? 'hk1' : 'all', showAll: !isHk1 });
+        // Ưu tiên đưa các mục có công thức lên trước
+        items.sort((a, b) => (b.formula ? 1 : 0) - (a.formula ? 1 : 0));
+      } else {
+        if (titleEl) titleEl.textContent = `Toàn bộ quy tắc & ghi nhớ: ${getSubject(qSub).name}`;
+        items = api.getRulesForPractice({ subject: qSub, scope: 'all', showAll: true });
+      }
+
+      if (bodyEl) {
+        if (!items.length) {
+          bodyEl.innerHTML = '<div class="text-xs text-slate-600 bg-white rounded-xl p-3 border border-indigo-100">Chưa có mục ghi nhớ phù hợp.</div>';
+        } else {
+          bodyEl.innerHTML = items.map(r => {
+            const wTag = r.w1 === r.w2 ? `T${r.w1}` : `T${r.w1}–${r.w2}`;
+            return `
+              <div class="bg-white rounded-xl border border-indigo-100 p-3 space-y-1.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-extrabold text-slate-900 leading-snug"><span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] mr-1">${wTag}</span>${esc(r.title)}</div>
+                  <button type="button" data-pp-fspeak="${esc(r.id)}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 text-[11px] font-bold shrink-0 flex items-center gap-1">
+                    <i data-lucide="volume-2" class="w-3 h-3"></i> Nghe
+                  </button>
+                </div>
+                ${r.formula ? `<div class="rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 font-extrabold text-indigo-950">${esc(r.formula)}</div>` : ''}
+                <div class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-amber-950"><strong>Ghi nhớ:</strong> ${esc(r.remember)}</div>
+                ${r.example ? `<div class="text-[11px] text-slate-600"><strong>VD:</strong> ${esc(r.example)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      refreshIcons();
+    }
+
     function launchPracticeWithQuestions({ grade, subject, scopeTxt, mode, questions, isRetry = false, pracCfg = null }) {
       const hasName = !!(state.student.name && state.student.name.trim().length >= 2);
       const isPreview = !hasName;
@@ -9844,10 +10094,13 @@
         idx: 0, answers: {}, checked: {}, flagged: {}, streak: 0, startTime: Date.now(), pracCfg
       };
       state.pendingMatchLeft = {};
+      state.ppFormulaOpen = false;
+      state.ppFormulaTab = 'scope';
+      state.ppTipDismissed = false;
       switchView('practice-play');
       renderPracticePlay();
       if (!isPreview) {
-        speakVN(`Bắt đầu lượt ôn tập môn ${getSubject(subject).name}. Chúc ${shortName(state.student.name)} làm bài thật vui và chính xác!`);
+        speakVN(`Bắt đầu lượt ôn tập môn ${getSubject(subject).name}. ${shortName(state.student.name)} nhớ đọc kĩ đề, xem lại ghi nhớ kèm các công thức để áp dụng vào bài học; khi cần em bấm nút Công thức và Ghi nhớ ở góc trên nhé!`, { pitch: 1.08 });
       }
     }
 
@@ -9885,6 +10138,9 @@
       if (chk) chk.checked = false;
       switchView('practice-review');
       renderPracticeReview();
+      if (pending && state.student.name && state.student.name.trim().length >= 2) {
+        speakVN(`Chào ${shortName(state.student.name)}! Trước khi bắt đầu làm bài môn ${getSubject(subject).name}, em hãy đọc và xem kĩ các quy tắc, ghi nhớ kèm công thức ở trên để áp dụng vào bài học nhé!`, { pitch: 1.08, rate: (state.settings.ttsRate || 1.0) * 0.98 });
+      }
     }
     function renderPracticeReview() {
       const m = state.prViewMeta;
@@ -10221,6 +10477,7 @@
       const isMathQ = ap.subject === 'toan' || q._subId === 'toan';
       calcBtn.classList.toggle('hidden', !isMathQ);
       calcBtn.classList.toggle('inline-flex', isMathQ);
+      renderPracticeFormulaDrawer();
 
       // Navigator
       const nav = document.getElementById('ppNavigator');
@@ -10340,7 +10597,7 @@
       switchView('result');
       renderResult();
       if (score10 >= 8) fireConfetti();
-      speakVN(`Chúc mừng ${shortName(state.student.name)} đã hoàn thành bài ôn tập với ${fmtVN(score10)} điểm!`);
+      speakResultVoiceReport(state.lastResult, score10, false);
     }
 
     function requestFinishPractice() {
@@ -10895,7 +11152,7 @@
       switchView('result');
       renderResult();
       if (autoMax > 0 && autoEarned / autoMax >= 0.8) fireConfetti();
-      speakVN(`Đã nộp bài thành công! Chúc mừng ${shortName(rec.name)} đã hoàn thành bài thi.`);
+      speakResultVoiceReport(state.lastResult, null, false);
     }
 
     // ==================== 18. MAN HINH KET QUA ====================
@@ -10918,7 +11175,9 @@
       const hasWriting = r.isVietnamese && r.writingScore !== '' && r.writingScore !== null && !Number.isNaN(Number(r.writingScore));
       const writeScore = hasWriting ? Math.max(0, Math.min(10, Number(r.writingScore))) : 0;
       const totalScore = (r.isVietnamese && hasWriting) ? roundDec((readScore + writeScore) / 2, 2) : readScore;
-      const comment = suggestTT27Comment(r.mode === 'practice' ? r.score10 : totalScore, r.violations);
+      const evalTot = r.mode === 'practice' ? r.score10 : totalScore;
+      const comment = suggestTT27Comment(evalTot, r.violations);
+      const voiceRep = buildResultVoiceReport(r, evalTot);
       const displayMain = r.mode === 'practice' ? `${fmtVN(r.score10)} / 10` : `${fmtVN(totalScore)} / 10`;
       const mainLabel = r.mode === 'practice' ? 'Tổng điểm' : (r.isVietnamese ? (hasWriting ? 'Điểm chung (Đọc+Viết)/2' : 'Điểm Đọc (tạm tính)') : 'Tổng điểm');
       const missedCnt = r.mode === 'practice' ? r.items.filter(it => !it.grade.isAuto || it.grade.ratio < 0.99).length : 0;
@@ -10979,6 +11238,20 @@
               <div class="text-amber-800 font-extrabold text-xs uppercase">Gợi ý nhận xét (TT27)</div>
               <div id="resCommentText" class="text-xs text-slate-800 mt-1 leading-relaxed">${esc(comment)}</div>
             </div>
+          </div>
+
+          <!-- Thông báo đọc to gửi Phụ huynh & Học sinh -->
+          <div id="resVoiceCard" class="rounded-2xl border-2 p-4 space-y-2 ${voiceRep.cardCls}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span id="resVoiceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${voiceRep.badgeCls}">${esc(voiceRep.badge)}</span>
+                <span id="resVoiceHeading" class="text-xs sm:text-sm font-black">${esc(voiceRep.heading)}</span>
+              </div>
+              <button type="button" id="btnToggleResultVoice" class="no-print px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shrink-0 ${voiceRep.btnCls}">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Đọc to kết quả
+              </button>
+            </div>
+            <p id="resVoiceText" class="text-xs sm:text-sm leading-relaxed font-medium">${esc(voiceRep.text)}</p>
           </div>
 
           <!-- Hành động chia sẻ Zalo & Giao lưu -->
@@ -11109,6 +11382,7 @@
       if (hint) hint.textContent = hasWriting ? `Đọc: ${fmtVN(readScore)}/10 · Viết: ${fmtVN(writeScore)}/10 · Điểm chung = (${fmtVN(readScore)} + ${fmtVN(writeScore)}) / 2 = ${fmtVN(tot)}` : `Đọc: ${fmtVN(readScore)}/10 · Công thức: Điểm chung = (Đọc + Viết) / 2`;
       const cm = document.getElementById('resCommentText');
       if (cm) cm.textContent = suggestTT27Comment(tot, r.violations);
+      refreshResultVoiceCard(tot);
     }
 
     function buildZaloReportText() {
@@ -11787,6 +12061,49 @@
         }
       });
 
+      // Practice play formula drawer & reminder banner controls
+      const btnPpF = document.getElementById('btnPpToggleFormulas');
+      if (btnPpF) btnPpF.addEventListener('click', () => {
+        state.ppFormulaOpen = !state.ppFormulaOpen;
+        renderPracticeFormulaDrawer();
+      });
+      const btnPpFInline = document.getElementById('btnPpOpenFormulaInline');
+      if (btnPpFInline) btnPpFInline.addEventListener('click', () => {
+        state.ppFormulaOpen = true;
+        renderPracticeFormulaDrawer();
+      });
+      const btnPpFClose = document.getElementById('btnPpCloseFormulas');
+      if (btnPpFClose) btnPpFClose.addEventListener('click', () => {
+        state.ppFormulaOpen = false;
+        renderPracticeFormulaDrawer();
+      });
+      const btnPpFTScope = document.getElementById('btnPpFTabScope');
+      if (btnPpFTScope) btnPpFTScope.addEventListener('click', () => {
+        state.ppFormulaTab = 'scope';
+        renderPracticeFormulaDrawer();
+      });
+      const btnPpFTAll = document.getElementById('btnPpFTabAll');
+      if (btnPpFTAll) btnPpFTAll.addEventListener('click', () => {
+        state.ppFormulaTab = 'all';
+        renderPracticeFormulaDrawer();
+      });
+      const btnPpDTip = document.getElementById('btnPpDismissTip');
+      if (btnPpDTip) btnPpDTip.addEventListener('click', () => {
+        state.ppTipDismissed = true;
+        const tb = document.getElementById('ppStartTipBanner');
+        if (tb) tb.classList.add('hidden');
+      });
+      const ppFBody = document.getElementById('ppFormulaDrawerBody');
+      if (ppFBody) ppFBody.addEventListener('click', e => {
+        const spk = e.target.closest('[data-pp-fspeak]');
+        if (!spk) return;
+        const rule = getRulesApi().LESSON_RULES.find(r => r.id === spk.dataset.ppFspeak);
+        if (rule) {
+          const t = `${rule.title}. ${rule.formula ? 'Công thức: ' + rule.formula + '. ' : ''}Ghi nhớ: ${rule.remember}`;
+          speakVN(t, { force: true });
+        }
+      });
+
       // Practice play controls
       document.getElementById('btnPpPrev').addEventListener('click', () => {
         if (state.activePractice && state.activePractice.idx > 0) {
@@ -12287,6 +12604,15 @@
         }
 
         // Result buttons
+        if (e.target.closest('#btnToggleResultVoice') && state.lastResult) {
+          if (state.resultVoicePlaying && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.cancel(); } catch (err) {}
+            setResultVoiceBtnState(false);
+          } else {
+            speakResultVoiceReport(state.lastResult, null, true);
+          }
+          return;
+        }
         if (e.target.closest('#btnCopyZaloResult')) { copyText(buildZaloReportText(), 'Đã sao chép kết quả! Em dán vào nhóm Zalo lớp nhé.'); return; }
         if (e.target.closest('#btnPrintResult')) { window.print(); return; }
         if (e.target.closest('#btnRetryWrongPractice')) { retryWrongPractice(); return; }
