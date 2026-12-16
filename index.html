@@ -251,6 +251,34 @@
     .calc-panel {
       touch-action: none;
     }
+    /* Goc Giao luu & Dang bai (TikTok disc + equalizer + FB reaction tray) */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: vinylSpin 3.2s linear infinite;
+    }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 12px;
+      border-radius: 999px;
+      background: #34d399;
+      transform-origin: bottom;
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; background: #fbbf24; }
+    .eq-bar:nth-child(3) { animation-delay: 0.34s; background: #f472b6; }
+    .react-emoji-btn {
+      transition: transform 0.14s ease;
+    }
+    .react-emoji-btn:hover {
+      transform: scale(1.38) translateY(-4px);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -287,26 +315,29 @@
         </div>
       </button>
 
-      <!-- Menu chính (4 mục gọn, thoáng) -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
-        <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-xl text-sm transition whitespace-nowrap flex items-center gap-1.5">
+      <!-- Menu chính (5 mục gọn, 1 dòng) -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Điều hướng chính">
+        <button type="button" data-nav="home" class="nav-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-sm transition whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
         </button>
-        <button type="button" data-nav="practice-setup" class="nav-btn px-3 py-1.5 rounded-xl text-sm transition whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-nav="practice-setup" class="nav-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-sm transition whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="swords" class="w-4 h-4"></i> Ôn tập
         </button>
-        <button type="button" data-nav="exam-hub" class="nav-btn px-3 py-1.5 rounded-xl text-sm transition whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-nav="exam-hub" class="nav-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-sm transition whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="file-check-2" class="w-4 h-4"></i> Thi thử
         </button>
-        <button type="button" data-nav="library" class="nav-btn px-3 py-1.5 rounded-xl text-sm transition whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-nav="library" class="nav-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-sm transition whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="book-open-text" class="w-4 h-4"></i> Kho tài liệu
+        </button>
+        <button type="button" data-nav="social" class="nav-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-sm transition whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="square-pen" class="w-4 h-4"></i> Đăng bài
         </button>
       </nav>
 
       <!-- Cụm nút tiện ích -->
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button type="button" data-open-modal="socialFeedModal" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" title="Góc Giao lưu lớp 5">
-          <i data-lucide="users" class="w-3.5 h-3.5 text-blue-600"></i> <span class="hidden xl:inline">Giao lưu</span>
+        <button type="button" data-nav="social" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" title="Góc Giao lưu &amp; Đăng bài lớp 5">
+          <i data-lucide="users" class="w-3.5 h-3.5 text-blue-600"></i> <span class="hidden 2xl:inline">Giao lưu</span>
           <span id="socialBadge" class="bg-rose-500 text-white text-[10px] font-extrabold px-1.5 rounded-full leading-4">2</span>
         </button>
         <button type="button" data-open-modal="poemsModal" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap" title="12 bài thơ vè vui">
@@ -345,7 +376,7 @@
         <button type="button" data-nav="library" class="mobile-nav-item flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-left">
           <i data-lucide="book-open-text" class="w-4 h-4 text-amber-600"></i> Kho tài liệu
         </button>
-        <button type="button" data-open-modal="socialFeedModal" class="mobile-nav-item flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-left">
+        <button type="button" data-nav="social" class="mobile-nav-item flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-left">
           <i data-lucide="users" class="w-4 h-4 text-blue-600"></i> Góc Giao lưu
         </button>
         <button type="button" data-open-modal="poemsModal" class="mobile-nav-item flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-left">
@@ -959,6 +990,163 @@
       <div id="libraryContent"></div>
     </section>
 
+    <!-- VIEW: SOCIAL FEED / ĐĂNG BÀI (FACEBOOK + TIKTOK) -->
+    <section id="view-social" class="app-view hidden space-y-4">
+      <div id="fbTopNavBar" class="bg-gradient-to-r from-[#1877f2] via-blue-600 to-indigo-600 text-white rounded-3xl px-4 sm:px-6 py-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-11 h-11 rounded-2xl bg-white text-[#1877f2] font-black flex items-center justify-center text-xl shadow-sm shrink-0">V</span>
+          <div class="min-w-0">
+            <h2 class="font-black text-base sm:text-xl leading-tight truncate">Góc Giao Lưu &amp; Đăng Bài</h2>
+            <p class="text-xs text-blue-100 truncate">Đăng ảnh, video, status nền màu, chèn nhạc nền &amp; thả icon tương tác cùng bạn bè Lớp 5</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-social-tab="feed" class="social-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/25 transition">Bảng tin</button>
+          <button type="button" data-social-tab="rank" class="social-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold hover:bg-white/15 transition">Xếp hạng</button>
+          <button type="button" data-nav="home" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Trang chủ
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Cột chính: Đăng bài + Bảng tin / Xếp hạng -->
+        <div class="lg:col-span-8 space-y-4 min-w-0">
+          <div id="socialFeedPane" class="space-y-4">
+            <!-- Khung soạn bài đăng -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="socialComposerAvatar" class="w-9 h-9 rounded-full bg-[#1877f2] text-white font-black flex items-center justify-center text-sm shrink-0">H</div>
+                  <div class="min-w-0">
+                    <div id="socialComposerAuthor" class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">Học sinh TH Văn Phú</div>
+                    <div class="text-[11px] text-slate-500">Chọn danh mục bài viết bên cạnh</div>
+                  </div>
+                </div>
+                <div id="socialCatPicker" class="flex flex-wrap gap-1"></div>
+              </div>
+
+              <!-- Ô nhập status (tự đổi sang thẻ màu gradient khi chọn nền màu) -->
+              <div id="socialInputWrap" class="rounded-2xl bg-slate-100 transition overflow-hidden">
+                <textarea id="socialPostInput" rows="3" maxlength="600" placeholder="Hôm nay em ôn môn gì? Chia sẻ ảnh, video, cảm nghĩ hoặc đặt câu hỏi cho cả lớp nhé..." class="w-full bg-transparent px-3.5 py-3 text-sm text-slate-800 placeholder-slate-500 focus:outline-none resize-none"></textarea>
+              </div>
+
+              <!-- Xem trước ảnh / video đã chọn -->
+              <div id="socialMediaPreview" class="hidden"></div>
+
+              <!-- Nhãn nhạc đang chèn -->
+              <div id="socialMusicChip" class="hidden"></div>
+
+              <!-- Bảng chọn nền màu status -->
+              <div id="socialBgPicker" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                <div class="text-[11px] font-bold text-slate-600">Chọn nền màu cho status (khi không kèm ảnh/video):</div>
+                <div id="socialBgSwatches" class="flex flex-wrap items-center gap-2"></div>
+              </div>
+
+              <!-- Bảng chèn icon/emoji nhanh -->
+              <div id="socialEmojiPicker" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                <div id="socialEmojiGrid" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Bảng chọn nhạc nền kiểu TikTok -->
+              <div id="socialMusicPicker" class="hidden bg-slate-900 text-white rounded-2xl p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="music" class="w-4 h-4 text-pink-400"></i> Kho nhạc nền vui học (kiểu TikTok)
+                  </div>
+                  <label class="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-[11px] font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                    <i data-lucide="upload" class="w-3 h-3"></i> Tải nhạc từ máy
+                    <input type="file" id="socialAudioInput" accept="audio/*" class="hidden">
+                  </label>
+                </div>
+                <div id="socialMusicTracksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- Input tệp ẩn -->
+              <input type="file" id="socialImgInput" accept="image/*" multiple class="hidden">
+              <input type="file" id="socialVidInput" accept="video/*" class="hidden">
+
+              <!-- Thanh công cụ đăng bài -->
+              <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1">
+                  <label for="socialImgInput" class="px-2.5 py-1.5 rounded-xl hover:bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                    <i data-lucide="image" class="w-4 h-4"></i> Ảnh
+                  </label>
+                  <label for="socialVidInput" class="px-2.5 py-1.5 rounded-xl hover:bg-rose-50 text-rose-600 text-xs font-bold cursor-pointer inline-flex items-center gap-1 transition">
+                    <i data-lucide="video" class="w-4 h-4"></i> Video
+                  </label>
+                  <button type="button" id="btnSocialToggleBg" class="px-2.5 py-1.5 rounded-xl hover:bg-violet-50 text-violet-700 text-xs font-bold inline-flex items-center gap-1 transition">
+                    <i data-lucide="palette" class="w-4 h-4"></i> Nền màu
+                  </button>
+                  <button type="button" id="btnSocialToggleMusic" class="px-2.5 py-1.5 rounded-xl hover:bg-pink-50 text-pink-600 text-xs font-bold inline-flex items-center gap-1 transition">
+                    <i data-lucide="music" class="w-4 h-4"></i> Chèn nhạc
+                  </button>
+                  <button type="button" id="btnSocialToggleEmoji" class="px-2.5 py-1.5 rounded-xl hover:bg-amber-50 text-amber-600 text-xs font-bold inline-flex items-center gap-1 transition">
+                    <i data-lucide="smile" class="w-4 h-4"></i> Icon
+                  </button>
+                </div>
+                <button type="button" id="btnCreateSocialPost" class="px-5 py-2 rounded-xl bg-[#1877f2] hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Đăng bài</button>
+              </div>
+            </div>
+
+            <!-- Thanh lọc danh mục & sắp xếp -->
+            <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div id="socialFilterBar" class="flex flex-wrap gap-1"></div>
+              <select id="socialSortSelect" aria-label="Sắp xếp bài viết" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 shrink-0">
+                <option value="new">Mới nhất</option>
+                <option value="popular">Nhiều tương tác</option>
+              </select>
+            </div>
+
+            <!-- Danh sách bài đăng -->
+            <div id="socialPostsList" class="space-y-4"></div>
+          </div>
+
+          <div id="socialRankPane" class="hidden bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200"></div>
+        </div>
+
+        <!-- Cột phụ: Hồ sơ tương tác nhanh + Kho nhạc + Lưu ý -->
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm text-slate-900">
+              <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i> Tài khoản đang tương tác
+            </div>
+            <div id="socialProfileSummary" class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100"></div>
+            <div class="space-y-2 pt-1">
+              <div class="text-[11px] font-bold text-slate-500">Đổi nhanh tên học sinh khi dùng chung máy:</div>
+              <input type="text" id="socialQuickName" maxlength="50" placeholder="Nhập họ tên bạn khác..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+              <div class="flex gap-1.5">
+                <select id="socialQuickClass" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                  <option value="5A1">5A1</option>
+                  <option value="5A2">5A2</option>
+                  <option value="5A3" selected>5A3</option>
+                  <option value="5A4">5A4</option>
+                </select>
+                <button type="button" id="btnSocialSwitchUser" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Đổi tên để giao lưu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                <i data-lucide="disc-3" class="w-4 h-4 text-pink-400"></i> Nhạc nền nổi bật
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-pink-200">6 bản sẵn</span>
+            </div>
+            <div id="socialSidebarMusic" class="space-y-1.5"></div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-blue-950 space-y-1">
+            <div class="font-extrabold flex items-center gap-1.5">
+              <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0"></i> Lưu ý khi giao lưu
+            </div>
+            <p class="leading-relaxed text-[11px] text-blue-900">Ảnh, video và nhạc tải lên được lưu trực tiếp trên trình duyệt của thiết bị này (hỗ trợ tối đa 4 ảnh, video ≤ 25 MB, nhạc ≤ 10 MB). Giáo viên mở khóa PIN có quyền xóa bất kì bài viết hoặc bình luận nào.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
   </main>
 
   <!-- 4. CHÂN TRANG -->
@@ -1005,39 +1193,15 @@
     </div>
   </div>
 
-  <!-- 6. MODAL: GÓC GIAO LƯU KIỂU FACEBOOK (socialFeedModal) -->
-  <div id="socialFeedModal" class="no-print app-modal hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#f0f2f5] rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div id="fbTopNavBar" class="bg-[#1877f2] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-full bg-white text-[#1877f2] font-black flex items-center justify-center text-lg">V</span>
-          <div class="leading-tight">
-            <div class="font-extrabold text-sm">Góc Giao Lưu TH Văn Phú</div>
-            <div class="text-[11px] text-blue-100">Chia sẻ thành tích & cổ vũ học tập</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-social-tab="feed" class="social-tab-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white/25">Bảng tin</button>
-          <button type="button" data-social-tab="rank" class="social-tab-btn px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-white/15">Xếp hạng</button>
-          <button type="button" data-close-modal="socialFeedModal" class="p-1.5 rounded-full hover:bg-white/20" aria-label="Đóng">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-      <div class="p-3 sm:p-4 overflow-y-auto space-y-3 flex-1">
-        <div id="socialFeedPane" class="space-y-3">
-          <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
-            <textarea id="socialPostInput" rows="2" maxlength="400" placeholder="Hôm nay em ôn môn gì? Chia sẻ cảm nghĩ hoặc mục tiêu thi cuối kì nhé..." class="w-full rounded-xl bg-slate-100 px-3 py-2 text-sm focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500/30"></textarea>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-500">Lưu cục bộ trên thiết bị này</span>
-              <button type="button" id="btnCreateSocialPost" class="px-4 py-1.5 rounded-lg bg-[#1877f2] hover:bg-blue-700 text-white text-xs font-bold">Đăng bài</button>
-            </div>
-          </div>
-          <div id="socialPostsList" class="space-y-3"></div>
-        </div>
-        <div id="socialRankPane" class="hidden bg-white rounded-xl p-4 shadow-sm border border-slate-200"></div>
-      </div>
-    </div>
+  <!-- 6. GÓC GIAO LƯU (đã chuyển sang màn hình đầy đủ #view-social; giữ ID cũ để tương thích) -->
+  <div id="socialFeedModal" class="hidden" aria-hidden="true"></div>
+
+  <!-- 6B. LIGHTBOX XEM ẢNH TOÀN MÀN HÌNH -->
+  <div id="socialLightbox" class="no-print app-modal hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <button type="button" id="btnCloseLightbox" class="absolute top-4 right-4 p-2 rounded-full bg-white/15 hover:bg-white/30 text-white transition" aria-label="Đóng ảnh">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <img id="socialLightboxImg" src="" alt="Ảnh phóng to" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl">
   </div>
 
   <!-- 7. MODAL: 12 BÀI THƠ VÈ VUI HỌC TẬP -->
@@ -8335,6 +8499,321 @@
       window.__DTTT_LESSON_RULES = { LESSON_RULES, getRulesForPractice };
     })();
 
+    // ==================== 2H. GOC GIAO LUU & DANG BAI (ANH, VIDEO, REACTION, NHAC) ====================
+    (function () {
+      const REACTIONS = [
+        { key: 'like', emoji: '👍', label: 'Thích', color: 'text-blue-600' },
+        { key: 'love', emoji: '❤️', label: 'Yêu thích', color: 'text-rose-600' },
+        { key: 'care', emoji: '🥰', label: 'Thương', color: 'text-amber-600' },
+        { key: 'haha', emoji: '😂', label: 'Haha', color: 'text-amber-500' },
+        { key: 'wow', emoji: '😮', label: 'Wow', color: 'text-orange-500' },
+        { key: 'clap', emoji: '🎉', label: 'Chúc mừng', color: 'text-emerald-600' }
+      ];
+
+      const CATEGORIES = [
+        { id: 'Chia sẻ', icon: '💬' },
+        { id: 'Học tập', icon: '📚' },
+        { id: 'Thành tích', icon: '🏆' },
+        { id: 'Hỏi bài', icon: '❓' },
+        { id: 'Vui vẻ', icon: '😄' },
+        { id: 'Nghệ thuật', icon: '🎨' }
+      ];
+
+      const STATUS_BGS = [
+        { id: 'none', label: 'Mặc định', swatch: 'bg-white border-2 border-slate-300', cls: '' },
+        { id: 'sunset', label: 'Hoàng hôn', swatch: 'bg-gradient-to-br from-orange-400 via-rose-500 to-pink-600', cls: 'bg-gradient-to-br from-orange-400 via-rose-500 to-pink-600 text-white' },
+        { id: 'ocean', label: 'Đại dương', swatch: 'bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700', cls: 'bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 text-white' },
+        { id: 'emerald', label: 'Xanh lá', swatch: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-700', cls: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-700 text-white' },
+        { id: 'violet', label: 'Mộng mơ', swatch: 'bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600', cls: 'bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600 text-white' },
+        { id: 'amber', label: 'Nắng vàng', swatch: 'bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600', cls: 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white' },
+        { id: 'midnight', label: 'Đêm sao', swatch: 'bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900', cls: 'bg-gradient-to-br from-slate-800 via-indigo-900 to-purple-900 text-white' }
+      ];
+
+      const EMOJIS = ['😊', '🎉', '🔥', '❤️', '😂', '📚', '⭐', '👏', '💪', '🎵', '🥰', '✨'];
+
+      // MIDI -> Hz helper
+      const m2f = m => (m ? 440 * Math.pow(2, (m - 69) / 12) : 0);
+
+      // 6 ban nhac nen khong ban quyen (tong hop bang Web Audio API, chay muot khong can mang)
+      const MUSIC_TRACKS = [
+        {
+          id: 'sunshine', emoji: '☀️', title: 'Nắng Sớm Sân Trường', mood: 'Vui tươi · 116 BPM',
+          bpm: 116, wave: 'triangle', beat: 'pop', color: 'from-amber-500 to-orange-500',
+          melody: [72, 0, 76, 79, 81, 0, 79, 76, 74, 0, 77, 81, 79, 0, 76, 0, 72, 74, 76, 79, 84, 0, 81, 79, 77, 76, 74, 72, 74, 0, 72, 0],
+          bass: [48, 0, 48, 0, 57, 0, 57, 0, 53, 0, 53, 0, 55, 0, 55, 0, 48, 0, 48, 0, 53, 0, 53, 0, 55, 0, 55, 0, 48, 0, 48, 0]
+        },
+        {
+          id: 'lofi', emoji: '📚', title: 'Lo-fi Ôn Bài Êm Dịu', mood: 'Nhẹ nhàng · 78 BPM',
+          bpm: 78, wave: 'sine', beat: 'soft', color: 'from-indigo-500 to-blue-600',
+          melody: [69, 0, 0, 72, 76, 0, 74, 0, 67, 0, 0, 71, 74, 0, 72, 0, 65, 0, 69, 72, 76, 0, 74, 72, 69, 0, 67, 0, 69, 0, 0, 0],
+          bass: [45, 0, 0, 0, 45, 0, 0, 0, 43, 0, 0, 0, 43, 0, 0, 0, 41, 0, 0, 0, 41, 0, 0, 0, 45, 0, 0, 0, 45, 0, 0, 0]
+        },
+        {
+          id: 'dance', emoji: '⚡', title: 'Nhịp Điệu TikTok Vui', mood: 'Năng động · 124 BPM',
+          bpm: 124, wave: 'triangle', beat: 'dance', color: 'from-pink-500 to-violet-600',
+          melody: [74, 74, 0, 77, 81, 0, 79, 77, 74, 0, 72, 74, 77, 0, 0, 0, 81, 81, 0, 84, 86, 0, 84, 81, 79, 77, 79, 81, 74, 0, 0, 0],
+          bass: [50, 0, 50, 50, 46, 0, 46, 46, 48, 0, 48, 48, 50, 0, 50, 0, 50, 0, 50, 50, 46, 0, 46, 46, 48, 0, 55, 0, 50, 0, 50, 0]
+        },
+        {
+          id: 'victory', emoji: '🏆', title: 'Giai Điệu Chiến Thắng', mood: 'Sôi động · 128 BPM',
+          bpm: 128, wave: 'triangle', beat: 'dance', color: 'from-emerald-500 to-teal-600',
+          melody: [67, 72, 76, 79, 0, 76, 79, 0, 81, 81, 79, 76, 79, 0, 0, 0, 76, 79, 84, 83, 81, 0, 79, 76, 74, 76, 79, 83, 84, 0, 0, 0],
+          bass: [48, 0, 55, 0, 48, 0, 55, 0, 53, 0, 53, 0, 48, 0, 48, 0, 57, 0, 57, 0, 53, 0, 53, 0, 55, 0, 55, 0, 48, 0, 48, 0]
+        },
+        {
+          id: 'cute', emoji: '🎈', title: 'Tiết Tấu Dễ Thương', mood: 'Nhí nhảnh · 112 BPM',
+          bpm: 112, wave: 'sine', beat: 'pop', color: 'from-rose-400 to-pink-500',
+          melody: [77, 81, 84, 0, 81, 77, 79, 0, 76, 79, 82, 0, 79, 76, 77, 0, 77, 81, 86, 0, 84, 81, 79, 77, 74, 77, 79, 81, 77, 0, 0, 0],
+          bass: [53, 0, 60, 0, 53, 0, 60, 0, 48, 0, 55, 0, 53, 0, 53, 0, 58, 0, 58, 0, 53, 0, 53, 0, 48, 0, 55, 0, 53, 0, 53, 0]
+        },
+        {
+          id: 'dream', emoji: '🌙', title: 'Đêm Sao Học Tập', mood: 'Êm ái · 84 BPM',
+          bpm: 84, wave: 'sine', beat: 'soft', color: 'from-purple-600 to-indigo-800',
+          melody: [76, 0, 79, 0, 83, 0, 79, 0, 74, 0, 78, 0, 81, 0, 78, 0, 72, 0, 76, 0, 79, 0, 76, 74, 71, 0, 74, 0, 76, 0, 0, 0],
+          bass: [52, 0, 0, 0, 47, 0, 0, 0, 50, 0, 0, 0, 45, 0, 0, 0, 48, 0, 0, 0, 48, 0, 0, 0, 47, 0, 0, 0, 52, 0, 0, 0]
+        }
+      ];
+
+      // Luu tru anh/video/nhac bang IndexedDB (tu dong du phong RAM neu trinh duyet chan)
+      const DB_NAME = 'dttt_vanphu_media_v1';
+      const STORE_NAME = 'blobs';
+      const memBlobs = new Map();
+      const urlCache = new Map();
+      let dbPromise = null;
+
+      function openMediaDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(resolve => {
+          try {
+            if (!('indexedDB' in window) || !window.indexedDB) { resolve(null); return; }
+            const req = window.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+        return dbPromise;
+      }
+
+      const SocialMediaDB = {
+        async saveBlob(id, blob) {
+          if (!id || !blob) return;
+          memBlobs.set(id, blob);
+          try {
+            if (urlCache.has(id)) { URL.revokeObjectURL(urlCache.get(id)); urlCache.delete(id); }
+          } catch (e) {}
+          const db = await openMediaDB();
+          if (!db) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).put(blob, id);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) { resolve(false); }
+          });
+        },
+        async getBlob(id) {
+          if (!id) return null;
+          if (memBlobs.has(id)) return memBlobs.get(id);
+          const db = await openMediaDB();
+          if (!db) return null;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readonly');
+              const req = tx.objectStore(STORE_NAME).get(id);
+              req.onsuccess = () => {
+                if (req.result) memBlobs.set(id, req.result);
+                resolve(req.result || null);
+              };
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        },
+        async getBlobUrl(id) {
+          if (!id) return '';
+          if (urlCache.has(id)) return urlCache.get(id);
+          const blob = await this.getBlob(id);
+          if (!blob) return '';
+          try {
+            const url = URL.createObjectURL(blob);
+            urlCache.set(id, url);
+            return url;
+          } catch (e) { return ''; }
+        },
+        getCachedUrl(id) {
+          return urlCache.get(id) || '';
+        },
+        async deleteBlob(id) {
+          if (!id) return;
+          memBlobs.delete(id);
+          try {
+            if (urlCache.has(id)) { URL.revokeObjectURL(urlCache.get(id)); urlCache.delete(id); }
+          } catch (e) {}
+          const db = await openMediaDB();
+          if (!db) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).delete(id);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) { resolve(false); }
+          });
+        }
+      };
+
+      function compressImageFile(file, maxDim = 1200, quality = 0.82) {
+        return new Promise(resolve => {
+          try {
+            if (!file || !file.type || !file.type.startsWith('image/')) { resolve(file); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+              const img = new Image();
+              img.onload = () => {
+                let w = img.width, h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                  else { w = Math.round(w * maxDim / h); h = maxDim; }
+                }
+                const cv = document.createElement('canvas');
+                cv.width = w; cv.height = h;
+                const ctx2 = cv.getContext('2d');
+                if (!ctx2) { resolve(file); return; }
+                ctx2.drawImage(img, 0, 0, w, h);
+                if (cv.toBlob) {
+                  cv.toBlob(b => resolve(b || file), 'image/jpeg', quality);
+                } else {
+                  resolve(file);
+                }
+              };
+              img.onerror = () => resolve(file);
+              img.src = reader.result;
+            };
+            reader.onerror = () => resolve(file);
+            reader.readAsDataURL(file);
+          } catch (e) { resolve(file); }
+        });
+      }
+
+      // Trinh phat nhac nen (1 bai duy nhat cung luc)
+      let actx = null;
+      let timerId = null;
+      let stepIdx = 0;
+      let activeKey = null;
+      let activeOnStop = null;
+      let customAudio = null;
+
+      function ensureCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!actx) actx = new AC();
+        if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+        return actx;
+      }
+
+      function playTone(c, freq, dur, vol, type, now) {
+        if (!freq) return;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function playHat(c, now, vol) {
+        const len = Math.floor(c.sampleRate * 0.035);
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        const g = c.createGain();
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+        src.connect(g);
+        g.connect(c.destination);
+        src.start(now);
+      }
+
+      const SocialMusicPlayer = {
+        stop(silent = false) {
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          if (customAudio) {
+            try { customAudio.pause(); customAudio.currentTime = 0; } catch (e) {}
+            customAudio = null;
+          }
+          const prevCb = activeOnStop;
+          activeKey = null;
+          activeOnStop = null;
+          if (!silent && typeof prevCb === 'function') {
+            try { prevCb(); } catch (e) {}
+          }
+        },
+        playPreset(trackId, key, onStop) {
+          const track = MUSIC_TRACKS.find(t => t.id === trackId) || MUSIC_TRACKS[0];
+          this.stop();
+          const c = ensureCtx();
+          if (!c) return false;
+          activeKey = key;
+          activeOnStop = onStop || null;
+          stepIdx = 0;
+          const stepMs = Math.round((60 / track.bpm) * 500); // 8th notes
+          const stepSec = stepMs / 1000;
+          const tick = () => {
+            if (!activeKey) return;
+            try {
+              const now = c.currentTime + 0.01;
+              const i = stepIdx % track.melody.length;
+              const m = track.melody[i];
+              const b = track.bass[i];
+              if (m) playTone(c, m2f(m), stepSec * 0.9, 0.065, track.wave, now);
+              if (b) playTone(c, m2f(b), stepSec * 1.4, 0.055, 'sine', now);
+              if (track.beat === 'dance' && i % 2 === 1) playHat(c, now, 0.022);
+              if (track.beat === 'pop' && i % 4 === 2) playHat(c, now, 0.014);
+              stepIdx++;
+            } catch (e) { this.stop(); }
+          };
+          tick();
+          timerId = setInterval(tick, stepMs);
+          return true;
+        },
+        playCustomUrl(url, key, onStop) {
+          if (!url) return false;
+          this.stop();
+          try {
+            const a = new Audio(url);
+            a.loop = true;
+            a.volume = 0.75;
+            customAudio = a;
+            activeKey = key;
+            activeOnStop = onStop || null;
+            a.onended = () => this.stop();
+            a.onerror = () => this.stop();
+            const pr = a.play();
+            if (pr && pr.catch) pr.catch(() => this.stop());
+            return true;
+          } catch (e) { this.stop(); return false; }
+        },
+        getActiveKey() { return activeKey; },
+        isPlaying(key) { return activeKey === key; }
+      };
+
+      window.__DTTT_SOCIAL = {
+        REACTIONS, CATEGORIES, STATUS_BGS, EMOJIS, MUSIC_TRACKS,
+        SocialMediaDB, SocialMusicPlayer, compressImageFile
+      };
+    })();
+
     // ==================== 11. TRANG THAI & LUU TRU AN TOAN ====================
     const STORAGE_KEY = 'dttt_vanphu_v61_g5_state';
     const DRAFT_KEY = 'dttt_vanphu_v61_g5_draft';
@@ -8353,21 +8832,35 @@
       {
         id: 'post_init_1',
         author: 'Thầy Chinh · GVCN 5A3',
+        authorKey: 'gv__admin',
         role: 'Giáo viên',
         time: 'Hôm nay · 07:30',
+        category: 'Thông báo',
         badge: 'Thông báo',
-        text: 'Chào các em học sinh Lớp 5 Trường Tiểu học Văn Phú! Bộ đề thi thử Toán 5 (40 phút, 10 câu × 1đ) và Tiếng Việt 5 (70 phút, Đọc 10đ + Viết đoạn văn 10đ) đã được cập nhật chuẩn 100% theo Ma trận Sở GDĐT Tuyên Quang năm học 2026–2027. Chúc các em tự tin đạt điểm cao!',
-        likes: { like: 0, love: 0, wow: 0 },
+        bg: 'none',
+        text: 'Chào các em học sinh Lớp 5 Trường Tiểu học Văn Phú! Bộ đề thi thử Toán 5 (40 phút, 10 câu × 1đ) và Tiếng Việt 5 (70 phút, Đọc 10đ + Viết đoạn văn 10đ) đã được cập nhật chuẩn 100% theo Ma trận Sở GDĐT Tuyên Quang năm học 2026–2027. Các em có thể đăng ảnh, video, status nền màu và chèn nhạc nền ngay tại mục Đăng bài nhé!',
+        images: [],
+        video: null,
+        music: { type: 'preset', trackId: 'sunshine', title: 'Nắng Sớm Sân Trường' },
+        likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
+        userReactions: {},
         comments: []
       },
       {
         id: 'post_init_2',
         author: 'Thầy Chinh · GVCN 5A3',
+        authorKey: 'gv__admin',
         role: 'Giáo viên',
         time: 'Tuần 15 · Học kì I',
+        category: 'Mẹo hay',
         badge: 'Mẹo hay',
+        bg: 'none',
         text: 'Nhắc nhỏ môn Tiếng Việt: Đề yêu cầu viết "ĐOẠN VĂN" thì chỉ viết 1 đoạn liền mạch, lùi đầu dòng câu đầu; còn "BÀI VĂN" mới tách 3 phần Mở bài – Thân bài – Kết bài. Các em mở mục Kho tài liệu để xem bài mẫu chuẩn nhé!',
-        likes: { like: 0, love: 0, wow: 0 },
+        images: [],
+        video: null,
+        music: null,
+        likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
+        userReactions: {},
         comments: []
       }
     ];
@@ -8408,6 +8901,12 @@
       libEssayFilter: 'all',
       libHistoryFilter: 'all',
       socialTab: 'feed',
+      socialFilter: 'all',
+      socialSort: 'new',
+      socialOpenPanel: null,
+      socialOpenReactPost: null,
+      socialReplyTo: null,
+      socialDraft: { category: 'Chia sẻ', bg: 'none', images: [], video: null, music: null },
       resultOnlyWrong: false,
       // Active sessions
       activePractice: null,
@@ -8643,6 +9142,10 @@
       if (!force && !state.settings.ttsEnabled) return;
       if (!('speechSynthesis' in window)) return;
       try {
+        if (window.__DTTT_SOCIAL && window.__DTTT_SOCIAL.SocialMusicPlayer && window.__DTTT_SOCIAL.SocialMusicPlayer.getActiveKey()) {
+          window.__DTTT_SOCIAL.SocialMusicPlayer.stop();
+          if (typeof syncMusicPlayingUI === 'function') syncMusicPlayingUI();
+        }
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(stripHtml(text));
         u.lang = 'vi-VN';
@@ -8771,6 +9274,10 @@
         state.prSpeakingId = null;
         if (state.resultVoicePlaying) setResultVoiceBtnState(false);
       }
+      if (prevView === 'social' && viewName !== 'social') {
+        stopAllSocialMedia();
+        state.socialOpenReactPost = null;
+      }
       if (viewName !== 'practice-play') {
         state.ppFormulaOpen = false;
         const fd = document.getElementById('ppFormulaDrawer');
@@ -8790,16 +9297,21 @@
       if (viewName === 'practice-setup') renderPracticeSetup();
       if (viewName === 'exam-hub') renderExamHub();
       if (viewName === 'library') renderLibrary();
+      if (viewName === 'social') renderSocialModal();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       refreshIcons();
     }
 
     function openModal(id) {
+      if (id === 'socialFeedModal') {
+        document.getElementById('mobileMenuDrawer').classList.add('hidden');
+        switchView('social');
+        return;
+      }
       const m = document.getElementById(id);
       if (!m) return;
       m.classList.remove('hidden');
       document.getElementById('mobileMenuDrawer').classList.add('hidden');
-      if (id === 'socialFeedModal') renderSocialModal();
       if (id === 'poemsModal') renderPoemsModal();
       if (id === 'teacherModal') renderTeacherModal();
       refreshIcons();
@@ -11627,58 +12139,551 @@
     }
 
     // ==================== 20. SOCIAL FEED, POEMS & TEACHER MODALS ====================
+    function getSocialApi() {
+      return window.__DTTT_SOCIAL || {
+        REACTIONS: [], CATEGORIES: [], STATUS_BGS: [], EMOJIS: [], MUSIC_TRACKS: [],
+        SocialMediaDB: { saveBlob: async () => {}, getBlobUrl: async () => '', getCachedUrl: () => '', deleteBlob: async () => {} },
+        SocialMusicPlayer: { stop: () => {}, playPreset: () => false, playCustomUrl: () => false, getActiveKey: () => null, isPlaying: () => false },
+        compressImageFile: async f => f
+      };
+    }
+    function getSocialActor() {
+      if (state.teacher.unlocked) {
+        return { name: 'Thầy Chinh · GVCN 5A3', key: 'gv__admin', role: 'Giáo viên' };
+      }
+      const nm = (state.student.name || '').trim();
+      const cls = state.student.className || '5A3';
+      if (nm) return { name: `${nm} (${cls})`, key: getStudentKey() || `${normText(nm)}__${normText(cls)}`, role: 'Học sinh' };
+      return { name: `Học sinh (${cls})`, key: 'guest__' + normText(cls), role: 'Học sinh' };
+    }
+    function normalizeSocialPost(p) {
+      if (!p || typeof p !== 'object') return null;
+      const likes = Object.assign({ like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 }, p.likes || {});
+      const userReactions = (p.userReactions && typeof p.userReactions === 'object') ? p.userReactions : {};
+      const comments = Array.isArray(p.comments) ? p.comments.map((c, idx) => ({
+        id: c.id || `c_${p.id}_${idx}`,
+        author: c.author || 'Học sinh',
+        authorKey: c.authorKey || '',
+        time: c.time || '',
+        text: c.text || '',
+        likes: Number(c.likes) || 0,
+        userLikes: Array.isArray(c.userLikes) ? c.userLikes : [],
+        replies: Array.isArray(c.replies) ? c.replies.map((rp, rIdx) => ({
+          id: rp.id || `r_${p.id}_${idx}_${rIdx}`,
+          author: rp.author || 'Học sinh',
+          authorKey: rp.authorKey || '',
+          time: rp.time || '',
+          text: rp.text || ''
+        })) : []
+      })) : [];
+      return {
+        id: p.id || `post_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        author: p.author || 'Học sinh TH Văn Phú',
+        authorKey: p.authorKey || '',
+        role: p.role || 'Học sinh',
+        time: p.time || nowLabel(),
+        category: p.category || p.badge || 'Chia sẻ',
+        badge: p.badge || p.category || 'Chia sẻ',
+        bg: p.bg || 'none',
+        text: p.text || '',
+        images: Array.isArray(p.images) ? p.images : [],
+        video: p.video || null,
+        music: p.music || null,
+        likes,
+        userReactions,
+        comments
+      };
+    }
+    function stopAllSocialMedia() {
+      getSocialApi().SocialMusicPlayer.stop();
+      const root = document.getElementById('view-social');
+      if (root && root.querySelectorAll) {
+        root.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+      }
+      syncMusicPlayingUI();
+    }
+    function syncMusicPlayingUI() {
+      const api = getSocialApi();
+      const act = api.SocialMusicPlayer.getActiveKey();
+      document.querySelectorAll('[data-play-music]').forEach(btn => {
+        const playing = act === 'post:' + btn.dataset.playMusic;
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        const ic = btn.querySelector('.m-play-icon');
+        if (ic) ic.textContent = playing ? '⏸' : '▶';
+        const bar = btn.closest('.social-music-bar');
+        if (bar) {
+          const disc = bar.querySelector('.social-disc');
+          const eq = bar.querySelector('.social-eq');
+          if (disc) disc.classList.toggle('vinyl-spin', playing);
+          if (eq) eq.classList.toggle('hidden', !playing);
+        }
+      });
+      document.querySelectorAll('[data-preview-track]').forEach(btn => {
+        const playing = act === 'preview:' + btn.dataset.previewTrack;
+        btn.textContent = playing ? '⏸' : '▶';
+      });
+    }
+    function openSocialLightbox(url) {
+      if (!url) return;
+      const lb = document.getElementById('socialLightbox');
+      const img = document.getElementById('socialLightboxImg');
+      if (img) img.src = url;
+      if (lb) lb.classList.remove('hidden');
+      refreshIcons();
+    }
+    function closeSocialLightbox() {
+      const lb = document.getElementById('socialLightbox');
+      const img = document.getElementById('socialLightboxImg');
+      if (lb) lb.classList.add('hidden');
+      if (img) img.src = '';
+    }
+    function hydrateSocialMedia() {
+      const { SocialMediaDB } = getSocialApi();
+      document.querySelectorAll('[data-media-img]').forEach(img => {
+        const mid = img.dataset.mediaImg;
+        const cached = SocialMediaDB.getCachedUrl(mid);
+        if (cached) { if (img.src !== cached) img.src = cached; return; }
+        SocialMediaDB.getBlobUrl(mid).then(url => {
+          if (url && document.body.contains(img)) img.src = url;
+        });
+      });
+      document.querySelectorAll('[data-media-vid]').forEach(vid => {
+        const mid = vid.dataset.mediaVid;
+        const cached = SocialMediaDB.getCachedUrl(mid);
+        if (cached) { if (vid.src !== cached) vid.src = cached; return; }
+        SocialMediaDB.getBlobUrl(mid).then(url => {
+          if (url && document.body.contains(vid)) vid.src = url;
+        });
+      });
+    }
+    function totalReactions(p) {
+      return Object.values(p.likes || {}).reduce((s, n) => s + (Number(n) || 0), 0);
+    }
+    function totalComments(p) {
+      return (p.comments || []).reduce((s, c) => s + 1 + ((c.replies && c.replies.length) || 0), 0);
+    }
+    function renderSocialComposer() {
+      const api = getSocialApi();
+      const actor = getSocialActor();
+      const d = state.socialDraft;
+
+      const av = document.getElementById('socialComposerAvatar');
+      const au = document.getElementById('socialComposerAuthor');
+      if (av) {
+        av.textContent = actor.name.charAt(0).toUpperCase();
+        av.className = `w-9 h-9 rounded-full ${actor.role === 'Giáo viên' ? 'bg-brand-600' : 'bg-[#1877f2]'} text-white font-black flex items-center justify-center text-sm shrink-0`;
+      }
+      if (au) au.textContent = actor.name;
+
+      // Profile sidebar
+      const prof = document.getElementById('socialProfileSummary');
+      if (prof) {
+        prof.innerHTML = `Đang đăng/bình luận với tên: <strong class="text-slate-900">${esc(actor.name)}</strong>${actor.role === 'Giáo viên' ? ' <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">GV</span>' : ''}`;
+      }
+      const qCls = document.getElementById('socialQuickClass');
+      if (qCls && state.student.className) qCls.value = state.student.className;
+
+      // Category pills
+      const cats = state.teacher.unlocked ? [{ id: 'Thông báo', icon: '📢' }, ...api.CATEGORIES] : api.CATEGORIES;
+      const catEl = document.getElementById('socialCatPicker');
+      if (catEl) {
+        catEl.innerHTML = cats.map(c => {
+          const act = d.category === c.id;
+          return `<button type="button" data-draft-cat="${esc(c.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold border transition ${act ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${c.icon} ${esc(c.id)}</button>`;
+        }).join('');
+      }
+
+      // Colored status background preview
+      const wrap = document.getElementById('socialInputWrap');
+      const ta = document.getElementById('socialPostInput');
+      const hasMedia = d.images.length > 0 || !!d.video;
+      const bgObj = (!hasMedia && d.bg !== 'none') ? (api.STATUS_BGS.find(b => b.id === d.bg) || api.STATUS_BGS[0]) : api.STATUS_BGS[0];
+      if (wrap && ta) {
+        if (bgObj.id !== 'none') {
+          wrap.className = `rounded-2xl transition overflow-hidden min-h-[150px] flex items-center justify-center p-4 ${bgObj.cls}`;
+          ta.className = 'w-full bg-transparent text-center text-lg sm:text-xl font-black text-white placeholder-white/80 focus:outline-none resize-none';
+        } else {
+          wrap.className = 'rounded-2xl bg-slate-100 transition overflow-hidden';
+          ta.className = 'w-full bg-transparent px-3.5 py-3 text-sm text-slate-800 placeholder-slate-500 focus:outline-none resize-none';
+        }
+      }
+
+      // Pending media preview
+      const mp = document.getElementById('socialMediaPreview');
+      if (mp) {
+        if (d.images.length) {
+          mp.classList.remove('hidden');
+          mp.innerHTML = `<div class="grid ${d.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2">${d.images.map((im, i) => `
+            <div class="relative rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+              <img src="${esc(im.url)}" alt="Ảnh đính kèm ${i + 1}" class="w-full h-40 object-cover">
+              <button type="button" data-rm-draft-img="${i}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/75 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center" aria-label="Bỏ ảnh">×</button>
+            </div>
+          `).join('')}</div>`;
+        } else if (d.video) {
+          mp.classList.remove('hidden');
+          mp.innerHTML = `<div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+            <video src="${esc(d.video.url)}" controls playsinline muted class="w-full max-h-64 object-contain"></video>
+            <button type="button" id="btnRmDraftVid" class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-900/80 hover:bg-rose-600 text-white text-xs font-bold">× Bỏ video</button>
+          </div>`;
+        } else {
+          mp.classList.add('hidden');
+          mp.innerHTML = '';
+        }
+      }
+
+      // Selected music chip
+      const mc = document.getElementById('socialMusicChip');
+      if (mc) {
+        if (d.music) {
+          mc.classList.remove('hidden');
+          mc.innerHTML = `<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold max-w-full">
+            <span class="text-pink-400">🎵</span>
+            <span class="truncate">Nhạc nền: ${esc(d.music.title)}</span>
+            <button type="button" id="btnRmDraftMusic" class="text-slate-300 hover:text-rose-400 font-black ml-1" aria-label="Bỏ nhạc">×</button>
+          </div>`;
+        } else {
+          mc.classList.add('hidden');
+          mc.innerHTML = '';
+        }
+      }
+
+      // Collapsible panels
+      const bgP = document.getElementById('socialBgPicker');
+      const emP = document.getElementById('socialEmojiPicker');
+      const muP = document.getElementById('socialMusicPicker');
+      if (bgP) bgP.classList.toggle('hidden', state.socialOpenPanel !== 'bg');
+      if (emP) emP.classList.toggle('hidden', state.socialOpenPanel !== 'emoji');
+      if (muP) muP.classList.toggle('hidden', state.socialOpenPanel !== 'music');
+
+      const sw = document.getElementById('socialBgSwatches');
+      if (sw) {
+        sw.innerHTML = api.STATUS_BGS.map(b => `
+          <button type="button" data-draft-bg="${b.id}" title="${esc(b.label)}" aria-label="${esc(b.label)}" class="w-8 h-8 rounded-xl ${b.swatch} transition ${d.bg === b.id ? 'ring-2 ring-offset-2 ring-blue-600 scale-105' : 'hover:scale-105'}"></button>
+        `).join('');
+      }
+      const eg = document.getElementById('socialEmojiGrid');
+      if (eg) {
+        eg.innerHTML = api.EMOJIS.map(em => `<button type="button" data-draft-emoji="${em}" class="w-8 h-8 rounded-lg hover:bg-white text-lg transition flex items-center justify-center">${em}</button>`).join('');
+      }
+      const mg = document.getElementById('socialMusicTracksGrid');
+      if (mg) {
+        mg.innerHTML = api.MUSIC_TRACKS.map(t => {
+          const picked = d.music && d.music.type === 'preset' && d.music.trackId === t.id;
+          return `<div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border transition ${picked ? 'bg-pink-600/30 border-pink-400' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" data-preview-track="${t.id}" class="w-7 h-7 rounded-full bg-white/15 hover:bg-pink-500 text-white text-xs font-bold shrink-0 flex items-center justify-center" aria-label="Nghe thử ${esc(t.title)}">▶</button>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${t.emoji} ${esc(t.title)}</div>
+                <div class="text-[10px] text-slate-300 truncate">${esc(t.mood)}</div>
+              </div>
+            </div>
+            <button type="button" data-pick-track="${t.id}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold shrink-0 ${picked ? 'bg-pink-500 text-white' : 'bg-white text-slate-900 hover:bg-pink-100'}">${picked ? 'Đã chọn' : 'Chọn'}</button>
+          </div>`;
+        }).join('');
+      }
+      const sm = document.getElementById('socialSidebarMusic');
+      if (sm) {
+        sm.innerHTML = api.MUSIC_TRACKS.map(t => `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" data-preview-track="${t.id}" class="w-6 h-6 rounded-full bg-gradient-to-br ${t.color} text-white text-[10px] font-bold shrink-0 flex items-center justify-center" aria-label="Nghe thử ${esc(t.title)}">▶</button>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold truncate">${t.emoji} ${esc(t.title)}</div>
+                <div class="text-[10px] text-slate-400 truncate">${esc(t.mood)}</div>
+              </div>
+            </div>
+            <button type="button" data-use-track="${t.id}" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-pink-500 text-[10px] font-bold shrink-0 transition">Dùng</button>
+          </div>
+        `).join('');
+      }
+      syncMusicPlayingUI();
+    }
+
     function renderSocialModal() {
+      state.socialPosts = state.socialPosts.map(normalizeSocialPost).filter(Boolean);
+      const api = getSocialApi();
+      const actor = getSocialActor();
+
       document.querySelectorAll('.social-tab-btn').forEach(btn => {
         btn.classList.toggle('bg-white/25', btn.dataset.socialTab === state.socialTab);
       });
-      document.getElementById('socialFeedPane').classList.toggle('hidden', state.socialTab !== 'feed');
-      document.getElementById('socialRankPane').classList.toggle('hidden', state.socialTab !== 'rank');
+      const feedPane = document.getElementById('socialFeedPane');
+      const rankPane = document.getElementById('socialRankPane');
+      if (feedPane) feedPane.classList.toggle('hidden', state.socialTab !== 'feed');
+      if (rankPane) rankPane.classList.toggle('hidden', state.socialTab !== 'rank');
+
+      renderSocialComposer();
+
+      // Filter pills
+      const filters = [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'img', label: '🖼️ Ảnh' },
+        { id: 'vid', label: '🎬 Video' },
+        { id: 'music', label: '🎵 Có nhạc' },
+        { id: 'Học tập', label: '📚 Học tập' },
+        { id: 'Thành tích', label: '🏆 Thành tích' },
+        { id: 'Hỏi bài', label: '❓ Hỏi bài' },
+        { id: 'Vui vẻ', label: '😄 Vui vẻ' }
+      ];
+      const fBar = document.getElementById('socialFilterBar');
+      if (fBar) {
+        fBar.innerHTML = filters.map(f => {
+          const act = state.socialFilter === f.id;
+          return `<button type="button" data-social-filter="${esc(f.id)}" class="px-2.5 py-1 rounded-full text-xs font-bold transition ${act ? 'bg-[#1877f2] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${f.label}</button>`;
+        }).join('');
+      }
+      const sortSel = document.getElementById('socialSortSelect');
+      if (sortSel) sortSel.value = state.socialSort || 'new';
+
+      let posts = state.socialPosts.filter(p => {
+        const fl = state.socialFilter || 'all';
+        if (fl === 'all') return true;
+        if (fl === 'img') return p.images && p.images.length > 0;
+        if (fl === 'vid') return !!p.video;
+        if (fl === 'music') return !!p.music;
+        return (p.category || p.badge) === fl || (fl === 'Thành tích' && (p.badge === 'Thành tích mới' || p.category === 'Thành tích'));
+      });
+      if (state.socialSort === 'popular') {
+        posts = posts.slice().sort((a, b) => (totalReactions(b) + totalComments(b) * 2) - (totalReactions(a) + totalComments(a) * 2));
+      }
 
       const list = document.getElementById('socialPostsList');
-      list.innerHTML = state.socialPosts.map(p => `
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-full ${p.role === 'Giáo viên' ? 'bg-brand-600' : 'bg-blue-600'} text-white font-black flex items-center justify-center text-sm">${esc(p.author.charAt(0).toUpperCase())}</div>
-              <div class="leading-tight">
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900">${esc(p.author)}</div>
-                <div class="text-[11px] text-slate-500">${esc(p.time)}</div>
-              </div>
-            </div>
-            ${p.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">${esc(p.badge)}</span>` : ''}
-          </div>
-          <div class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${esc(p.text)}</div>
-          <div class="flex items-center gap-2 pt-2 border-t border-slate-100 text-xs">
-            <button type="button" data-react="${p.id}:like" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 font-bold">👍 ${p.likes.like}</button>
-            <button type="button" data-react="${p.id}:love" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 font-bold">❤️ ${p.likes.love}</button>
-            <button type="button" data-react="${p.id}:wow" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 font-bold">🎉 ${p.likes.wow}</button>
-          </div>
-          ${p.comments.length ? `<div class="space-y-1.5 pl-3 border-l-2 border-slate-200">${p.comments.map(c => `<div class="text-xs bg-slate-50 rounded-lg px-2.5 py-1.5"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join('')}</div>` : ''}
-          <div class="flex gap-1.5">
-            <input type="text" id="cmt_${p.id}" placeholder="Viết bình luận động viên..." class="flex-1 bg-slate-100 rounded-full px-3 py-1.5 text-xs focus:outline-none focus:bg-white focus:ring-1 focus:ring-blue-500">
-            <button type="button" data-add-cmt="${p.id}" class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-bold">Gửi</button>
-          </div>
-        </div>
-      `).join('');
+      if (list) {
+        if (!posts.length) {
+          list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Chưa có bài viết nào trong mục này. Hãy là người đầu tiên đăng bài chia sẻ với cả lớp nhé!</div>';
+        } else {
+          list.innerHTML = posts.map(p => {
+            const hasMedia = (p.images && p.images.length > 0) || !!p.video;
+            const bgObj = (!hasMedia && p.bg && p.bg !== 'none') ? api.STATUS_BGS.find(b => b.id === p.bg) : null;
+            const canDel = state.teacher.unlocked || (p.authorKey && p.authorKey === actor.key && !p.id.startsWith('post_init_'));
+            const myReact = p.userReactions[actor.key] || '';
+            const myReactObj = api.REACTIONS.find(r => r.key === myReact);
+            const totR = totalReactions(p);
+            const totC = totalComments(p);
+            const topReacts = api.REACTIONS
+              .filter(r => (p.likes[r.key] || 0) > 0)
+              .sort((a, b) => (p.likes[b.key] || 0) - (p.likes[a.key] || 0))
+              .slice(0, 3);
+            const trayOpen = state.socialOpenReactPost === p.id;
+            const isPlaying = api.SocialMusicPlayer.isPlaying('post:' + p.id);
 
-      const rank = document.getElementById('socialRankPane');
-      if (state.submissions.length === 0) {
-        rank.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">Chưa có bài nộp nào trên thiết bị này. Hoàn thành một lượt ôn tập hoặc thi thử để ghi tên lên bảng xếp hạng!</div>';
-      } else {
-        const sorted = [...state.submissions].sort((a, b) => b.score10 - a.score10).slice(0, 10);
-        rank.innerHTML = `<h4 class="font-extrabold text-sm text-slate-900 mb-3">🏆 Top điểm cao trên thiết bị này</h4>
-          <table class="w-full text-xs text-left">
-            <thead class="bg-slate-100 font-bold"><tr><th class="px-3 py-2">#</th><th class="px-3 py-2">Họ tên</th><th class="px-3 py-2">Lớp</th><th class="px-3 py-2">Bài làm</th><th class="px-3 py-2 text-center">Điểm</th></tr></thead>
-            <tbody class="divide-y divide-slate-100">${sorted.map((s, i) => `<tr>
-              <td class="px-3 py-2 font-black">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
-              <td class="px-3 py-2 font-bold">${esc(s.name)}</td>
-              <td class="px-3 py-2">${esc(s.className)}</td>
-              <td class="px-3 py-2">${esc(s.title)}</td>
-              <td class="px-3 py-2 text-center font-black text-brand-700">${fmtVN(s.score10)}</td>
-            </tr>`).join('')}</tbody>
-          </table>`;
+            let mediaHtml = '';
+            if (p.images && p.images.length > 0) {
+              const gCls = p.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
+              const hCls = p.images.length === 1 ? 'max-h-[420px] object-contain bg-slate-950' : 'h-48 sm:h-56 object-cover';
+              mediaHtml = `<div class="grid ${gCls} gap-1.5 rounded-2xl overflow-hidden">${p.images.map((mid, i) => `
+                <button type="button" data-zoom-img="${esc(mid)}" class="block w-full overflow-hidden bg-slate-100 focus:outline-none ${p.images.length === 3 && i === 0 ? 'col-span-2' : ''}">
+                  <img data-media-img="${esc(mid)}" src="${esc(api.SocialMediaDB.getCachedUrl(mid) || '')}" alt="Ảnh bài viết" class="w-full ${hCls} hover:opacity-95 transition">
+                </button>
+              `).join('')}</div>`;
+            } else if (p.video && p.video.id) {
+              mediaHtml = `<div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+                <video data-media-vid="${esc(p.video.id)}" src="${esc(api.SocialMediaDB.getCachedUrl(p.video.id) || '')}" controls playsinline preload="metadata" class="w-full max-h-[440px] object-contain"></video>
+              </div>`;
+            }
+
+            let musicHtml = '';
+            if (p.music) {
+              const tObj = p.music.type === 'preset' ? api.MUSIC_TRACKS.find(t => t.id === p.music.trackId) : null;
+              const grad = tObj ? tObj.color : 'from-pink-500 to-rose-600';
+              musicHtml = `<div class="social-music-bar bg-slate-900 text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" data-play-music="${esc(p.id)}" aria-pressed="${isPlaying ? 'true' : 'false'}" class="w-8 h-8 rounded-full bg-gradient-to-br ${grad} text-white font-bold text-xs shrink-0 flex items-center justify-center shadow hover:scale-105 transition" aria-label="Phát hoặc dừng nhạc nền">
+                    <span class="m-play-icon">${isPlaying ? '⏸' : '▶'}</span>
+                  </button>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold truncate">🎵 ${esc(p.music.title)}</div>
+                    <div class="text-[10px] text-slate-300 truncate">${p.music.type === 'preset' ? (tObj ? esc(tObj.mood) : 'Nhạc nền vui học') : 'Nhạc tải từ thiết bị'}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="social-eq flex items-end gap-0.5 h-3 ${isPlaying ? '' : 'hidden'}" aria-hidden="true">
+                    <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                  </div>
+                  <div class="social-disc w-8 h-8 rounded-full bg-gradient-to-br ${grad} border-2 border-slate-700 flex items-center justify-center text-xs shadow ${isPlaying ? 'vinyl-spin' : ''}" aria-hidden="true">💿</div>
+                </div>
+              </div>`;
+            }
+
+            const bodyHtml = bgObj
+              ? `<div class="rounded-2xl ${bgObj.cls} min-h-[170px] px-5 py-8 flex items-center justify-center text-center text-lg sm:text-xl font-black leading-snug whitespace-pre-line shadow-inner">${esc(p.text)}</div>`
+              : (p.text ? `<div class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${esc(p.text)}</div>` : '');
+
+            const cmtsHtml = p.comments.length ? `<div class="space-y-2 pt-1">${p.comments.map(c => {
+              const cLiked = c.userLikes.includes(actor.key);
+              const cCanDel = state.teacher.unlocked || (c.authorKey && c.authorKey === actor.key);
+              const replying = state.socialReplyTo && state.socialReplyTo.postId === p.id && state.socialReplyTo.cmtId === c.id;
+              return `<div class="flex items-start gap-2">
+                <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${esc(c.author.charAt(0).toUpperCase())}</div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="bg-slate-100 rounded-2xl px-3 py-1.5 inline-block max-w-full">
+                    <div class="text-[11px] font-extrabold text-slate-900">${esc(c.author)}</div>
+                    <div class="text-xs text-slate-800 whitespace-pre-line break-words">${esc(c.text)}</div>
+                  </div>
+                  <div class="flex items-center gap-3 px-2 text-[11px] font-bold text-slate-500">
+                    ${c.time ? `<span class="font-normal text-[10px]">${esc(c.time)}</span>` : ''}
+                    <button type="button" data-like-cmt="${esc(p.id)}:${esc(c.id)}" class="${cLiked ? 'text-rose-600' : 'hover:text-rose-600'}">${cLiked ? '❤️' : 'Thích'}${c.likes > 0 ? ' ' + c.likes : ''}</button>
+                    <button type="button" data-reply-cmt="${esc(p.id)}:${esc(c.id)}" class="hover:text-blue-600">Trả lời</button>
+                    ${cCanDel ? `<button type="button" data-del-cmt="${esc(p.id)}:${esc(c.id)}" class="hover:text-rose-600">Xóa</button>` : ''}
+                  </div>
+                  ${c.replies.length ? `<div class="space-y-1.5 pl-3 border-l-2 border-slate-200 mt-1">${c.replies.map(rp => `
+                    <div class="bg-slate-50 rounded-xl px-2.5 py-1.5 text-xs">
+                      <span class="font-extrabold text-slate-900">${esc(rp.author)}:</span> <span class="text-slate-800">${esc(rp.text)}</span>
+                    </div>
+                  `).join('')}</div>` : ''}
+                  ${replying ? `<div class="flex gap-1.5 pt-1">
+                    <input type="text" id="rpl_${esc(c.id)}" placeholder="Trả lời ${esc(c.author)}..." class="flex-1 bg-slate-100 rounded-full px-3 py-1 text-xs focus:outline-none focus:bg-white focus:ring-1 focus:ring-blue-500">
+                    <button type="button" data-send-reply="${esc(p.id)}:${esc(c.id)}" class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold">Gửi</button>
+                  </div>` : ''}
+                </div>
+              </div>`;
+            }).join('')}</div>` : '';
+
+            return `<article class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-full ${p.role === 'Giáo viên' ? 'bg-brand-600' : 'bg-[#1877f2]'} text-white font-black flex items-center justify-center text-sm shrink-0">${esc(p.author.charAt(0).toUpperCase())}</div>
+                  <div class="leading-tight min-w-0">
+                    <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate flex items-center gap-1.5">
+                      <span>${esc(p.author)}</span>
+                      ${p.role === 'Giáo viên' ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0">GV</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-slate-500">${esc(p.time)}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">${esc(p.category || p.badge)}</span>
+                  ${canDel ? `<button type="button" data-del-post="${esc(p.id)}" class="p-1 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="Xóa bài viết" aria-label="Xóa bài viết">🗑️</button>` : ''}
+                </div>
+              </div>
+
+              ${bodyHtml}
+              ${mediaHtml}
+              ${musicHtml}
+
+              ${(totR > 0 || totC > 0) ? `<div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+                <div class="flex items-center gap-1">${topReacts.map(r => `<span>${r.emoji}</span>`).join('')} ${totR > 0 ? `<span class="font-bold text-slate-700">${totR}</span>` : ''}</div>
+                <div>${totC > 0 ? `${totC} bình luận` : ''}</div>
+              </div>` : ''}
+
+              <div class="relative grid grid-cols-3 gap-1 pt-2 border-t border-slate-100 text-xs">
+                <div class="relative">
+                  <button type="button" data-toggle-react-tray="${esc(p.id)}" class="w-full py-1.5 rounded-xl hover:bg-slate-100 font-extrabold transition flex items-center justify-center gap-1 ${myReactObj ? myReactObj.color : 'text-slate-600'}">
+                    <span>${myReactObj ? myReactObj.emoji : '👍'}</span>
+                    <span>${myReactObj ? myReactObj.label : 'Thích'}</span>
+                  </button>
+                  <div class="${trayOpen ? 'flex' : 'hidden'} absolute bottom-full left-0 mb-1.5 bg-white border border-slate-200 rounded-full shadow-xl px-2 py-1 items-center gap-1 z-20">
+                    ${api.REACTIONS.map(r => `<button type="button" data-react="${esc(p.id)}:${r.key}" title="${esc(r.label)}" aria-label="${esc(r.label)}" class="react-emoji-btn w-8 h-8 rounded-full flex items-center justify-center text-xl ${myReact === r.key ? 'bg-blue-50 ring-2 ring-blue-400' : ''}">${r.emoji}</button>`).join('')}
+                  </div>
+                </div>
+                <button type="button" data-focus-cmt="${esc(p.id)}" class="w-full py-1.5 rounded-xl hover:bg-slate-100 text-slate-600 font-bold transition flex items-center justify-center gap-1">
+                  💬 <span>Bình luận</span>
+                </button>
+                <button type="button" data-copy-post="${esc(p.id)}" class="w-full py-1.5 rounded-xl hover:bg-slate-100 text-slate-600 font-bold transition flex items-center justify-center gap-1">
+                  📋 <span>Sao chép</span>
+                </button>
+              </div>
+
+              ${cmtsHtml}
+
+              <div class="flex items-center gap-1.5 pt-1">
+                <input type="text" id="cmt_${esc(p.id)}" data-cmt-input="${esc(p.id)}" placeholder="Viết bình luận động viên bạn..." class="flex-1 bg-slate-100 rounded-full px-3.5 py-2 text-xs focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500/30">
+                <button type="button" data-quick-cmt="${esc(p.id)}:👏" class="hidden sm:flex w-7 h-7 rounded-full hover:bg-slate-100 items-center justify-center text-sm" title="Gửi 👏">👏</button>
+                <button type="button" data-quick-cmt="${esc(p.id)}:❤️" class="hidden sm:flex w-7 h-7 rounded-full hover:bg-slate-100 items-center justify-center text-sm" title="Gửi ❤️">❤️</button>
+                <button type="button" data-add-cmt="${esc(p.id)}" class="px-3.5 py-2 rounded-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold transition shrink-0">Gửi</button>
+              </div>
+            </article>`;
+          }).join('');
+        }
       }
-      document.getElementById('socialBadge').textContent = String(state.socialPosts.length);
+
+      if (rankPane) {
+        if (state.submissions.length === 0) {
+          rankPane.innerHTML = '<div class="text-center py-8 text-xs text-slate-500">Chưa có bài nộp nào trên thiết bị này. Hoàn thành một lượt ôn tập hoặc thi thử để ghi tên lên bảng xếp hạng!</div>';
+        } else {
+          const sorted = [...state.submissions].sort((a, b) => b.score10 - a.score10).slice(0, 10);
+          rankPane.innerHTML = `<h4 class="font-extrabold text-sm text-slate-900 mb-3">🏆 Top điểm cao trên thiết bị này</h4>
+            <div class="overflow-x-auto"><table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 font-bold"><tr><th class="px-3 py-2">#</th><th class="px-3 py-2">Họ tên</th><th class="px-3 py-2">Lớp</th><th class="px-3 py-2">Bài làm</th><th class="px-3 py-2 text-center">Điểm</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${sorted.map((s, i) => `<tr>
+                <td class="px-3 py-2 font-black">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+                <td class="px-3 py-2 font-bold">${esc(s.name)}</td>
+                <td class="px-3 py-2">${esc(s.className)}</td>
+                <td class="px-3 py-2">${esc(s.title)}</td>
+                <td class="px-3 py-2 text-center font-black text-brand-700">${fmtVN(s.score10)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        }
+      }
+      const sb = document.getElementById('socialBadge');
+      if (sb) sb.textContent = String(state.socialPosts.length);
+      hydrateSocialMedia();
+      refreshIcons();
+    }
+
+    async function publishSocialPost() {
+      const api = getSocialApi();
+      const inp = document.getElementById('socialPostInput');
+      const txt = inp ? inp.value.trim() : '';
+      const d = state.socialDraft;
+      if (!txt && !d.images.length && !d.video) {
+        showToast('Em hãy viết nội dung hoặc chọn ảnh/video trước khi đăng nhé!', 'warn');
+        return;
+      }
+      const actor = getSocialActor();
+      const pid = `post_${Date.now()}`;
+      const savedImgIds = [];
+      for (let i = 0; i < d.images.length; i++) {
+        const mid = `img_${pid}_${i}`;
+        await api.SocialMediaDB.saveBlob(mid, d.images[i].blob);
+        savedImgIds.push(mid);
+      }
+      let savedVid = null;
+      if (d.video && d.video.blob) {
+        const vid = `vid_${pid}`;
+        await api.SocialMediaDB.saveBlob(vid, d.video.blob);
+        savedVid = { id: vid, name: d.video.name || 'video.mp4' };
+      }
+      let savedMusic = null;
+      if (d.music) {
+        if (d.music.type === 'preset') {
+          savedMusic = { type: 'preset', trackId: d.music.trackId, title: d.music.title };
+        } else if (d.music.blob) {
+          const aid = `aud_${pid}`;
+          await api.SocialMediaDB.saveBlob(aid, d.music.blob);
+          savedMusic = { type: 'custom', audioId: aid, title: d.music.title };
+        }
+      }
+      state.socialPosts.unshift(normalizeSocialPost({
+        id: pid,
+        author: actor.name,
+        authorKey: actor.key,
+        role: actor.role,
+        time: nowLabel(),
+        category: (d.category === 'Thông báo' && !state.teacher.unlocked) ? 'Chia sẻ' : (d.category || 'Chia sẻ'),
+        badge: (d.category === 'Thông báo' && !state.teacher.unlocked) ? 'Chia sẻ' : (d.category || 'Chia sẻ'),
+        bg: (savedImgIds.length || savedVid) ? 'none' : (d.bg || 'none'),
+        text: txt,
+        images: savedImgIds,
+        video: savedVid,
+        music: savedMusic,
+        likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
+        userReactions: {},
+        comments: []
+      }));
+      try {
+        d.images.forEach(im => { if (im && im.url) URL.revokeObjectURL(im.url); });
+        if (d.video && d.video.url) URL.revokeObjectURL(d.video.url);
+      } catch (e) {}
+      if (inp) inp.value = '';
+      state.socialDraft = { category: d.category || 'Chia sẻ', bg: 'none', images: [], video: null, music: null };
+      state.socialOpenPanel = null;
+      state.socialFilter = 'all';
+      state.socialTab = 'feed';
+      api.SocialMusicPlayer.stop();
+      savePersistedState();
+      renderSocialModal();
+      showToast('Đã đăng bài lên Góc Giao lưu!', 'success');
     }
 
     function renderPoemsModal() {
@@ -12268,21 +13273,194 @@
         if (typeof cb === 'function') cb();
       });
 
-      // Social post create
-      document.getElementById('btnCreateSocialPost').addEventListener('click', () => {
-        const inp = document.getElementById('socialPostInput');
-        const txt = inp.value.trim();
-        if (!txt) { showToast('Em hãy viết nội dung trước khi đăng nhé!', 'warn'); return; }
-        state.socialPosts.unshift({
-          id: `post_${Date.now()}`,
-          author: state.student.name ? `${state.student.name} (${state.student.className})` : 'Học sinh TH Văn Phú',
-          role: 'Học sinh', time: nowLabel(), badge: 'Chia sẻ', text: txt,
-          likes: { like: 0, love: 0, wow: 0 }, comments: []
+      // Social studio: create, media upload, pickers, sort, quick switcher, lightbox
+      const btnPost = document.getElementById('btnCreateSocialPost');
+      if (btnPost) btnPost.addEventListener('click', () => { publishSocialPost(); });
+
+      const revokeSafe = url => { try { if (url) URL.revokeObjectURL(url); } catch (e) {} };
+      const imgInp = document.getElementById('socialImgInput');
+      if (imgInp) imgInp.addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []).filter(f => f && (!f.type || f.type.startsWith('image/')));
+        e.target.value = '';
+        if (!files.length) return;
+        const api = getSocialApi();
+        const d = state.socialDraft;
+        const remain = 4 - d.images.length;
+        if (remain <= 0) { showToast('Mỗi bài viết chỉ đính kèm tối đa 4 ảnh nhé!', 'warn'); return; }
+        if (files.length > remain) showToast('Chỉ chọn tối đa 4 ảnh cho mỗi bài viết nhé!', 'warn');
+        const take = files.slice(0, remain);
+        if (d.video) { revokeSafe(d.video.url); d.video = null; }
+        d.bg = 'none';
+        if (state.socialOpenPanel === 'bg') state.socialOpenPanel = null;
+        for (const f of take) {
+          const blob = await api.compressImageFile(f);
+          let url = '';
+          try { url = URL.createObjectURL(blob); } catch (err) {}
+          d.images.push({ blob, url });
+        }
+        renderSocialComposer();
+      });
+
+      const vidInp = document.getElementById('socialVidInput');
+      if (vidInp) vidInp.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        if (f.size > 25 * 1024 * 1024) {
+          showToast('Video vượt quá 25 MB, em hãy chọn video ngắn hơn nhé!', 'warn');
+          return;
+        }
+        const d = state.socialDraft;
+        d.images.forEach(im => revokeSafe(im && im.url));
+        d.images = [];
+        if (d.video) revokeSafe(d.video.url);
+        d.bg = 'none';
+        if (state.socialOpenPanel === 'bg') state.socialOpenPanel = null;
+        let url = '';
+        try { url = URL.createObjectURL(f); } catch (err) {}
+        d.video = { blob: f, url, name: f.name || 'video.mp4' };
+        renderSocialComposer();
+      });
+
+      const audInp = document.getElementById('socialAudioInput');
+      if (audInp) audInp.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        if (f.size > 10 * 1024 * 1024) {
+          showToast('Tệp nhạc vượt quá 10 MB, em hãy chọn tệp nhỏ hơn nhé!', 'warn');
+          return;
+        }
+        const title = (f.name || 'Nhạc tải lên').replace(/\.[^.]+$/, '') || 'Nhạc tải lên';
+        state.socialDraft.music = { type: 'custom', blob: f, title };
+        getSocialApi().SocialMusicPlayer.stop();
+        state.socialOpenPanel = null;
+        renderSocialComposer();
+        showToast(`Đã chèn nhạc nền: ${title}`, 'success');
+      });
+
+      const btnBg = document.getElementById('btnSocialToggleBg');
+      if (btnBg) btnBg.addEventListener('click', () => {
+        const d = state.socialDraft;
+        if (d.images.length || d.video) {
+          showToast('Hãy bỏ ảnh hoặc video trước để dùng nền màu cho status nhé!', 'info');
+          return;
+        }
+        state.socialOpenPanel = state.socialOpenPanel === 'bg' ? null : 'bg';
+        renderSocialComposer();
+      });
+      const btnMu = document.getElementById('btnSocialToggleMusic');
+      if (btnMu) btnMu.addEventListener('click', () => {
+        state.socialOpenPanel = state.socialOpenPanel === 'music' ? null : 'music';
+        renderSocialComposer();
+      });
+      const btnEm = document.getElementById('btnSocialToggleEmoji');
+      if (btnEm) btnEm.addEventListener('click', () => {
+        state.socialOpenPanel = state.socialOpenPanel === 'emoji' ? null : 'emoji';
+        renderSocialComposer();
+      });
+      const sortSel = document.getElementById('socialSortSelect');
+      if (sortSel) sortSel.addEventListener('change', e => {
+        state.socialSort = e.target.value || 'new';
+        renderSocialModal();
+      });
+
+      const doQuickSwitchUser = () => {
+        const qName = document.getElementById('socialQuickName');
+        const qCls = document.getElementById('socialQuickClass');
+        const nm = qName ? qName.value.trim() : '';
+        if (nm.length < 2) {
+          showToast('Em hãy nhập họ tên từ 2 ký tự trở lên nhé!', 'warn');
+          if (qName) qName.focus();
+          return;
+        }
+        const cls = (qCls && qCls.value) || state.student.className || '5A3';
+        state.student.name = nm;
+        state.student.grade = 5;
+        state.student.className = cls;
+        state.previewSession = false;
+        if (state.teacher.unlocked) { state.teacher.unlocked = false; if (state.socialDraft && state.socialDraft.category === 'Thông báo') state.socialDraft.category = 'Chia sẻ'; }
+        const mainName = document.getElementById('inputStudentName');
+        const mainCls = document.getElementById('selectStudentClass');
+        if (mainName) mainName.value = nm;
+        if (mainCls) mainCls.value = cls;
+        if (qName) qName.value = '';
+        state.socialOpenReactPost = null;
+        state.socialReplyTo = null;
+        savePersistedState();
+        updateHomeStats();
+        renderSocialModal();
+        showToast(`Đã chuyển sang tài khoản ${nm} (${cls})!`, 'success');
+      };
+      const btnSw = document.getElementById('btnSocialSwitchUser');
+      if (btnSw) btnSw.addEventListener('click', doQuickSwitchUser);
+      const qNameInp = document.getElementById('socialQuickName');
+      if (qNameInp) qNameInp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); doQuickSwitchUser(); }
+      });
+
+      const btnCloseLb = document.getElementById('btnCloseLightbox');
+      if (btnCloseLb) btnCloseLb.addEventListener('click', closeSocialLightbox);
+
+      const addSocialComment = (pid, rawText) => {
+        const txt = String(rawText || '').trim();
+        if (!txt) return;
+        const p = state.socialPosts.find(x => x.id === pid);
+        if (!p) return;
+        const actor = getSocialActor();
+        if (!Array.isArray(p.comments)) p.comments = [];
+        p.comments.push({
+          id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          author: actor.name,
+          authorKey: actor.key,
+          time: nowLabel(),
+          text: txt,
+          likes: 0,
+          userLikes: [],
+          replies: []
         });
-        inp.value = '';
         savePersistedState();
         renderSocialModal();
-        showToast('Đã đăng bài lên Góc Giao lưu!', 'success');
+      };
+      const sendSocialReply = (pid, cid) => {
+        const inp = document.getElementById(`rpl_${cid}`);
+        const txt = inp ? inp.value.trim() : '';
+        if (!txt) return;
+        const p = state.socialPosts.find(x => x.id === pid);
+        const c = p && (p.comments || []).find(x => x.id === cid);
+        if (!c) return;
+        const actor = getSocialActor();
+        if (!Array.isArray(c.replies)) c.replies = [];
+        c.replies.push({
+          id: `r_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          author: actor.name,
+          authorKey: actor.key,
+          time: nowLabel(),
+          text: txt
+        });
+        state.socialReplyTo = null;
+        savePersistedState();
+        renderSocialModal();
+      };
+      const spList = document.getElementById('socialPostsList');
+      if (spList) spList.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const t = e.target;
+        if (!t) return;
+        if (t.dataset && t.dataset.cmtInput) {
+          e.preventDefault();
+          addSocialComment(t.dataset.cmtInput, t.value);
+          return;
+        }
+        if (t.id && t.id.startsWith('rpl_')) {
+          const btn = t.nextElementSibling;
+          if (btn && btn.dataset && btn.dataset.sendReply) {
+            e.preventDefault();
+            const val = btn.dataset.sendReply;
+            const sep = val.indexOf(':');
+            if (sep > 0) sendSocialReply(val.slice(0, sep), val.slice(sep + 1));
+          }
+        }
       });
 
       // Teacher controls
@@ -12292,6 +13470,7 @@
           state.teacher.unlocked = true;
           renderTeacherModal();
           if (state.view === 'exam-hub') renderExamHub();
+          if (state.view === 'social') renderSocialModal();
           showToast('Đã mở khóa Bảng Điều Hành Giáo Viên!', 'success');
         } else {
           document.getElementById('teacherPinError').classList.remove('hidden');
@@ -12304,8 +13483,10 @@
       });
       document.getElementById('btnTeacherLockOut').addEventListener('click', () => {
         state.teacher.unlocked = false;
+        if (state.socialDraft && state.socialDraft.category === 'Thông báo') state.socialDraft.category = 'Chia sẻ';
         renderTeacherModal();
         if (state.view === 'exam-hub') renderExamHub();
+        if (state.view === 'social') renderSocialModal();
       });
       document.getElementById('btnToggleExamOpen').addEventListener('click', () => {
         state.teacher.examOpen = !state.teacher.examOpen;
@@ -12441,6 +13622,19 @@
 
       // Global click delegation
       document.addEventListener('click', e => {
+        if (state.socialOpenReactPost && e.target && e.target.closest && !e.target.closest('[data-toggle-react-tray]') && !e.target.closest('[data-react]')) {
+          state.socialOpenReactPost = null;
+          const sl = document.getElementById('socialPostsList');
+          if (sl && sl.querySelectorAll) {
+            sl.querySelectorAll('[data-toggle-react-tray]').forEach(b => {
+              const tray = b.nextElementSibling;
+              if (tray && tray.classList && !tray.classList.contains('hidden')) {
+                tray.classList.add('hidden');
+                tray.classList.remove('flex');
+              }
+            });
+          }
+        }
         const navBtn = e.target.closest('[data-nav]');
         if (navBtn) {
           const dest = navBtn.dataset.nav;
@@ -12459,6 +13653,7 @@
         if (closeM) { closeModal(closeM.dataset.closeModal); return; }
         if (e.target.classList.contains('app-modal')) {
           if (e.target.id === 'namePromptModal') state.pendingStartAction = null;
+          if (e.target.id === 'socialLightbox') { closeSocialLightbox(); return; }
           e.target.classList.add('hidden');
           return;
         }
@@ -12647,16 +13842,33 @@
           return;
         }
         if (e.target.closest('#btnShareSocialResult') && state.lastResult) {
-          state.socialPosts.unshift({
+          const actor = getSocialActor();
+          const evalCtx = getResultEvalContext(state.lastResult);
+          const victoryMusic = evalCtx.evalScore10 >= 8
+            ? { type: 'preset', trackId: 'victory', title: 'Giai Điệu Chiến Thắng' }
+            : null;
+          state.socialPosts.unshift(normalizeSocialPost({
             id: `post_${Date.now()}`,
-            author: `${state.student.name || 'Học sinh'} (${state.student.className})`,
-            role: 'Học sinh', time: nowLabel(), badge: 'Thành tích mới',
+            author: actor.name,
+            authorKey: actor.key,
+            role: actor.role,
+            time: nowLabel(),
+            category: 'Thành tích',
+            badge: 'Thành tích mới',
+            bg: 'none',
             text: buildZaloReportText(),
-            likes: { like: 0, love: 0, wow: 0 }, comments: []
-          });
+            images: [],
+            video: null,
+            music: victoryMusic,
+            likes: { like: 0, love: 0, care: 0, haha: 0, wow: 0, clap: 0 },
+            userReactions: {},
+            comments: []
+          }));
+          state.socialFilter = 'all';
+          state.socialTab = 'feed';
           savePersistedState();
-          openModal('socialFeedModal');
-          showToast('Đã chia sẻ thành tích lên Góc Giao lưu!', 'success');
+          switchView('social');
+          showToast(victoryMusic ? 'Đã chia sẻ thành tích kèm nhạc chiến thắng!' : 'Đã chia sẻ thành tích lên Góc Giao lưu!', 'success');
           return;
         }
         const rf = e.target.closest('[data-res-filter]');
@@ -12670,25 +13882,266 @@
         const hf = e.target.closest('[data-hist-filter]');
         if (hf) { state.libHistoryFilter = hf.dataset.histFilter; renderLibrary(); return; }
 
-        // Social tabs, reactions, comments
+        // Social studio tabs, filters, composer pickers, music, reactions, comments
         const st = e.target.closest('[data-social-tab]');
         if (st) { state.socialTab = st.dataset.socialTab; renderSocialModal(); return; }
+        const sf = e.target.closest('[data-social-filter]');
+        if (sf) { state.socialFilter = sf.dataset.socialFilter || 'all'; renderSocialModal(); return; }
+        const dCat = e.target.closest('[data-draft-cat]');
+        if (dCat) { state.socialDraft.category = dCat.dataset.draftCat; renderSocialComposer(); return; }
+        const rmImg = e.target.closest('[data-rm-draft-img]');
+        if (rmImg) {
+          const idx = Number(rmImg.dataset.rmDraftImg);
+          const removed = state.socialDraft.images.splice(idx, 1)[0];
+          revokeSafe(removed && removed.url);
+          renderSocialComposer();
+          return;
+        }
+        if (e.target.closest('#btnRmDraftVid')) {
+          if (state.socialDraft.video) revokeSafe(state.socialDraft.video.url);
+          state.socialDraft.video = null;
+          renderSocialComposer();
+          return;
+        }
+        if (e.target.closest('#btnRmDraftMusic')) {
+          state.socialDraft.music = null;
+          renderSocialComposer();
+          return;
+        }
+        const dBg = e.target.closest('[data-draft-bg]');
+        if (dBg) { state.socialDraft.bg = dBg.dataset.draftBg || 'none'; renderSocialComposer(); return; }
+        const dEm = e.target.closest('[data-draft-emoji]');
+        if (dEm) {
+          const ta = document.getElementById('socialPostInput');
+          if (ta) {
+            const em = dEm.dataset.draftEmoji || '';
+            const start = typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length;
+            const end = typeof ta.selectionEnd === 'number' ? ta.selectionEnd : ta.value.length;
+            const nextVal = ta.value.slice(0, start) + em + ta.value.slice(end);
+            if (nextVal.length <= (ta.maxLength > 0 ? ta.maxLength : 600)) {
+              ta.value = nextVal;
+              if (ta.setSelectionRange) ta.setSelectionRange(start + em.length, start + em.length);
+            }
+            ta.focus();
+          }
+          return;
+        }
+        const prvT = e.target.closest('[data-preview-track]');
+        if (prvT) {
+          const api = getSocialApi();
+          const tid = prvT.dataset.previewTrack;
+          const key = 'preview:' + tid;
+          if (api.SocialMusicPlayer.isPlaying(key)) {
+            api.SocialMusicPlayer.stop();
+          } else {
+            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (err) {} }
+            const ok = api.SocialMusicPlayer.playPreset(tid, key, syncMusicPlayingUI);
+            if (!ok) showToast('Trình duyệt không hỗ trợ phát nhạc nền.', 'warn');
+          }
+          syncMusicPlayingUI();
+          return;
+        }
+        const pickT = e.target.closest('[data-pick-track], [data-use-track]');
+        if (pickT) {
+          const api = getSocialApi();
+          const tid = pickT.dataset.pickTrack || pickT.dataset.useTrack;
+          const tObj = api.MUSIC_TRACKS.find(t => t.id === tid);
+          if (tObj) {
+            state.socialDraft.music = { type: 'preset', trackId: tObj.id, title: tObj.title };
+            state.socialOpenPanel = null;
+            const wasOtherTab = state.socialTab !== 'feed';
+            state.socialTab = 'feed';
+            if (wasOtherTab) renderSocialModal();
+            else renderSocialComposer();
+            showToast(`Đã chọn nhạc nền: ${tObj.title}`, 'success');
+            if (pickT.dataset.useTrack) {
+              const ta = document.getElementById('socialPostInput');
+              if (ta) { if (ta.scrollIntoView) ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); }
+            }
+          }
+          return;
+        }
+        const pmBtn = e.target.closest('[data-play-music]');
+        if (pmBtn) {
+          const api = getSocialApi();
+          const pid = pmBtn.dataset.playMusic;
+          const key = 'post:' + pid;
+          if (api.SocialMusicPlayer.isPlaying(key)) {
+            api.SocialMusicPlayer.stop();
+            syncMusicPlayingUI();
+            return;
+          }
+          const p = state.socialPosts.find(x => x.id === pid);
+          if (!p || !p.music) return;
+          if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (err) {} }
+          if (p.music.type === 'preset') {
+            const ok = api.SocialMusicPlayer.playPreset(p.music.trackId, key, syncMusicPlayingUI);
+            if (!ok) showToast('Trình duyệt không hỗ trợ phát nhạc nền.', 'warn');
+            syncMusicPlayingUI();
+          } else if (p.music.type === 'custom' && p.music.audioId) {
+            api.SocialMediaDB.getBlobUrl(p.music.audioId).then(url => {
+              if (!url) { showToast('Không tìm thấy tệp nhạc trên thiết bị này.', 'warn'); return; }
+              const ok = api.SocialMusicPlayer.playCustomUrl(url, key, syncMusicPlayingUI);
+              if (!ok) showToast('Không thể phát tệp nhạc này.', 'warn');
+              syncMusicPlayingUI();
+            });
+          }
+          return;
+        }
+        const zImg = e.target.closest('[data-zoom-img]');
+        if (zImg) {
+          const mid = zImg.dataset.zoomImg;
+          const api = getSocialApi();
+          const cached = api.SocialMediaDB.getCachedUrl(mid);
+          if (cached) openSocialLightbox(cached);
+          else api.SocialMediaDB.getBlobUrl(mid).then(u => { if (u) openSocialLightbox(u); });
+          return;
+        }
+        const delP = e.target.closest('[data-del-post]');
+        if (delP) {
+          const pid = delP.dataset.delPost;
+          const p = state.socialPosts.find(x => x.id === pid);
+          const actor = getSocialActor();
+          const canDel = p && (state.teacher.unlocked || (p.authorKey && p.authorKey === actor.key && !p.id.startsWith('post_init_')));
+          if (!canDel) return;
+          openConfirm('Xóa bài viết này?', 'Bài viết cùng ảnh, video, nhạc đính kèm và các bình luận sẽ bị xóa khỏi thiết bị này.', () => {
+            const api = getSocialApi();
+            if (api.SocialMusicPlayer.isPlaying('post:' + pid)) api.SocialMusicPlayer.stop();
+            (p.images || []).forEach(mid => api.SocialMediaDB.deleteBlob(mid));
+            if (p.video && p.video.id) api.SocialMediaDB.deleteBlob(p.video.id);
+            if (p.music && p.music.type === 'custom' && p.music.audioId) api.SocialMediaDB.deleteBlob(p.music.audioId);
+            state.socialPosts = state.socialPosts.filter(x => x.id !== pid);
+            if (state.socialOpenReactPost === pid) state.socialOpenReactPost = null;
+            if (state.socialReplyTo && state.socialReplyTo.postId === pid) state.socialReplyTo = null;
+            savePersistedState();
+            renderSocialModal();
+            showToast('Đã xóa bài viết!', 'info');
+          }, 'Xóa bài');
+          return;
+        }
+        const trBtn = e.target.closest('[data-toggle-react-tray]');
+        if (trBtn) {
+          const pid = trBtn.dataset.toggleReactTray;
+          state.socialOpenReactPost = state.socialOpenReactPost === pid ? null : pid;
+          renderSocialModal();
+          return;
+        }
         const rc = e.target.closest('[data-react]');
         if (rc) {
-          const [pid, kind] = rc.dataset.react.split(':');
+          const val = rc.dataset.react || '';
+          const sep = val.lastIndexOf(':');
+          const pid = val.slice(0, sep);
+          const kind = val.slice(sep + 1);
           const p = state.socialPosts.find(x => x.id === pid);
-          if (p) { p.likes[kind] = (p.likes[kind] || 0) + 1; savePersistedState(); renderSocialModal(); }
+          if (p && kind) {
+            const actor = getSocialActor();
+            if (!p.likes || typeof p.likes !== 'object') p.likes = {};
+            if (!p.userReactions || typeof p.userReactions !== 'object') p.userReactions = {};
+            const prev = p.userReactions[actor.key];
+            if (prev === kind) {
+              p.likes[kind] = Math.max(0, (p.likes[kind] || 0) - 1);
+              delete p.userReactions[actor.key];
+            } else {
+              if (prev) p.likes[prev] = Math.max(0, (p.likes[prev] || 0) - 1);
+              p.likes[kind] = (p.likes[kind] || 0) + 1;
+              p.userReactions[actor.key] = kind;
+            }
+            state.socialOpenReactPost = null;
+            savePersistedState();
+            renderSocialModal();
+          }
+          return;
+        }
+        const fc = e.target.closest('[data-focus-cmt]');
+        if (fc) {
+          const inp = document.getElementById(`cmt_${fc.dataset.focusCmt}`);
+          if (inp) { if (inp.scrollIntoView) inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+          return;
+        }
+        const cp = e.target.closest('[data-copy-post]');
+        if (cp) {
+          const p = state.socialPosts.find(x => x.id === cp.dataset.copyPost);
+          if (p) {
+            const summary = `${p.author} (${p.time}):\n${p.text || '(Bài viết kèm ảnh/video)'}${p.music ? '\n🎵 ' + p.music.title : ''}`;
+            copyText(summary, 'Đã sao chép nội dung bài viết!');
+          }
+          return;
+        }
+        const qc = e.target.closest('[data-quick-cmt]');
+        if (qc) {
+          const val = qc.dataset.quickCmt || '';
+          const sep = val.indexOf(':');
+          if (sep > 0) addSocialComment(val.slice(0, sep), val.slice(sep + 1));
           return;
         }
         const ac = e.target.closest('[data-add-cmt]');
         if (ac) {
           const pid = ac.dataset.addCmt;
           const inp = document.getElementById(`cmt_${pid}`);
-          if (!inp || !inp.value.trim()) return;
+          if (inp) addSocialComment(pid, inp.value);
+          return;
+        }
+        const lc = e.target.closest('[data-like-cmt]');
+        if (lc) {
+          const val = lc.dataset.likeCmt || '';
+          const sep = val.indexOf(':');
+          const pid = val.slice(0, sep);
+          const cid = val.slice(sep + 1);
           const p = state.socialPosts.find(x => x.id === pid);
-          if (p) {
-            p.comments.push({ author: state.student.name ? `${state.student.name} (${state.student.className})` : 'Học sinh', text: inp.value.trim() });
-            savePersistedState(); renderSocialModal();
+          const c = p && (p.comments || []).find(x => x.id === cid);
+          if (c) {
+            const actor = getSocialActor();
+            if (!Array.isArray(c.userLikes)) c.userLikes = [];
+            const idx = c.userLikes.indexOf(actor.key);
+            if (idx >= 0) {
+              c.userLikes.splice(idx, 1);
+              c.likes = Math.max(0, (Number(c.likes) || 0) - 1);
+            } else {
+              c.userLikes.push(actor.key);
+              c.likes = (Number(c.likes) || 0) + 1;
+            }
+            savePersistedState();
+            renderSocialModal();
+          }
+          return;
+        }
+        const rpc = e.target.closest('[data-reply-cmt]');
+        if (rpc) {
+          const val = rpc.dataset.replyCmt || '';
+          const sep = val.indexOf(':');
+          const pid = val.slice(0, sep);
+          const cid = val.slice(sep + 1);
+          const isSame = state.socialReplyTo && state.socialReplyTo.postId === pid && state.socialReplyTo.cmtId === cid;
+          state.socialReplyTo = isSame ? null : { postId: pid, cmtId: cid };
+          renderSocialModal();
+          if (!isSame) {
+            const rInp = document.getElementById(`rpl_${cid}`);
+            if (rInp) rInp.focus();
+          }
+          return;
+        }
+        const srp = e.target.closest('[data-send-reply]');
+        if (srp) {
+          const val = srp.dataset.sendReply || '';
+          const sep = val.indexOf(':');
+          if (sep > 0) sendSocialReply(val.slice(0, sep), val.slice(sep + 1));
+          return;
+        }
+        const dc = e.target.closest('[data-del-cmt]');
+        if (dc) {
+          const val = dc.dataset.delCmt || '';
+          const sep = val.indexOf(':');
+          const pid = val.slice(0, sep);
+          const cid = val.slice(sep + 1);
+          const p = state.socialPosts.find(x => x.id === pid);
+          const c = p && (p.comments || []).find(x => x.id === cid);
+          const actor = getSocialActor();
+          if (c && (state.teacher.unlocked || (c.authorKey && c.authorKey === actor.key))) {
+            p.comments = p.comments.filter(x => x.id !== cid);
+            if (state.socialReplyTo && state.socialReplyTo.cmtId === cid) state.socialReplyTo = null;
+            savePersistedState();
+            renderSocialModal();
+            showToast('Đã xóa bình luận.', 'info');
           }
           return;
         }
@@ -12804,8 +14257,13 @@
         }
       });
 
-      // Keyboard shortcuts in practice-play (Enter: check/next; 1-4: MCQ A-D)
+      // Keyboard shortcuts in practice-play (Enter: check/next; 1-4: MCQ A-D) + Escape for lightbox
       document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const lb = document.getElementById('socialLightbox');
+          if (lb && !lb.classList.contains('hidden')) { closeSocialLightbox(); return; }
+          if (state.socialOpenReactPost) { state.socialOpenReactPost = null; renderSocialModal(); return; }
+        }
         if (state.view !== 'practice-play' || !state.activePractice) return;
         if (document.querySelector('.app-modal:not(.hidden), #confirmModal:not(.hidden), #namePromptModal:not(.hidden)')) return;
         const ap = state.activePractice;
