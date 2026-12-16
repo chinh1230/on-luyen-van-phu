@@ -10063,7 +10063,16 @@
     // Giáo viên dán URL https://script.google.com/macros/s/.../exec vào đây nếu muốn gắn cố định cho cả lớp
     const DEFAULT_SCRIPT_URL = '';
     // Giáo viên có thể dán đối tượng firebaseConfig (hoặc gửi lại để gắn cố định) vào đây
-    const DEFAULT_FIREBASE_CONFIG = null;
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDGAlbVWCcXOQKV9xi72-DCQGQMC5eooU4",
+      authDomain: "dau-truong-tri-thuc-aef3e.firebaseapp.com",
+      databaseURL: "https://dau-truong-tri-thuc-aef3e-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "dau-truong-tri-thuc-aef3e",
+      storageBucket: "dau-truong-tri-thuc-aef3e.firebasestorage.app",
+      messagingSenderId: "483883981165",
+      appId: "1:483883981165:web:dd9fb1a2e5a35b432ea264",
+      measurementId: "G-E4SHQ9RV0T"
+    };
 
     function safeGet(key) {
       try { return window.localStorage.getItem(key); } catch (e) { return null; }
