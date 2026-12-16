@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dau-truong-45-v58-more-q-1acc';
+const CACHE_NAME = 'dau-truong-45-v60-13-matrix-exams';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
