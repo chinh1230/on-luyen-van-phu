@@ -641,6 +641,9 @@
             <button type="button" id="btnQuickAutoMix7" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
               <i data-lucide="sparkles" class="w-4 h-4"></i> Tự động tạo bộ 7 môn ngẫu nhiên
             </button>
+            <button type="button" id="btnOpenRulesOnly" class="w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="book-marked" class="w-3.5 h-3.5"></i> Xem trước quy tắc &amp; ghi nhớ
+            </button>
           </div>
         </div>
 
@@ -672,6 +675,61 @@
           </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PRACTICE REVIEW (XEM QUY TAC & GHI NHO TRUOC KHI ON) -->
+    <section id="view-practice-review" class="app-view hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-emerald-200 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-14 z-30">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="prSubjectBadge" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-extrabold shrink-0">TOÁN</span>
+          <div class="min-w-0">
+            <h2 class="font-black text-sm sm:text-base text-slate-900 truncate">Xem lại Quy tắc &amp; Ghi nhớ trước khi ôn</h2>
+            <div id="prMetaSubtitle" class="text-xs text-slate-500 truncate"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="prReadProgress" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Đã xem 0/0 mục</span>
+          <button type="button" id="btnPrBack" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại
+          </button>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="prProgressBarFill" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-start gap-2 text-xs text-amber-950 min-w-0">
+          <i data-lucide="book-marked" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div id="prScopeHint" class="font-semibold leading-relaxed">Đọc kĩ toàn bộ quy tắc và ghi nhớ bên dưới, đánh dấu đã đọc từng mục rồi bắt đầu làm bài nhé!</div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button type="button" id="btnPrMarkAllRead" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1">
+            <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Đánh dấu đã đọc hết
+          </button>
+          <button type="button" id="btnPrToggleAll" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold transition flex items-center gap-1">
+            <i data-lucide="library" class="w-3.5 h-3.5"></i> Xem tất cả 35 tuần
+          </button>
+        </div>
+      </div>
+
+      <div id="prSubTabs" class="hidden flex flex-wrap gap-1.5"></div>
+
+      <div id="prCardsList" class="space-y-3"></div>
+
+      <div id="prBottomBar" class="bg-white rounded-2xl border-2 border-brand-200 p-3.5 sm:p-4 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky bottom-2 z-30">
+        <div class="min-w-0">
+          <label id="prConfirmLabel" class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="chkPrConfirmAll" class="w-5 h-5 mt-0.5 rounded border-slate-300 text-emerald-600 shrink-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">Em đã đọc kĩ toàn bộ quy tắc và ghi nhớ ở trên, sẵn sàng làm bài!</span>
+          </label>
+          <div id="prReadOnlyHint" class="hidden text-xs sm:text-sm font-bold text-slate-700">Chế độ xem tham khảo quy tắc &amp; ghi nhớ Lớp 5.</div>
+          <div id="prGateHint" class="text-[11px] font-semibold text-amber-700 mt-1 sm:pl-7"></div>
+        </div>
+        <button type="button" id="btnPrStartNow" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0" disabled>
+          <span id="prStartBtnText">Bắt đầu làm bài ngay</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </div>
     </section>
 
@@ -984,7 +1042,7 @@
           <h4 class="font-bold text-slate-900 mb-1">1. Cách dùng cho học sinh</h4>
           <ul class="list-disc pl-5 space-y-1">
             <li>Nhập <strong>Họ và tên</strong> và chọn <strong>Lớp</strong> (5A1–5A4) ở trang chủ để hệ thống gọi tên khen ngợi bằng giọng nói Tiếng Việt.</li>
-            <li><strong>Ôn 35 tuần:</strong> Chọn 1 tuần (ví dụ Tuần 15) hoặc cả học kì. Hệ thống tự lọc không lặp lại câu đã làm. Gặp câu khó có thể bấm số câu khác để làm trước.</li>
+            <li><strong>Ôn 35 tuần:</strong> Chọn 1 tuần (ví dụ Tuần 15), chủ đề hoặc cả học kì. Trước khi vào làm bài, hệ thống hiển thị toàn bộ <strong>quy tắc và ghi nhớ</strong> của bài để em xem lại và đánh dấu đã đọc.</li>
             <li><strong>Thi thử Ma trận Sở GD&ĐT:</strong> Đề thi có đồng hồ đếm ngược, giữ nguyên màn hình trong lúc thi (rời tab sẽ có giọng nói nhắc nhở và ghi nhận số lần).</li>
             <li><strong>Môn Toán:</strong> Có nút <strong>Máy tính</strong> nổi ngay trên thanh công cụ để kiểm tra nhanh. Số thập phân có thể nhập dấu phẩy (<code>4,5</code>) hoặc dấu chấm (<code>4.5</code>).</li>
             <li><strong>Sau khi nộp bài:</strong> Bấm <strong>Sao chép kết quả</strong> rồi mở nhóm Zalo lớp 5A3 để gửi báo cáo cho thầy/cô.</li>
@@ -1071,6 +1129,15 @@
               <option value="-1">Khóa làm lại sau khi xem đáp án</option>
             </select>
           </div>
+
+          <!-- Xem quy tắc trước khi ôn -->
+          <label class="border border-emerald-200 rounded-xl p-3.5 bg-emerald-50/60 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-950">Xem quy tắc &amp; ghi nhớ trước khi ôn tập</div>
+              <div class="text-[11px] text-emerald-900/80">Mặc định bật: yêu cầu học sinh đọc và xác nhận toàn bộ quy tắc, ghi nhớ của bài trước khi vào làm câu hỏi.</div>
+            </div>
+            <input type="checkbox" id="chkRequireRuleReview" class="w-5 h-5 rounded text-emerald-600 shrink-0" checked>
+          </label>
 
           <!-- Tự động tạo câu hỏi lưu vào kho -->
           <div class="border border-violet-200 rounded-xl p-3.5 bg-violet-50/60 space-y-2.5">
@@ -7187,6 +7254,1055 @@
       window.__DTTT_AUTO_GEN = { generateSubjectAutoQuestion, AUTO_GEN_COUNTS, ALL_AUTO_TPLS };
     })();
 
+    // ==================== 2G. QUY TAC & GHI NHO TOAN BO 7 MON LOP 5 (KNTT) ====================
+    (function () {
+      const LESSON_RULES = [
+        // -------------------- TOAN 5 (21 MUC) --------------------
+        {
+          id: 'toan_stn_ps', subject: 'toan', themeId: 'stp_co_ban', sem: 1, w1: 1, w2: 2,
+          title: 'Ôn tập số tự nhiên, phân số và phân số thập phân',
+          rules: [
+            'Thứ tự thực hiện phép tính: trong ngoặc trước; nhân, chia trước rồi đến cộng, trừ từ trái sang phải.',
+            'Phân số thập phân là phân số có mẫu số là 10, 100, 1 000, …',
+            'Nhân (hoặc chia) cả tử số và mẫu số của một phân số với cùng một số tự nhiên khác 0 thì được phân số bằng phân số đã cho.'
+          ],
+          remember: 'Muốn đổi một phân số sang phân số thập phân, ta nhân hoặc chia cả tử số và mẫu số để được mẫu số là 10, 100 hoặc 1 000.',
+          example: '3/4 = (3 × 25)/(4 × 25) = 75/100; 2/5 = 4/10.'
+        },
+        {
+          id: 'toan_hon_so_ts', subject: 'toan', themeId: 'stp_co_ban', sem: 1, w1: 3, w2: 3,
+          title: 'Hỗn số và bài toán liên quan đến tỉ số',
+          rules: [
+            'Mỗi hỗn số gồm hai phần: phần nguyên (đứng trước) và phần phân số (đứng sau, luôn bé hơn 1).',
+            'Đổi hỗn số sang phân số: tử số = phần nguyên × mẫu số + tử số; giữ nguyên mẫu số.',
+            'Tỉ số của a và b viết là a : b hay a/b (b khác 0), không kèm đơn vị đo.'
+          ],
+          remember: 'Khi đọc hoặc viết hỗn số, ta đọc (viết) phần nguyên trước rồi đọc (viết) phần phân số sau; phần phân số luôn nhỏ hơn 1.',
+          example: '2 và 3/5 = (2 × 5 + 3)/5 = 13/5.'
+        },
+        {
+          id: 'toan_on_dl_hh', subject: 'toan', themeId: 'don_vi_dt', sem: 1, w1: 4, w2: 4,
+          title: 'Ôn tập số đo đại lượng, chu vi và diện tích cơ bản',
+          rules: [
+            'Độ dài: 1 km = 1 000 m; 1 m = 10 dm = 100 cm = 1 000 mm.',
+            'Khối lượng: 1 tấn = 10 tạ = 1 000 kg; 1 tạ = 100 kg; 1 kg = 1 000 g.',
+            'Luôn đổi các kích thước về cùng một đơn vị đo trước khi tính chu vi hoặc diện tích.'
+          ],
+          formula: 'HCN: P = (a + b) × 2; S = a × b  |  HV: P = a × 4; S = a × a',
+          remember: 'Trong bảng đơn vị độ dài và khối lượng, hai đơn vị liền kề nhau gấp (hoặc kém) nhau 10 lần.',
+          example: 'Hình chữ nhật dài 8 cm, rộng 5 cm có P = 26 cm, S = 40 cm².'
+        },
+        {
+          id: 'toan_stp_kn', subject: 'toan', themeId: 'stp_co_ban', sem: 1, w1: 5, w2: 5,
+          title: 'Số thập phân: khái niệm, đọc, viết và các hàng',
+          rules: [
+            'Số thập phân gồm hai phần cách nhau bởi dấu phẩy: bên trái là phần nguyên, bên phải là phần thập phân.',
+            'Các hàng phần thập phân từ trái sang phải: phần mười (1/10), phần trăm (1/100), phần nghìn (1/1 000)…',
+            'Viết thêm hoặc bỏ bớt chữ số 0 ở tận cùng bên phải phần thập phân thì được số thập phân bằng chính nó.'
+          ],
+          remember: 'Đọc lần lượt từ hàng cao đến hàng thấp: đọc phần nguyên, đọc dấu "phẩy", rồi đọc phần thập phân.',
+          example: '12,05 đọc là "mười hai phẩy không năm"; 3,4 = 3,40 = 3,400.'
+        },
+        {
+          id: 'toan_stp_ss_lt', subject: 'toan', themeId: 'stp_co_ban', sem: 1, w1: 6, w2: 6,
+          title: 'So sánh và làm tròn số thập phân',
+          rules: [
+            'So sánh hai số thập phân: so sánh phần nguyên trước (phần nguyên lớn hơn thì số đó lớn hơn). Nếu bằng nhau, so sánh từng hàng phần thập phân từ trái sang phải.',
+            'Làm tròn số thập phân: nhìn chữ số ngay bên phải hàng cần làm tròn.',
+            'Nếu chữ số đó bé hơn 5 (0, 1, 2, 3, 4) thì giữ nguyên hàng cần làm tròn; nếu từ 5 trở lên (5, 6, 7, 8, 9) thì cộng thêm 1 vào hàng đó, rồi bỏ các chữ số phía sau.'
+          ],
+          remember: 'Làm tròn số thập phân: dưới 5 giữ nguyên, từ 5 trở lên tăng thêm 1; không thay các chữ số bỏ đi ở phần thập phân bằng số 0.',
+          example: '4,72 < 4,8; làm tròn 6,384 đến hàng phần mười được 6,4.'
+        },
+        {
+          id: 'toan_stp_do', subject: 'toan', themeId: 'don_vi_dt', sem: 1, w1: 7, w2: 7,
+          title: 'Viết số đo đại lượng dưới dạng số thập phân',
+          rules: [
+            'Bước 1: Đổi số đo về hỗn số hoặc phân số thập phân có đơn vị cần tìm.',
+            'Bước 2: Viết hỗn số hoặc phân số thập phân đó thành số thập phân gọn nhất.',
+            'Với độ dài và khối lượng: mỗi hàng đơn vị ứng với 1 chữ số; với diện tích: mỗi hàng đơn vị ứng với 2 chữ số.'
+          ],
+          remember: 'Đổi từ đơn vị bé sang đơn vị lớn ta chia cho mối quan hệ (10, 100, 1 000…); nhớ thiếu hàng nào phải thêm chữ số 0.',
+          example: '5 m 7 cm = 5 và 7/100 m = 5,07 m; 3 tấn 45 kg = 3,045 tấn.'
+        },
+        {
+          id: 'toan_dv_dt', subject: 'toan', themeId: 'don_vi_dt', sem: 1, w1: 8, w2: 8,
+          title: 'Đơn vị đo diện tích: ki-lô-mét vuông (km²) và héc-ta (ha)',
+          rules: [
+            'Héc-ta (viết tắt: ha) dùng để đo diện tích ruộng đất, khu vườn, sân trường; 1 ha là diện tích hình vuông cạnh 100 m.',
+            'Ki-lô-mét vuông (viết tắt: km²) dùng để đo diện tích vùng rộng lớn (thành phố, rừng, biển).',
+            'Mỗi đơn vị đo diện tích gấp 100 lần đơn vị bé hơn tiếp liền và bằng 1/100 đơn vị lớn hơn tiếp liền.'
+          ],
+          formula: '1 ha = 10 000 m²  |  1 km² = 100 ha = 1 000 000 m²',
+          remember: 'Một bậc diện tích dịch 2 chữ số; đổi ha ra m² nhân 10 000, đổi km² ra ha nhân 100.',
+          example: '2,5 ha = 25 000 m²; 450 ha = 4,5 km².'
+        },
+        {
+          id: 'toan_stp_ct', subject: 'toan', themeId: 'tinh_stp', sem: 1, w1: 10, w2: 10,
+          title: 'Cộng và trừ các số thập phân',
+          rules: [
+            'Viết số hạng (hoặc số trừ) này dưới số kia sao cho các chữ số ở cùng một hàng thẳng cột, các dấu phẩy thẳng cột với nhau.',
+            'Cộng hoặc trừ như đối với các số tự nhiên.',
+            'Viết dấu phẩy ở tổng (hoặc hiệu) thẳng cột với các dấu phẩy ban đầu. Khi trừ, nếu số bị trừ ít chữ số thập phân hơn thì coi như có thêm chữ số 0 ở tận cùng bên phải.'
+          ],
+          remember: 'Cộng trừ số thập phân: đặt tính thẳng dấu phẩy, tính như số tự nhiên, hạ dấu phẩy thẳng cột.',
+          example: '15 − 3,46 = 15,00 − 3,46 = 11,54.'
+        },
+        {
+          id: 'toan_stp_nhan', subject: 'toan', themeId: 'tinh_stp', sem: 1, w1: 11, w2: 11,
+          title: 'Nhân số thập phân và nhân nhẩm nhanh',
+          rules: [
+            'Đặt tính và nhân như nhân các số tự nhiên (không cần đặt thẳng dấu phẩy).',
+            'Đếm tổng số chữ số ở phần thập phân của các thừa số rồi dùng dấu phẩy tách ở tích ra bấy nhiêu chữ số kể từ phải sang trái.',
+            'Nhân với 10, 100, 1 000: chuyển dấu phẩy sang phải 1, 2, 3 chữ số. Nhân với 0,1; 0,01; 0,001: chuyển dấu phẩy sang trái 1, 2, 3 chữ số.'
+          ],
+          remember: 'Nhân 10, 100, 1 000 dịch dấu phẩy sang phải; nhân 0,1; 0,01; 0,001 dịch dấu phẩy sang trái.',
+          example: '2,4 × 0,15 = 0,36 (vì 24 × 15 = 360, tách 3 chữ số thập phân).'
+        },
+        {
+          id: 'toan_stp_chia', subject: 'toan', themeId: 'tinh_stp', sem: 1, w1: 12, w2: 13,
+          title: 'Chia số thập phân và chia nhẩm nhanh',
+          rules: [
+            'Chia số thập phân cho số tự nhiên: chia phần nguyên trước; trước khi lấy chữ số đầu tiên ở phần thập phân thì viết dấu phẩy vào bên phải thương rồi chia tiếp.',
+            'Chia cho số thập phân: đếm xem số chia có bao nhiêu chữ số ở phần thập phân thì chuyển dấu phẩy của số bị chia sang phải bấy nhiêu chữ số, bỏ dấu phẩy ở số chia rồi chia như bình thường.',
+            'Chia cho 10, 100, 1 000: dịch dấu phẩy sang trái 1, 2, 3 chữ số. Chia cho 0,1; 0,01; 0,001: dịch dấu phẩy sang phải 1, 2, 3 chữ số.'
+          ],
+          remember: 'Chia cho số thập phân luôn làm cho số chia thành số tự nhiên bằng cách cùng dịch dấu phẩy sang phải.',
+          example: '12,6 : 0,4 = 126 : 4 = 31,5; 7,8 : 0,01 = 780.'
+        },
+        {
+          id: 'toan_tam_giac', subject: 'toan', themeId: 'hinh_phang', sem: 1, w1: 14, w2: 14,
+          title: 'Hình tam giác và diện tích hình tam giác',
+          rules: [
+            'Hình tam giác có 3 cạnh, 3 đỉnh, 3 góc (phân loại: tam giác nhọn, tam giác vuông, tam giác tù, tam giác đều).',
+            'Đường cao là đoạn thẳng hạ từ một đỉnh vuông góc với cạnh đáy tương ứng (hoặc đường thẳng chứa cạnh đáy).',
+            'Muốn tính diện tích hình tam giác, ta lấy độ dài đáy nhân với chiều cao (cùng một đơn vị đo) rồi chia cho 2.'
+          ],
+          formula: 'S = (a × h) : 2  |  a = (S × 2) : h  |  h = (S × 2) : a',
+          remember: 'Đáy và chiều cao phải tương ứng và cùng đơn vị đo; đừng quên chia cho 2 (khi tính ngược nhớ nhân 2).',
+          example: 'Đáy 8 dm, chiều cao 50 cm (= 5 dm) → S = (8 × 5) : 2 = 20 dm².'
+        },
+        {
+          id: 'toan_hinh_thang', subject: 'toan', themeId: 'hinh_phang', sem: 1, w1: 15, w2: 15,
+          title: 'Hình thang và diện tích hình thang',
+          rules: [
+            'Hình thang là tứ giác có một cặp cạnh đối diện song song (gọi là đáy lớn và đáy bé).',
+            'Hình thang vuông có một cạnh bên vuông góc với hai đáy (cạnh bên đó chính là chiều cao).',
+            'Muốn tính diện tích hình thang, ta lấy tổng độ dài hai đáy nhân với chiều cao (cùng một đơn vị đo) rồi chia cho 2.'
+          ],
+          formula: 'S = ((a + b) × h) : 2  |  h = (S × 2) : (a + b)  |  a + b = (S × 2) : h',
+          remember: 'Tổng hai đáy (đặt trong ngoặc) nhân chiều cao (cùng đơn vị đo) rồi chia cho 2.',
+          example: 'Đáy lớn 10 cm, đáy bé 6 cm, cao 4 cm → S = ((10 + 6) × 4) : 2 = 32 cm².'
+        },
+        {
+          id: 'toan_ti_so_pct', subject: 'toan', themeId: 'ti_so_pct', sem: 2, w1: 19, w2: 19,
+          title: 'Tỉ số và tỉ số phần trăm',
+          rules: [
+            'Tỉ số phần trăm là tỉ số có mẫu số bằng 100, viết kèm kí hiệu % (ví dụ: 25/100 = 25%).',
+            'Đổi số thập phân sang tỉ số phần trăm: nhân số đó với 100 rồi viết thêm kí hiệu %.',
+            'Đổi tỉ số phần trăm sang số thập phân: bỏ kí hiệu % rồi chia số đó cho 100.'
+          ],
+          remember: '100% biểu thị toàn bộ một đại lượng; 0,45 = 45% và 8% = 0,08.',
+          example: '3/5 = 0,6 = 60%.'
+        },
+        {
+          id: 'toan_tong_hieu_ti', subject: 'toan', themeId: 'ti_so_pct', sem: 2, w1: 20, w2: 20,
+          title: 'Tìm hai số khi biết tổng (hoặc hiệu) và tỉ số',
+          rules: [
+            'Bước 1: Vẽ sơ đồ đoạn thẳng biểu diễn tỉ số của hai số.',
+            'Bước 2: Tìm tổng số phần bằng nhau (nếu biết tổng) hoặc hiệu số phần bằng nhau (nếu biết hiệu).',
+            'Bước 3: Tìm giá trị một phần, rồi nhân với số phần của từng số (nhớ thử lại xem đúng tổng/hiệu chưa).'
+          ],
+          remember: 'Biết nửa chu vi hình chữ nhật mới là tổng chiều dài và chiều rộng (chưa phải chu vi).',
+          example: 'Tổng 45, tỉ số 2/3 → 5 phần → 1 phần = 9 → hai số là 18 và 27.'
+        },
+        {
+          id: 'toan_gt_pct', subject: 'toan', themeId: 'ti_so_pct', sem: 2, w1: 21, w2: 21,
+          title: 'Ba dạng toán cơ bản về tỉ số phần trăm',
+          rules: [
+            'Dạng 1 (Tìm tỉ số % của a và b): tìm thương a : b, nhân thương đó với 100 rồi viết thêm kí hiệu %.',
+            'Dạng 2 (Tìm p% của số M): lấy M : 100 × p (hoặc M × p : 100).',
+            'Dạng 3 (Tìm một số khi biết p% của nó là N): lấy N : p × 100.'
+          ],
+          formula: 'Dạng 1: (a : b) × 100%  |  Dạng 2: M × p : 100  |  Dạng 3: N : p × 100',
+          remember: 'Đọc kĩ đề để phân biệt "của một số" (nhân p chia 100) với "khi biết p% của nó" (chia p nhân 100).',
+          example: '20% của 150 là 30; biết 25% của một số là 12 thì số đó là 12 : 25 × 100 = 48.'
+        },
+        {
+          id: 'toan_hinh_tron', subject: 'toan', themeId: 'ti_so_pct', sem: 2, w1: 22, w2: 22,
+          title: 'Hình tròn: chu vi và diện tích',
+          rules: [
+            'Đường kính (d) dài gấp 2 lần bán kính (r): d = r × 2, r = d : 2.',
+            'Chu vi hình tròn bằng đường kính nhân với số 3,14 (hoặc bán kính nhân 2 rồi nhân 3,14).',
+            'Diện tích hình tròn bằng bán kính nhân với bán kính rồi nhân với số 3,14.'
+          ],
+          formula: 'C = d × 3,14 = r × 2 × 3,14  |  S = r × r × 3,14',
+          remember: 'Khi tính diện tích hình tròn, nếu đề cho đường kính phải chia đôi tìm bán kính trước; không nhầm r × r với r × 2.',
+          example: 'r = 5 cm → C = 31,4 cm; S = 5 × 5 × 3,14 = 78,5 cm².',
+          note: 'Nội dung học ở Học kì II (không nằm trong phạm vi kiểm tra cuối HK1).'
+        },
+        {
+          id: 'toan_the_tich_dv', subject: 'toan', themeId: 'hinh_khoi', sem: 2, w1: 23, w2: 24,
+          title: 'Thể tích và đơn vị đo thể tích (cm³, dm³, m³)',
+          rules: [
+            'Xăng-ti-mét khối (cm³), đề-xi-mét khối (dm³), mét khối (m³) là thể tích hình lập phương có cạnh lần lượt 1 cm, 1 dm, 1 m.',
+            'Mỗi đơn vị đo thể tích gấp 1 000 lần đơn vị bé hơn tiếp liền và bằng 1/1 000 đơn vị lớn hơn tiếp liền.',
+            '1 dm³ = 1 lít (dùng khi tính lượng nước, chất lỏng trong bể).'
+          ],
+          formula: '1 m³ = 1 000 dm³ = 1 000 000 cm³  |  1 dm³ = 1 000 cm³ = 1 lít',
+          remember: 'Mỗi bậc thể tích dịch 3 chữ số (khác với diện tích dịch 2 chữ số).',
+          example: '2,4 dm³ = 2 400 cm³; 0,5 m³ = 500 dm³ = 500 lít.'
+        },
+        {
+          id: 'toan_hhcn_hlp', subject: 'toan', themeId: 'hinh_khoi', sem: 2, w1: 25, w2: 26,
+          title: 'Hình hộp chữ nhật và hình lập phương',
+          rules: [
+            'Hình hộp chữ nhật (dài a, rộng b, cao c): Sxq = chu vi đáy × chiều cao; Stp = Sxq + diện tích hai đáy; V = a × b × c.',
+            'Hình lập phương (cạnh a): 6 mặt là 6 hình vuông bằng nhau; Sxq = diện tích 1 mặt × 4; Stp = diện tích 1 mặt × 6; V = a × a × a.',
+            'Chú ý bài toán bể cá, phòng học "không có nắp" thì chỉ cộng diện tích 1 đáy.'
+          ],
+          formula: 'HHCN: Sxq = (a + b) × 2 × c; V = a × b × c  |  HLP: Sxq = a × a × 4; Stp = a × a × 6; V = a × a × a',
+          remember: 'Ba kích thước phải cùng đơn vị đo; kiểm tra kĩ hình có 1 đáy (không nắp) hay 2 đáy (có nắp).',
+          example: 'Hình lập phương cạnh 3 cm: Sxq = 36 cm², Stp = 54 cm², V = 27 cm³.'
+        },
+        {
+          id: 'toan_thoi_gian', subject: 'toan', themeId: 'chuyen_dong', sem: 2, w1: 28, w2: 28,
+          title: 'Số đo thời gian: đổi, cộng, trừ',
+          rules: [
+            '1 thế kỉ = 100 năm; 1 năm = 12 tháng; 1 ngày = 24 giờ; 1 giờ = 60 phút; 1 phút = 60 giây.',
+            'Cộng số đo thời gian: đặt thẳng từng loại đơn vị; nếu kết quả ở hàng bé lớn hơn hoặc bằng 1 đơn vị lớn hơn thì đổi lên.',
+            'Trừ số đo thời gian: nếu số đo ở hàng bé của số bị trừ nhỏ hơn số trừ thì đổi 1 đơn vị hàng lớn liền kề sang cộng thêm rồi mới trừ.'
+          ],
+          remember: 'Đổi giờ ↔ phút là 60 (không phải 100!): 1,5 giờ = 1 giờ 30 phút (không phải 1 giờ 50 phút).',
+          example: '2 giờ 40 phút + 1 giờ 35 phút = 3 giờ 75 phút = 4 giờ 15 phút.'
+        },
+        {
+          id: 'toan_chuyen_dong', subject: 'toan', themeId: 'chuyen_dong', sem: 2, w1: 29, w2: 31,
+          title: 'Chuyển động đều: vận tốc, quãng đường, thời gian',
+          rules: [
+            'Vận tốc = quãng đường : thời gian; Quãng đường = vận tốc × thời gian; Thời gian = quãng đường : vận tốc.',
+            'Đơn vị phải đồng bộ: nếu v tính bằng km/giờ thì s là km và t là giờ; nếu v là m/giây thì s là m và t là giây.',
+            'Hai xe đi ngược chiều gặp nhau: t = s : (v1 + v2). Hai xe đi cùng chiều đuổi kịp: t = s : (v1 − v2).'
+          ],
+          formula: 'v = s : t  |  s = v × t  |  t = s : v',
+          remember: 'Trước khi áp dụng công thức, luôn đổi thời gian về một đơn vị duy nhất khớp với vận tốc.',
+          example: 'Đi 1 giờ 30 phút (= 1,5 giờ) với v = 40 km/giờ → s = 40 × 1,5 = 60 km.'
+        },
+        {
+          id: 'toan_bieu_do_xs', subject: 'toan', themeId: 'chuyen_dong', sem: 2, w1: 32, w2: 33,
+          title: 'Biểu đồ hình quạt tròn và tỉ số lặp lại của sự kiện',
+          rules: [
+            'Trên biểu đồ hình quạt tròn, cả hình tròn tương ứng với 100% tổng số đối tượng.',
+            'Muốn tìm số lượng của một phần: lấy tổng số nhân với số % của phần đó rồi chia cho 100.',
+            'Tỉ số mô tả số lần lặp lại của một khả năng = (số lần khả năng đó xảy ra) / (tổng số lần thực hiện thí nghiệm).'
+          ],
+          remember: 'Tổng các tỉ số phần trăm trong một biểu đồ hình quạt tròn luôn bằng đúng 100%.',
+          example: 'Tung đồng xu 20 lần, mặt sấp ra 9 lần → tỉ số lặp lại mặt sấp là 9/20.'
+        },
+
+        // -------------------- TIENG VIET 5 (20 MUC) --------------------
+        {
+          id: 'tv_tu_loai', subject: 'tv', themeId: 'tv_tu_loai', sem: 1, w1: 1, w2: 1,
+          title: 'Danh từ, động từ và tính từ',
+          rules: [
+            'Danh từ là từ chỉ sự vật (người, vật, hiện tượng tự nhiên, thời gian, khái niệm).',
+            'Động từ là từ chỉ hoạt động (chạy, đọc, viết…) hoặc trạng thái (vui mừng, buồn, ngủ…).',
+            'Tính từ là từ miêu tả đặc điểm của sự vật (xanh, cao, chăm chỉ…) hoặc mức độ của hoạt động, trạng thái.'
+          ],
+          remember: 'Muốn xác định đúng từ loại, phải đặt từ vào ngữ cảnh cụ thể của câu văn.',
+          example: 'Con mèo (DT) mướp (TT) đang ngủ (ĐT) say sưa.'
+        },
+        {
+          id: 'tv_dong_nghia', subject: 'tv', themeId: 'tv_nghia', sem: 1, w1: 2, w2: 3,
+          title: 'Từ đồng nghĩa và kể chuyện sáng tạo',
+          rules: [
+            'Từ đồng nghĩa là những từ có nghĩa giống nhau (đồng nghĩa hoàn toàn) hoặc gần giống nhau (đồng nghĩa không hoàn toàn).',
+            'Với từ đồng nghĩa không hoàn toàn, cần chọn từ phù hợp với sắc thái tình cảm và hoàn cảnh giao tiếp.',
+            'Kể chuyện sáng tạo có thể đổi ngôi kể, thêm chi tiết miêu tả, lời đối thoại hợp lí hoặc sáng tạo đoạn kết phù hợp.'
+          ],
+          remember: 'Từ đồng nghĩa hoàn toàn thay thế được cho nhau (hổ – cọp – hùm); từ gần nghĩa phải chọn đúng sắc thái (ăn – xơi – chén).',
+          example: 'Bao la, bát ngát, mênh mông; hi sinh, mất, qua đời.'
+        },
+        {
+          id: 'tv_bao_cao', subject: 'tv', themeId: 'tv_viet', sem: 1, w1: 4, w2: 4,
+          title: 'Viết báo cáo công việc và câu đơn',
+          rules: [
+            'Báo cáo công việc gồm 3 phần chính: Phần đầu (Quốc hiệu, tiêu ngữ, địa điểm/ngày tháng, tên báo cáo, người nhận), Phần chính (nội dung kết quả đạt được, việc chưa làm, nguyên nhân), Phần cuối (lời hứa/đề xuất, chữ kí người báo cáo).',
+            'Câu đơn là câu do một cụm chủ ngữ – vị ngữ (nòng cốt câu) tạo thành.'
+          ],
+          remember: 'Số liệu và sự việc trong báo cáo công việc phải ngắn gọn, trung thực, rõ ràng.',
+          example: 'Câu đơn: "Tổ 1 (CN) / đã hoàn thành kế hoạch thu gom giấy vụn (VN)."'
+        },
+        {
+          id: 'tv_da_nghia', subject: 'tv', themeId: 'tv_nghia', sem: 1, w1: 5, w2: 5,
+          title: 'Từ đa nghĩa (nghĩa gốc và nghĩa chuyển)',
+          rules: [
+            'Từ đa nghĩa là từ có một nghĩa gốc (nghĩa đầu tiên, cơ bản) và một hoặc một số nghĩa chuyển.',
+            'Các nghĩa của từ đa nghĩa luôn có mối liên hệ với nhau (về hình dáng, vị trí hoặc chức năng).',
+            'Phân biệt với từ đồng âm: các từ đồng âm phát âm giống nhau nhưng nghĩa hoàn toàn khác nhau, không liên quan.'
+          ],
+          remember: 'Nghĩa chuyển luôn bắt nguồn và giữ nét giống với nghĩa gốc.',
+          example: 'Từ "chân": chân bé (nghĩa gốc) → chân bàn, chân núi (nghĩa chuyển).'
+        },
+        {
+          id: 'tv_tu_dien', subject: 'tv', themeId: 'tv_nghia', sem: 1, w1: 6, w2: 6,
+          title: 'Cách sử dụng và tra từ điển',
+          rules: [
+            'Các mục từ trong từ điển tiếng Việt xếp theo thứ tự bảng chữ cái: a, ă, â, b, c, d, đ, e, ê, g, h, i, k, l, m, n, o, ô, ơ, p, q, r, s, t, u, ư, v, x, y.',
+            'Nếu chữ cái đầu giống nhau, so sánh chữ cái tiếp theo rồi đến thanh điệu (ngang, huyền, ngã, hỏi, sắc, nặng).'
+          ],
+          remember: 'Chú ý thứ tự chữ có dấu mũ/móc: a → ă → â, d → đ, e → ê, o → ô → ơ, u → ư.',
+          example: 'Thứ tự đúng: "ban" → "bàn" → "bạn" → "băng" → "bâng".'
+        },
+        {
+          id: 'tv_ta_canh', subject: 'tv', themeId: 'tv_viet', sem: 0, w1: 7, w2: 7,
+          title: 'Viết bài văn tả phong cảnh',
+          rules: [
+            'Mở bài: giới thiệu bao quát phong cảnh (mở bài trực tiếp hoặc gián tiếp).',
+            'Thân bài: tả từng phần của cảnh hoặc sự thay đổi của cảnh theo thời gian; kết hợp nhiều giác quan và biện pháp so sánh, nhân hóa.',
+            'Kết bài: nêu cảm nghĩ, tình cảm của em với phong cảnh (kết bài không mở rộng hoặc mở rộng).'
+          ],
+          remember: 'Bài văn gồm 3 phần rõ ràng, xuống dòng tách đoạn giữa các phần; tránh viết thành một khối liền.',
+          example: 'Tả cánh đồng quê: sáng sớm → buổi trưa → chiều hoàng hôn.'
+        },
+        {
+          id: 'tv_dai_tu', subject: 'tv', themeId: 'tv_tu_loai', sem: 1, w1: 8, w2: 8,
+          title: 'Đại từ và đại từ xưng hô',
+          rules: [
+            'Đại từ là từ dùng để xưng hô, để thay thế (danh từ, động từ, tính từ hoặc cụm từ) nhằm tránh lặp từ, hoặc dùng để hỏi.',
+            'Đại từ xưng hô thể hiện ngôi giao tiếp: ngôi thứ nhất (tôi, em, chúng ta…), ngôi thứ hai (cậu, bạn, thầy, anh…), ngôi thứ ba (nó, họ, ông ấy…).'
+          ],
+          remember: 'Khi giao tiếp, chọn đại từ xưng hô lễ phép, phù hợp với tuổi tác và mối quan hệ.',
+          example: 'Lan học rất chăm. "Bạn ấy" (đại từ thay thế) luôn đứng đầu lớp.'
+        },
+        {
+          id: 'tv_ket_tu', subject: 'tv', themeId: 'tv_ket_tu', sem: 1, w1: 10, w2: 11,
+          title: 'Kết từ và cặp kết từ',
+          rules: [
+            'Kết từ là từ nối các từ ngữ hoặc các câu, thể hiện mối quan hệ giữa chúng (và, với, hay, hoặc, nhưng, mà, của, ở, bằng, để, vì, nên…).',
+            'Cặp kết từ thường dùng: vì… nên… (nguyên nhân – kết quả); nếu… thì… (điều kiện/giả thiết – kết quả); tuy… nhưng… (tương phản); không những… mà còn… (tăng tiến).'
+          ],
+          remember: 'Chọn đúng kết từ hoặc cặp kết từ theo mối quan hệ ý nghĩa giữa hai vế câu.',
+          example: '"Tuy" trời mưa to "nhưng" các bạn vẫn đến lớp đúng giờ.'
+        },
+        {
+          id: 'tv_gach_ngang', subject: 'tv', themeId: 'tv_ket_tu', sem: 1, w1: 11, w2: 11,
+          title: 'Công dụng của dấu gạch ngang',
+          rules: [
+            'Đánh dấu chỗ bắt đầu lời nói của nhân vật trong đối thoại (đặt đầu dòng).',
+            'Đánh dấu phần chú thích, giải thích trong câu (thường đứng thành cặp).',
+            'Đánh dấu các ý trong một đoạn liệt kê; nối các từ ngữ nằm trong một liên danh.'
+          ],
+          remember: 'Đọc vị trí dấu gạch ngang (đầu dòng hay giữa câu) để xác định đúng công dụng.',
+          example: 'Chuyến tàu Hà Nội – Lào Cai (nối liên danh).'
+        },
+        {
+          id: 'tv_doan_nv', subject: 'tv', themeId: 'tv_viet', sem: 1, w1: 12, w2: 12,
+          title: 'Đoạn văn giới thiệu nhân vật văn học hoặc phim',
+          rules: [
+            'Câu mở đầu: nêu tên nhân vật và tên tác phẩm (truyện, bộ phim) em yêu thích.',
+            'Các câu tiếp theo: nêu ngắn gọn ngoại hình, tính cách nổi bật kèm chi tiết/việc làm tiêu biểu minh họa.',
+            'Câu kết: nêu tình cảm, bài học em rút ra từ nhân vật.'
+          ],
+          remember: 'Đoạn văn chỉ gồm 1 đoạn liền mạch: mở đầu viết hoa lùi vào 1 ô, kết thúc bằng dấu chấm, không xuống dòng tách phần.',
+          example: 'Nhân vật Dế Mèn trong "Dế Mèn phiêu lưu kí" của nhà văn Tô Hoài.'
+        },
+        {
+          id: 'tv_gach_ngang_lt', subject: 'tv', themeId: 'tv_ket_tu', sem: 1, w1: 13, w2: 13,
+          title: 'Luyện tập dấu gạch ngang và cặp kết từ',
+          rules: [
+            'Khi viết phần chú thích giữa câu bằng dấu gạch ngang, phải dùng cả dấu mở và dấu đóng (trừ khi chú thích ở cuối câu).',
+            'Phân biệt dấu gạch ngang (—) với dấu gạch nối (-) dùng trong từ phiên âm tiếng nước ngoài (ra-đi-ô, pa-nô).'
+          ],
+          remember: 'Dấu gạch nối ngắn hơn và không có khoảng trắng hai bên; dấu gạch ngang trong câu có khoảng trắng hai bên.',
+          example: 'Sông Hồng — con sông lớn nhất miền Bắc — mang nặng phù sa.'
+        },
+        {
+          id: 'tv_cau_ghep_hk1', subject: 'tv', themeId: 'tv_cau_ghep', sem: 1, w1: 14, w2: 14,
+          title: 'Câu ghép và cách nối các vế câu ghép',
+          rules: [
+            'Câu ghép là câu do nhiều vế câu ghép lại; mỗi vế câu thường có cấu tạo giống một câu đơn (có đủ CN – VN) và thể hiện một ý có quan hệ chặt chẽ với nhau.',
+            'Hai cách nối chính: (1) Nối trực tiếp không dùng từ nối (dùng dấu phẩy, chấm phẩy hoặc hai chấm); (2) Nối bằng những từ có tác dụng nối (kết từ, cặp kết từ).'
+          ],
+          remember: 'Đếm số cụm CN – VN không bao chứa nhau: có từ 2 cụm trở lên là câu ghép.',
+          example: 'Trời (CN1) mưa to (VN1), gió (CN2) thổi mạnh (VN2).'
+        },
+        {
+          id: 'tv_doan_tho', subject: 'tv', themeId: 'tv_viet', sem: 1, w1: 15, w2: 15,
+          title: 'Đoạn văn nêu tình cảm, cảm xúc về một bài thơ',
+          rules: [
+            'Mở đầu: giới thiệu tên bài thơ, tên tác giả và cảm xúc chung của em.',
+            'Triển khai: nêu những hình ảnh, câu thơ, biện pháp nghệ thuật đặc sắc làm em ấn tượng và lí do em yêu thích.',
+            'Kết thúc: khẳng định lại tình cảm, ý nghĩa bài thơ đọng lại trong lòng em.'
+          ],
+          remember: 'Trích dẫn câu thơ phải chính xác, đặt trong dấu ngoặc kép; viết thành một đoạn văn hoàn chỉnh, không xuống dòng.',
+          example: 'Thể hiện cảm xúc bằng các từ ngữ giàu biểu cảm: xúc động, tự hào, yêu mến, sâu lắng.'
+        },
+        {
+          id: 'tv_lien_ket', subject: 'tv', themeId: 'tv_cau_ghep', sem: 1, w1: 16, w2: 16,
+          title: 'Liên kết câu bằng phép lặp và phép thế',
+          rules: [
+            'Các câu trong đoạn văn phải liên kết chặt chẽ về nội dung và hình thức.',
+            'Liên kết bằng cách lặp từ ngữ: lặp lại ở câu đứng sau từ ngữ đã xuất hiện ở câu trước.',
+            'Liên kết bằng cách thay thế từ ngữ: dùng đại từ hoặc từ ngữ đồng nghĩa thay cho từ ngữ ở câu trước để tránh lặp nhàm chán.'
+          ],
+          remember: 'Phép lặp giúp nhấn mạnh chủ đề; phép thế giúp câu văn mượt mà, sinh động hơn.',
+          example: 'Cây phượng nở hoa đỏ rực. "Cây phượng" (lặp) báo hiệu hè về. "Loài cây ấy" (thế) gắn bó với tuổi học trò.'
+        },
+        {
+          id: 'tv_cau_ghep_hk2', subject: 'tv', themeId: 'tv_cau_ghep', sem: 2, w1: 19, w2: 19,
+          title: 'Câu ghép dùng cặp kết từ',
+          rules: [
+            'Nguyên nhân – kết quả: Vì… nên…; Do… nên…; Nhờ… mà…',
+            'Điều kiện (giả thiết) – kết quả: Nếu… thì…; Giá… thì…; Hễ… thì…',
+            'Tương phản: Tuy… nhưng…; Mặc dù… nhưng…  |  Tăng tiến: Không những… mà còn…; Chẳng những… mà còn…'
+          ],
+          remember: 'Có thể dùng dấu phẩy ngăn cách giữa hai vế câu ghép ngay cả khi đã có cặp kết từ.',
+          example: 'Nhờ cả lớp đoàn kết nên buổi văn nghệ thành công tốt đẹp.'
+        },
+        {
+          id: 'tv_ta_nguoi', subject: 'tv', themeId: 'tv_viet', sem: 2, w1: 20, w2: 21,
+          title: 'Viết bài văn tả người',
+          rules: [
+            'Mở bài: giới thiệu người định tả (tên, mối quan hệ, ấn tượng chung).',
+            'Thân bài: tả ngoại hình (dáng người, khuôn mặt, đôi mắt, mái tóc, trang phục — chọn nét tiêu biểu) và tả tính tình, hoạt động (lời nói, cử chỉ, việc làm, kỉ niệm).',
+            'Kết bài: nêu tình cảm, lòng biết ơn hoặc mong ước đối với người được tả.'
+          ],
+          remember: 'Tả ngoại hình chọn lọc điểm nổi bật (không liệt kê dàn trải), gắn với hoạt động để nhân vật sống động.',
+          example: 'Tả thầy cô giáo, người thân trong gia đình hoặc người bạn thân.'
+        },
+        {
+          id: 'tv_diep_tu', subject: 'tv', themeId: 'tv_bptt', sem: 2, w1: 22, w2: 23,
+          title: 'Biện pháp điệp từ, điệp ngữ',
+          rules: [
+            'Điệp từ, điệp ngữ là biện pháp lặp lại một từ hoặc một cụm từ (có chủ đích) trong câu, đoạn văn hoặc bài thơ.',
+            'Tác dụng: nhấn mạnh ý, làm nổi bật hình ảnh, tăng nhịp điệu và gợi cảm xúc mạnh mẽ.'
+          ],
+          remember: 'Phân biệt điệp từ (lặp có nghệ thuật) với lỗi lặp từ (lặp vô ý khiến câu văn nặng nề).',
+          example: '"Tre" giữ làng, giữ nước, giữ mái nhà tranh, giữ đồng lúa chín.'
+        },
+        {
+          id: 'tv_y_kien', subject: 'tv', themeId: 'tv_viet', sem: 2, w1: 24, w2: 26,
+          title: 'Đoạn văn nêu ý kiến tán thành và đọc hiểu văn bản lịch sử',
+          rules: [
+            'Đoạn văn nêu ý kiến tán thành gồm: câu mở đầu (nêu rõ sự việc và thái độ tán thành), các câu tiếp theo (đưa lí lẽ và dẫn chứng thuyết phục), câu kết (khẳng định lại ý nghĩa).',
+            'Đọc hiểu văn bản lịch sử cần nắm: thời gian, địa điểm, nhân vật, sự kiện chính và ý nghĩa lịch sử.'
+          ],
+          remember: 'Ý kiến tán thành cần có ít nhất 2 lí lẽ hợp lí kèm dẫn chứng cụ thể, lời văn chân thành.',
+          example: 'Tán thành phong trào "Đổi giấy lấy cây xanh" hoặc "Đọc sách mỗi ngày".'
+        },
+        {
+          id: 'tv_dau_cau', subject: 'tv', themeId: 'tv_bptt', sem: 2, w1: 28, w2: 28,
+          title: 'Luyện tập về dấu câu',
+          rules: [
+            'Dấu chấm (.), chấm hỏi (?), chấm than (!): kết thúc câu kể, câu hỏi, câu cảm/cầu khiến.',
+            'Dấu phẩy (,): ngăn cách các bộ phận cùng chức vụ, trạng ngữ với CN–VN, hoặc các vế câu ghép.',
+            'Dấu hai chấm (:): báo hiệu bộ phận giải thích hoặc lời nói trực tiếp. Dấu ngoặc kép (" "): đánh dấu lời nói trực tiếp, trích dẫn hoặc từ dùng với nghĩa đặc biệt.'
+          ],
+          remember: 'Sau dấu chấm, chấm hỏi, chấm than phải viết hoa chữ cái đầu câu tiếp theo.',
+          example: 'Cô giáo dặn: "Các em nhớ đọc kĩ đề trước khi làm bài!"'
+        },
+        {
+          id: 'tv_cthd_sach', subject: 'tv', themeId: 'tv_viet', sem: 2, w1: 29, w2: 30,
+          title: 'Chương trình hoạt động, giới thiệu sách và ôn tập viết',
+          rules: [
+            'Chương trình hoạt động gồm 3 mục: (1) Mục đích, (2) Phân công chuẩn bị, (3) Chương trình cụ thể (thời gian – nội dung – người phụ trách).',
+            'Đoạn văn giới thiệu sách: nêu tên sách, tác giả, nội dung chính/điểm hấp dẫn và lời mời các bạn tìm đọc.',
+            'Khi viết đoạn/bài, luôn soát lại chính tả, dấu câu, từ ngữ liên kết trước khi nộp.'
+          ],
+          remember: 'Đọc kĩ yêu cầu đề xem cần viết "đoạn văn" (1 đoạn liền) hay "bài văn" (3 phần có xuống dòng).',
+          example: 'Chương trình "Ngày hội đọc sách" hoặc "Vui Tết Trung thu" của lớp.'
+        },
+
+        // -------------------- KHOA HOC 5 (11 MUC) --------------------
+        {
+          id: 'kh_dat_tp', subject: 'kh', themeId: 'kh_dat', sem: 1, w1: 1, w2: 2,
+          title: 'Thành phần, vai trò của đất và ô nhiễm, xói mòn',
+          rules: [
+            'Thành phần chính của đất: chất khoáng, mùn (xác sinh vật phân hủy), không khí và nước.',
+            'Vai trò của đất: giữ rễ cây, cung cấp nước và chất khoáng cho thực vật; là nơi sinh sống của nhiều loài sinh vật.',
+            'Nguyên nhân ô nhiễm, xói mòn đất: xả rác thải, lạm dụng phân hóa học/thuốc trừ sâu, chặt phá rừng, mưa lớn trên đất dốc.'
+          ],
+          remember: 'Đất có nhiều mùn, tơi xốp, đủ ẩm và thoáng khí thì càng màu mỡ.',
+          example: 'Rừng bị chặt phá khiến nước mưa cuốn trôi lớp đất màu trên sườn đồi.'
+        },
+        {
+          id: 'kh_dat_bv', subject: 'kh', themeId: 'kh_dat', sem: 1, w1: 3, w2: 4,
+          title: 'Bảo vệ môi trường đất',
+          rules: [
+            'Trồng cây gây rừng, phủ xanh đồi trọc để giữ đất, chống xói mòn.',
+            'Làm ruộng bậc thang ở vùng đồi núi; xây đê, trồng cây chắn sóng ở ven biển.',
+            'Tăng cường dùng phân bón hữu cơ, phân loại và xử lí rác thải đúng nơi quy định, hạn chế thuốc bảo vệ thực vật hóa học.'
+          ],
+          remember: 'Bảo vệ đất là trách nhiệm chung, bắt đầu từ việc không vứt rác, pin cũ xuống đất.',
+          example: 'Phân loại rác hữu cơ để ủ làm phân bón cho vườn cây.'
+        },
+        {
+          id: 'kh_hh_dd', subject: 'kh', themeId: 'kh_chat', sem: 1, w1: 5, w2: 6,
+          title: 'Hỗn hợp, dung dịch và cách tách chất',
+          rules: [
+            'Hỗn hợp: hai hay nhiều chất trộn lẫn với nhau, mỗi chất vẫn giữ nguyên tính chất của nó.',
+            'Dung dịch: hỗn hợp của chất lỏng với chất rắn bị hòa tan và phân bố đều (hoặc chất lỏng với chất lỏng hòa tan vào nhau).',
+            'Cách tách chất: lắng (chất rắn nặng không tan), lọc (tách chất rắn không tan khỏi chất lỏng), cô cạn (tách chất rắn hòa tan khỏi dung dịch).'
+          ],
+          remember: 'Dung dịch là hỗn hợp đồng nhất (nước muối, nước đường); cát trộn nước chỉ là hỗn hợp vì cát không tan.',
+          example: 'Lọc cát bằng giấy lọc; cô cạn nước muối để thu lại muối.'
+        },
+        {
+          id: 'kh_bd_chat', subject: 'kh', themeId: 'kh_chat', sem: 1, w1: 7, w2: 8,
+          title: 'Biến đổi trạng thái và biến đổi hóa học của chất',
+          rules: [
+            'Biến đổi trạng thái (chuyển thể): chất chuyển giữa rắn – lỏng – khí (nóng chảy, đông đặc, bay hơi, ngưng tụ), không tạo ra chất mới.',
+            'Biến đổi hóa học: chất này biến đổi thành chất khác có tính chất mới (thường đổi màu, có mùi, tỏa nhiệt, sủi bọt hoặc cháy).'
+          ],
+          remember: 'Không tạo chất mới → biến đổi trạng thái; tạo ra chất mới → biến đổi hóa học.',
+          example: 'Đá tan thành nước (trạng thái); giấy cháy thành tro, đinh sắt bị gỉ, cơm chín (hóa học).'
+        },
+        {
+          id: 'kh_nl_cd', subject: 'kh', themeId: 'kh_nl', sem: 1, w1: 10, w2: 12,
+          title: 'Năng lượng và sử dụng chất đốt an toàn, tiết kiệm',
+          rules: [
+            'Mọi vật muốn hoạt động, biến đổi hoặc sinh nhiệt, phát sáng đều cần năng lượng.',
+            'Chất đốt gồm 3 thể: rắn (củi, than đá), lỏng (xăng, dầu), khí (khí ga, khí sinh học bi-ô-ga).',
+            'An toàn và tiết kiệm: khóa van ga sau khi nấu, để chất dễ cháy xa bếp, không đốt than trong phòng kín, dùng bếp hiệu suất cao.'
+          ],
+          remember: 'Chất đốt khi cháy cần khí ô-xi và sinh ra khí các-bô-níc; nguồn chất đốt hóa thạch có hạn nên cần tiết kiệm.',
+          example: 'Đậy vung khi đun nước và tắt bếp ngay khi nước sôi để tiết kiệm ga.'
+        },
+        {
+          id: 'kh_nl_sach', subject: 'kh', themeId: 'kh_nl', sem: 1, w1: 13, w2: 14,
+          title: 'Năng lượng mặt trời, gió và nước chảy',
+          rules: [
+            'Mặt trời, gió và nước chảy là những nguồn năng lượng tái tạo, sạch, thân thiện với môi trường.',
+            'Mặt trời: chiếu sáng, sưởi ấm, phơi khô, giúp cây quang hợp, chạy pin mặt trời.',
+            'Gió: chạy thuyền buồm, thả diều, quay tua-bin phát điện. Nước chảy: chuyên chở, quay bánh xe nước, chạy nhà máy thủy điện.'
+          ],
+          remember: 'Tăng cường dùng năng lượng tái tạo giúp giảm ô nhiễm không khí và tiết kiệm nhiên liệu hóa thạch.',
+          example: 'Bình nước nóng năng lượng mặt trời; cánh đồng điện gió.'
+        },
+        {
+          id: 'kh_dien', subject: 'kh', themeId: 'kh_nl', sem: 1, w1: 15, w2: 17,
+          title: 'Mạch điện đơn giản, vật dẫn điện và an toàn điện',
+          rules: [
+            'Mạch điện thắp sáng đơn giản gồm: nguồn điện (pin), dây dẫn, bóng đèn và khóa K (công tắc). Đèn chỉ sáng khi mạch kín và nguồn điện còn điện.',
+            'Vật dẫn điện: cho dòng điện đi qua (đồng, nhôm, sắt, thép…). Vật cách điện: không cho dòng điện đi qua (nhựa, cao su, gỗ khô, thủy tinh, sứ).',
+            'An toàn điện: không chạm tay ướt vào ổ cắm, không thả diều gần đường dây điện, ngắt cầu dao trước khi sửa chữa, không dùng dây hở vỏ cách điện.'
+          ],
+          remember: 'Đèn sáng khi có dòng điện chạy qua một mạch kín từ cực dương qua đèn về cực âm của pin.',
+          example: 'Lõi dây điện làm bằng đồng (dẫn điện), vỏ bọc làm bằng nhựa (cách điện).'
+        },
+        {
+          id: 'kh_ss_tv', subject: 'kh', themeId: 'kh_ss', sem: 2, w1: 19, w2: 22,
+          title: 'Sinh sản của thực vật có hoa',
+          rules: [
+            'Hoa là cơ quan sinh sản của thực vật có hoa: nhị là cơ quan sinh dục đực (chứa hạt phấn), nhụy là cơ quan sinh dục cái (chứa noãn).',
+            'Thụ phấn: hạt phấn chuyển từ nhị sang đầu nhụy (nhờ côn trùng hoặc gió). Thụ tinh: tế bào sinh dục đực kết hợp với tế bào sinh dục cái trong noãn → hợp tử.',
+            'Sau thụ tinh: noãn phát triển thành hạt, bầu nhụy phát triển thành quả chứa hạt. Ngoài hạt, cây còn có thể mọc từ thân, rễ hoặc lá.'
+          ],
+          remember: 'Nhị = đực (hạt phấn), Nhụy = cái (noãn); hoa thụ phấn nhờ côn trùng thường có màu sặc sỡ, hương thơm.',
+          example: 'Khoai lang mọc từ rễ/thân; mía mọc từ thân; lá bỏng mọc từ lá.'
+        },
+        {
+          id: 'kh_ss_dv', subject: 'kh', themeId: 'kh_ss', sem: 2, w1: 23, w2: 24,
+          title: 'Sinh sản và vòng đời của động vật',
+          rules: [
+            'Đa số động vật chia thành hai giống đực và cái; tinh trùng kết hợp với trứng tạo thành hợp tử.',
+            'Động vật đẻ trứng: cá, ếch, bò sát, chim, côn trùng. Động vật đẻ con và nuôi con bằng sữa mẹ: thú (trâu, bò, chó, mèo, cá voi, dơi…).',
+            'Vòng đời là quá trình phát triển từ trứng/con non → trưởng thành → sinh sản (một số loài có biến thái như ếch, bướm).'
+          ],
+          remember: 'Cá voi và dơi tuy sống dưới nước/biết bay nhưng thuộc lớp thú nên đẻ con và nuôi con bằng sữa.',
+          example: 'Vòng đời bướm: Trứng → Sâu (ấu trùng) → Nhộng → Bướm trưởng thành.'
+        },
+        {
+          id: 'kh_vi_khuan', subject: 'kh', themeId: 'kh_vk', sem: 2, w1: 25, w2: 29,
+          title: 'Vi khuẩn và phòng bệnh sâu răng, tiêu chảy',
+          rules: [
+            'Vi khuẩn có kích thước rất nhỏ, không nhìn thấy bằng mắt thường mà phải quan sát qua kính hiển vi; có mặt ở khắp nơi.',
+            'Vi khuẩn có ích: tham gia muối dưa, cà, làm sữa chua, phân hủy rác hữu cơ thành mùn.',
+            'Vi khuẩn có hại: gây bệnh sâu răng, tiêu chảy, tả… Phòng tránh: ăn chín uống sôi, rửa tay bằng xà phòng trước khi ăn và sau khi đi vệ sinh, đánh răng đúng cách.'
+          ],
+          remember: 'Không phải mọi vi khuẩn đều có hại; giữ vệ sinh cá nhân và an toàn thực phẩm giúp ngăn vi khuẩn gây bệnh.',
+          example: 'Vi khuẩn lắc-tíc giúp lên men sữa tạo thành sữa chua.'
+        },
+        {
+          id: 'kh_con_nguoi', subject: 'kh', themeId: 'kh_vk', sem: 2, w1: 30, w2: 34,
+          title: 'Sự phát triển của cơ thể người và tuổi dậy thì',
+          rules: [
+            'Cơ thể người hình thành từ sự kết hợp giữa trứng của mẹ và tinh trùng của bố.',
+            'Nam và nữ đều bình đẳng, cần tôn trọng lẫn nhau về sở thích, năng lực và sự khác biệt.',
+            'Tuổi dậy thì là giai đoạn phát triển mạnh về thể chất, tinh thần và cảm xúc (nữ thường sớm hơn nam). Cần ăn đủ chất, ngủ đủ giấc, tập thể dục và giữ vệ sinh cơ thể sạch sẽ.'
+          ],
+          remember: 'Khi gặp nguy cơ bị xâm hại: kiên quyết nói "Không", rời khỏi nơi nguy hiểm và kể ngay cho người lớn tin cậy hoặc gọi 111.',
+          example: 'Các giai đoạn: tuổi ấu thơ → tuổi vị thành niên → tuổi trưởng thành → tuổi già.'
+        },
+
+        // -------------------- LICH SU & DIA LI 5 (12 MUC) --------------------
+        {
+          id: 'ls_vt_hc', subject: 'lsdl', themeId: 'ls_vn', sem: 1, w1: 1, w2: 3,
+          title: 'Vị trí địa lí, lãnh thổ và biểu tượng quốc gia Việt Nam',
+          rules: [
+            'Việt Nam nằm ở khu vực Đông Nam Á, trên bán đảo Đông Dương; lãnh thổ gồm phần đất liền (hình chữ S), vùng biển rộng lớn, các đảo, quần đảo và vùng trời.',
+            'Thủ đô là Hà Nội. Quốc kì: hình chữ nhật nền đỏ, ở giữa có ngôi sao vàng năm cánh.',
+            'Quốc ca là nhạc và lời bài "Tiến quân ca" của nhạc sĩ Văn Cao. Quốc huy hình tròn, nền đỏ, có sao vàng, bông lúa và bánh xe răng cưa.'
+          ],
+          remember: 'Nghiêm trang khi chào cờ, hát đúng Quốc ca là biểu hiện lòng yêu nước và tự hào dân tộc.',
+          example: 'Nước ta giáp Biển Đông ở phía đông, nam và tây nam.'
+        },
+        {
+          id: 'ls_tn', subject: 'lsdl', themeId: 'ls_vn', sem: 1, w1: 4, w2: 5,
+          title: 'Thiên nhiên Việt Nam: địa hình, khí hậu, sông ngòi, đất, rừng',
+          rules: [
+            'Địa hình phần đất liền: 3/4 diện tích là đồi núi (chủ yếu đồi núi thấp), 1/4 diện tích là đồng bằng (hai đồng bằng lớn nhất: Bắc Bộ và Nam Bộ).',
+            'Khí hậu nhiệt đới ẩm gió mùa: nhiệt độ cao, lượng mưa lớn; miền Bắc có mùa đông lạnh, miền Nam nóng quanh năm với hai mùa mưa – khô.',
+            'Đất: đất phe-ra-lít chủ yếu ở đồi núi; đất phù sa màu mỡ ở đồng bằng. Mạng lưới sông ngòi dày đặc (sông Hồng, sông Thái Bình, sông Mê Kông…).'
+          ],
+          remember: '3/4 đồi núi — 1/4 đồng bằng; rừng nhiệt đới và rừng ngập mặn giúp bảo vệ môi trường, hạn chế lũ lụt.',
+          example: 'Đỉnh Phan-xi-păng (3 143 m) trên dãy Hoàng Liên Sơn là "nóc nhà Đông Dương".'
+        },
+        {
+          id: 'ls_bien_dao', subject: 'lsdl', themeId: 'ls_vn', sem: 1, w1: 6, w2: 7,
+          title: 'Biển, đảo và chủ quyền lãnh thổ Việt Nam',
+          rules: [
+            'Vùng biển Việt Nam là một bộ phận của Biển Đông, có hàng nghìn đảo lớn nhỏ (Phú Quốc, Cát Bà, Côn Đảo, Lí Sơn…).',
+            'Quần đảo Hoàng Sa và quần đảo Trường Sa là hai quần đảo xa bờ, thuộc chủ quyền thiêng liêng của Việt Nam.',
+            'Biển, đảo có vai trò quan trọng về kinh tế (đánh bắt, giao thông, du lịch, dầu khí), điều hòa khí hậu và quốc phòng.'
+          ],
+          remember: 'Hoàng Sa và Trường Sa là bộ phận lãnh thổ không thể tách rời của Tổ quốc Việt Nam.',
+          example: 'Đảo Phú Quốc là hòn đảo có diện tích lớn nhất nước ta.'
+        },
+        {
+          id: 'ls_dan_cu', subject: 'lsdl', themeId: 'ls_vn', sem: 1, w1: 8, w2: 8,
+          title: 'Dân cư và các dân tộc Việt Nam',
+          rules: [
+            'Việt Nam có dân số đông, phân bố chưa đều: tập trung đông ở đồng bằng, ven biển và thưa hơn ở vùng núi.',
+            'Nước ta có 54 dân tộc anh em cùng sinh sống; dân tộc Kinh chiếm tỉ lệ lớn nhất, các dân tộc thiểu số sinh sống chủ yếu ở miền núi, trung du và Tây Nguyên.'
+          ],
+          remember: '54 dân tộc Việt Nam đều bình đẳng, đoàn kết, gắn bó và tôn trọng bản sắc văn hóa của nhau.',
+          example: 'Các dân tộc tiêu biểu ở miền núi phía Bắc: Tày, Nùng, Dao, Mông, Cao Lan…'
+        },
+        {
+          id: 'ls_vl_al', subject: 'lsdl', themeId: 'ls_co', sem: 1, w1: 10, w2: 11,
+          title: 'Nước Văn Lang và nước Âu Lạc',
+          rules: [
+            'Nước Văn Lang ra đời khoảng thế kỉ VII TCN, đứng đầu là Vua Hùng, kinh đô ở Phong Châu; tiêu biểu là trống đồng Đông Sơn.',
+            'Nước Âu Lạc kế tiếp (cuối thế kỉ III – thế kỉ II TCN), đứng đầu là An Dương Vương (Thục Phán), đóng đô ở Cổ Loa (Đông Anh, Hà Nội).',
+            'Thành tựu Âu Lạc: xây thành Cổ Loa hình xoáy ốc và chế tạo nỏ bắn nhiều mũi tên đồng.'
+          ],
+          remember: 'Ngày Giỗ Tổ Hùng Vương hằng năm là mùng 10 tháng 3 âm lịch.',
+          example: 'Văn Lang (Vua Hùng, Phong Châu) → Âu Lạc (An Dương Vương, Cổ Loa).'
+        },
+        {
+          id: 'ls_pn_cp', subject: 'lsdl', themeId: 'ls_co', sem: 1, w1: 12, w2: 13,
+          title: 'Vương quốc Phù Nam và Vương quốc Chăm-pa',
+          rules: [
+            'Vương quốc Phù Nam hình thành ở khu vực Nam Bộ (khoảng thế kỉ I), gắn với nền văn hóa Óc Eo và thương cảng sầm uất.',
+            'Vương quốc Chăm-pa hình thành ở khu vực miền Trung (khoảng thế kỉ II), nổi tiếng với nghệ thuật kiến trúc, điêu khắc bằng gạch nung.'
+          ],
+          remember: 'Khu đền tháp Mỹ Sơn là di sản văn hóa thế giới tiêu biểu của người Chăm-pa.',
+          example: 'Phù Nam – Óc Eo (Nam Bộ); Chăm-pa – Thánh địa Mỹ Sơn (miền Trung).'
+        },
+        {
+          id: 'ls_bac_thuoc', subject: 'lsdl', themeId: 'ls_bt', sem: 1, w1: 14, w2: 16,
+          title: 'Đấu tranh thời Bắc thuộc và chiến thắng Bạch Đằng năm 938',
+          rules: [
+            'Các cuộc khởi nghĩa tiêu biểu: Hai Bà Trưng (năm 40), Bà Triệu (năm 248), Lý Bí (năm 542, lập nước Vạn Xuân), Phùng Hưng (thế kỉ VIII).',
+            'Năm 938, Ngô Quyền lãnh đạo nhân dân đóng cọc gỗ đầu bịt sắt nhọn ngầm dưới sông Bạch Đằng, lợi dụng thủy triều đánh tan quân Nam Hán.'
+          ],
+          remember: 'Chiến thắng Bạch Đằng năm 938 chấm dứt hơn 1 000 năm Bắc thuộc, mở ra thời kì độc lập lâu dài của dân tộc.',
+          example: 'Hai Bà Trưng (40) → Bà Triệu (248) → Lý Bí (542) → Ngô Quyền (938).'
+        },
+        {
+          id: 'ls_ly', subject: 'lsdl', themeId: 'ls_pk', sem: 1, w1: 17, w2: 17,
+          title: 'Triều Lý và việc dời đô ra Thăng Long',
+          rules: [
+            'Năm 1009, Lý Công Uẩn (Lý Thái Tổ) lên ngôi, lập ra nhà Lý.',
+            'Năm 1010, nhà vua ban Chiếu dời đô, dời kinh đô từ Hoa Lư ra thành Đại La và đổi tên thành Thăng Long (nay là Hà Nội).',
+            'Nhà Lý xây dựng Văn Miếu (1070), Quốc Tử Giám (1076) và đánh thắng quân Tống xâm lược (Lý Thường Kiệt, phòng tuyến sông Như Nguyệt).'
+          ],
+          remember: 'Năm 1010 dời đô ra Thăng Long — nơi trung tâm đất nước, đất rộng bằng phẳng, thuận lợi phát triển lâu dài.',
+          example: 'Chùa Một Cột, Văn Miếu – Quốc Tử Giám là công trình nổi tiếng thời Lý.'
+        },
+        {
+          id: 'ls_tran_hle_ng', subject: 'lsdl', themeId: 'ls_pk', sem: 2, w1: 19, w2: 22,
+          title: 'Triều Trần, Triều Hậu Lê và Triều Nguyễn',
+          rules: [
+            'Triều Trần (1226–1400): 3 lần đánh thắng quân xâm lược Mông – Nguyên; tiêu biểu là chiến thắng Bạch Đằng năm 1288 (Trần Quốc Tuấn chỉ huy).',
+            'Triều Hậu Lê (từ 1428): Lê Lợi lãnh đạo khởi nghĩa Lam Sơn thắng quân Minh; thời vua Lê Thánh Tông đất nước phát triển rực rỡ.',
+            'Triều Nguyễn (1802–1945): Nguyễn Ánh (vua Gia Long) lập nên, đặt kinh đô ở Huế (Quần thể di tích Cố đô Huế).'
+          ],
+          remember: 'Phân biệt hai trận Bạch Đằng: năm 938 (Ngô Quyền thắng Nam Hán) và năm 1288 (Trần Quốc Tuấn thắng Nguyên).',
+          example: 'Lê Lợi – Lam Sơn (1428); Kinh đô Huế – Triều Nguyễn (1802).'
+        },
+        {
+          id: 'ls_1945_1975', subject: 'lsdl', themeId: 'ls_hd', sem: 2, w1: 23, w2: 27,
+          title: 'Các mốc lịch sử trọng đại: 1945, 1954, 1975',
+          rules: [
+            'Tháng 8/1945: Cách mạng tháng Tám thành công. Ngày 02/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.',
+            'Ngày 07/5/1954: Chiến thắng Điện Biên Phủ kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp (Đại tướng Võ Nguyên Giáp chỉ huy).',
+            'Ngày 30/4/1975: Chiến dịch Hồ Chí Minh toàn thắng, giải phóng miền Nam, thống nhất đất nước. Từ năm 1986, đất nước thực hiện công cuộc Đổi mới.'
+          ],
+          remember: 'Ghi nhớ 3 ngày vàng: 02/9/1945 (Quốc khánh), 07/5/1954 (Điện Biên Phủ), 30/4/1975 (Thống nhất đất nước).',
+          example: 'Xe tăng tiến vào Dinh Độc Lập trưa ngày 30/4/1975.'
+        },
+        {
+          id: 'ls_lg_asean', subject: 'lsdl', themeId: 'ls_tg', sem: 2, w1: 28, w2: 29,
+          title: 'Các nước láng giềng và Hiệp hội ASEAN',
+          rules: [
+            'Ba nước láng giềng có chung đường biên giới đất liền với Việt Nam: Trung Quốc (phía bắc), Lào và Cam-pu-chia (phía tây).',
+            'ASEAN là Hiệp hội các quốc gia Đông Nam Á, thành lập ngày 08/8/1967 tại Băng Cốc (Thái Lan).',
+            'Việt Nam chính thức gia nhập ASEAN ngày 28/7/1995.'
+          ],
+          remember: 'Trung Quốc (thủ đô Bắc Kinh), Lào (Viêng Chăn), Cam-pu-chia (Phnôm Pênh); Việt Nam vào ASEAN ngày 28/7/1995.',
+          example: 'Biểu tượng ASEAN có bó lúa vàng tượng trưng cho tình hữu nghị và đoàn kết.'
+        },
+        {
+          id: 'ls_chau_luc', subject: 'lsdl', themeId: 'ls_tg', sem: 2, w1: 30, w2: 34,
+          title: 'Các châu lục, đại dương và dân số thế giới',
+          rules: [
+            'Thế giới có 6 châu lục: châu Á (diện tích và dân số lớn nhất), châu Mĩ, châu Phi, châu Nam Cực (lạnh nhất, không có dân cư thường xuyên), châu Âu, châu Đại Dương (nhỏ nhất).',
+            'Thế giới có 4 đại dương: Thái Bình Dương (lớn nhất và sâu nhất), Đại Tây Dương, Ấn Độ Dương, Bắc Băng Dương (nhỏ nhất, lạnh nhất).',
+            'Loài người gồm các chủng tộc chính (da vàng, da trắng, da đen) sống bình đẳng, cùng chung tay bảo vệ Trái Đất xanh – sạch – đẹp.'
+          ],
+          remember: 'Lớn nhất: châu Á và Thái Bình Dương; nhỏ nhất: châu Đại Dương và Bắc Băng Dương.',
+          example: 'Việt Nam thuộc châu Á, nằm bên bờ Tây Thái Bình Dương (qua Biển Đông).'
+        },
+
+        // -------------------- TIN HOC 5 (8 MUC) --------------------
+        {
+          id: 'th_ung_dung', subject: 'th', themeId: 'th_mt', sem: 1, w1: 1, w2: 4,
+          title: 'Ứng dụng và lợi ích của máy tính',
+          rules: [
+            'Máy tính giúp thực hiện nhiều việc: tính toán nhanh, soạn thảo văn bản, học tập trực tuyến, tìm kiếm thông tin, lưu trữ, liên lạc và giải trí.',
+            'Sử dụng máy tính khoa học: ngồi đúng tư thế, giữ khoảng cách mắt hợp lí, nghỉ giải lao sau 20–30 phút, không chơi game quá giờ.'
+          ],
+          remember: 'Máy tính là công cụ mạnh mẽ nhưng chỉ làm việc theo chỉ dẫn của con người.',
+          example: 'Dùng máy tính luyện gõ phím, làm bài ôn tập, vẽ tranh hoặc học ngoại ngữ.'
+        },
+        {
+          id: 'th_website', subject: 'th', themeId: 'th_mt', sem: 1, w1: 5, w2: 7,
+          title: 'Tìm kiếm thông tin trên website',
+          rules: [
+            'Website có thể gồm nhiều trang web liên kết với nhau qua siêu liên kết (văn bản hoặc hình ảnh).',
+            'Từ khóa tìm kiếm nên ngắn gọn, đúng trọng tâm; đặt cụm từ trong dấu ngoặc kép (" ") để tìm chính xác cụm từ đó.',
+            'Luôn chọn website uy tín (cơ quan giáo dục, nhà nước, báo chí chính thống) và kiểm tra lại thông tin.'
+          ],
+          remember: 'Từ khóa càng rõ ràng, sát nội dung thì kết quả tìm kiếm càng chính xác.',
+          example: 'Gõ "diện tích hình thang lớp 5" thay vì viết cả đoạn văn dài.'
+        },
+        {
+          id: 'th_thu_muc', subject: 'th', themeId: 'th_tm', sem: 1, w1: 8, w2: 10,
+          title: 'Lưu trữ trong cây thư mục và tìm kiếm tệp',
+          rules: [
+            'Cây thư mục sắp xếp các thư mục theo cấp bậc (thư mục mẹ chứa thư mục con và tệp tin) giúp quản lí khoa học, dễ tìm.',
+            'Đặt tên tệp/thư mục ngắn gọn, gợi nhớ nội dung; không dùng các kí tự cấm: / \\ : * ? " < > |.',
+            'Muốn tìm nhanh tệp hoặc thư mục trên máy tính, nhập từ khóa vào ô tìm kiếm (Search) trong File Explorer.'
+          ],
+          remember: 'Tổ chức thư mục theo môn học hoặc chủ đề giúp tránh thất lạc bài làm.',
+          example: 'Lop5 → Toan → OnTapHK1.docx.'
+        },
+        {
+          id: 'th_ban_quyen', subject: 'th', themeId: 'th_tm', sem: 1, w1: 11, w2: 13,
+          title: 'Bản quyền nội dung và an toàn thông tin cá nhân',
+          rules: [
+            'Tác phẩm văn bản, tranh ảnh, âm nhạc, video, phần mềm đều thuộc quyền sở hữu (bản quyền) của tác giả.',
+            'Tôn trọng bản quyền: không tự ý sao chép rồi nhận là của mình; khi trích dẫn cần xin phép hoặc ghi rõ nguồn, tên tác giả.',
+            'An toàn trên mạng: không chia sẻ mật khẩu, địa chỉ nhà, số điện thoại, ảnh riêng tư cho người lạ; báo người lớn khi thấy nội dung xấu.'
+          ],
+          remember: 'Sử dụng tài liệu của người khác phải xin phép và ghi rõ nguồn gốc, tác giả.',
+          example: 'Khi chèn ảnh minh họa vào bài trình chiếu, ghi chú "Nguồn: …" bên dưới.'
+        },
+        {
+          id: 'th_giai_quyet_vd', subject: 'th', themeId: 'th_tm', sem: 1, w1: 14, w2: 16,
+          title: 'Giải quyết vấn đề theo từng bước',
+          rules: [
+            'Chia một việc lớn, phức tạp thành nhiều việc nhỏ đơn giản hơn để dễ thực hiện.',
+            'Sắp xếp các bước theo trình tự hợp lí (việc nào làm trước, việc nào làm sau, việc nào làm song song).',
+            'Nhận biết những việc lặp lại, tính toán hoặc xử lí dữ liệu để nhờ máy tính hỗ trợ.'
+          ],
+          remember: 'Chia nhỏ công việc và làm đúng thứ tự giúp tiết kiệm thời gian, ít sai sót.',
+          example: 'Làm báo tường: chọn chủ đề → phân công viết/vẽ → biên tập → trang trí → hoàn thiện.'
+        },
+        {
+          id: 'th_soan_thao', subject: 'th', themeId: 'th_vb', sem: 2, w1: 19, w2: 22,
+          title: 'Soạn thảo văn bản: định dạng và phím tắt',
+          rules: [
+            'Muốn định dạng kí tự (phông chữ, cỡ chữ, màu sắc, đậm/nghiêng/gạch chân), trước hết phải chọn (bôi đen) phần văn bản đó.',
+            'Định dạng đoạn văn: căn trái, căn giữa, căn phải, căn đều hai bên và chỉnh khoảng cách dòng.',
+            'Chèn hình ảnh, bảng biểu qua thẻ Insert để văn bản trực quan, sinh động.'
+          ],
+          formula: 'Ctrl+C: Sao chép  |  Ctrl+X: Cắt  |  Ctrl+V: Dán  |  Ctrl+Z: Hoàn tác  |  Ctrl+S: Lưu',
+          remember: 'Luôn lưu tệp (Ctrl + S) thường xuyên; dùng Ctrl + B (đậm), Ctrl + I (nghiêng), Ctrl + U (gạch chân).',
+          example: 'Tiêu đề bài viết thường căn giữa, in đậm và cỡ chữ lớn hơn nội dung.'
+        },
+        {
+          id: 'th_do_hoa', subject: 'th', themeId: 'th_vb', sem: 2, w1: 23, w2: 25,
+          title: 'Phần mềm đồ họa và tạo sản phẩm số',
+          rules: [
+            'Sử dụng công cụ vẽ hình mẫu, cọ vẽ, tẩy, đổ màu, chọn vùng, xoay/lật để tạo và chỉnh sửa hình ảnh.',
+            'Khi thiết kế tấm thiệp hoặc tờ rơi: bố cục cân đối, màu chữ tương phản rõ với màu nền, hình ảnh phù hợp chủ đề.'
+          ],
+          remember: 'Muốn tô màu kín một hình, đường viền hình phải khép kín (không bị hở).',
+          example: 'Thiết kế thiệp chúc mừng ngày 20/11 hoặc tờ rơi bảo vệ môi trường.'
+        },
+        {
+          id: 'th_scratch', subject: 'th', themeId: 'th_sc', sem: 2, w1: 26, w2: 34,
+          title: 'Lập trình Scratch cơ bản',
+          rules: [
+            'Cấu trúc tuần tự: các lệnh thực hiện lần lượt từ trên xuống dưới.',
+            'Cấu trúc rẽ nhánh: kiểm tra điều kiện — "Nếu… thì…" (dạng thiếu) hoặc "Nếu… thì… nếu không thì…" (dạng đủ).',
+            'Cấu trúc lặp: "Lặp lại n lần", "Liên tục", hoặc "Lặp lại cho đến khi <điều kiện>" giúp rút gọn chương trình.',
+            'Biến (Variable) dùng để lưu trữ giá trị có thể thay đổi (như điểm số, số lượt, tên người chơi).'
+          ],
+          remember: 'Sau khi ghép lệnh, luôn chạy thử (bấm cờ xanh), kiểm tra kết quả và sửa lỗi nếu nhân vật chạy sai ý.',
+          example: 'Nếu <trả lời = 10> thì nói "Đúng rồi!" và thay đổi điểm một lượng 1.'
+        },
+
+        // -------------------- CONG NGHE 5 (8 MUC) --------------------
+        {
+          id: 'cn_doi_song', subject: 'cn', themeId: 'cn_sc', sem: 1, w1: 1, w2: 3,
+          title: 'Công nghệ trong đời sống',
+          rules: [
+            'Vai trò tích cực: giúp học tập hiệu quả, giảm sức lao động, kết nối nhanh chóng, chăm sóc sức khỏe và nâng cao chất lượng cuộc sống.',
+            'Mặt trái khi lạm dụng: giảm thị lực, ít vận động, lệ thuộc thiết bị, giảm giao tiếp trực tiếp, gia tăng rác thải điện tử.'
+          ],
+          remember: 'Sử dụng sản phẩm công nghệ đúng mục đích, đúng thời lượng và biết phân loại rác thải điện tử (pin, thiết bị hỏng).',
+          example: 'Máy giặt tiết kiệm sức lao động; đèn học giúp bảo vệ mắt khi đọc sách.'
+        },
+        {
+          id: 'cn_sang_che', subject: 'cn', themeId: 'cn_sc', sem: 1, w1: 4, w2: 6,
+          title: 'Nhà sáng chế và các phát minh tiêu biểu',
+          rules: [
+            'Giêm Oát (James Watt): cải tiến/chế tạo động cơ hơi nước. Tô-mát Ê-đi-xơn (Thomas Edison): bóng đèn điện sợi đốt.',
+            'A-lếch-xan-đơ Gra-ham Beo (Alexander Graham Bell): điện thoại. Anh em nhà Rai (Wright): máy bay có động cơ.',
+            'Phẩm chất của nhà sáng chế: tò mò, ham học hỏi, giàu trí tưởng tượng, sáng tạo và kiên trì vượt qua thất bại.'
+          ],
+          remember: 'Mỗi sáng chế ra đời đều từ việc quan sát đời sống, đặt câu hỏi và kiên trì thử nghiệm.',
+          example: 'C. Ben-xơ (Karl Benz) chế tạo ô tô chạy bằng động cơ đốt trong.'
+        },
+        {
+          id: 'cn_thiet_ke', subject: 'cn', themeId: 'cn_tk', sem: 1, w1: 7, w2: 12,
+          title: 'Các bước thiết kế sản phẩm công nghệ',
+          rules: [
+            'Bước 1: Hình thành ý tưởng về sản phẩm (tên, công dụng, người dùng, hình dáng).',
+            'Bước 2: Vẽ phác thảo sản phẩm và lựa chọn vật liệu, dụng cụ phù hợp, an toàn.',
+            'Bước 3: Làm sản phẩm mẫu theo bản vẽ phác thảo.',
+            'Bước 4: Đánh giá và hoàn thiện sản phẩm (chắc chắn, thẩm mĩ, đúng công dụng).'
+          ],
+          remember: 'Bốn bước thiết kế: Ý tưởng → Vẽ phác thảo & chọn vật liệu → Làm mẫu → Đánh giá, hoàn thiện.',
+          example: 'Thiết kế nhà đồ chơi từ bìa các-tông, que kem, kéo, keo dán (cẩn thận khi dùng kéo).'
+        },
+        {
+          id: 'cn_dien_thoai', subject: 'cn', themeId: 'cn_dt', sem: 1, w1: 13, w2: 14,
+          title: 'Sử dụng điện thoại an toàn và các số khẩn cấp',
+          rules: [
+            'Không vừa sạc pin vừa sử dụng điện thoại; không nghe gọi khi đi qua đường; giữ giọng nói vừa phải, lịch sự ở nơi công cộng.',
+            '111: Tổng đài quốc gia bảo vệ trẻ em (miễn phí, 24/7).',
+            '112: Tìm kiếm cứu nạn; 113: Cảnh sát (Công an); 114: Cứu hỏa (PCCC & CNCH); 115: Cấp cứu y tế.'
+          ],
+          formula: '111: Bảo vệ trẻ em  |  113: Công an  |  114: Cứu hỏa  |  115: Cấp cứu',
+          remember: 'Chỉ gọi các số khẩn cấp khi thực sự cần trợ giúp; tuyệt đối không gọi trêu đùa.',
+          example: 'Khi xảy ra cháy, nhanh chóng thoát hiểm và báo cho người lớn gọi 114.'
+        },
+        {
+          id: 'cn_tu_lanh', subject: 'cn', themeId: 'cn_dt', sem: 1, w1: 15, w2: 16,
+          title: 'Sử dụng tủ lạnh đúng cách và tiết kiệm điện',
+          rules: [
+            'Phân loại thực phẩm: ngăn đá bảo quản thịt cá tươi sống lâu ngày, làm đá; ngăn mát để rau củ, thức ăn chín, sữa, trứng.',
+            'Để riêng thực phẩm sống và chín, đậy kín hoặc bọc gọn; thức ăn còn nóng phải để nguội mới cho vào tủ.',
+            'Tiết kiệm điện: không mở cửa tủ quá lâu hoặc quá nhiều lần; không chất quá chật; đặt tủ nơi thoáng mát, cách xa bếp lửa.'
+          ],
+          remember: 'Sống – chín để riêng, nóng để nguội rồi mới cất, đóng kín cửa tủ ngay sau khi lấy đồ.',
+          example: 'Đặt tủ lạnh cách tường một khoảng nhỏ để máy tỏa nhiệt tốt.'
+        },
+        {
+          id: 'cn_xe_dien', subject: 'cn', themeId: 'cn_xe', sem: 2, w1: 19, w2: 25,
+          title: 'Lắp ghép mô hình xe điện chạy bằng pin',
+          rules: [
+            'Các bộ phận chính: khung xe, trục và bánh xe, động cơ điện, hộp pin và pin, công tắc, dây dẫn, bộ truyền động.',
+            'Trình tự lắp: lắp khung xe và trục bánh xe → lắp động cơ, truyền động, hộp pin, công tắc → nối mạch điện kín → chạy thử, hiệu chỉnh.'
+          ],
+          remember: 'Nếu bật công tắc mà xe chạy lùi, hãy đảo chiều hai đầu dây nối vào động cơ điện.',
+          example: 'Kiểm tra bánh xe quay trơn tru, không bị cọ sát vào khung xe.'
+        },
+        {
+          id: 'cn_dien_gio', subject: 'cn', themeId: 'cn_nl', sem: 2, w1: 26, w2: 29,
+          title: 'Mô hình máy phát điện gió',
+          rules: [
+            'Cấu tạo gồm: cánh quạt, trục nối, máy phát điện (động cơ nhỏ), trụ đỡ, đế, dây dẫn và đèn LED.',
+            'Nguyên lí: khi gió thổi làm quay cánh quạt, máy phát điện tạo ra dòng điện làm sáng đèn LED.'
+          ],
+          remember: 'Gió càng thổi mạnh và cánh quạt quay càng nhanh thì đèn LED sáng càng rõ.',
+          example: 'Đặt mô hình trước quạt gió ở hướng vuông góc với mặt cánh quạt.'
+        },
+        {
+          id: 'cn_dien_mt', subject: 'cn', themeId: 'cn_nl', sem: 2, w1: 30, w2: 34,
+          title: 'Mô hình điện mặt trời',
+          rules: [
+            'Tấm pin mặt trời hấp thụ ánh sáng (quang năng) và chuyển hóa thành điện năng.',
+            'Khi đấu nối với đèn LED, phải nối đúng cực dương (+) với cực dương, cực âm (−) với cực âm.'
+          ],
+          remember: 'Đặt tấm pin nghiêng hướng trực tiếp về phía nguồn sáng mạnh (không bị che bóng) để phát điện tốt nhất.',
+          example: 'Đưa tấm pin ra ngoài nắng (hoặc dưới đèn bàn sáng) để kiểm tra đèn LED.'
+        },
+
+        // -------------------- DAO DUC 5 (9 MUC) --------------------
+        {
+          id: 'dd_biet_on', subject: 'dd', themeId: 'dd_bo', sem: 1, w1: 1, w2: 3,
+          title: 'Biết ơn người có công với quê hương, đất nước',
+          rules: [
+            'Người có công là các anh hùng, liệt sĩ, thương binh, bệnh binh, Mẹ Việt Nam anh hùng và những người cống hiến xây dựng, bảo vệ Tổ quốc.',
+            'Biểu hiện: lễ phép, kính trọng, thăm hỏi, giúp đỡ gia đình thương binh – liệt sĩ, chăm sóc nghĩa trang liệt sĩ, cố gắng học tập tốt.'
+          ],
+          remember: 'Ghi nhớ đạo lí "Uống nước nhớ nguồn", "Ăn quả nhớ kẻ trồng cây"; ngày Thương binh – Liệt sĩ là 27/7.',
+          example: 'Tham gia quét dọn đài tưởng niệm liệt sĩ xã cùng thầy cô và các bạn.'
+        },
+        {
+          id: 'dd_khac_biet', subject: 'dd', themeId: 'dd_bo', sem: 1, w1: 4, w2: 6,
+          title: 'Tôn trọng sự khác biệt của người khác',
+          rules: [
+            'Mỗi người đều có nét riêng về ngoại hình, sở thích, tính cách, hoàn cảnh gia đình, dân tộc và năng lực.',
+            'Ứng xử văn minh: lắng nghe, tôn trọng, hòa đồng; không chê bai, trêu chọc, đặt biệt danh xấu hay xa lánh bạn.'
+          ],
+          remember: 'Sự khác biệt làm cuộc sống thêm phong phú; tôn trọng bạn chính là tôn trọng bản thân mình.',
+          example: 'Vui vẻ chơi cùng bạn có sở thích khác mình hoặc bạn bị khuyết tật.'
+        },
+        {
+          id: 'dd_vuot_kho', subject: 'dd', themeId: 'dd_vk', sem: 1, w1: 7, w2: 9,
+          title: 'Vượt khó trong học tập',
+          rules: [
+            'Nhận diện rõ khó khăn mình gặp phải (bài toán khó, chữ chưa đẹp, thiếu tự tin, hoàn cảnh gia đình…).',
+            'Cách vượt qua: giữ bình tĩnh, lập kế hoạch rèn luyện đều đặn, mạnh dạn hỏi thầy cô và bạn bè, không nản chí bỏ cuộc.'
+          ],
+          remember: 'Khó khăn là cơ hội để rèn luyện ý chí; kiên trì từng bước chắc chắn sẽ tiến bộ.',
+          example: 'Chưa hiểu bài chia số thập phân thì chủ động xem lại quy tắc và hỏi thầy cô.'
+        },
+        {
+          id: 'dd_cai_dung', subject: 'dd', themeId: 'dd_vk', sem: 1, w1: 10, w2: 14,
+          title: 'Bảo vệ cái đúng, cái tốt',
+          rules: [
+            'Cái đúng, cái tốt là những suy nghĩ, lời nói, việc làm phù hợp với lẽ phải, nội quy và chuẩn mực đạo đức.',
+            'Cách bảo vệ phù hợp lứa tuổi: ủng hộ việc tốt, nhắc nhở nhẹ nhàng khi bạn làm sai, hoặc báo với thầy cô/người lớn nếu việc vượt quá khả năng xử lí.'
+          ],
+          remember: 'Dũng cảm bênh vực lẽ phải, không bao che cho việc làm sai trái, đồng thời luôn giữ an toàn cho bản thân.',
+          example: 'Bênh vực bạn bị bắt nạt và báo ngay cho giáo viên chủ nhiệm.'
+        },
+        {
+          id: 'dd_trung_thuc', subject: 'dd', themeId: 'dd_vk', sem: 1, w1: 15, w2: 16,
+          title: 'Trung thực, dũng cảm và đoàn kết',
+          rules: [
+            'Trung thực trong học tập và sinh hoạt: tự làm bài, không quay cóp, không nói dối, dũng cảm nhận lỗi và sửa lỗi.',
+            'Đoàn kết, yêu thương: chia sẻ, giúp đỡ bạn cùng tiến, biết hợp tác trong hoạt động nhóm.'
+          ],
+          remember: 'Điểm số thật do tự sức mình làm ra mới đáng tự hào.',
+          example: 'Lỡ làm vỡ chậu cây của lớp thì thành thật xin lỗi cô giáo và cùng trồng lại.'
+        },
+        {
+          id: 'dd_moi_truong', subject: 'dd', themeId: 'dd_mt', sem: 2, w1: 19, w2: 21,
+          title: 'Bảo vệ môi trường sống',
+          rules: [
+            'Môi trường cung cấp không khí, nước, thức ăn và không gian sống cho con người.',
+            'Việc làm thiết thực: bỏ rác đúng nơi quy định, phân loại rác, hạn chế túi ni-lông và đồ nhựa dùng một lần, tiết kiệm điện nước, trồng và chăm sóc cây xanh.'
+          ],
+          remember: 'Mỗi hành động nhỏ hằng ngày đều góp phần giữ môi trường trường lớp và quê hương xanh – sạch – đẹp.',
+          example: 'Mang bình nước cá nhân đi học thay vì mua nhiều chai nhựa dùng một lần.'
+        },
+        {
+          id: 'dd_ke_hoach', subject: 'dd', themeId: 'dd_mt', sem: 2, w1: 22, w2: 25,
+          title: 'Lập kế hoạch cá nhân',
+          rules: [
+            'Bước 1: Xác định mục tiêu rõ ràng, vừa sức.',
+            'Bước 2: Liệt kê những việc cần làm để đạt mục tiêu.',
+            'Bước 3: Sắp xếp thứ tự ưu tiên và phân bổ thời gian hợp lí.',
+            'Bước 4: Thực hiện nghiêm túc, tự kiểm tra và điều chỉnh khi có việc đột xuất.'
+          ],
+          remember: 'Lập kế hoạch giúp sử dụng thời gian khoa học, cân bằng giữa học tập, nghỉ ngơi và giúp đỡ gia đình.',
+          example: 'Lập thời gian biểu ôn thi cuối kì 1 cho từng buổi tối trong tuần.'
+        },
+        {
+          id: 'dd_xam_hai', subject: 'dd', themeId: 'dd_at', sem: 2, w1: 26, w2: 30,
+          title: 'Phòng tránh xâm hại và quy tắc 5 ngón tay',
+          rules: [
+            'Ngón cái (người thân ruột thịt): ôm hôn, thể hiện yêu thương (vẫn tôn trọng vùng đồ lót).',
+            'Ngón trỏ (thầy cô, bạn bè, họ hàng): nắm tay, khoác vai hoặc chơi cùng.',
+            'Ngón giữa (người quen): bắt tay, cười chào. Ngón áp út (người mới quen): vẫy tay chào từ xa.',
+            'Ngón út (người lạ hoặc người khiến em thấy bất an): giữ khoảng cách, xua tay, hét to bỏ chạy nếu bị đến gần.'
+          ],
+          remember: 'Khi gặp nguy hiểm: Nói "KHÔNG" thật to → Chạy đến nơi đông người → Kể ngay với người lớn tin cậy hoặc gọi Tổng đài 111.',
+          example: 'Không đi theo người lạ, không nhận quà bánh khi chưa được bố mẹ đồng ý.'
+        },
+        {
+          id: 'dd_tien', subject: 'dd', themeId: 'dd_t', sem: 2, w1: 31, w2: 34,
+          title: 'Sử dụng tiền hợp lí',
+          rules: [
+            'Tiền là kết quả của sức lao động vất vả, cần biết trân trọng và quý giữ.',
+            'Phân biệt "cái cần" (sách vở, đồ dùng học tập, thức ăn thiết yếu) và "cái muốn" (đồ chơi đắt tiền, quà vặt không cần thiết).',
+            'Ưu tiên chi cho "cái cần", biết tiết kiệm một phần và chia sẻ giúp đỡ người gặp khó khăn khi có thể.'
+          ],
+          remember: 'Cân nhắc "Mình có thực sự cần món này không?" trước mỗi lần chi tiêu.',
+          example: 'Bỏ ống tiết kiệm một phần tiền lì xì để mua sách hoặc đồ dùng học tập.'
+        }
+      ];
+
+      function getForOneSubject(sub, { scope = 'week', week = 15, themeId = 'all', showAll = false } = {}) {
+        const all = LESSON_RULES.filter(r => r.subject === sub);
+        if (!all.length) return [];
+        if (showAll || scope === 'all') return all.slice();
+        let list = [];
+        if (scope === 'theme' && themeId && themeId !== 'all') {
+          list = all.filter(r => r.themeId === themeId);
+        } else if (scope === 'hk1') {
+          list = all.filter(r => r.sem === 1 || r.sem === 0);
+        } else if (scope === 'hk2') {
+          list = all.filter(r => r.sem === 2 || r.sem === 0);
+        } else {
+          const w = Number(week) || 15;
+          if (w === 18) {
+            list = all.filter(r => r.sem === 1 || r.sem === 0);
+          } else if (w === 35 || (w === 34 && (sub === 'toan' || sub === 'tv'))) {
+            list = all.slice();
+          } else if (w === 9 && (sub === 'toan' || sub === 'tv' || sub === 'kh' || sub === 'lsdl')) {
+            list = all.filter(r => r.w1 <= 8 && (r.sem === 1 || r.sem === 0));
+          } else if (w === 16 && sub === 'toan') {
+            list = all.filter(r => r.themeId === 'stp_co_ban' || r.themeId === 'tinh_stp');
+          } else if (w === 17 && sub === 'toan') {
+            list = all.filter(r => r.themeId === 'don_vi_dt' || r.themeId === 'hinh_phang');
+          } else if (w === 17 && (sub === 'tv' || sub === 'th' || sub === 'cn' || sub === 'dd')) {
+            list = all.filter(r => r.sem === 1 || r.sem === 0);
+          } else if (w === 27 && (sub === 'toan' || sub === 'tv')) {
+            list = all.filter(r => r.w1 >= 19 && r.w1 <= 26);
+          } else if (w === 31 && sub === 'tv') {
+            list = all.filter(r => r.themeId === 'tv_tu_loai' || r.themeId === 'tv_bptt');
+          } else if (w === 32 && sub === 'tv') {
+            list = all.filter(r => r.themeId === 'tv_cau_ghep' || r.themeId === 'tv_ket_tu');
+          } else if (w === 33 && sub === 'tv') {
+            list = all.filter(r => r.themeId === 'tv_viet');
+          } else {
+            list = all.filter(r => r.w1 <= w && w <= r.w2);
+          }
+          if (!list.length) {
+            const sem = w <= 18 ? 1 : 2;
+            const pool = all.filter(r => r.sem === sem || r.sem === 0);
+            list = pool.slice().sort((a, b) => Math.abs((a.w1 + a.w2) / 2 - w) - Math.abs((b.w1 + b.w2) / 2 - w)).slice(0, 1);
+          }
+        }
+        // Không đưa hình tròn (HK2) vào phạm vi Toán HK1
+        if (sub === 'toan' && (scope === 'hk1' || (scope === 'week' && Number(week || 15) <= 18))) {
+          list = list.filter(r => r.sem !== 2);
+        }
+        return list;
+      }
+
+      function getRulesForPractice({ subject = 'toan', scope = 'week', week = 15, themeId = 'all', showAll = false } = {}) {
+        if (subject === 'mix') {
+          const order = typeof SUBJECTS !== 'undefined' ? SUBJECTS.map(s => s.id) : ['toan', 'tv', 'kh', 'lsdl', 'th', 'cn', 'dd'];
+          return order.flatMap(sid => getForOneSubject(sid, { scope, week, themeId: 'all', showAll }));
+        }
+        return getForOneSubject(subject, { scope, week, themeId, showAll });
+      }
+
+      window.__DTTT_LESSON_RULES = { LESSON_RULES, getRulesForPractice };
+    })();
+
     // ==================== 11. TRANG THAI & LUU TRU AN TOAN ====================
     const STORAGE_KEY = 'dttt_vanphu_v61_g5_state';
     const DRAFT_KEY = 'dttt_vanphu_v61_g5_draft';
@@ -7239,7 +8355,7 @@
       view: 'home',
       student: { name: '', grade: 5, className: '5A3', stars: 0, streak: 0 },
       settings: { ttsEnabled: true, ttsRate: 1.0, projectorMode: false },
-      teacher: { pinHash: DEFAULT_PIN_HASH, unlocked: false, examOpen: true, showExamAnswers: true, strictMode: true, maxViolations: 3, retakeCooldownMin: 10, v64AnsMigrated: true, scriptUrl: '' },
+      teacher: { pinHash: DEFAULT_PIN_HASH, unlocked: false, examOpen: true, showExamAnswers: true, strictMode: true, maxViolations: 3, retakeCooldownMin: 10, requireRuleReview: true, v64AnsMigrated: true, scriptUrl: '' },
       askedSignatures: [],
       submissions: [],
       examAttempts: {},
@@ -7263,6 +8379,13 @@
       resultOnlyWrong: false,
       // Active sessions
       activePractice: null,
+      pendingPractice: null,
+      prChecked: {},
+      prShowAll: false,
+      prSubFilter: 'all',
+      prReturnView: 'practice-setup',
+      prViewMeta: null,
+      prSpeakingId: null,
       activeExam: null,
       lastResult: null,
       pendingMatchLeft: {},
@@ -7288,6 +8411,7 @@
           state.teacher.v64AnsMigrated = true;
           state.teacher.strictMode = typeof d.teacher.strictMode === 'boolean' ? d.teacher.strictMode : true;
           state.teacher.retakeCooldownMin = typeof d.teacher.retakeCooldownMin === 'number' ? d.teacher.retakeCooldownMin : 10;
+          state.teacher.requireRuleReview = typeof d.teacher.requireRuleReview === 'boolean' ? d.teacher.requireRuleReview : true;
           state.teacher.scriptUrl = d.teacher.scriptUrl || '';
           state.teacher.unlocked = false; // Luôn khóa PIN khi mở lại
         }
@@ -7311,6 +8435,7 @@
           v64AnsMigrated: true,
           strictMode: state.teacher.strictMode,
           retakeCooldownMin: state.teacher.retakeCooldownMin,
+          requireRuleReview: state.teacher.requireRuleReview,
           scriptUrl: state.teacher.scriptUrl
         },
         askedSignatures: state.askedSignatures.slice(-1000),
@@ -7593,7 +8718,12 @@
     }
 
     function switchView(viewName) {
+      const prevView = state.view;
       state.view = viewName;
+      if (prevView === 'practice-review' && viewName !== 'practice-review' && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        state.prSpeakingId = null;
+      }
       document.querySelectorAll('.app-view').forEach(el => {
         el.classList.toggle('hidden', el.id !== `view-${viewName}`);
       });
@@ -8721,6 +9851,248 @@
       }
     }
 
+    // ==================== 16B. XEM LAI QUY TAC & GHI NHO TRUOC KHI ON ====================
+    function getRulesApi() {
+      return window.__DTTT_LESSON_RULES || { LESSON_RULES: [], getRulesForPractice: () => [] };
+    }
+    function isRuleReviewBypass() {
+      return !!(state.teacher.unlocked || !(state.student.name && state.student.name.trim().length >= 2));
+    }
+    function getPrScopeLabel(meta) {
+      if (!meta) return '';
+      if (meta.scopeTxt) return meta.scopeTxt;
+      if (meta.scope === 'week') return `Tuần ${meta.week || CURRENT_WEEK}`;
+      if (meta.scope === 'hk1') return 'Cả HK1 (Tuần 1–18)';
+      if (meta.scope === 'hk2') return 'Cả HK2 (Tuần 19–35)';
+      return 'Cả năm (Tuần 1–35)';
+    }
+    function getPrRequiredCards() {
+      const m = state.prViewMeta;
+      if (!m) return [];
+      return getRulesApi().getRulesForPractice({
+        subject: m.subject, scope: m.scope, week: m.week, themeId: m.themeId, showAll: false
+      });
+    }
+    function openPracticeReview({ pending = null, subject = 'toan', scope = 'week', week = CURRENT_WEEK, themeId = 'all', scopeTxt = '', returnView = 'practice-setup' } = {}) {
+      state.pendingPractice = pending;
+      state.prReturnView = returnView;
+      state.prShowAll = false;
+      state.prSubFilter = 'all';
+      state.prChecked = {};
+      state.prSpeakingId = null;
+      state.prViewMeta = { subject, scope, week, themeId, scopeTxt };
+      const chk = document.getElementById('chkPrConfirmAll');
+      if (chk) chk.checked = false;
+      switchView('practice-review');
+      renderPracticeReview();
+    }
+    function renderPracticeReview() {
+      const m = state.prViewMeta;
+      if (!m) return;
+      const api = getRulesApi();
+      const subObj = getSubject(m.subject);
+      const required = getPrRequiredCards();
+      const reqIds = new Set(required.map(r => r.id));
+      const allForSub = api.getRulesForPractice({ subject: m.subject, scope: 'all', showAll: true });
+      const baseList = state.prShowAll ? allForSub : required;
+
+      const badge = document.getElementById('prSubjectBadge');
+      if (badge) {
+        badge.textContent = subObj.short;
+        badge.className = `px-2.5 py-1 rounded-lg ${subObj.bg} text-white text-xs font-extrabold shrink-0`;
+      }
+      const subEl = document.getElementById('prMetaSubtitle');
+      if (subEl) {
+        const who = (state.student.name && state.student.name.trim()) ? `${state.student.name.trim()} (${state.student.className})` : 'Chế độ xem trước (GV)';
+        subEl.textContent = `${subObj.name} · ${getPrScopeLabel(m)} · ${who}`;
+      }
+      const hintEl = document.getElementById('prScopeHint');
+      if (hintEl) {
+        if (state.pendingPractice) {
+          hintEl.textContent = state.prShowAll
+            ? `Đang mở rộng toàn bộ ${allForSub.length} mục cả năm. Em chỉ cần đánh dấu đủ ${required.length} mục trọng tâm của phạm vi đang ôn là có thể bắt đầu.`
+            : `Đang hiện đủ ${required.length} mục quy tắc & ghi nhớ thuộc phạm vi "${getPrScopeLabel(m)}". Đọc kĩ, đánh dấu đã đọc từng mục rồi tích xác nhận bên dưới để vào làm ${state.pendingPractice.questions.length} câu hỏi.`;
+        } else {
+          hintEl.textContent = `Đang xem ${baseList.length} mục quy tắc & ghi nhớ môn ${subObj.name}. Bấm "Nghe đọc" nếu muốn nghe giọng đọc Tiếng Việt.`;
+        }
+      }
+      const toggleBtn = document.getElementById('btnPrToggleAll');
+      if (toggleBtn) {
+        if (allForSub.length <= required.length && !state.prShowAll) {
+          toggleBtn.classList.add('hidden');
+        } else {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.innerHTML = state.prShowAll
+            ? `<i data-lucide="filter" class="w-3.5 h-3.5"></i> Chỉ xem phạm vi đang ôn (${required.length})`
+            : `<i data-lucide="library" class="w-3.5 h-3.5"></i> Xem tất cả 35 tuần (${allForSub.length})`;
+        }
+      }
+
+      // Subject filter pills when reviewing mix (7 subjects)
+      const tabsEl = document.getElementById('prSubTabs');
+      const subIdsInList = [...new Set(baseList.map(r => r.subject))];
+      if (tabsEl) {
+        if (subIdsInList.length > 1) {
+          tabsEl.classList.remove('hidden');
+          if (state.prSubFilter !== 'all' && !subIdsInList.includes(state.prSubFilter)) state.prSubFilter = 'all';
+          const counts = {};
+          baseList.forEach(r => { counts[r.subject] = (counts[r.subject] || 0) + 1; });
+          tabsEl.innerHTML = [
+            `<button type="button" data-pr-sub="all" class="px-3 py-1 rounded-full text-xs font-bold border transition ${state.prSubFilter === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">Tất cả (${baseList.length})</button>`,
+            ...subIdsInList.map(sid => {
+              const s = getSubject(sid);
+              const active = state.prSubFilter === sid;
+              return `<button type="button" data-pr-sub="${sid}" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? `${s.bg} text-white border-transparent` : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">${esc(s.short)} (${counts[sid]})</button>`;
+            })
+          ].join('');
+        } else {
+          tabsEl.classList.add('hidden');
+          tabsEl.innerHTML = '';
+        }
+      }
+
+      const displayed = state.prSubFilter === 'all' ? baseList : baseList.filter(r => r.subject === state.prSubFilter);
+      const listEl = document.getElementById('prCardsList');
+      if (listEl) {
+        if (!displayed.length) {
+          listEl.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">Không có mục quy tắc nào trong bộ lọc này.</div>';
+        } else {
+          listEl.innerHTML = displayed.map((r, idx) => {
+            const s = getSubject(r.subject);
+            const isReq = reqIds.has(r.id);
+            const done = !!state.prChecked[r.id];
+            const weekTag = r.w1 === r.w2 ? `Tuần ${r.w1}` : `Tuần ${r.w1}–${r.w2}`;
+            const semTag = r.sem === 1 ? 'HK1' : r.sem === 2 ? 'HK2' : 'Cả năm';
+            const cardBorder = isReq && done && state.pendingPractice ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-white';
+            return `
+              <article data-pr-card="${esc(r.id)}" class="rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 shadow-sm transition space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-md ${s.bg} text-white text-[11px] font-extrabold">${esc(s.short)}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${weekTag} · ${semTag}</span>
+                      ${!isReq && state.pendingPractice ? '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[11px] font-semibold">Tham khảo thêm</span>' : ''}
+                    </div>
+                    <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${idx + 1}. ${esc(r.title)}</h3>
+                  </div>
+                  <button type="button" data-pr-speak="${esc(r.id)}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-slate-700 text-xs font-bold transition flex items-center gap-1 shrink-0">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe đọc
+                  </button>
+                </div>
+
+                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ${(r.rules || []).map(line => `<li>${esc(line)}</li>`).join('')}
+                </ul>
+
+                ${r.formula ? `<div class="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-indigo-950 flex items-center gap-2"><i data-lucide="sigma" class="w-4 h-4 text-indigo-600 shrink-0"></i><span>${esc(r.formula)}</span></div>` : ''}
+
+                <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                  <div><strong>Ghi nhớ:</strong> ${esc(r.remember)}</div>
+                </div>
+
+                ${r.example ? `<div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Ví dụ:</strong> ${esc(r.example)}</div>` : ''}
+                ${r.note ? `<div class="text-[11px] font-semibold text-blue-700">${esc(r.note)}</div>` : ''}
+
+                ${state.pendingPractice && isReq ? `
+                  <div class="pt-1 flex justify-end">
+                    <button type="button" data-pr-check="${esc(r.id)}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition flex items-center gap-1.5 ${done ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50'}">
+                      <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                      ${done ? 'Đã đọc xong mục này' : 'Đánh dấu đã đọc mục này'}
+                    </button>
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('');
+        }
+      }
+      updatePracticeReviewGate();
+      refreshIcons();
+    }
+    function updatePracticeReviewGate() {
+      const required = getPrRequiredCards();
+      const total = required.length;
+      const done = required.filter(r => state.prChecked[r.id]).length;
+      const prog = document.getElementById('prReadProgress');
+      const fill = document.getElementById('prProgressBarFill');
+      const markAllBtn = document.getElementById('btnPrMarkAllRead');
+      const confirmLabel = document.getElementById('prConfirmLabel');
+      const roHint = document.getElementById('prReadOnlyHint');
+      const gateHint = document.getElementById('prGateHint');
+      const startBtn = document.getElementById('btnPrStartNow');
+      const startTxt = document.getElementById('prStartBtnText');
+      const chk = document.getElementById('chkPrConfirmAll');
+
+      if (!state.pendingPractice) {
+        if (prog) prog.textContent = `${total} mục trọng tâm`;
+        if (fill) fill.style.width = '100%';
+        if (markAllBtn) markAllBtn.classList.add('hidden');
+        if (confirmLabel) confirmLabel.classList.add('hidden');
+        if (roHint) roHint.classList.remove('hidden');
+        if (gateHint) gateHint.textContent = '';
+        if (startBtn) startBtn.disabled = false;
+        if (startTxt) startTxt.textContent = state.prReturnView === 'result' ? 'Quay lại kết quả' : 'Quay lại chọn bài';
+        return;
+      }
+
+      if (prog) {
+        prog.textContent = `Đã xem ${done}/${total} mục`;
+        prog.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${done >= total ? 'bg-emerald-600 text-white' : 'bg-emerald-100 text-emerald-800'}`;
+      }
+      if (fill) fill.style.width = `${total ? Math.round((done / total) * 100) : 100}%`;
+      if (markAllBtn) markAllBtn.classList.toggle('hidden', !(total > 10 && done < total));
+      if (confirmLabel) confirmLabel.classList.remove('hidden');
+      if (roHint) roHint.classList.add('hidden');
+
+      const allDone = total === 0 || done >= total;
+      const confirmed = !!(chk && chk.checked);
+      const bypass = isRuleReviewBypass();
+      const canStart = bypass || (allDone && confirmed);
+
+      if (startBtn) startBtn.disabled = !canStart;
+      if (startTxt) startTxt.textContent = `Bắt đầu làm ${state.pendingPractice.questions.length} câu ngay`;
+      if (gateHint) {
+        if (bypass) {
+          gateHint.textContent = 'Chế độ xem trước / Giáo viên — có thể vào làm bài ngay.';
+          gateHint.className = 'text-[11px] font-semibold text-blue-700 mt-1 sm:pl-7';
+        } else if (!allDone) {
+          gateHint.textContent = `Còn ${total - done} mục chưa đánh dấu "Đã đọc". Hãy xem lần lượt rồi bấm nút đánh dấu trên từng mục.`;
+          gateHint.className = 'text-[11px] font-semibold text-amber-700 mt-1 sm:pl-7';
+        } else if (!confirmed) {
+          gateHint.textContent = 'Rất tốt! Tích vào ô xác nhận phía trên để mở khóa nút bắt đầu.';
+          gateHint.className = 'text-[11px] font-semibold text-emerald-700 mt-1 sm:pl-7';
+        } else {
+          gateHint.textContent = 'Đã sẵn sàng! Chúc em làm bài thật tự tin và chính xác.';
+          gateHint.className = 'text-[11px] font-semibold text-emerald-700 mt-1 sm:pl-7';
+        }
+      }
+    }
+    function confirmAndStartPendingPractice() {
+      if (!state.pendingPractice) {
+        switchView(state.prReturnView || 'practice-setup');
+        return;
+      }
+      const required = getPrRequiredCards();
+      const missing = required.find(r => !state.prChecked[r.id]);
+      const chk = document.getElementById('chkPrConfirmAll');
+      if (!isRuleReviewBypass()) {
+        if (missing) {
+          const el = document.querySelector(`[data-pr-card="${missing.id}"]`);
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Em hãy đọc và đánh dấu hết các mục quy tắc trước nhé!', 'warn');
+          return;
+        }
+        if (!chk || !chk.checked) {
+          showToast('Hãy tích vào ô xác nhận đã đọc kĩ quy tắc & ghi nhớ!', 'warn');
+          return;
+        }
+      }
+      const launch = state.pendingPractice;
+      state.pendingPractice = null;
+      launchPracticeWithQuestions(launch);
+    }
+
     function startPracticeSession() {
       requireStudentName(() => {
         const grade = 5;
@@ -8749,7 +10121,12 @@
         if (sourceMode === 'auto_only') scopeTxt += ' · Sinh mới';
         else if (sourceMode === 'weak_focus') scopeTxt += ' · Ôn điểm yếu';
         const pracCfg = { subject, scope: state.pracScope, week: state.pracWeek, count, mode, onlyConv, themeId, levelFilter, sourceMode, scopeTxt };
-        launchPracticeWithQuestions({ grade, subject, scopeTxt, mode, questions, pracCfg });
+        const launchOpts = { grade, subject, scopeTxt, mode, questions, pracCfg };
+        if (state.teacher.requireRuleReview) {
+          openPracticeReview({ pending: launchOpts, subject, scope: state.pracScope, week: state.pracWeek, themeId, scopeTxt, returnView: 'practice-setup' });
+        } else {
+          launchPracticeWithQuestions(launchOpts);
+        }
       });
     }
 
@@ -8764,7 +10141,13 @@
         if (!questions.length) { showToast('Không thể tạo bộ câu hỏi lúc này.', 'warn'); return; }
         const scopeTxt = scope === 'week' ? `Tuần ${week} · Tự sinh` : scope === 'hk1' ? 'Cả HK1 · Tự sinh' : scope === 'hk2' ? 'Cả HK2 · Tự sinh' : 'Cả năm · Tự sinh';
         const pracCfg = { subject: 'mix', scope, week, count, mode, onlyConv: false, themeId: 'all', levelFilter, sourceMode: 'auto_mix', scopeTxt };
-        launchPracticeWithQuestions({ grade: 5, subject: 'mix', scopeTxt, mode, questions, pracCfg });
+        const launchOpts = { grade: 5, subject: 'mix', scopeTxt, mode, questions, pracCfg };
+        const backView = state.view === 'home' ? 'home' : 'practice-setup';
+        if (state.teacher.requireRuleReview) {
+          openPracticeReview({ pending: launchOpts, subject: 'mix', scope, week, themeId: 'all', scopeTxt, returnView: backView });
+        } else {
+          launchPracticeWithQuestions(launchOpts);
+        }
       });
     }
 
@@ -9613,6 +10996,7 @@
               <i data-lucide="printer" class="w-4 h-4"></i> In kết quả
             </button>
             ${r.mode === 'practice' && missedCnt > 0 ? `<button type="button" id="btnRetryWrongPractice" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Luyện lại ${missedCnt} câu sai</button>` : ''}
+            ${r.mode === 'practice' ? `<button type="button" id="btnReviewRulesFromResult" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="book-marked" class="w-4 h-4"></i> Xem lại quy tắc</button>` : ''}
             ${r.mode === 'practice' ? `<button type="button" id="btnGenNewPracticeSame" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Tạo bộ câu hỏi mới</button>` : ''}
             ${r.mode === 'exam' && r.subject === 'toan' && r.exSem === 1 ? `<button type="button" id="btnGenNewToanFromResult" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Tạo đề Toán 5 mới</button>` : ''}
             ${nextAltExam ? `<button type="button" id="btnNextUnattemptedExam" data-next-exam="${nextAltExam.id}" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Làm đề chưa làm →</button>` : ''}
@@ -10061,6 +11445,9 @@
       document.getElementById('chkStrictMode').checked = state.teacher.strictMode;
       const cdSel = document.getElementById('selectRetakeCooldown');
       if (cdSel) cdSel.value = String(state.teacher.retakeCooldownMin ?? 10);
+      const chkRR = document.getElementById('chkRequireRuleReview');
+      if (chkRR) chkRR.checked = state.teacher.requireRuleReview !== false;
+      if (state.view === 'practice-review') updatePracticeReviewGate();
       document.getElementById('rangeTtsRate').value = String(state.settings.ttsRate);
       document.getElementById('ttsRateVal').textContent = `${state.settings.ttsRate.toFixed(2).replace(/\.00$/, '.0')}x`;
       document.getElementById('inputScriptUrl').value = state.teacher.scriptUrl;
@@ -10334,6 +11721,71 @@
       document.getElementById('btnLaunchPractice').addEventListener('click', startPracticeSession);
       const btnMix7 = document.getElementById('btnQuickAutoMix7');
       if (btnMix7) btnMix7.addEventListener('click', () => startQuickAutoMix7());
+      const btnRulesOnly = document.getElementById('btnOpenRulesOnly');
+      if (btnRulesOnly) btnRulesOnly.addEventListener('click', () => {
+        const subject = document.getElementById('pracSubject').value || 'toan';
+        const themeId = state.pracScope === 'theme' ? state.pracTheme : 'all';
+        let scopeTxt = state.pracScope === 'week' ? `Tuần ${state.pracWeek}` : state.pracScope === 'hk1' ? 'Cả HK1' : state.pracScope === 'hk2' ? 'Cả HK2' : 'Cả năm';
+        if (state.pracScope === 'theme' && typeof SUBJECT_THEMES !== 'undefined' && SUBJECT_THEMES[subject]) {
+          const th = SUBJECT_THEMES[subject].find(t => t.id === state.pracTheme);
+          if (th) scopeTxt = th.label;
+        }
+        openPracticeReview({ pending: null, subject, scope: state.pracScope, week: state.pracWeek, themeId, scopeTxt, returnView: 'practice-setup' });
+      });
+
+      // Practice review (quy tac & ghi nho) controls
+      const btnPrBack = document.getElementById('btnPrBack');
+      if (btnPrBack) btnPrBack.addEventListener('click', () => {
+        state.pendingPractice = null;
+        switchView(state.prReturnView || 'practice-setup');
+      });
+      const btnPrToggleAll = document.getElementById('btnPrToggleAll');
+      if (btnPrToggleAll) btnPrToggleAll.addEventListener('click', () => {
+        state.prShowAll = !state.prShowAll;
+        state.prSubFilter = 'all';
+        renderPracticeReview();
+      });
+      const btnPrMarkAll = document.getElementById('btnPrMarkAllRead');
+      if (btnPrMarkAll) btnPrMarkAll.addEventListener('click', () => {
+        getPrRequiredCards().forEach(r => { state.prChecked[r.id] = true; });
+        renderPracticeReview();
+        showToast('Đã đánh dấu đã đọc toàn bộ mục trọng tâm!', 'success');
+      });
+      const chkPrAll = document.getElementById('chkPrConfirmAll');
+      if (chkPrAll) chkPrAll.addEventListener('change', updatePracticeReviewGate);
+      const btnPrStart = document.getElementById('btnPrStartNow');
+      if (btnPrStart) btnPrStart.addEventListener('click', confirmAndStartPendingPractice);
+      const prView = document.getElementById('view-practice-review');
+      if (prView) prView.addEventListener('click', e => {
+        const subBtn = e.target.closest('[data-pr-sub]');
+        if (subBtn) {
+          state.prSubFilter = subBtn.dataset.prSub || 'all';
+          renderPracticeReview();
+          return;
+        }
+        const chkBtn = e.target.closest('[data-pr-check]');
+        if (chkBtn) {
+          const rid = chkBtn.dataset.prCheck;
+          state.prChecked[rid] = !state.prChecked[rid];
+          renderPracticeReview();
+          return;
+        }
+        const spkBtn = e.target.closest('[data-pr-speak]');
+        if (spkBtn) {
+          const rid = spkBtn.dataset.prSpeak;
+          if (state.prSpeakingId === rid && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.cancel(); } catch (err) {}
+            state.prSpeakingId = null;
+            return;
+          }
+          const rule = getRulesApi().LESSON_RULES.find(r => r.id === rid);
+          if (rule) {
+            state.prSpeakingId = rid;
+            const txt = `${rule.title}. ${(rule.rules || []).join(' ')} Ghi nhớ: ${rule.remember}`;
+            speakVN(txt, true);
+          }
+        }
+      });
 
       // Practice play controls
       document.getElementById('btnPpPrev').addEventListener('click', () => {
@@ -10567,6 +12019,12 @@
         savePersistedState();
         if (state.view === 'exam-hub') renderExamHub();
         showToast('Đã cập nhật chế độ chống làm lại sau khi xem đáp án!', 'success');
+      });
+      const chkRR = document.getElementById('chkRequireRuleReview');
+      if (chkRR) chkRR.addEventListener('change', e => {
+        state.teacher.requireRuleReview = e.target.checked;
+        savePersistedState();
+        showToast(e.target.checked ? 'Đã bật: HS xem quy tắc & ghi nhớ trước khi ôn!' : 'Đã tắt: HS vào thẳng câu hỏi ôn tập.');
       });
       const btnTdGen = document.getElementById('btnTdAutoGenQ');
       if (btnTdGen) btnTdGen.addEventListener('click', () => {
@@ -10832,6 +12290,12 @@
         if (e.target.closest('#btnCopyZaloResult')) { copyText(buildZaloReportText(), 'Đã sao chép kết quả! Em dán vào nhóm Zalo lớp nhé.'); return; }
         if (e.target.closest('#btnPrintResult')) { window.print(); return; }
         if (e.target.closest('#btnRetryWrongPractice')) { retryWrongPractice(); return; }
+        if (e.target.closest('#btnReviewRulesFromResult') && state.lastResult) {
+          const r = state.lastResult;
+          const cfg = r.pracCfg || { subject: r.subject || 'toan', scope: 'week', week: CURRENT_WEEK, themeId: 'all', scopeTxt: r.scopeTxt || '' };
+          openPracticeReview({ pending: null, subject: cfg.subject || 'toan', scope: cfg.scope || 'week', week: cfg.week || CURRENT_WEEK, themeId: cfg.themeId || 'all', scopeTxt: cfg.scopeTxt || '', returnView: 'result' });
+          return;
+        }
         if (e.target.closest('#btnGenNewPracticeSame') && state.lastResult) {
           const r = state.lastResult;
           const cfg = r.pracCfg || { subject: r.subject || 'toan', scope: 'week', week: CURRENT_WEEK, count: 10, mode: r.pracMode || 'end', onlyConv: false, themeId: 'all', levelFilter: 'all', sourceMode: 'auto_mix', scopeTxt: `Tuần ${CURRENT_WEEK}` };
