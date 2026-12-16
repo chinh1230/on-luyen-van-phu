@@ -5599,6 +5599,186 @@
     body.device-mobile .fb-feed-shell {
       padding: 10px 8px;
     }
+  
+    /* ==================== PHÒNG LÀM BÀI KIỂM TRA TRỰC TIẾP (TRẮC NGHIỆM + TỰ LUẬN) ==================== */
+    .btn-direct-exam {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+      transition: transform 0.2s;
+    }
+    .btn-direct-exam:hover {
+      transform: scale(1.04);
+    }
+    .direct-exam-list-bar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      background: #f1f5f9;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .direct-exam-tab {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .direct-exam-tab:hover {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+    .direct-exam-tab.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fde047;
+      border-color: #4338ca;
+    }
+    .direct-exam-status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: #eef2ff;
+      border-bottom: 2px solid #c7d2fe;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #312e81;
+    }
+    .direct-q-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .direct-q-card.q-correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+    .direct-q-card.q-wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .direct-q-title {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .direct-q-pts {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .direct-mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .direct-mcq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .direct-mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .direct-mcq-opt:hover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+    .direct-mcq-opt.selected {
+      border-color: #4f46e5;
+      background: #e0e7ff;
+      color: #1e1b4b;
+      font-weight: 900;
+    }
+    .direct-mcq-opt.opt-right {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      color: #14532d !important;
+    }
+    .direct-mcq-opt.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+    .direct-essay-box {
+      width: 100%;
+      min-height: 92px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      background: #ffffff;
+    }
+    .direct-essay-box:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+    .direct-key-reveal {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      color: #78350f;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .direct-key-reveal.show {
+      display: block;
+    }
+    .direct-result-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #dcfce7 100%);
+      border: 3px solid #16a34a;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: none;
+      text-align: center;
+    }
+    .direct-result-banner.show {
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -6231,7 +6411,27 @@
     </div>
   </div>
 
-    <!-- Modal Xem & In Bộ Đề Kiểm Tra Thử Cuối HK1 Chuẩn Ma Trận Sở GDĐT -->
+    <!-- Modal Làm Bài Kiểm Tra Trực Tiếp (Trắc nghiệm + Tự luận) -->
+  <div id="directExamModal" class="modal-overlay" style="z-index:1320;">
+    <div class="modal-box" style="max-width:980px;border-color:#4f46e5;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #312e81, #4f46e5, #7c3aed);">
+        <h3>📝 PHÒNG LÀM BÀI KIỂM TRA TRỰC TIẾP (TRẮC NGHIỆM + TỰ LUẬN)</h3>
+        <button class="btn-close-modal" onclick="closeDirectExamModal()">✖ Đóng</button>
+      </div>
+      <div id="directExamTabsBar" class="direct-exam-list-bar"></div>
+      <div class="direct-exam-status-strip">
+        <span id="directExamMetaInfo">📋 Chọn đề kiểm tra bên trên để làm bài trực tiếp</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="directExamTimerPill" style="background:#ffffff;border:2px solid #6366f1;padding:4px 12px;border-radius:999px;color:#312e81;">⏳ 40:00</span>
+          <button type="button" class="btn-speak-mini" style="background:#16a34a;padding:7px 14px;font-size:0.86rem;" onclick="submitDirectExam()">✅ Nộp bài &amp; Chấm điểm</button>
+          <button type="button" class="btn-speak-mini" style="background:#64748b;padding:7px 12px;font-size:0.84rem;" onclick="resetCurrentDirectExam()">🔄 Làm lại</button>
+        </div>
+      </div>
+      <div id="directExamBody" class="modal-body" style="background:#f8fafc;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Xem & In Bộ Đề Kiểm Tra Thử Cuối HK1 Chuẩn Ma Trận Sở GDĐT -->
   <div id="examPrintModal" class="modal-overlay">
     <div class="modal-box" style="border-color:#7c3aed;">
       <div class="modal-header" style="background:linear-gradient(90deg, #4c1d95, #7c3aed);">
@@ -6585,6 +6785,7 @@
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
         <button class="btn-start" onclick="isMatrixExamMode=false; isGeometryAreaDrill=false; startNewRound(true)">▶️ BẮT ĐẦU ÔN TẬP (TUẦN 1 – 35)</button>
         <button type="button" class="btn-secondary-start" style="background:linear-gradient(135deg,#059669,#047857);padding:12px 24px;font-size:1.02rem;" onclick="startGeometryAreaDrill()" title="Luyện tập chuyên sâu tính diện tích các hình với số liệu đổi mới 100% mỗi lượt">📐 ÔN CHUYÊN ĐỀ: DIỆN TÍCH CÁC HÌNH</button>
+        <button type="button" class="btn-direct-exam" onclick="openDirectExamModal()" title="Làm bài kiểm tra trực tiếp gồm Trắc nghiệm chọn đáp án và Tự luận nhập bài làm">📝 LÀM BÀI KIỂM TRA (TRẮC NGHIỆM + TỰ LUẬN)</button>
       </div>
 
       <!-- PHẦN 2 (Ở DƯỚI): BỘ ĐỀ KIỂM TRA THỬ ĐỊNH KÌ CHUẨN MA TRẬN TẤT CẢ CÁC MÔN -->
@@ -20012,6 +20213,1123 @@ ${matchedFormula.poem}`;
         }
       });
     })();
+
+  
+    // ==================== HỆ THỐNG BÀI KIỂM TRA TRỰC TIẾP (TRẮC NGHIỆM + TỰ LUẬN) ====================
+    const DIRECT_EXAMS_CATALOG = [
+      {
+        id: "de_toan5_1",
+        grade: 5,
+        title: "📐 Toán 5 – Đề 1 (Tổng hợp HK1)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1. Số thập phân gồm “hai mươi lăm đơn vị, bảy phần trăm” được viết là:",
+            pts: 1,
+            options: ["25,7", "25,07", "25,007", "205,7"],
+            correct: 1,
+            expl: "25 đơn vị ở phần nguyên, 7 phần trăm ở chữ số thứ hai sau dấu phẩy → 25,07."
+          },
+          {
+            q: "Câu 2. Số thích hợp điền vào chỗ chấm để 3 ha 600 m² = ...... ha là:",
+            pts: 1,
+            options: ["3,6", "3,06", "3,006", "36"],
+            correct: 1,
+            expl: "Vì 1 ha = 10 000 m² nên 600 m² = 0,06 ha → 3,06 ha."
+          },
+          {
+            q: "Câu 3. Kết quả của phép tính 42,5 × 0,01 là:",
+            pts: 1,
+            options: ["4,25", "0,425", "425", "4 250"],
+            correct: 1,
+            expl: "Nhân với 0,01 ta chuyển dấu phẩy sang trái hai chữ số được 0,425."
+          },
+          {
+            q: "Câu 4. Một hình tam giác có độ dài đáy 12 cm và chiều cao 7 cm. Diện tích hình tam giác đó là:",
+            pts: 1,
+            options: ["84 cm²", "42 cm²", "19 cm²", "38 cm²"],
+            correct: 1,
+            expl: "S = (12 × 7) : 2 = 42 (cm²)."
+          },
+          {
+            q: "Câu 5. Hình tròn có đường kính d = 8 cm thì có chu vi là:",
+            pts: 1,
+            options: ["25,12 cm", "50,24 cm", "12,56 cm", "16 cm"],
+            correct: 0,
+            expl: "Chu vi hình tròn C = d × 3,14 = 8 × 3,14 = 25,12 (cm)."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Tự luận – 1,5 điểm). Tính bằng cách thuận tiện nhất:  18,5 × 6,4 + 18,5 × 3,6",
+            pts: 1.5,
+            placeholder: "Nhập các bước tính thuận tiện và đáp số của em tại đây...",
+            keywords: ["185"],
+            sampleAnswer: "18,5 × 6,4 + 18,5 × 3,6 = 18,5 × (6,4 + 3,6) = 18,5 × 10 = 185."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Tự luận – 1,5 điểm). Tìm x biết:  x × 2,5 = 17,5",
+            pts: 1.5,
+            placeholder: "Nhập lời giải tìm x của em tại đây...",
+            keywords: ["7"],
+            sampleAnswer: "x = 17,5 : 2,5
+x = 7."
+          },
+          {
+            id: "e3",
+            q: "Câu 8 (Tự luận – 2,0 điểm). Một thửa ruộng hình thang có đáy lớn 40 m, đáy bé 30 m và chiều cao 20 m. Tính diện tích thửa ruộng đó. Biết cứ 100 m² thu hoạch được 60 kg thóc, hỏi cả thửa ruộng thu hoạch được bao nhiêu ki-lô-gam thóc?",
+            pts: 2,
+            placeholder: "Nhập bài giải đầy đủ (lời giải, phép tính, đáp số) tại đây...",
+            keywords: ["700", "420"],
+            sampleAnswer: "Diện tích thửa ruộng hình thang là: (40 + 30) × 20 : 2 = 700 (m²).
+Số ki-lô-gam thóc cả thửa ruộng thu hoạch được là: 700 : 100 × 60 = 420 (kg).
+Đáp số: 700 m²; 420 kg thóc."
+          }
+        ]
+      },
+      {
+        id: "de_toan5_2",
+        grade: 5,
+        title: "📐 Toán 5 – Đề 2 (Chuyên đề Diện tích)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1. Một hình tròn có bán kính r = 5 cm. Diện tích hình tròn đó là:",
+            pts: 1,
+            options: ["31,4 cm²", "78,5 cm²", "15,7 cm²", "157 cm²"],
+            correct: 1,
+            expl: "S = 5 × 5 × 3,14 = 78,5 (cm²)."
+          },
+          {
+            q: "Câu 2. Một hình thang có đáy lớn 15 dm, đáy bé 9 dm, chiều cao 6 dm. Diện tích hình thang đó là:",
+            pts: 1,
+            options: ["72 dm²", "144 dm²", "30 dm²", "64 dm²"],
+            correct: 0,
+            expl: "S = (15 + 9) × 6 : 2 = 72 (dm²)."
+          },
+          {
+            q: "Câu 3. Hình tam giác có đáy 8 dm và chiều cao 50 cm có diện tích là:",
+            pts: 1,
+            options: ["200 dm²", "20 dm²", "40 dm²", "13 dm²"],
+            correct: 1,
+            expl: "Đổi 50 cm = 5 dm. Diện tích S = (8 × 5) : 2 = 20 (dm²)."
+          },
+          {
+            q: "Câu 4. Một cái hộp hình lập phương KHÔNG NẮP cạnh 3 dm. Diện tích bìa cần dùng để làm hộp là:",
+            pts: 1,
+            options: ["54 dm²", "45 dm²", "36 dm²", "27 dm²"],
+            correct: 1,
+            expl: "Hộp không nắp có 5 mặt: 3 × 3 × 5 = 45 (dm²)."
+          },
+          {
+            q: "Câu 5. Hình hộp chữ nhật dài 6 cm, rộng 4 cm, cao 5 cm có diện tích xung quanh là:",
+            pts: 1,
+            options: ["100 cm²", "120 cm²", "148 cm²", "50 cm²"],
+            correct: 0,
+            expl: "Sxq = (6 + 4) × 2 × 5 = 100 (cm²)."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Tự luận – 2,0 điểm). Một hình tam giác có diện tích 48 cm² và độ dài đáy 12 cm. Tính chiều cao của hình tam giác đó.",
+            pts: 2,
+            placeholder: "Nhập lời giải và phép tính tại đây...",
+            keywords: ["8"],
+            sampleAnswer: "Chiều cao của hình tam giác là: 48 × 2 : 12 = 8 (cm).
+Đáp số: 8 cm."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Tự luận – 3,0 điểm). Trong sân trường hình chữ nhật dài 20 m, rộng 12 m, nhà trường xây một bồn hoa hình tròn bán kính 3 m. Tính diện tích phần sân còn lại.",
+            pts: 3,
+            placeholder: "Nhập bài giải chi tiết (diện tích sân, diện tích bồn hoa, phần còn lại) tại đây...",
+            keywords: ["240", "28,26", "211,74"],
+            sampleAnswer: "Diện tích sân trường là: 20 × 12 = 240 (m²).
+Diện tích bồn hoa hình tròn là: 3 × 3 × 3,14 = 28,26 (m²).
+Diện tích phần sân còn lại là: 240 − 28,26 = 211,74 (m²).
+Đáp số: 211,74 m²."
+          }
+        ]
+      },
+      {
+        id: "de_tv5_1",
+        grade: 5,
+        title: "📖 Tiếng Việt 5 – Đề 1 (Đọc hiểu + Viết)",
+        timeMinutes: 45,
+        passage: readingPassageHK1,
+        mcq: [
+          {
+            q: "Câu 1. Chiếc cầu gỗ trong câu chuyện “Ngọn đèn nhỏ bên bờ suối” nằm ở đâu?",
+            pts: 1,
+            options: ["Ở cuối bản, bắc qua con suối đá.", "Ở giữa cánh đồng lúa chín.", "Ở ngay trước cổng trường.", "Ở trên đỉnh núi cao."],
+            correct: 0,
+            expl: "Đoạn 1 nêu rõ: 'Ở cuối bản vùng cao có một chiếc cầu gỗ nhỏ bắc qua con suối đá.'"
+          },
+          {
+            q: "Câu 2. Ông Páo đã làm gì để giúp học sinh và bà con đi qua cầu an toàn lúc chiều tối?",
+            pts: 1,
+            options: ["Treo đèn năng lượng mặt trời có hộp mái che lên cột cầu.", "Đứng chờ ở đầu cầu để cõng từng em nhỏ qua suối.", "Đóng biển báo cấm đi qua cầu vào buổi tối.", "Sửa lại con đường đất đỏ dẫn vào bản."],
+            correct: 0,
+            expl: "Đoạn 2 nêu ông Páo đóng hộp gỗ có mái che, đặt đèn năng lượng mặt trời treo lên cột cầu."
+          },
+          {
+            q: "Câu 3. Trong câu “Nó như một người bạn hiền lành lặng lẽ đứng chờ các em nhỏ...”, tác giả dùng biện pháp nghệ thuật nào?",
+            pts: 1,
+            options: ["So sánh kết hợp nhân hóa", "Điệp từ, điệp ngữ", "Liệt kê", "Không có biện pháp tu từ"],
+            correct: 0,
+            expl: "'như một người bạn' là so sánh; 'hiền lành, lặng lẽ đứng chờ' là nhân hóa."
+          },
+          {
+            q: "Câu 4. Từ “Nó” trong câu trên thuộc từ loại nào?",
+            pts: 1,
+            options: ["Đại từ", "Động từ", "Tính từ", "Kết từ"],
+            correct: 0,
+            expl: "Từ 'Nó' là đại từ thay thế cho ngọn đèn nhỏ ở câu trước."
+          },
+          {
+            q: "Câu 5. Trong cụm từ “chân cầu”, từ “chân” được dùng theo nghĩa nào?",
+            pts: 1,
+            options: ["Nghĩa chuyển", "Nghĩa gốc", "Từ đồng âm", "Từ trái nghĩa"],
+            correct: 0,
+            expl: "'Chân' trong 'chân cầu' là nghĩa chuyển (phần dưới cùng nâng đỡ cây cầu)."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Tự luận – 2,0 điểm). Nêu tác dụng của hai dấu gạch ngang trong câu: “Ông Páo – người thợ mộc già sống ngay đầu cầu – thấy vậy liền nảy ra một sáng kiến.”",
+            pts: 2,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["chú thích", "giải thích"],
+            sampleAnswer: "Hai dấu gạch ngang có tác dụng đánh dấu phần chú thích, giải thích rõ hơn cho nhân vật Ông Páo."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Tự luận – 3,0 điểm). Viết một đoạn văn ngắn (khoảng 5–7 câu) nêu cảm xúc của em về việc làm tử tế của ông Páo trong câu chuyện trên.",
+            pts: 3,
+            placeholder: "Viết liền mạch thành 1 đoạn văn (không xuống dòng tách đoạn)...",
+            keywords: [],
+            sampleAnswer: "Gợi ý: Nêu tên câu chuyện, bày tỏ lòng khâm phục trước tấm lòng nhân hậu, âm thầm giúp đỡ mọi người của ông Páo và rút ra bài học cho bản thân về việc làm những điều tử tế hằng ngày."
+          }
+        ]
+      },
+      {
+        id: "de_kh5_1",
+        grade: 5,
+        title: "🔬 Khoa học 5 – Đề 1 (Trắc nghiệm + Tự luận)",
+        timeMinutes: 35,
+        mcq: [
+          {
+            q: "Câu 1. Thành phần nào trong đất cung cấp chất dinh dưỡng giúp cây trồng phát triển tốt?",
+            pts: 1,
+            options: ["Chất khoáng và mùn", "Chỉ có sỏi và đá", "Chỉ có cát trắng", "Chỉ có rác nhựa"],
+            correct: 0,
+            expl: "Chất khoáng và mùn cung cấp dinh dưỡng nuôi cây."
+          },
+          {
+            q: "Câu 2. Trường hợp nào dưới đây là sự biến đổi hóa học (tạo thành chất mới)?",
+            pts: 1,
+            options: ["Đinh sắt để lâu ngoài không khí ẩm bị gỉ sét", "Nước lỏng đông đặc thành nước đá", "Xé tờ giấy thành nhiều mảnh nhỏ", "Uốn cong đoạn dây đồng"],
+            correct: 0,
+            expl: "Sắt bị gỉ tạo thành chất mới màu nâu đỏ, giòn."
+          },
+          {
+            q: "Câu 3. Nhóm vật liệu nào gồm toàn các vật dẫn điện?",
+            pts: 1,
+            options: ["Dây đồng, thanh sắt, lá nhôm", "Thước nhựa, gỗ khô, cao su", "Thủy tinh, vải khô, giấy", "Nhựa cứng, tẩy chì, sành sứ"],
+            correct: 0,
+            expl: "Các kim loại như đồng, sắt, nhôm cho dòng điện chạy qua."
+          },
+          {
+            q: "Câu 4. Nguồn năng lượng nào dưới đây là năng lượng sạch, thân thiện với môi trường?",
+            pts: 1,
+            options: ["Năng lượng mặt trời và năng lượng gió", "Đốt than đá", "Đốt dầu mỏ", "Đốt rác thải nhựa"],
+            correct: 0,
+            expl: "Năng lượng mặt trời và gió là năng lượng tái tạo, sạch."
+          },
+          {
+            q: "Câu 5. Trong vòng đời của bướm cải, thứ tự đúng các giai đoạn là:",
+            pts: 1,
+            options: ["Trứng → Sâu → Nhộng → Bướm", "Trứng → Nhộng → Sâu → Bướm", "Sâu → Trứng → Bướm → Nhộng", "Bướm → Nhộng → Sâu → Trứng"],
+            correct: 0,
+            expl: "Bướm phát triển qua 4 giai đoạn: Trứng → Sâu → Nhộng → Bướm."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Tự luận – 2,5 điểm). Kể tên ít nhất 2 việc làm giúp bảo vệ môi trường đất và chống xói mòn ở vùng đồi núi quê em.",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["trồng rừng", "ruộng bậc thang"],
+            sampleAnswer: "1. Trồng rừng, phủ xanh đồi trọc.
+2. Làm ruộng bậc thang trên sườn dốc.
+3. Không xả rác thải nhựa và hạn chế thuốc trừ sâu hóa học."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Tự luận – 2,5 điểm). Khi thấy dây điện bị hở vỏ nhựa rơi xuống nền nhà ẩm ướt, em cần xử lí như thế nào để đảm bảo an toàn?",
+            pts: 2.5,
+            placeholder: "Nhập cách xử lí an toàn của em tại đây...",
+            keywords: ["không lại gần", "người lớn", "cầu dao"],
+            sampleAnswer: "Tuyệt đối không lại gần, không chạm tay hay dùng vật dẫn điện gạt dây; nhanh chóng báo ngay cho người lớn ngắt cầu dao điện để xử lí an toàn."
+          }
+        ]
+      },
+      {
+        id: "de_toan4_1",
+        grade: 4,
+        title: "📘 Toán 4 – Đề 1 (Trắc nghiệm + Tự luận)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1. Chữ số 7 trong số 475 230 thuộc hàng nào, lớp nào?",
+            pts: 1,
+            options: ["Hàng chục nghìn, lớp nghìn", "Hàng nghìn, lớp nghìn", "Hàng trăm nghìn, lớp nghìn", "Hàng trăm, lớp đơn vị"],
+            correct: 0,
+            expl: "Chữ số 7 đứng ở hàng chục nghìn, lớp nghìn."
+          },
+          {
+            q: "Câu 2. Số thích hợp điền vào chỗ chấm để 3 tấn 50 kg = ...... kg là:",
+            pts: 1,
+            options: ["3 050", "350", "3 500", "30 050"],
+            correct: 0,
+            expl: "3 tấn = 3 000 kg; 3 000 + 50 = 3 050 kg."
+          },
+          {
+            q: "Câu 3. Góc có số đo bằng 180 độ là góc gì?",
+            pts: 1,
+            options: ["Góc bẹt", "Góc vuông", "Góc nhọn", "Góc tù"],
+            correct: 0,
+            expl: "Góc bẹt có số đo bằng 180°."
+          },
+          {
+            q: "Câu 4. Số trung bình cộng của ba số 24, 36 và 42 là:",
+            pts: 1,
+            options: ["34", "32", "36", "51"],
+            correct: 0,
+            expl: "(24 + 36 + 42) : 3 = 102 : 3 = 34."
+          },
+          {
+            q: "Câu 5. Phân số 18/24 rút gọn thành phân số tối giản là:",
+            pts: 1,
+            options: ["3/4", "6/8", "9/12", "2/3"],
+            correct: 0,
+            expl: "Chia cả tử và mẫu cho 6 ta được 3/4."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Tự luận – 2,0 điểm). Tính bằng cách thuận tiện nhất:  45 × 38 + 45 × 62",
+            pts: 2,
+            placeholder: "Nhập các bước tính thuận tiện tại đây...",
+            keywords: ["4500", "4 500"],
+            sampleAnswer: "45 × 38 + 45 × 62 = 45 × (38 + 62) = 45 × 100 = 4 500."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Tự luận – 3,0 điểm). Một mảnh vườn hình chữ nhật có chu vi 36 m, chiều dài hơn chiều rộng 4 m. Tính diện tích mảnh vườn đó.",
+            pts: 3,
+            placeholder: "Nhập bài giải đầy đủ (nửa chu vi, chiều dài, chiều rộng, diện tích) tại đây...",
+            keywords: ["18", "11", "7", "77"],
+            sampleAnswer: "Nửa chu vi mảnh vườn là: 36 : 2 = 18 (m).
+Chiều dài mảnh vườn là: (18 + 4) : 2 = 11 (m).
+Chiều rộng mảnh vườn là: 18 − 11 = 7 (m).
+Diện tích mảnh vườn là: 11 × 7 = 77 (m²).
+Đáp số: 77 m²."
+          }
+        ]
+      }
+    ];
+
+
+    // ==================== BỔ SUNG THÊM 8 ĐỀ KIỂM TRA TRỰC TIẾP CHUẨN MA TRẬN MỚI NHẤT (KHỐI 5 & KHỐI 4) ====================
+    DIRECT_EXAMS_CATALOG.push(
+      {
+        id: "de_toan5_3",
+        grade: 5,
+        title: "📐 Toán 5 – Đề 3 (Chuẩn Ma trận HK1)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Chữ số 9 trong số thập phân 14,095 có giá trị là:",
+            pts: 1,
+            options: ["9/10", "9/100", "9/1000", "90"],
+            correct: 1,
+            expl: "Chữ số 9 đứng ở vị trí thứ hai sau dấu phẩy (hàng phần trăm) nên có giá trị là 9/100."
+          },
+          {
+            q: "Câu 2 (Mức 1). Làm tròn số thập phân 68,74 đến hàng phần mười ta được:",
+            pts: 1,
+            options: ["68,7", "68,8", "69", "68,75"],
+            correct: 0,
+            expl: "Chữ số hàng phần trăm là 4 (< 5) nên giữ nguyên chữ số hàng phần mười là 7 → 68,7."
+          },
+          {
+            q: "Câu 3 (Mức 1). Kết quả của phép chia 15,6 : 0,1 là:",
+            pts: 1,
+            options: ["1,56", "156", "0,156", "1 560"],
+            correct: 1,
+            expl: "Chia một số thập phân cho 0,1 ta chuyển dấu phẩy sang phải một chữ số: 15,6 : 0,1 = 156."
+          },
+          {
+            q: "Câu 4 (Mức 2). Một hình thang có đáy lớn 18 m, đáy bé 12 m và chiều cao 10 m. Diện tích hình thang đó là:",
+            pts: 1,
+            options: ["150 m²", "300 m²", "120 m²", "60 m²"],
+            correct: 0,
+            expl: "S = (18 + 12) × 10 : 2 = 150 (m²)."
+          },
+          {
+            q: "Câu 5 (Mức 2). Khẳng định: “Hình tròn có bán kính r = 4 cm thì có diện tích là 50,24 cm²” là Đúng hay Sai?",
+            pts: 1,
+            options: ["Đúng", "Sai (diện tích là 25,12 cm²)", "Sai (diện tích là 12,56 cm²)", "Sai (diện tích là 100,48 cm²)"],
+            correct: 0,
+            expl: "S = 4 × 4 × 3,14 = 50,24 (cm²). Khẳng định là ĐÚNG."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 1,5 điểm). Đặt tính rồi tính kết quả của hai phép tính: a) 24,5 × 3,2   và   b) 19,72 : 5,8",
+            pts: 1.5,
+            placeholder: "Nhập kết quả cả câu a và câu b tại đây...",
+            keywords: ["78,4", "3,4"],
+            sampleAnswer: "a) 24,5 × 3,2 = 78,4
+b) 19,72 : 5,8 = 3,4."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 2 – Tự luận 1,5 điểm). Tính bằng cách thuận tiện nhất:  25,4 × 13,5 − 25,4 × 3,5",
+            pts: 1.5,
+            placeholder: "Nhập các bước tính thuận tiện và đáp số tại đây...",
+            keywords: ["254"],
+            sampleAnswer: "25,4 × 13,5 − 25,4 × 3,5 = 25,4 × (13,5 − 3,5) = 25,4 × 10 = 254."
+          },
+          {
+            id: "e3",
+            q: "Câu 8 (Mức 3 – Tự luận 2,0 điểm). Một bánh xe đạp hình tròn có bán kính 0,35 m. Tính chu vi bánh xe đạp đó. Khi bánh xe lăn trên mặt đất 100 vòng thì xe đạp đi được quãng đường dài bao nhiêu mét?",
+            pts: 2,
+            placeholder: "Nhập lời giải, phép tính và đáp số tại đây...",
+            keywords: ["2,198", "219,8"],
+            sampleAnswer: "Chu vi bánh xe đạp là: 0,35 × 2 × 3,14 = 2,198 (m).
+Quãng đường xe đạp đi được khi lăn 100 vòng là: 2,198 × 100 = 219,8 (m).
+Đáp số: 2,198 m; 219,8 m."
+          }
+        ]
+      },
+      {
+        id: "de_toan5_4",
+        grade: 5,
+        title: "📐 Toán 5 – Đề 4 (Tỉ số % & Hình khối HK2)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Viết số thập phân 0,72 dưới dạng tỉ số phần trăm ta được:",
+            pts: 1,
+            options: ["7,2%", "72%", "720%", "0,72%"],
+            correct: 1,
+            expl: "0,72 × 100 = 72 → 72%."
+          },
+          {
+            q: "Câu 2 (Mức 1). Số thích hợp điền vào chỗ chấm để 3,4 m³ = ...... dm³ là:",
+            pts: 1,
+            options: ["34", "340", "3 400", "34 000"],
+            correct: 2,
+            expl: "1 m³ = 1 000 dm³ → 3,4 m³ = 3 400 dm³."
+          },
+          {
+            q: "Câu 3 (Mức 2). Lớp 5A3 có 32 học sinh, trong đó có 16 học sinh nữ. Tỉ số phần trăm số học sinh nữ so với cả lớp là:",
+            pts: 1,
+            options: ["50%", "40%", "60%", "25%"],
+            correct: 0,
+            expl: "16 : 32 = 0,5 = 50%."
+          },
+          {
+            q: "Câu 4 (Mức 2). Một hình lập phương có cạnh 5 cm. Thể tích của hình lập phương đó là:",
+            pts: 1,
+            options: ["125 cm³", "150 cm³", "100 cm³", "25 cm³"],
+            correct: 0,
+            expl: "V = 5 × 5 × 5 = 125 (cm³)."
+          },
+          {
+            q: "Câu 5 (Mức 2). Một ô tô đi với vận tốc 48 km/giờ trong 2,5 giờ. Quãng đường ô tô đi được là:",
+            pts: 1,
+            options: ["120 km", "96 km", "110 km", "125 km"],
+            correct: 0,
+            expl: "s = v × t = 48 × 2,5 = 120 (km)."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,0 điểm). Một cửa hàng giảm giá 20% cho một chiếc xe đạp có giá niêm yết 1 500 000 đồng. Hỏi sau khi giảm giá, chiếc xe đạp đó được bán với giá bao nhiêu tiền?",
+            pts: 2,
+            placeholder: "Nhập lời giải và phép tính tại đây...",
+            keywords: ["300 000", "1 200 000", "1200000"],
+            sampleAnswer: "Số tiền được giảm là: 1 500 000 × 20 : 100 = 300 000 (đồng).
+Giá bán sau khi giảm là: 1 500 000 − 300 000 = 1 200 000 (đồng).
+Đáp số: 1 200 000 đồng."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 3,0 điểm). Một bể nước hình hộp chữ nhật có chiều dài 2 m, chiều rộng 1,5 m và chiều cao 1,2 m. Tính thể tích của bể nước đó (theo đơn vị lít, biết 1 dm³ = 1 lít).",
+            pts: 3,
+            placeholder: "Nhập bài giải chi tiết tại đây...",
+            keywords: ["3,6", "3600", "3 600"],
+            sampleAnswer: "Thể tích bể nước là: 2 × 1,5 × 1,2 = 3,6 (m³).
+Đổi 3,6 m³ = 3 600 dm³ = 3 600 lít.
+Đáp số: 3 600 lít."
+          }
+        ]
+      },
+      {
+        id: "de_tv5_2",
+        grade: 5,
+        title: "📖 Tiếng Việt 5 – Đề 2 (Khu vườn trên triền đồi)",
+        timeMinutes: 45,
+        passage: readingPassageHK1_Ex2,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Trước khi được cải tạo, triền đồi sau dãy phòng học như thế nào?",
+            pts: 1,
+            options: ["Đầy cỏ dại và sỏi đá khô cằn.", "Đã trồng sẵn hoa cúc vàng.", "Là sân bóng đá rộng lớn.", "Có con suối chảy qua."],
+            correct: 0,
+            expl: "Đoạn 1 nêu rõ: 'một triền đồi nhỏ đầy cỏ dại và sỏi đá.'"
+          },
+          {
+            q: "Câu 2 (Mức 1). Những loại cây nào được cô giáo Liên và học sinh gieo trồng?",
+            pts: 1,
+            options: ["Cải ngọt, rau muống và hoa cúc.", "Lúa nếp, ngô và cây bàng.", "Cam, bưởi và hoa hồng.", "Khoai lang, sắn và hoa phượng."],
+            correct: 0,
+            expl: "Đoạn 2 nêu: hạt giống cải ngọt, rau muống và hoa cúc."
+          },
+          {
+            q: "Câu 3 (Mức 2). Trong câu “Những mầm rau non vươn vai đón nắng sớm; những bông hoa cúc vàng rực rỡ rung rinh trước gió như đang vẫy tay chào các bạn đến lớp.” có biện pháp nghệ thuật nào?",
+            pts: 1,
+            options: ["Nhân hóa kết hợp so sánh", "Điệp ngữ", "Câu hỏi tu từ", "Không có biện pháp tu từ"],
+            correct: 0,
+            expl: "'vươn vai', 'vẫy tay chào' là nhân hóa kết hợp so sánh 'như đang...'."
+          },
+          {
+            q: "Câu 4 (Mức 2). Từ “chúng mình” trong lời nói của bạn Lan thuộc từ loại nào?",
+            pts: 1,
+            options: ["Đại từ xưng hô", "Động từ", "Tính từ", "Kết từ"],
+            correct: 0,
+            expl: "'Chúng mình' là đại từ xưng hô."
+          },
+          {
+            q: "Câu 5 (Mức 2). Từ nào đồng nghĩa với từ “kiên trì”?",
+            pts: 1,
+            options: ["Bền bỉ, nhẫn nại", "Nóng vội, hấp tấp", "Lười biếng, ỷ lại", "Rụt rè, nhút nhát"],
+            correct: 0,
+            expl: "Bền bỉ, nhẫn nại đồng nghĩa với kiên trì."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,0 điểm). Theo em, câu nói của bạn Lan: “Hóa ra đất cằn cũng có thể nở hoa nếu chúng mình biết kiên trì và chung sức!” có ý nghĩa gì?",
+            pts: 2,
+            placeholder: "Nhập suy nghĩ của em tại đây...",
+            keywords: ["đoàn kết", "kiên trì"],
+            sampleAnswer: "Câu nói khẳng định sức mạnh của tinh thần đoàn kết, chung sức và sự kiên trì vượt khó sẽ giúp chúng ta biến khó khăn thành thành quả tốt đẹp."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 3,0 điểm). Viết một đoạn văn ngắn (khoảng 5–7 câu) nêu ý kiến tán thành việc học sinh tham gia trồng và chăm sóc cây xanh ở trường học.",
+            pts: 3,
+            placeholder: "Viết liền mạch thành 1 đoạn văn (nêu quan điểm + lí lẽ + dẫn chứng)...",
+            keywords: [],
+            sampleAnswer: "Gợi ý: Khẳng định em hoàn toàn tán thành; nêu các lí lẽ: giúp sân trường xanh mát, không khí trong lành, rèn ý thức yêu thiên nhiên và tình đoàn kết tập thể."
+          }
+        ]
+      },
+      {
+        id: "de_lsdl5_1",
+        grade: 5,
+        title: "🌏 Lịch sử & Địa lí 5 – Đề 1 (Chuẩn Ma trận)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Phần đất liền nước ta nằm ở khu vực nào của châu Á?",
+            pts: 1,
+            options: ["Đông Nam Á", "Tây Nam Á", "Bắc Á", "Trung Á"],
+            correct: 0,
+            expl: "Việt Nam nằm ở khu vực Đông Nam Á, trên bán đảo Đông Dương."
+          },
+          {
+            q: "Câu 2 (Mức 1). Hai quần đảo xa bờ lớn nhất thuộc chủ quyền nước ta trên Biển Đông là:",
+            pts: 1,
+            options: ["Hoàng Sa và Trường Sa", "Cô Tô và Cát Bà", "Phú Quốc và Côn Sơn", "Lý Sơn và Bạch Long Vĩ"],
+            correct: 0,
+            expl: "Quần đảo Hoàng Sa (Đà Nẵng) và quần đảo Trường Sa (Khánh Hòa)."
+          },
+          {
+            q: "Câu 3 (Mức 1). Nhà nước đầu tiên của dân tộc ta có tên gọi là gì?",
+            pts: 1,
+            options: ["Văn Lang", "Đại Cồ Việt", "Đại Việt", "Vạn Xuân"],
+            correct: 0,
+            expl: "Khoảng năm 700 TCN, các Vua Hùng lập nên nhà nước Văn Lang."
+          },
+          {
+            q: "Câu 4 (Mức 2). Năm 938, ai đã chỉ huy trận thủy chiến trên sông Bạch Đằng đánh tan quân Nam Hán?",
+            pts: 1,
+            options: ["Ngô Quyền", "Lý Thường Kiệt", "Trần Hưng Đạo", "Lê Lợi"],
+            correct: 0,
+            expl: "Chiến thắng Bạch Đằng năm 938 của Ngô Quyền chấm dứt hơn 1000 năm Bắc thuộc."
+          },
+          {
+            q: "Câu 5 (Mức 2). Năm 1010, vua Lý Thái Tổ dời kinh đô từ Hoa Lư về đâu?",
+            pts: 1,
+            options: ["Thành Đại La (đổi tên là Thăng Long)", "Cố đô Huế", "Thành Cổ Loa", "Phong Châu (Phú Thọ)"],
+            correct: 0,
+            expl: "Vua Lý Thái Tổ ban Chiếu dời đô về thành Đại La và đổi tên thành Thăng Long."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,5 điểm). Nêu ý nghĩa lịch sử của chiến thắng Bạch Đằng năm 938 do Ngô Quyền lãnh đạo.",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["bắc thuộc", "độc lập"],
+            sampleAnswer: "Chiến thắng Bạch Đằng năm 938 đã đập tan mưu đồ xâm lược của quân Nam Hán, chấm dứt hoàn toàn hơn 1000 năm Bắc thuộc và mở ra thời kì độc lập, tự chủ lâu dài cho dân tộc ta."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 2,5 điểm). Là học sinh lớp 5, em có thể làm gì thiết thực để góp phần bảo vệ chủ quyền biển, đảo và giữ gìn vẻ đẹp quê hương?",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["học tập", "bảo vệ"],
+            sampleAnswer: "Chăm chỉ học tập, tìm hiểu lịch sử – địa lí về chủ quyền Hoàng Sa, Trường Sa; giữ gìn vệ sinh môi trường xanh – sạch – đẹp và tuyên truyền tình yêu quê hương đất nước."
+          }
+        ]
+      },
+      {
+        id: "de_thcn5_1",
+        grade: 5,
+        title: "💻 Tin học & Công nghệ 5 – Đề 1 (Chuẩn Ma trận)",
+        timeMinutes: 35,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Trong Word, tổ hợp phím nào dùng để hoàn tác (khôi phục lại đoạn chữ vừa lỡ xóa)?",
+            pts: 1,
+            options: ["Ctrl + Z", "Ctrl + C", "Ctrl + S", "Ctrl + P"],
+            correct: 0,
+            expl: "Ctrl + Z (Undo) giúp hoàn tác thao tác vừa thực hiện."
+          },
+          {
+            q: "Câu 2 (Mức 1). Số điện thoại khẩn cấp gọi lực lượng Phòng cháy chữa cháy và Cứu nạn cứu hộ là:",
+            pts: 1,
+            options: ["114", "113", "115", "111"],
+            correct: 0,
+            expl: "113: Công an; 114: Cứu hỏa – Cứu nạn; 115: Cấp cứu y tế; 111: Bảo vệ trẻ em."
+          },
+          {
+            q: "Câu 3 (Mức 2). Khi sử dụng hình ảnh tìm được trên Internet cho bài trình chiếu, em cần làm gì để tôn trọng bản quyền?",
+            pts: 1,
+            options: ["Ghi rõ tên tác giả và nguồn trích dẫn", "Xóa tên tác giả rồi ghi tên mình", "Tự nhận là ảnh do mình chụp", "Bán lại bức ảnh lấy tiền"],
+            correct: 0,
+            expl: "Tôn trọng bản quyền là xin phép và ghi rõ nguồn, tên tác giả."
+          },
+          {
+            q: "Câu 4 (Mức 2). Trong tủ lạnh gia đình, thực phẩm tươi sống như thịt, cá muốn bảo quản đông lạnh dài ngày cần để ở ngăn nào?",
+            pts: 1,
+            options: ["Ngăn đá (ngăn đông lạnh)", "Ngăn rau củ quả", "Khay đựng nước ở cánh cửa", "Để ngoài mặt trên nóc tủ"],
+            correct: 0,
+            expl: "Ngăn đá có nhiệt độ dưới 0°C giúp cấp đông bảo quản thịt, cá tươi sống."
+          },
+          {
+            q: "Câu 5 (Mức 2). Trong phần mềm Scratch, nhóm lệnh nào dùng để điều khiển nhân vật di chuyển và xoay hướng?",
+            pts: 1,
+            options: ["Chuyển động (Motion)", "Âm thanh (Sound)", "Hiển thị (Looks)", "Cảm biến (Sensing)"],
+            correct: 0,
+            expl: "Nhóm lệnh Chuyển động (màu xanh dương) điều khiển di chuyển và xoay."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,5 điểm). Khi nhận được tin nhắn từ người lạ trên mạng báo em trúng thưởng lớn và yêu cầu gửi mật khẩu tài khoản, em cần xử lí như thế nào?",
+            pts: 2.5,
+            placeholder: "Nhập cách xử lí an toàn của em tại đây...",
+            keywords: ["không", "người lớn"],
+            sampleAnswer: "Tuyệt đối không bấm vào đường link lạ, không cung cấp mật khẩu hay mã OTP, chặn tin nhắn và báo ngay cho bố mẹ hoặc thầy cô."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 2,5 điểm). Nêu ít nhất 2 cách sử dụng tủ lạnh an toàn và tiết kiệm điện trong gia đình em.",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["đóng kín", "nguội"],
+            sampleAnswer: "1. Không cho thức ăn còn nóng vào tủ lạnh.
+2. Hạn chế mở cửa tủ quá lâu và luôn đóng kín cửa tủ sau khi lấy đồ.
+3. Sắp xếp thực phẩm gọn gàng, không che kín lỗ thông hơi lạnh."
+          }
+        ]
+      },
+      {
+        id: "de_dd5_1",
+        grade: 5,
+        title: "💖 Đạo đức 5 – Đề 1 (Chuẩn Ma trận)",
+        timeMinutes: 35,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Ngày Thương binh – Liệt sĩ hằng năm của nước ta là ngày nào?",
+            pts: 1,
+            options: ["Ngày 27 tháng 7", "Ngày 20 tháng 11", "Ngày 22 tháng 12", "Ngày 08 tháng 3"],
+            correct: 0,
+            expl: "Ngày 27/7 là Ngày Thương binh – Liệt sĩ."
+          },
+          {
+            q: "Câu 2 (Mức 1). Việc làm nào thể hiện lòng biết ơn đối với những người có công với quê hương, đất nước?",
+            pts: 1,
+            options: ["Chăm sóc đài tưởng niệm liệt sĩ và thăm hỏi gia đình thương binh", "Chạy nhảy đùa nghịch trong nghĩa trang liệt sĩ", "Quên lãng công lao các anh hùng", "Cho rằng đó chỉ là việc của người lớn"],
+            correct: 0,
+            expl: "Chăm sóc di tích, thăm hỏi gia đình chính sách là hành động tri ân thiết thực."
+          },
+          {
+            q: "Câu 3 (Mức 2). Trong lớp có bạn nói giọng địa phương khác hoặc có sở thích khác mình, em nên ứng xử thế nào?",
+            pts: 1,
+            options: ["Tôn trọng, lắng nghe và hòa đồng cùng bạn", "Nhại lại giọng nói để trêu chọc", "Không cho bạn chơi cùng nhóm", "Chê bai sở thích của bạn"],
+            correct: 0,
+            expl: "Tôn trọng sự khác biệt giúp tập thể đoàn kết, thân thiện."
+          },
+          {
+            q: "Câu 4 (Mức 2). Nhặt được chiếc ví có tiền và giấy tờ rơi trên sân trường, em nên làm gì?",
+            pts: 1,
+            options: ["Nộp ngay cho thầy cô giáo để trả lại người mất", "Giấu vào cặp mang về nhà", "Lấy tiền rồi vứt ví đi", "Giữ làm của riêng"],
+            correct: 0,
+            expl: "Nhặt được của rơi trả lại người mất thể hiện đức tính trung thực."
+          },
+          {
+            q: "Câu 5 (Mức 2). Hành động nào thể hiện tinh thần vượt khó trong học tập?",
+            pts: 1,
+            options: ["Kiên trì luyện tập, hỏi thầy cô và bạn bè khi gặp bài khó", "Bỏ trắng bài ngay khi thấy bài dài", "Chép bài bạn bên cạnh", "Bỏ cuộc không ôn tập nữa"],
+            correct: 0,
+            expl: "Chủ động rèn luyện và kiên trì là biểu hiện của vượt khó."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 3 – Tự luận 2,5 điểm). Tình huống: Giờ ra chơi, em thấy hai bạn lớn hơn đang ép một em nhỏ lớp 3 đưa đồ ăn sáng. Em sẽ xử lí thế nào để vừa bảo vệ cái đúng vừa đảm bảo an toàn?",
+            pts: 2.5,
+            placeholder: "Nhập cách xử lí tình huống của em tại đây...",
+            keywords: ["thầy cô", "bảo vệ"],
+            sampleAnswer: "Nhanh chóng chạy đi báo ngay cho thầy cô giáo hoặc bác bảo vệ gần đó để kịp thời can thiệp, bảo vệ em nhỏ an toàn."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 2,5 điểm). Hãy nêu 2 việc làm cụ thể em dự định thực hiện để vượt qua khó khăn và đạt kết quả cao hơn trong học kì tới.",
+            pts: 2.5,
+            placeholder: "Nhập kế hoạch cá nhân của em tại đây...",
+            keywords: [],
+            sampleAnswer: "Gợi ý: Lập thời gian biểu ôn tập mỗi tối 30 phút; mạnh dạn hỏi thầy cô những phần chưa hiểu; hạn chế xem điện thoại và đọc thêm sách."
+          }
+        ]
+      },
+      {
+        id: "de_tv4_1",
+        grade: 4,
+        title: "📘 Tiếng Việt 4 – Đề 1 (Chuẩn Ma trận)",
+        timeMinutes: 40,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Dòng nào dưới đây chỉ gồm các động từ?",
+            pts: 1,
+            options: ["Chạy, nhảy, đọc, viết", "Xanh biếc, cao lớn, dịu dàng", "Bàn ghế, sách vở, sân trường", "Mùa xuân, dòng sông, ngọn núi"],
+            correct: 0,
+            expl: "Chạy, nhảy, đọc, viết là các từ chỉ hoạt động (động từ)."
+          },
+          {
+            q: "Câu 2 (Mức 1). Cách viết hoa tên cơ quan, tổ chức nào dưới đây là ĐÚNG?",
+            pts: 1,
+            options: ["Trường Tiểu học Văn Phú", "Trường tiểu học văn phú", "trường Tiểu Học Văn Phú", "Trường Tiểu Học văn Phú"],
+            correct: 0,
+            expl: "Viết hoa chữ cái đầu của mỗi bộ phận tạo thành tên cơ quan: Trường Tiểu học Văn Phú."
+          },
+          {
+            q: "Câu 3 (Mức 2). Câu “Chị gió nhẹ nhàng lay động những cành cây non.” sử dụng biện pháp nghệ thuật nào?",
+            pts: 1,
+            options: ["Nhân hóa", "So sánh", "Điệp ngữ", "Câu hỏi tu từ"],
+            correct: 0,
+            expl: "Gọi gió bằng 'chị' và dùng từ chỉ hoạt động của người là biện pháp nhân hóa."
+          },
+          {
+            q: "Câu 4 (Mức 2). Chủ ngữ trong câu “Đàn trâu đang thong thả gặm cỏ trên sườn đồi.” là:",
+            pts: 1,
+            options: ["Đàn trâu", "Đang thong thả gặm cỏ", "Trên sườn đồi", "Gặm cỏ trên sườn đồi"],
+            correct: 0,
+            expl: "'Đàn trâu' trả lời cho câu hỏi Con gì? nên là Chủ ngữ."
+          },
+          {
+            q: "Câu 5 (Mức 2). Trong câu “Trên cành cây cao, đàn chim sơn ca đang hót líu lo.”, bộ phận “Trên cành cây cao” là trạng ngữ chỉ gì?",
+            pts: 1,
+            options: ["Chỉ nơi chốn", "Chỉ thời gian", "Chỉ nguyên nhân", "Chỉ mục đích"],
+            correct: 0,
+            expl: "Trả lời cho câu hỏi Ở đâu? → Trạng ngữ chỉ nơi chốn."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,0 điểm). Đặt một câu có sử dụng biện pháp nhân hóa để tả một loài cây hoặc con vật mà em yêu thích.",
+            pts: 2,
+            placeholder: "Nhập câu văn của em tại đây...",
+            keywords: [],
+            sampleAnswer: "Ví dụ: Bác bàng già đứng sừng sững ở góc sân trường dang rộng cánh tay xanh mát che nắng cho chúng em."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 3,0 điểm). Viết một đoạn văn ngắn (khoảng 5–6 câu) tả một cây xanh (hoặc con vật nuôi) gắn bó với em.",
+            pts: 3,
+            placeholder: "Nhập đoạn văn miêu tả của em tại đây...",
+            keywords: [],
+            sampleAnswer: "Gợi ý: Giới thiệu tên cây/con vật, tả đặc điểm nổi bật về hình dáng, màu sắc, ích lợi và nêu tình cảm yêu quý, chăm sóc của em."
+          }
+        ]
+      },
+      {
+        id: "de_khls4_1",
+        grade: 4,
+        title: "📘 Khoa học & LS-ĐL 4 – Đề 1 (Chuẩn Ma trận)",
+        timeMinutes: 35,
+        mcq: [
+          {
+            q: "Câu 1 (Mức 1). Tính chất nào dưới đây đúng với nước sạch?",
+            pts: 1,
+            options: ["Trong suốt, không màu, không mùi, không vị, không hình dạng cố định", "Có màu xanh nhạt và vị ngọt", "Luôn có hình vuông cố định", "Không thể chảy từ cao xuống thấp"],
+            correct: 0,
+            expl: "Nước sạch trong suốt, không màu, không mùi, không vị và có hình dạng của vật chứa."
+          },
+          {
+            q: "Câu 2 (Mức 1). Vật nào dưới đây tự phát ra ánh sáng (là nguồn sáng)?",
+            pts: 1,
+            options: ["Mặt Trời, ngọn nến đang cháy", "Mặt Trăng, chiếc gương soi", "Quyển vở, cái bàn", "Bức tường trắng"],
+            correct: 0,
+            expl: "Mặt Trời và ngọn nến đang cháy tự phát ra ánh sáng."
+          },
+          {
+            q: "Câu 3 (Mức 1). Đỉnh núi nào cao nhất Việt Nam nằm ở vùng Trung du và miền núi Bắc Bộ?",
+            pts: 1,
+            options: ["Đỉnh Phan-xi-păng", "Đỉnh Bà Đen", "Đỉnh Lang Biang", "Đỉnh Ngọc Linh"],
+            correct: 0,
+            expl: "Đỉnh Phan-xi-păng (3 143 m) thuộc dãy Hoàng Liên Sơn."
+          },
+          {
+            q: "Câu 4 (Mức 2). Trường đại học đầu tiên của nước ta xây dựng năm 1076 tại Thăng Long có tên là:",
+            pts: 1,
+            options: ["Quốc Tử Giám", "Chùa Một Cột", "Đền Ngọc Sơn", "Thành Cổ Loa"],
+            correct: 0,
+            expl: "Năm 1076 nhà Lý lập Quốc Tử Giám – trường đại học đầu tiên của nước ta."
+          },
+          {
+            q: "Câu 5 (Mức 2). Trong chuỗi thức ăn: Cỏ → Thỏ → Cáo, sinh vật nào đứng đầu chuỗi thức ăn?",
+            pts: 1,
+            options: ["Cỏ (thực vật)", "Thỏ", "Cáo", "Cả thỏ và cáo"],
+            correct: 0,
+            expl: "Thực vật tự quang hợp tạo ra thức ăn nên luôn đứng đầu chuỗi thức ăn."
+          }
+        ],
+        essays: [
+          {
+            id: "e1",
+            q: "Câu 6 (Mức 2 – Tự luận 2,5 điểm). Kể tên 2 việc làm giúp phòng tránh tai nạn đuối nước an toàn cho học sinh lớp 4.",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: ["người lớn", "áo phao"],
+            sampleAnswer: "1. Chỉ tập bơi ở nơi an toàn có người lớn giám sát.
+2. Mặc áo phao khi đi thuyền, đò; không đùa nghịch gần bờ ao, sông, suối sâu."
+          },
+          {
+            id: "e2",
+            q: "Câu 7 (Mức 3 – Tự luận 2,5 điểm). Kể tên 2 di sản văn hóa hoặc địa danh nổi tiếng ở vùng Duyên hải miền Trung hoặc vùng Trung du và miền núi Bắc Bộ mà em biết.",
+            pts: 2.5,
+            placeholder: "Nhập câu trả lời của em tại đây...",
+            keywords: [],
+            sampleAnswer: "Ví dụ: Cố đô Huế, Phố cổ Hội An (Duyên hải miền Trung); Đền Hùng – Phú Thọ, Khu di tích Tân Trào – Tuyên Quang (Trung du và miền núi Bắc Bộ)."
+          }
+        ]
+      }
+    );
+
+    let activeDirectExamId = DIRECT_EXAMS_CATALOG[0].id;
+    let directExamMcqAnswers = {};
+    let directExamEssayAnswers = {};
+    let directExamSubmitted = false;
+    let directExamTimerInt = null;
+    let directExamSecLeft = 2400;
+
+    function openDirectExamModal(examId) {
+      if (typeof isQuizActiveNow === 'function' && isQuizActiveNow() && !document.body.classList.contains('teacher-unlocked')) {
+        alert('🔒 Em đang trong giờ làm bài kiểm tra, không thể mở mục này!');
+        return;
+      }
+      if (examId) {
+        activeDirectExamId = examId;
+      } else {
+        const matchGrade = DIRECT_EXAMS_CATALOG.find((e) => e.grade === selectedGrade);
+        if (matchGrade) activeDirectExamId = matchGrade.id;
+      }
+      renderDirectExamTabs();
+      loadDirectExam(activeDirectExamId);
+      document.getElementById('directExamModal').classList.add('open');
+      playSoundClick();
+    }
+
+    function closeDirectExamModal() {
+      clearInterval(directExamTimerInt);
+      document.getElementById('directExamModal').classList.remove('open');
+      playSoundClick();
+    }
+
+    function renderDirectExamTabs() {
+      const bar = document.getElementById('directExamTabsBar');
+      if (!bar) return;
+      bar.innerHTML = DIRECT_EXAMS_CATALOG.map((ex) => `
+        <button type="button" class="direct-exam-tab ${ex.id === activeDirectExamId ? 'active' : ''}" onclick="loadDirectExam('${ex.id}')">
+          ${ex.title}
+        </button>
+      `).join('');
+    }
+
+    function startDirectExamTimer(minutes) {
+      clearInterval(directExamTimerInt);
+      directExamSecLeft = (minutes || 40) * 60;
+      const pill = document.getElementById('directExamTimerPill');
+      const updateDisp = () => {
+        const m = Math.floor(directExamSecLeft / 60);
+        const s = directExamSecLeft % 60;
+        if (pill) pill.textContent = `⏳ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+      updateDisp();
+      directExamTimerInt = setInterval(() => {
+        if (directExamSubmitted) {
+          clearInterval(directExamTimerInt);
+          return;
+        }
+        directExamSecLeft--;
+        updateDisp();
+        if (directExamSecLeft <= 0) {
+          clearInterval(directExamTimerInt);
+          submitDirectExam();
+        }
+      }, 1000);
+    }
+
+    function loadDirectExam(examId) {
+      activeDirectExamId = examId;
+      directExamMcqAnswers = {};
+      directExamEssayAnswers = {};
+      directExamSubmitted = false;
+      renderDirectExamTabs();
+
+      const ex = DIRECT_EXAMS_CATALOG.find((e) => e.id === examId) || DIRECT_EXAMS_CATALOG[0];
+      const meta = document.getElementById('directExamMetaInfo');
+      if (meta) {
+        meta.textContent = `${ex.title} • ${ex.mcq.length} câu Trắc nghiệm + ${ex.essays.length} câu Tự luận`;
+      }
+      startDirectExamTimer(ex.timeMinutes);
+      renderDirectExamBody();
+    }
+
+    function resetCurrentDirectExam() {
+      loadDirectExam(activeDirectExamId);
+      playSoundClick();
+    }
+
+    function selectDirectMcq(qIdx, optIdx) {
+      if (directExamSubmitted) return;
+      directExamMcqAnswers[qIdx] = optIdx;
+      playSoundClick();
+      renderDirectExamBody();
+    }
+
+    function onDirectEssayInput(eId, val) {
+      directExamEssayAnswers[eId] = val;
+    }
+
+    function renderDirectExamBody() {
+      const body = document.getElementById('directExamBody');
+      if (!body) return;
+      const ex = DIRECT_EXAMS_CATALOG.find((e) => e.id === activeDirectExamId) || DIRECT_EXAMS_CATALOG[0];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let htmlOut = `<div id="directResultBanner" class="direct-result-banner ${directExamSubmitted ? 'show' : ''}"></div>`;
+
+      if (ex.passage) {
+        htmlOut += `
+          <div class="reading-passage-card show" style="margin-bottom:14px;">
+            <div class="reading-passage-title">📖 Bài đọc: ${ex.passage.title}</div>
+            <div class="reading-passage-body" style="max-height:200px;margin-top:6px;">
+              ${ex.passage.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      htmlOut += `<div style="font-weight:900;color:#312e81;font-size:1.04rem;margin:6px 0 10px 0;">PHẦN I. TRẮC NGHIỆM (Chọn đáp án đúng trực tiếp)</div>`;
+
+      ex.mcq.forEach((item, qi) => {
+        const picked = directExamMcqAnswers[qi];
+        let cardCls = 'direct-q-card';
+        if (directExamSubmitted) {
+          cardCls += (picked === item.correct) ? ' q-correct' : ' q-wrong';
+        }
+        htmlOut += `
+          <div class="${cardCls}">
+            <div class="direct-q-title">${item.q} <span class="direct-q-pts">${item.pts} điểm</span></div>
+            <div class="direct-mcq-grid">
+              ${item.options.map((opt, oi) => {
+                let optCls = 'direct-mcq-opt';
+                if (picked === oi) optCls += ' selected';
+                if (directExamSubmitted) {
+                  if (oi === item.correct) optCls += ' opt-right';
+                  else if (picked === oi && oi !== item.correct) optCls += ' opt-wrong';
+                }
+                return `
+                  <button type="button" class="${optCls}" onclick="selectDirectMcq(${qi}, ${oi})" ${directExamSubmitted ? 'disabled' : ''}>
+                    <span style="font-weight:900;color:#4f46e5;">${letters[oi]}.</span>
+                    <span>${opt}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            <div class="direct-key-reveal ${directExamSubmitted ? 'show' : ''}">
+              <strong>${picked === item.correct ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> Đáp án đúng: <strong>${letters[item.correct]}</strong>. ${item.expl}
+            </div>
+          </div>`;
+      });
+
+      htmlOut += `<div style="font-weight:900;color:#065f46;font-size:1.04rem;margin:14px 0 10px 0;">PHẦN II. TỰ LUẬN (Nhập trực tiếp lời giải / đoạn văn của em)</div>`;
+
+      ex.essays.forEach((es) => {
+        const val = directExamEssayAnswers[es.id] || '';
+        htmlOut += `
+          <div class="direct-q-card">
+            <div class="direct-q-title">${es.q} <span class="direct-q-pts">${es.pts} điểm</span></div>
+            <textarea class="direct-essay-box" placeholder="${es.placeholder}" ${directExamSubmitted ? 'readonly' : ''} oninput="onDirectEssayInput('${es.id}', this.value)">${escapeHtmlSafe(val)}</textarea>
+            <div class="direct-key-reveal ${directExamSubmitted ? 'show' : ''}">
+              <strong>📌 Đáp án gợi ý &amp; Hướng dẫn chấm:</strong><br/>
+              <span style="white-space:pre-line;">${es.sampleAnswer}</span>
+            </div>
+          </div>`;
+      });
+
+      if (!directExamSubmitted) {
+        htmlOut += `
+          <div style="text-align:center;margin-top:14px;">
+            <button type="button" class="btn-start" style="background:linear-gradient(135deg,#16a34a,#15803d);padding:13px 34px;font-size:1.08rem;" onclick="submitDirectExam()">
+              ✅ NỘP BÀI &amp; XEM KẾT QUẢ CHẤM ĐIỂM
+            </button>
+          </div>`;
+      }
+
+      body.innerHTML = htmlOut;
+
+      if (directExamSubmitted) {
+        populateDirectExamResultBanner(ex);
+      }
+    }
+
+    function evaluateDirectExamScores(ex) {
+      let mcqScore = 0;
+      let mcqMax = 0;
+      let mcqCorrectCnt = 0;
+      ex.mcq.forEach((item, qi) => {
+        mcqMax += item.pts;
+        if (directExamMcqAnswers[qi] === item.correct) {
+          mcqScore += item.pts;
+          mcqCorrectCnt++;
+        }
+      });
+
+      let essayAutoScore = 0;
+      let essayMax = 0;
+      ex.essays.forEach((es) => {
+        essayMax += es.pts;
+        const txt = (directExamEssayAnswers[es.id] || '').toLowerCase().trim();
+        if (!txt) return;
+        if (es.keywords && es.keywords.length > 0) {
+          const hit = es.keywords.filter((kw) => txt.includes(kw.toLowerCase())).length;
+          essayAutoScore += +(es.pts * (hit / es.keywords.length)).toFixed(2);
+        } else if (txt.length >= 40) {
+          // Đoạn văn mở: ghi nhận đã hoàn thành tốt độ dài để GV chấm chi tiết
+          essayAutoScore += +(es.pts * 0.8).toFixed(2);
+        }
+      });
+
+      const total = +(mcqScore + essayAutoScore).toFixed(1);
+      const totalMax = +(mcqMax + essayMax).toFixed(1);
+      return { mcqScore, mcqMax, mcqCorrectCnt, essayAutoScore: +essayAutoScore.toFixed(1), essayMax, total, totalMax };
+    }
+
+    function populateDirectExamResultBanner(ex) {
+      const banner = document.getElementById('directResultBanner');
+      if (!banner) return;
+      const st = evaluateDirectExamScores(ex);
+      const stuName = (document.getElementById('studentNameInput')?.value || studentFullName || 'Học sinh').trim();
+      banner.innerHTML = `
+        <div style="font-size:1.25rem;font-weight:900;color:#14532d;margin-bottom:6px;">
+          🎉 ĐÃ NỘP BÀI THÀNH CÔNG — ${escapeHtmlSafe(stuName)}
+        </div>
+        <div style="font-size:1rem;font-weight:800;color:#1e3a8a;margin-bottom:8px;">
+          • Trắc nghiệm: <strong>${st.mcqCorrectCnt}/${ex.mcq.length} câu đúng (${st.mcqScore}/${st.mcqMax} điểm)</strong><br/>
+          • Tự luận (chấm tự động sơ bộ theo đáp số/từ khóa): <strong>${st.essayAutoScore}/${st.essayMax} điểm</strong><br/>
+          • Tổng điểm dự kiến: <strong style="color:#dc2626;font-size:1.15rem;">${st.total} / ${st.totalMax} điểm</strong>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-speak-mini" style="background:#0284c7;padding:8px 16px;font-size:0.88rem;" onclick="copyDirectExamResult()">📋 Copy kết quả &amp; bài tự luận gửi Zalo</button>
+          <button type="button" class="btn-speak-mini" style="background:#4f46e5;padding:8px 16px;font-size:0.88rem;" onclick="resetCurrentDirectExam()">🔄 Làm lại đề này</button>
+        </div>
+      `;
+    }
+
+    function submitDirectExam() {
+      if (directExamSubmitted) return;
+      const ex = DIRECT_EXAMS_CATALOG.find((e) => e.id === activeDirectExamId) || DIRECT_EXAMS_CATALOG[0];
+      const answeredMcq = Object.keys(directExamMcqAnswers).length;
+      if (answeredMcq < ex.mcq.length) {
+        if (!confirm(`Em mới chọn ${answeredMcq}/${ex.mcq.length} câu trắc nghiệm. Em có chắc muốn nộp bài ngay không?`)) {
+          return;
+        }
+      }
+      directExamSubmitted = true;
+      clearInterval(directExamTimerInt);
+      playSoundCorrect();
+      renderDirectExamBody();
+      const body = document.getElementById('directExamBody');
+      if (body) body.scrollTop = 0;
+    }
+
+    function copyDirectExamResult() {
+      const ex = DIRECT_EXAMS_CATALOG.find((e) => e.id === activeDirectExamId) || DIRECT_EXAMS_CATALOG[0];
+      const st = evaluateDirectExamScores(ex);
+      const stuName = (document.getElementById('studentNameInput')?.value || studentFullName || 'Học sinh').trim();
+      let summary = `📝 KẾT QUẢ BÀI KIỂM TRA TRỰC TIẾP
+👤 Học sinh: ${stuName}
+📚 Đề: ${ex.title}
+✅ Trắc nghiệm: ${st.mcqCorrectCnt}/${ex.mcq.length} câu (${st.mcqScore}/${st.mcqMax}đ)
+✍️ Tự luận (dự kiến): ${st.essayAutoScore}/${st.essayMax}đ
+🏆 Tổng điểm dự kiến: ${st.total}/${st.totalMax} điểm
+
+--- BÀI LÀM TỰ LUẬN ---
+`;
+      ex.essays.forEach((es, idx) => {
+        summary += `Câu tự luận ${idx + 1}: ${(directExamEssayAnswers[es.id] || '(Chưa nhập)').trim()}
+`;
+      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => {
+          alert('✅ Đã sao chép kết quả & bài làm tự luận! Em hãy dán vào nhóm Zalo lớp để nộp cho thầy/cô nhé.');
+        }).catch(() => alert(summary));
+      } else {
+        alert(summary);
+      }
+    }
 
   </script>
 </body>
