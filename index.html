@@ -1005,6 +1005,7 @@
           <button type="button" data-exam-group="tv" class="exam-group-btn px-3 py-1.5 rounded-lg text-xs font-bold border">Tiếng Việt 5 (Ma trận)</button>
           <button type="button" data-exam-group="other" class="exam-group-btn px-3 py-1.5 rounded-lg text-xs font-bold border">5 môn còn lại</button>
           <button type="button" data-exam-group="uploaded" class="exam-group-btn px-3 py-1.5 rounded-lg text-xs font-bold border">📄 Đề Word GV</button>
+          <button type="button" data-exam-group="uploaded_img" class="exam-group-btn px-3 py-1.5 rounded-lg text-xs font-bold border">🖼️ Đề ảnh GV</button>
         </div>
         <div class="flex items-center gap-2 flex-wrap ml-auto">
           <select id="examTermFilter" aria-label="Lọc theo học kì" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
@@ -1390,7 +1391,7 @@
   <div id="socialFeedModal" class="hidden" aria-hidden="true"></div>
 
   <!-- 6B. LIGHTBOX XEM ẢNH TOÀN MÀN HÌNH -->
-  <div id="socialLightbox" class="no-print app-modal hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+  <div id="socialLightbox" class="no-print app-modal hidden fixed inset-0 z-[80] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-auto">
     <button type="button" id="btnCloseLightbox" class="absolute top-4 right-4 p-2 rounded-full bg-white/15 hover:bg-white/30 text-white transition" aria-label="Đóng ảnh">
       <i data-lucide="x" class="w-5 h-5"></i>
     </button>
@@ -1678,18 +1679,19 @@
           </div>
 
 
-          <!-- Nhập Ma trận đề & Đề Word (.docx) (v79) -->
+          <!-- Nhập Ma trận đề & Đề Word / Ảnh (v80) -->
           <div class="border border-indigo-200 rounded-2xl p-3.5 sm:p-4 bg-indigo-50/50 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
-                  <i data-lucide="file-up" class="w-4 h-4 text-indigo-600"></i> Nhập Ma trận đề &amp; Tải đề Word (.docx)
+                  <i data-lucide="file-up" class="w-4 h-4 text-indigo-600"></i> Nhập Ma trận đề &amp; Tải đề (Word / Ảnh)
                 </div>
-                <div class="text-[11px] text-indigo-900/80">Gửi file ma trận để hệ thống tự đổi cấu trúc câu hỏi, hoặc tải bản Word bài kiểm tra để học sinh làm trực tiếp.</div>
+                <div class="text-[11px] text-indigo-900/80">Gửi file/ảnh ma trận để tự đổi cấu trúc câu hỏi, hoặc tải đề Word (.docx) / chụp ảnh đề thi cho học sinh làm trực tiếp.</div>
               </div>
-              <div class="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-indigo-200">
+              <div class="flex flex-wrap items-center gap-1 bg-white p-0.5 rounded-lg border border-indigo-200">
                 <button type="button" id="btnMwTabMatrix" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white">📊 Ma trận các môn</button>
                 <button type="button" id="btnMwTabWord" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold text-indigo-800 hover:bg-indigo-50">📄 Đề Word (.docx)</button>
+                <button type="button" id="btnMwTabImage" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold text-indigo-800 hover:bg-indigo-50">🖼️ Ảnh đề thi</button>
               </div>
             </div>
 
@@ -1706,8 +1708,8 @@
                   <option value="ta">Tiếng Anh 5</option>
                 </select>
                 <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn file Ma trận (.xlsx / .docx / .csv / .txt)
-                  <input type="file" id="inputMatrixFile" accept=".xlsx,.xls,.csv,.docx,.txt,.json" class="hidden">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn file / ảnh Ma trận (.xlsx / .docx / ảnh)
+                  <input type="file" id="inputMatrixFile" accept=".xlsx,.xls,.csv,.docx,.txt,.json,image/*" class="hidden">
                 </label>
                 <button type="button" id="btnToggleMatrixPaste" class="px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-xs font-bold text-indigo-800 hover:bg-indigo-50">Dán văn bản</button>
               </div>
@@ -1718,6 +1720,7 @@
               <div id="mwMatrixStatus" class="hidden text-[11px] font-bold text-indigo-800"></div>
               <div id="mwMatrixPreview" class="hidden bg-white border border-indigo-200 rounded-xl p-3 space-y-2.5">
                 <div class="text-xs font-extrabold text-slate-900">Xem trước &amp; chỉnh sửa cấu trúc ma trận</div>
+                <div id="mwMatrixImgThumb" class="hidden"></div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Kì kiểm tra</span>
                     <input type="text" id="mwEditTerm" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
@@ -1780,25 +1783,104 @@
                 <button type="button" id="btnParseWordPaste" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-bold">Tách câu hỏi tự động</button>
               </div>
               <div id="mwWordStatus" class="hidden text-[11px] font-bold text-emerald-800"></div>
-              <div id="mwWordPreview" class="hidden bg-white border border-emerald-200 rounded-xl p-3 space-y-2.5">
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                  <label class="sm:col-span-2 space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Tiêu đề đề kiểm tra</span>
-                    <input type="text" id="mwWordTitle" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+            </div>
+
+            <!-- TAB 3: TAI ANH DE THI (CHUP ANH / CHON NHIEU TRANG) -->
+            <div id="mwPaneImage" class="hidden space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="mwImgSubject" aria-label="Môn đề ảnh" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-bold text-slate-800">
+                  <option value="toan">Toán 5</option>
+                  <option value="tv">Tiếng Việt 5</option>
+                  <option value="kh">Khoa học 5</option>
+                  <option value="lsdl">Lịch sử &amp; Địa lí 5</option>
+                  <option value="tin">Tin học 5</option>
+                  <option value="cn">Công nghệ 5</option>
+                  <option value="ta">Tiếng Anh 5</option>
+                </select>
+                <label class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Chọn ảnh đề thi (1–8 trang)
+                  <input type="file" id="inputImgExamFiles" accept="image/*" multiple class="hidden">
+                </label>
+                <button type="button" id="btnClearImgExamFiles" class="hidden px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-50">Xóa hết ảnh</button>
+                <span id="mwImgSizeHint" class="text-[11px] font-bold text-slate-500 ml-auto"></span>
+              </div>
+              <div class="text-[11px] text-slate-600 bg-white/80 border border-purple-100 rounded-lg px-2.5 py-1.5">
+                Mẹo: Chọn nhiều trang ảnh đề chụp (ảnh tự nén nét và nhẹ). Khi làm bài, học sinh xem ảnh đề bên trái (bấm phóng to được) và điền đáp án trực tiếp bên phải — giữ nguyên mọi phân số, hình vẽ!
+              </div>
+              <div id="mwImgStatus" class="hidden text-[11px] font-bold text-purple-800"></div>
+              <div id="mwImgProgressWrap" class="hidden w-full h-2 rounded-full bg-purple-100 overflow-hidden">
+                <div id="mwImgProgressBar" class="h-full bg-purple-600 transition-all duration-200" style="width:0%"></div>
+              </div>
+              <div id="mwImgThumbs" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+              <div id="mwImgActions" class="hidden bg-white border border-purple-200 rounded-xl p-3 space-y-2.5">
+                <div class="text-xs font-extrabold text-purple-950">Tạo phiếu trả lời cho học sinh từ ảnh đề</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <label class="col-span-2 space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Tiêu đề đề kiểm tra</span>
+                    <input type="text" id="mwImgTitle" placeholder="VD: Đề kiểm tra cuối HK1 — Toán 5" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
                   </label>
                   <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Kì kiểm tra</span>
-                    <input type="text" id="mwWordTerm" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                    <input type="text" id="mwImgTerm" value="Cuối Học kì I" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
                   </label>
                   <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Thời gian (phút)</span>
-                    <input type="number" id="mwWordDuration" min="10" max="120" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                    <input type="number" id="mwImgDuration" value="40" min="10" max="120" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                  </label>
+                  <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Số câu TN (A–D)</span>
+                    <input type="number" id="mwImgTnCount" value="5" min="0" max="40" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                  </label>
+                  <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Tổng điểm TN</span>
+                    <input type="number" id="mwImgTnPts" value="5" min="0" max="10" step="0.5" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                  </label>
+                  <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Số câu Tự luận</span>
+                    <input type="number" id="mwImgTlCount" value="2" min="0" max="20" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                  </label>
+                  <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Tổng điểm TL</span>
+                    <input type="number" id="mwImgTlPts" value="5" min="0" max="10" step="0.5" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                  </label>
+                  <label class="col-span-2 sm:col-span-4 space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Nhập nhanh đáp án trắc nghiệm (tùy chọn — có thể chọn bằng chuột ở bước sau)</span>
+                    <input type="text" id="mwImgQuickAns" placeholder="Ví dụ: 1B 2C 3A 4D 5B hoặc BCADB" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-mono">
                   </label>
                 </div>
-                <div id="mwWordQuestionsList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-                <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
-                  <button type="button" id="btnPublishWordExam" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🚀 Xuất bản cho học sinh làm</button>
-                  <button type="button" id="btnAddWordQuestion" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold">+ Thêm câu hỏi</button>
-                  <button type="button" id="btnCancelWordPreview" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold ml-auto">Hủy</button>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="btnBuildImgSheet" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">⚡ Tạo phiếu trả lời nhanh</button>
+                  <button type="button" id="btnOcrImgExam" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">🔍 Đọc chữ từ ảnh (OCR)</button>
                 </div>
               </div>
+            </div>
+
+            <!-- KHUNG XEM TRUOC & CHINH SUA DE CHUNG (WORD + ANH) -->
+            <div id="mwWordPreview" class="hidden bg-white border border-emerald-200 rounded-xl p-3 space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <label class="sm:col-span-2 space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Tiêu đề đề kiểm tra</span>
+                  <input type="text" id="mwWordTitle" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                </label>
+                <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Kì kiểm tra</span>
+                  <input type="text" id="mwWordTerm" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                </label>
+                <label class="space-y-0.5"><span class="text-[10px] font-bold text-slate-500">Thời gian (phút)</span>
+                  <input type="number" id="mwWordDuration" min="10" max="120" class="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold">
+                </label>
+              </div>
+              <div id="mwPreviewImagesBar" class="bg-purple-50/70 border border-purple-200 rounded-lg p-2 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="mwPreviewImagesTitle" class="text-[11px] font-extrabold text-purple-900">🖼️ Ảnh trang đề đính kèm (0 trang)</span>
+                  <label class="px-2 py-0.5 rounded bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-extrabold cursor-pointer">+ Thêm ảnh đề
+                    <input type="file" id="inputAddPreviewImg" accept="image/*" multiple class="hidden">
+                  </label>
+                </div>
+                <div id="mwPreviewImagesWrap" class="hidden flex gap-2 overflow-x-auto pb-1"></div>
+              </div>
+              <input type="file" id="inputSingleQImg" accept="image/*" class="hidden">
+              <div id="mwWordQuestionsList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+              <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+                <button type="button" id="btnPublishWordExam" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🚀 Xuất bản cho học sinh làm</button>
+                <button type="button" id="btnAddWordQuestion" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold">+ Thêm câu hỏi</button>
+                <button type="button" id="btnCancelWordPreview" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold ml-auto">Hủy</button>
+              </div>
+            </div>
+
+            <!-- DANH SACH DE WORD & ANH DA XUAT BAN -->
+            <div id="mwUploadedListWrap" class="hidden space-y-1.5">
+              <div class="text-[11px] font-extrabold text-slate-700">Danh sách đề Word / Ảnh đã tải lên:</div>
               <div id="mwWordExamList" class="space-y-1.5"></div>
             </div>
           </div>
@@ -9772,6 +9854,10 @@
       let onlineCb = null;
       let configRef = null;
       let configCb = null;
+      let matricesRef = null;
+      let matricesCb = null;
+      let wordExamsRef = null;
+      let wordExamsCb = null;
       let leaderboardRef = null;
       let leaderboardCb = null;
       let messagesRef = null;
@@ -10030,19 +10116,25 @@
             }
           };
           configRef.on('value', configCb);
-          fbDb.ref('dttt_config/matrices').on('value', snap => {
+          matricesRef = fbDb.ref('dttt_config/matrices');
+          matricesCb = snap => {
             const val = snap && snap.val ? snap.val() : null;
             if (val && typeof val === 'object' && typeof syncHooks.onMatrices === 'function') {
-              syncHooks.onMatrices(val);
+              const cleaned = {};
+              Object.keys(val).forEach(k => { if (k !== '_empty' && val[k] && typeof val[k] === 'object') cleaned[k] = val[k]; });
+              syncHooks.onMatrices(cleaned);
             }
-          }, () => {});
-          fbDb.ref('dttt_config/wordExams').on('value', snap => {
+          };
+          matricesRef.on('value', matricesCb, () => {});
+          wordExamsRef = fbDb.ref('dttt_config/wordExams');
+          wordExamsCb = snap => {
             const val = snap && snap.val ? snap.val() : null;
             if (val && typeof val === 'object' && typeof syncHooks.onWordExams === 'function') {
-              const list = Array.isArray(val) ? val : Object.values(val);
-              syncHooks.onWordExams(list.filter(Boolean));
+              const list = (Array.isArray(val) ? val : Object.values(val)).filter(x => x && typeof x === 'object' && x.id);
+              syncHooks.onWordExams(list);
             }
-          }, () => {});
+          };
+          wordExamsRef.on('value', wordExamsCb, () => {});
 
           leaderboardRef = fbDb.ref('dttt_leaderboard');
           leaderboardCb = snap => {
@@ -10125,6 +10217,9 @@
           if (postsRef && postsCb) { try { postsRef.off('value', postsCb); } catch (e) {} }
           if (onlineRef && onlineCb) { try { onlineRef.off('value', onlineCb); } catch (e) {} }
           if (configRef && configCb) { try { configRef.off('value', configCb); } catch (e) {} }
+          if (matricesRef && matricesCb) { try { matricesRef.off('value', matricesCb); } catch (e) {} }
+          if (wordExamsRef && wordExamsCb) { try { wordExamsRef.off('value', wordExamsCb); } catch (e) {} }
+          matricesRef = null; matricesCb = null; wordExamsRef = null; wordExamsCb = null;
           if (leaderboardRef && leaderboardCb) { try { leaderboardRef.off('value', leaderboardCb); } catch (e) {} }
           if (messagesRef && messagesCb) { try { messagesRef.off('value', messagesCb); } catch (e) {} }
           if (groupCallsRef && groupCallsCb) { try { groupCallsRef.off('value', groupCallsCb); } catch (e) {} }
@@ -10380,7 +10475,8 @@
         async saveMatrices(matrices) {
           if (!fbDb) return false;
           try {
-            await fbDb.ref('dttt_config/matrices').set(matrices || {});
+            const obj = (matrices && typeof matrices === 'object' && Object.keys(matrices).length) ? matrices : { _empty: true };
+            await fbDb.ref('dttt_config/matrices').set(obj);
             return true;
           } catch (e) {
             return false;
@@ -10391,7 +10487,7 @@
           try {
             const map = {};
             (Array.isArray(exams) ? exams : []).forEach(ex => { if (ex && ex.id) map[ex.id] = ex; });
-            await fbDb.ref('dttt_config/wordExams').set(map);
+            await fbDb.ref('dttt_config/wordExams').set(Object.keys(map).length ? map : { _empty: true });
             return true;
           } catch (e) {
             return false;
@@ -11954,35 +12050,242 @@
     window.MatrixWordKit = (function () {
       const LIB_URLS = {
         xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
-        mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'
+        mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+        tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
       };
       const libPromises = {};
 
       function ensureLib(name) {
         if (name === 'xlsx' && window.XLSX) return Promise.resolve(window.XLSX);
         if (name === 'mammoth' && window.mammoth) return Promise.resolve(window.mammoth);
+        if (name === 'tesseract' && window.Tesseract) return Promise.resolve(window.Tesseract);
         if (libPromises[name]) return libPromises[name];
         const url = LIB_URLS[name];
         if (!url) return Promise.reject(new Error('Không tìm thấy thư viện: ' + name));
+        const label = name === 'xlsx' ? 'Excel' : name === 'tesseract' ? 'nhận dạng chữ (OCR)' : 'Word';
         libPromises[name] = new Promise((resolve, reject) => {
           const s = document.createElement('script');
           s.src = url;
           s.async = true;
           s.onload = () => {
-            const ok = name === 'xlsx' ? window.XLSX : window.mammoth;
+            const ok = name === 'xlsx' ? window.XLSX : name === 'tesseract' ? window.Tesseract : window.mammoth;
             if (ok) resolve(ok);
             else {
               delete libPromises[name];
-              reject(new Error('Thư viện tải về nhưng chưa sẵn sàng.'));
+              reject(new Error('Thư viện ' + label + ' tải về nhưng chưa sẵn sàng.'));
             }
           };
           s.onerror = () => {
             delete libPromises[name];
-            reject(new Error('Không thể tải bộ đọc ' + (name === 'xlsx' ? 'Excel' : 'Word') + ' (kiểm tra kết nối mạng). Bạn có thể dán trực tiếp nội dung hoặc lưu dạng .txt / .csv.'));
+            reject(new Error('Không thể tải bộ đọc ' + label + ' (kiểm tra kết nối mạng). Bạn vẫn có thể dùng chế độ Tạo phiếu trả lời nhanh hoặc dán văn bản.'));
           };
           document.head.appendChild(s);
         });
         return libPromises[name];
+      }
+
+      // ---- NEN ANH DE THI & NHAN DANG CHU (OCR) ----
+      function compressImageToDataUrl(file, maxDim = 1280, quality = 0.74) {
+        return new Promise((resolve, reject) => {
+          if (!file || (file.type && !file.type.startsWith('image/'))) {
+            reject(new Error('Tệp không phải định dạng ảnh hợp lệ.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Không đọc được tệp ảnh: ' + (file.name || '')));
+          reader.onload = () => {
+            const rawUrl = String(reader.result || '');
+            const img = new Image();
+            img.onerror = () => resolve({ name: file.name || 'anh-de.jpg', dataUrl: rawUrl, bytes: rawUrl.length });
+            img.onload = () => {
+              try {
+                let w = img.naturalWidth || img.width || 1000;
+                let h = img.naturalHeight || img.height || 1000;
+                if (w > maxDim || h > maxDim) {
+                  if (w >= h) { h = Math.max(1, Math.round((h * maxDim) / w)); w = maxDim; }
+                  else { w = Math.max(1, Math.round((w * maxDim) / h)); h = maxDim; }
+                }
+                const cv = document.createElement('canvas');
+                cv.width = w;
+                cv.height = h;
+                const ctx = cv.getContext('2d');
+                if (!ctx) { resolve({ name: file.name || 'anh-de.jpg', dataUrl: rawUrl, bytes: rawUrl.length }); return; }
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                const out = cv.toDataURL('image/jpeg', quality);
+                resolve({ name: file.name || 'anh-de.jpg', dataUrl: out, bytes: out.length });
+              } catch (e) {
+                resolve({ name: file.name || 'anh-de.jpg', dataUrl: rawUrl, bytes: rawUrl.length });
+              }
+            };
+            img.src = rawUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function compressExamImages(fileList, existingCount = 0) {
+        const files = Array.from(fileList || []).filter(f => f && (!f.type || f.type.startsWith('image/')));
+        const maxAllowed = Math.max(0, 8 - existingCount);
+        const picked = files.slice(0, maxAllowed);
+        const totalAfter = existingCount + picked.length;
+        const maxDim = totalAfter <= 2 ? 1320 : totalAfter <= 4 ? 1160 : 980;
+        const quality = totalAfter <= 2 ? 0.76 : totalAfter <= 4 ? 0.70 : 0.64;
+        const results = [];
+        for (const f of picked) {
+          results.push(await compressImageToDataUrl(f, maxDim, quality));
+        }
+        return results;
+      }
+
+      function formatBytesKB(n) {
+        const kb = Math.max(1, Math.round((Number(n) || 0) * 0.75 / 1024));
+        return kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+      }
+
+      function parseQuickAnswerString(raw) {
+        const clean = String(raw || '').trim();
+        if (!clean) return {};
+        // Dang 1: chuoi chu cai lien tiep, vd "BCADBA"
+        const lettersOnly = clean.replace(/[\s,;|.\-–]/g, '').toUpperCase();
+        if (/^[A-D]{2,50}$/.test(lettersOnly) && !/\d/.test(clean)) {
+          const map = {};
+          for (let i = 0; i < lettersOnly.length; i++) {
+            map[i + 1] = 'ABCD'.indexOf(lettersOnly[i]);
+          }
+          return map;
+        }
+        // Dang 2: "1B 2C 3A" hoac "1. B, 2. C" hoac "Câu 1: B"
+        const map = {};
+        const rx = /(?:c[aâ]u|b[aà]i)?\s*(\d{1,2})\s*[.:)\-–]?\s*([A-D])\b/gi;
+        let m;
+        while ((m = rx.exec(clean)) !== null) {
+          const num = Number(m[1]);
+          const idx = 'ABCD'.indexOf(m[2].toUpperCase());
+          if (num > 0 && idx >= 0) map[num] = idx;
+        }
+        return map;
+      }
+
+      async function ocrImages(images, onProgress) {
+        const list = Array.isArray(images) ? images.filter(im => im && im.dataUrl) : [];
+        if (!list.length) throw new Error('Chưa có ảnh để nhận dạng.');
+        if (typeof onProgress === 'function') onProgress(5, 'Đang tải bộ nhận dạng tiếng Việt (lần đầu mất vài giây)...');
+        const Tesseract = await ensureLib('tesseract');
+        let curPage = 0;
+        const worker = await Tesseract.createWorker('vie', 1, {
+          logger: m => {
+            if (!m || typeof onProgress !== 'function') return;
+            const p = typeof m.progress === 'number' ? m.progress : 0;
+            if (m.status === 'recognizing text') {
+              const overall = Math.min(98, Math.round(((curPage + p) / list.length) * 100));
+              onProgress(overall, `Đang đọc chữ Trang ${curPage + 1}/${list.length} (${Math.round(p * 100)}%)...`);
+            } else if (curPage === 0 && (m.status === 'loading language traineddata' || m.status === 'initializing api')) {
+              onProgress(Math.max(8, Math.round(p * 25)), 'Đang nạp gói ngôn ngữ tiếng Việt...');
+            }
+          }
+        });
+        const chunks = [];
+        try {
+          for (let i = 0; i < list.length; i++) {
+            curPage = i;
+            if (typeof onProgress === 'function') onProgress(Math.round((i / list.length) * 100), `Đang đọc Trang ${i + 1}/${list.length}...`);
+            const res = await worker.recognize(list[i].dataUrl);
+            const txt = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+            if (txt) chunks.push(txt);
+          }
+        } finally {
+          try { await worker.terminate(); } catch (e) {}
+        }
+        if (typeof onProgress === 'function') onProgress(100, 'Hoàn tất nhận dạng chữ từ ảnh!');
+        return chunks.join('\n\n');
+      }
+
+      function buildImageSheetExam(opts) {
+        const subject = (opts && opts.subject) || 'toan';
+        const term = (opts && opts.term) || 'Cuối Học kì I';
+        const duration = Math.max(10, Math.min(120, Number(opts && opts.duration) || 40));
+        const tnCount = Math.max(0, Math.min(40, Number(opts && opts.tnCount) || 0));
+        const tlCount = Math.max(0, Math.min(20, Number(opts && opts.tlCount) || 0));
+        const tnPts = Math.max(0, Number(opts && opts.tnPts) || 0);
+        const tlPts = Math.max(0, Number(opts && opts.tlPts) || 0);
+        const examImages = Array.isArray(opts && opts.examImages) ? opts.examImages.filter(im => im && im.dataUrl) : [];
+        const ansMap = parseQuickAnswerString(opts && opts.quickAnswers);
+        const ts = Date.now();
+        const sections = [];
+
+        if (tnCount > 0) {
+          const each = Math.round(((tnPts || tnCount) / tnCount) * 100) / 100;
+          const qs = [];
+          for (let i = 1; i <= tnCount; i++) {
+            qs.push({
+              id: `iq_tn_${ts}_${i}`,
+              num: `Câu ${i}`,
+              level: 'M1',
+              pts: each,
+              type: 'mcq',
+              prompt: `Xem Câu ${i} trên ảnh đề kiểm tra và chọn đáp án đúng:`,
+              options: ['A', 'B', 'C', 'D'],
+              answer: ansMap[i] != null ? ansMap[i] : 0,
+              noShuffle: true,
+              compactBubbles: true,
+              isPlainText: true,
+              explain: '',
+              sampleAnswer: ''
+            });
+          }
+          sections.push({
+            title: `I. PHẦN TRẮC NGHIỆM (${String(tnPts || tnCount).replace('.', ',')} điểm)`,
+            note: 'Quan sát trực tiếp ảnh đề kiểm tra và bấm chọn A, B, C hoặc D cho từng câu.',
+            passage: '',
+            questions: qs
+          });
+        }
+
+        if (tlCount > 0) {
+          const each = Math.round(((tlPts || tlCount) / tlCount) * 100) / 100;
+          const qs = [];
+          for (let i = 1; i <= tlCount; i++) {
+            const qNum = tnCount + i;
+            qs.push({
+              id: `iq_tl_${ts}_${i}`,
+              num: `Câu ${qNum}`,
+              level: 'M2',
+              pts: each,
+              type: 'essay',
+              prompt: `Xem Câu ${qNum} trên ảnh đề kiểm tra và trình bày bài làm của em:`,
+              options: [],
+              isPlainText: true,
+              explain: '',
+              sampleAnswer: ''
+            });
+          }
+          sections.push({
+            title: `${tnCount > 0 ? 'II' : 'I'}. PHẦN TỰ LUẬN (${String(tlPts || tlCount).replace('.', ',')} điểm)`,
+            note: 'Gõ câu trả lời hoặc bài giải vào ô tương ứng bên dưới (giáo viên sẽ xem và chấm điểm).',
+            passage: '',
+            questions: qs
+          });
+        }
+
+        const subTitle = (opts && opts.title && opts.title.trim()) || `Đề kiểm tra ${term} (${examImages.length} trang ảnh)`;
+        return normalizeUploadedExam({
+          id: `img_${subject}_${ts}`,
+          grade: 5,
+          subject,
+          code: 'Đề ảnh GV',
+          term,
+          title: subTitle,
+          duration,
+          sourceNote: `Đề ảnh do giáo viên tải lên (${examImages.length} trang). Học sinh xem ảnh và làm trực tiếp trên hệ thống.`,
+          isVietnamese: false,
+          isUploaded: true,
+          isImageExam: true,
+          examImages: examImages.map((im, idx) => ({ name: im.name || `Trang ${idx + 1}.jpg`, dataUrl: im.dataUrl })),
+          uploadedAt: ts,
+          sections
+        });
       }
 
       function stripTags(html) {
@@ -12224,9 +12527,23 @@
         };
       }
 
-      async function parseMatrixFile(file, fallbackSubject) {
+      async function parseMatrixFile(file, fallbackSubject, onProgress) {
         const name = (file && file.name) || 'matrix';
         const ext = name.toLowerCase().split('.').pop();
+        if ((file && file.type && file.type.startsWith('image/')) || ['png', 'jpg', 'jpeg', 'webp', 'bmp'].includes(ext)) {
+          const imgObj = await compressImageToDataUrl(file, 1400, 0.8);
+          let txt = '';
+          try {
+            txt = await ocrImages([imgObj], onProgress);
+          } catch (e) {
+            txt = '';
+          }
+          const rows = txt.split(/\r?\n/).map(line => line.split(/[,;\t|]/).map(c => c.trim()));
+          const parsed = parseMatrixRows(rows, txt, name, fallbackSubject);
+          parsed.previewImage = imgObj.dataUrl;
+          parsed.ocrEmpty = !txt || txt.trim().length < 10;
+          return parsed;
+        }
         if (ext === 'json') {
           const txt = await file.text();
           const obj = JSON.parse(txt);
@@ -12591,8 +12908,10 @@
           duration,
           matrix: `Đề Word giáo viên tải lên · ${allQs.length} câu`,
           sourceNote: `Tải từ tệp: ${fileName || 'Word'}. Học sinh làm trực tiếp trên hệ thống.`,
-          isVietnamese: subject === 'tv',
+          isVietnamese: false,
           isUploaded: true,
+          isImageExam: false,
+          examImages: [],
           uploadedAt: Date.now(),
           sections
         });
@@ -12621,12 +12940,22 @@
 
       function normalizeUploadedExam(raw) {
         const secs = Array.isArray(raw && raw.sections) ? raw.sections : [];
+        const examImages = Array.isArray(raw && raw.examImages)
+          ? raw.examImages.filter(im => im && im.dataUrl).slice(0, 8).map((im, idx) => ({
+              name: String(im.name || `Trang ${idx + 1}.jpg`),
+              dataUrl: String(im.dataUrl)
+            }))
+          : [];
+        const isImageExam = !!(raw && (raw.isImageExam || (examImages.length > 0 && raw.code === 'Đề ảnh GV')));
         const cleanSecs = secs.map((sec, si) => ({
           title: String(sec.title || `PHẦN ${si + 1}`),
           note: String(sec.note || ''),
           passage: String(sec.passage || ''),
           questions: (Array.isArray(sec.questions) ? sec.questions : []).map((q, qi) => {
             const isMcq = q.type === 'mcq' && Array.isArray(q.options) && q.options.length >= 2;
+            const opts = isMcq ? q.options.slice(0, 5).map(o => String(o || '')) : [];
+            const isCompact = isMcq && (!!q.compactBubbles || opts.every((o, i) => !o || o.trim().toUpperCase() === 'ABCDE'[i]));
+            const sample = String(q.sampleAnswer || q.rubric || '');
             return {
               id: String(q.id || `wq_${si}_${qi}_${Math.random().toString(36).slice(2, 6)}`),
               num: String(q.num || `Câu ${qi + 1}`),
@@ -12634,27 +12963,35 @@
               pts: Math.max(0.25, Number(q.pts) || 1.0),
               type: isMcq ? 'mcq' : 'essay',
               prompt: String(q.prompt || ''),
-              options: isMcq ? q.options.slice(0, 5).map(o => String(o || '')) : [],
-              answer: isMcq ? Math.max(0, Math.min((q.options || []).length - 1, Number(q.answer) || 0)) : undefined,
+              options: opts,
+              answer: isMcq ? Math.max(0, Math.min(opts.length - 1, Number(q.answer) || 0)) : undefined,
+              noShuffle: !!(q.noShuffle || isCompact),
+              compactBubbles: isCompact,
+              isPlainText: true,
+              image: q.image ? String(q.image) : '',
               explain: String(q.explain || ''),
-              sampleAnswer: String(q.sampleAnswer || '')
+              sampleAnswer: sample,
+              rubric: !isMcq ? sample : ''
             };
           })
         })).filter(s => s.questions.length > 0 || s.passage);
 
         const totalQ = cleanSecs.reduce((sum, s) => sum + s.questions.length, 0);
+        const pageNote = examImages.length ? ` · ${examImages.length} trang ảnh` : '';
         return {
           id: String((raw && raw.id) || ('word_' + Date.now())),
           grade: 5,
           subject: (raw && raw.subject) || 'toan',
-          code: 'Đề Word GV',
+          code: isImageExam ? 'Đề ảnh GV' : 'Đề Word GV',
           term: (raw && raw.term) || 'Cuối Học kì I',
           title: String((raw && raw.title) || 'Đề kiểm tra giáo viên tải lên'),
           duration: Math.max(10, Math.min(120, Number(raw && raw.duration) || 40)),
-          matrix: `Đề Word GV · ${totalQ} câu`,
+          matrix: `${isImageExam ? 'Đề ảnh GV' : 'Đề Word GV'}${pageNote} · ${totalQ} câu`,
           sourceNote: (raw && raw.sourceNote) || 'Đề do giáo viên tải lên hệ thống.',
-          isVietnamese: ((raw && raw.subject) || '') === 'tv',
+          isVietnamese: false,
           isUploaded: true,
+          isImageExam,
+          examImages,
           uploadedAt: Number(raw && raw.uploadedAt) || Date.now(),
           sections: cleanSecs
         };
@@ -12786,7 +13123,7 @@
           duration: Number(matrix.duration) || 40,
           matrix: `Ma trận GV · ${tnQs.length} TN / ${tlQs.length} TL · M1:${matrix.m1} M2:${matrix.m2} M3:${matrix.m3}`,
           sourceNote: `Tạo tự động từ tệp ma trận giáo viên tải lên (${matrix.fileName || 'Ma trận'}).`,
-          isVietnamese: subject === 'tv',
+          isVietnamese: false,
           isDynamic: true,
           isMatrixExam: true,
           sections
@@ -12795,6 +13132,13 @@
 
       return {
         ensureLib,
+        compressImageToDataUrl,
+        compressExamImages,
+        formatBytesKB,
+        parseQuickAnswerString,
+        ocrImages,
+        buildImageSheetExam,
+        parseWordExamContent,
         parseMatrixFile,
         parseMatrixText,
         parseWordExamFile,
@@ -13861,7 +14205,7 @@
       const q = JSON.parse(JSON.stringify(rawQ));
       if ((q.type === 'mcq' || q.type === 'mcq_plus_essay') && Array.isArray(q.options) && q.options.length >= 2) {
         const hasPosRef = q.options.some(o => /(?:cả\s+[a-d](?![a-zA-Z\u00C0-\u024F\u1E00-\u1EFF])|tất cả các (?:ý|đáp án|phương án) trên|các (?:ý|đáp án|phương án) trên đều)/i.test(String(o)));
-        if (!hasPosRef) {
+        if (!hasPosRef && !q.noShuffle) {
           const order = shuffledOrder(q.options.length, forceDifferent);
           q.options = order.map(i => q.options[i]);
           q.answer = order.indexOf(q.answer);
@@ -14357,7 +14701,8 @@
       if (q.type === 'mcq' || q.type === 'mcq_plus_essay') {
         const picked = q.type === 'mcq_plus_essay' ? (userAns ? userAns.choice : null) : userAns;
         const letters = ['A', 'B', 'C', 'D', 'E'];
-        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">`;
+        const isCompact = !!q.compactBubbles;
+        html += `<div class="grid ${isCompact ? 'grid-cols-2 sm:grid-cols-4 gap-2' : 'grid-cols-1 sm:grid-cols-2 gap-2.5'} mt-2">`;
         q.options.forEach((opt, idx) => {
           const isPicked = picked === idx;
           const isRight = idx === q.answer;
@@ -14367,9 +14712,9 @@
           else if (isPicked) cls = 'border-blue-600 bg-blue-50 text-blue-950 ring-2 ring-blue-500/25';
           html += `
             <button type="button" ${readonly ? 'disabled' : ''} data-q-act="mcq" data-qid="${q.id}" data-val="${idx}" data-ctx="${ctx}"
-              class="text-left p-3 rounded-xl border-2 transition flex items-start gap-2.5 ${cls} ${readonly ? 'cursor-default' : 'cursor-pointer'}">
+              class="${isCompact ? 'justify-center items-center py-2.5 px-2' : 'text-left items-start p-3'} rounded-xl border-2 transition flex gap-2.5 ${cls} ${readonly ? 'cursor-default' : 'cursor-pointer'}">
               <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${isPicked ? (showKey && !isRight ? 'bg-rose-600 text-white' : 'bg-blue-600 text-white') : (showKey && isRight ? 'bg-brand-600 text-white' : 'bg-white border border-slate-300 text-slate-700')}">${letters[idx]}</span>
-              <span class="text-sm font-medium pt-0.5 leading-snug">${opt}</span>
+              ${isCompact ? '' : `<span class="text-sm font-medium pt-0.5 leading-snug">${q.isPlainText ? esc(opt) : opt}</span>`}
             </button>
           `;
         });
@@ -15945,7 +16290,8 @@
         if (state.examFilterGroup === 'toan' && e.subject !== 'toan') return false;
         if (state.examFilterGroup === 'tv' && e.subject !== 'tv') return false;
         if (state.examFilterGroup === 'other' && (e.subject === 'toan' || e.subject === 'tv' || e.isUploaded)) return false;
-        if (state.examFilterGroup === 'uploaded' && !e.isUploaded) return false;
+        if (state.examFilterGroup === 'uploaded' && (!e.isUploaded || e.isImageExam)) return false;
+        if (state.examFilterGroup === 'uploaded_img' && !e.isImageExam) return false;
         if (state.examFilterSubject !== 'all' && e.subject !== state.examFilterSubject) return false;
         if (state.examFilterTerm !== 'all' && String(getExamSem(e)) !== String(state.examFilterTerm)) return false;
         return true;
@@ -15966,7 +16312,7 @@
       grid.innerHTML = list.map(ex => {
         const sub = getSubject(ex.subject);
         const qCount = ex.sections.reduce((s, sec) => s + sec.questions.length, 0);
-        const semBadge = ex.isUploaded ? '📄 Đề Word GV' : ex.isMatrixExam ? '📊 Ma trận GV' : ex.isDynamic ? 'Mới tạo' : getExamSem(ex) === 2 ? 'HK2' : 'HK1';
+        const semBadge = ex.isImageExam ? '🖼️ Đề ảnh GV' : ex.isUploaded ? '📄 Đề Word GV' : ex.isMatrixExam ? '📊 Ma trận GV' : ex.isDynamic ? 'Mới tạo' : getExamSem(ex) === 2 ? 'HK2' : 'HK1';
         const semCls = ex.isUploaded ? 'bg-purple-50 text-purple-800 border-purple-200' : ex.isMatrixExam ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : ex.isDynamic ? 'bg-teal-50 text-teal-800 border-teal-200' : getExamSem(ex) === 2 ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200';
         const st = getExamRetakeStatus(ex.id);
         const att = st.att;
@@ -16116,7 +16462,7 @@
         timeLeft: resumeData && resumeData.timeLeft > 10 ? resumeData.timeLeft : ex.duration * 60,
         startTime: Date.now(),
         tabViolations: resumeData ? (resumeData.tabViolations || 0) : 0,
-        splitView: !!ex.isVietnamese,
+        splitView: !!ex.isVietnamese || (Array.isArray(ex.examImages) && ex.examImages.length > 0 && window.innerWidth >= 1024),
         readingFontSize: 16,
         drawnReadingCard: resumeData ? (resumeData.drawnReadingCard || null) : null,
         readSec: 0, readTimerId: null,
@@ -16153,7 +16499,7 @@
       if (!ae || ae.isPreview) return;
       safeSet(DRAFT_KEY, JSON.stringify({
         examId: ae.exam.id,
-        examSnapshot: ae.exam,
+        examSnapshot: (ae.exam && ae.exam.isUploaded) ? null : ae.exam,
         answers: ae.answers,
         flagged: ae.flagged,
         timeLeft: ae.timeLeft,
@@ -16193,9 +16539,10 @@
       calcBtn.classList.toggle('hidden', ex.subject !== 'toan');
       calcBtn.classList.toggle('inline-flex', ex.subject === 'toan');
 
+      const hasExamImgs = Array.isArray(ex.examImages) && ex.examImages.length > 0;
       const splitBtn = document.getElementById('btnEtSplit');
-      splitBtn.classList.toggle('hidden', !ex.isVietnamese);
-      splitBtn.classList.toggle('inline-flex', !!ex.isVietnamese);
+      splitBtn.classList.toggle('hidden', !ex.isVietnamese && !hasExamImgs);
+      splitBtn.classList.toggle('inline-flex', !!ex.isVietnamese || hasExamImgs);
 
       const paper = document.getElementById('etPaperContainer');
       const headerHtml = `
@@ -16304,6 +16651,31 @@
             </div>
           </div>
         `;
+      } else if (hasExamImgs) {
+        const imgsHtml = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5 ${ae.splitView ? 'lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2 sticky top-0 bg-slate-50/95 backdrop-blur py-1 z-10 border-b border-slate-200">
+              <span class="text-xs font-extrabold text-slate-800">🖼️ Ảnh đề kiểm tra (${ex.examImages.length} trang)</span>
+              <span class="text-[11px] font-semibold text-slate-500">Bấm vào ảnh để phóng to</span>
+            </div>
+            ${ex.examImages.length > 1 ? `<div class="flex flex-wrap gap-1.5">${ex.examImages.map((_, idx) => `<a href="#etExamPage_${idx}" class="px-2 py-0.5 rounded-md bg-white border border-slate-300 text-[11px] font-bold text-slate-700 hover:bg-purple-50 hover:border-purple-300">Trang ${idx + 1}</a>`).join('')}</div>` : ''}
+            <div class="space-y-3">
+              ${ex.examImages.map((im, idx) => `
+                <figure id="etExamPage_${idx}" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                  <div class="flex items-center justify-between px-2.5 py-1 bg-slate-100 border-b border-slate-200">
+                    <span class="text-[11px] font-extrabold text-slate-700">Trang ${idx + 1} / ${ex.examImages.length}</span>
+                    <button type="button" data-zoom-exam-img="${esc(im.dataUrl)}" class="no-print text-[11px] font-bold text-purple-700 hover:underline">🔍 Phóng to</button>
+                  </div>
+                  <img src="${esc(im.dataUrl)}" alt="Ảnh đề trang ${idx + 1}" data-zoom-exam-img="${esc(im.dataUrl)}" class="w-full max-w-full h-auto cursor-zoom-in block">
+                </figure>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        const secHtml = `<div class="space-y-5">${renderExamSectionsHtml(ex.sections, ae)}</div>`;
+        bodyHtml = ae.splitView
+          ? `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"><div class="lg:col-span-6">${imgsHtml}</div><div class="lg:col-span-6">${secHtml}</div></div>`
+          : `<div class="space-y-5">${imgsHtml}${secHtml}</div>`;
       } else {
         bodyHtml = renderExamSectionsHtml(ex.sections, ae);
       }
@@ -16334,7 +16706,8 @@
                   ${ae.flagged[q.id] ? '⚑ Đang xem lại' : '⚐ Xem lại'}
                 </button>
               </div>
-              <div class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">${q.prompt}</div>
+              <div class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">${q.isPlainText ? esc(q.prompt) : q.prompt}</div>
+              ${q.image ? `<img src="${esc(q.image)}" alt="Hình minh họa ${esc(q.num)}" data-zoom-exam-img="${esc(q.image)}" class="mt-2 max-w-full max-h-72 h-auto rounded-xl border border-slate-200 cursor-zoom-in">` : ''}
               <div id="qbody_${q.id}">${renderQuestionBody(q, ae.answers[q.id], { ctx: 'exam', readonly: false, showKey: false })}</div>
             </div>
           `).join('')}
@@ -16484,7 +16857,7 @@
       state.lastResult = {
         mode: 'exam', isPreview, isRetake, attemptNo, officialScore, exSem: getExamSem(ex),
         subId: isPreview ? null : rec.id, examId: ex.id, title: ex.title, subject: ex.subject, grade: ex.grade,
-        isVietnamese: !!ex.isVietnamese, writingRubric: ex.writing ? ex.writing.rubric : '',
+        isVietnamese: !!ex.isVietnamese, examImages: Array.isArray(ex.examImages) ? ex.examImages : [], writingRubric: ex.writing ? ex.writing.rubric : '',
         writingText: ae.writingText, writingChoice: ae.writingChoice,
         score10, autoEarned, autoMax, manualEarned: 0, manualMax, readOralScore: 0, writingScore: '',
         elapsed, violations: ae.tabViolations, items, bonusStars: bonus
@@ -16656,6 +17029,7 @@
                 <button type="button" data-res-filter="wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${state.resultOnlyWrong ? 'bg-rose-600 text-white border-rose-600' : 'bg-white border-slate-300'}">Câu sai / Cần chấm</button>
               </div>
             </div>
+            ${Array.isArray(r.examImages) && r.examImages.length ? `<div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-3 space-y-2"><div class="text-xs font-extrabold text-purple-900">🖼️ Xem lại ảnh đề kiểm tra (${r.examImages.length} trang — bấm để phóng to)</div><div class="flex gap-2 overflow-x-auto pb-1">${r.examImages.map((im, idx) => `<button type="button" data-zoom-exam-img="${esc(im.dataUrl)}" class="shrink-0 bg-white border border-purple-200 rounded-lg overflow-hidden hover:ring-2 hover:ring-purple-400"><img src="${esc(im.dataUrl)}" alt="Trang ${idx + 1}" class="h-20 w-auto object-cover"><div class="text-[10px] font-bold text-slate-700 py-0.5">Trang ${idx + 1}</div></button>`).join('')}</div></div>` : ''}
             ${filteredItems.length === 0 ? '<div class="bg-brand-50 border border-brand-200 rounded-2xl p-6 text-center text-sm font-bold text-brand-800">Tuyệt vời! Em không có câu nào làm sai!</div>' : ''}
             ${filteredItems.map(it => `
               <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-2">
@@ -16668,7 +17042,8 @@
                     ${!it.grade.isAuto ? `Tự luận (tối đa ${fmtVN(it.grade.max)}đ)` : `${fmtVN(it.grade.earned)} / ${fmtVN(it.grade.max)} điểm`}
                   </span>
                 </div>
-                <div class="text-sm sm:text-base font-medium text-slate-900">${it.q.prompt}</div>
+                <div class="text-sm sm:text-base font-medium text-slate-900">${it.q.isPlainText ? esc(it.q.prompt) : it.q.prompt}</div>
+                ${it.q.image ? `<img src="${esc(it.q.image)}" alt="Hình minh họa" data-zoom-exam-img="${esc(it.q.image)}" class="mt-2 max-w-full max-h-64 h-auto rounded-xl border border-slate-200 cursor-zoom-in">` : ''}
                 ${renderQuestionBody(it.q, it.ans, { ctx: 'result', readonly: true, showKey: true })}
               </div>
             `).join('')}
@@ -17010,7 +17385,7 @@
           setActor: () => {}, testConnection: async () => false, uploadToStorage: async () => ({}),
           createPost: async () => ({}), sendMessage: async () => ({}), toggleReaction: async () => {}, addComment: async () => {},
           toggleCommentLike: async () => {}, addReply: async () => {}, deleteComment: async () => {},
-          deletePost: async () => {}, saveScore: async () => {}, setAllowCalls: async () => {}
+          deletePost: async () => {}, saveScore: async () => {}, setAllowCalls: async () => {}, saveMatrices: async () => false, saveWordExams: async () => false
         },
         CallManager: {
           configure: () => {}, getState: () => ({ status: 'idle' }), isBusy: () => false, isSupported: () => false,
@@ -21609,18 +21984,28 @@
       else if (getSocialSyncUrl()) syncSocialFeed({ silent: true });
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-    else init();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if (typeof loadMatrixWordState === 'function') loadMatrixWordState(); init(); });
+    else { if (typeof loadMatrixWordState === 'function') loadMatrixWordState(); init(); }
 
 
-    // ==================== v79: QUAN LY MA TRAN DE & DE WORD (.DOCX) ====================
+    // ==================== v80: QUAN LY MA TRAN DE, DE WORD & ANH DE THI ====================
     let _mwDraftMatrix = null;
     let _mwDraftWordExam = null;
+    let _mwPendingImages = [];
+    let _mwPendingQImgIdx = -1;
+    let _mwActiveTab = 'matrix';
+    let _mwEventsBound = false;
 
     function loadMatrixWordState() {
       try {
         const mRaw = localStorage.getItem('dttt_subject_matrices_v1');
-        if (mRaw) state.subjectMatrices = JSON.parse(mRaw) || {};
+        if (mRaw) {
+          const parsed = JSON.parse(mRaw);
+          if (parsed && typeof parsed === 'object') {
+            delete parsed._empty;
+            state.subjectMatrices = parsed;
+          }
+        }
       } catch (e) {}
       try {
         const eRaw = localStorage.getItem('dttt_uploaded_exams_v1');
@@ -21634,19 +22019,45 @@
       syncUploadedExamsIntoAllExams();
     }
 
-    function saveMatrixState() {
-      try { localStorage.setItem('dttt_subject_matrices_v1', JSON.stringify(state.subjectMatrices || {})); } catch (e) {}
-      if (window.FirebaseCallHub && typeof window.FirebaseCallHub.saveMatrices === 'function') {
-        window.FirebaseCallHub.saveMatrices(state.subjectMatrices || {});
+    async function saveMatrixState() {
+      let localOk = true;
+      try {
+        localStorage.setItem('dttt_subject_matrices_v1', JSON.stringify(state.subjectMatrices || {}));
+      } catch (e) {
+        localOk = false;
+      }
+      const fbSync = (typeof getFbApi === 'function' && getFbApi().FirebaseSync) ? getFbApi().FirebaseSync : null;
+      if (fbSync && fbSync.isReady && fbSync.isReady() && typeof fbSync.saveMatrices === 'function') {
+        const remoteOk = await fbSync.saveMatrices(state.subjectMatrices || {});
+        if (!remoteOk) {
+          showToast('Đã lưu ma trận trên máy này, nhưng chưa đồng bộ Firebase. Hãy bấm "Chép Rules Firebase mới" và cập nhật Rules nhé!', 'warn');
+        }
+      } else if (!localOk) {
+        showToast('Bộ nhớ trình duyệt đầy, không thể lưu ma trận.', 'error');
       }
     }
 
-    function saveWordExamsState() {
-      try { localStorage.setItem('dttt_uploaded_exams_v1', JSON.stringify(state.uploadedExams || [])); } catch (e) {}
-      syncUploadedExamsIntoAllExams();
-      if (window.FirebaseCallHub && typeof window.FirebaseCallHub.saveWordExams === 'function') {
-        window.FirebaseCallHub.saveWordExams(state.uploadedExams || []);
+    async function saveWordExamsState() {
+      let localOk = true;
+      try {
+        localStorage.setItem('dttt_uploaded_exams_v1', JSON.stringify(state.uploadedExams || []));
+      } catch (e) {
+        localOk = false;
       }
+      syncUploadedExamsIntoAllExams();
+      const fbSync = (typeof getFbApi === 'function' && getFbApi().FirebaseSync) ? getFbApi().FirebaseSync : null;
+      let remoteOk = null;
+      if (fbSync && fbSync.isReady && fbSync.isReady() && typeof fbSync.saveWordExams === 'function') {
+        remoteOk = await fbSync.saveWordExams(state.uploadedExams || []);
+      }
+      if (!localOk && remoteOk === true) {
+        showToast('Đã đồng bộ đề lên Firebase (bộ nhớ tạm máy này đầy, hãy xóa bớt đề ảnh cũ nếu cần).', 'info');
+      } else if (!localOk && remoteOk !== true) {
+        showToast('Ảnh đề hơi nặng so với bộ nhớ trình duyệt. Hãy xóa bớt đề cũ hoặc giảm số trang ảnh!', 'error');
+      } else if (remoteOk === false) {
+        showToast('Đã lưu đề trên máy này, nhưng chưa đồng bộ Firebase. Hãy bấm "Chép Rules Firebase mới" và dán vào Firebase Rules!', 'warn');
+      }
+      return localOk || remoteOk === true;
     }
 
     function syncUploadedExamsIntoAllExams() {
@@ -21679,10 +22090,61 @@
       startExam(ex.id, null, false, { skipRetakeCheck: true });
     }
 
+    function renderPendingImageThumbs() {
+      const wrap = document.getElementById('mwImgThumbs');
+      const actions = document.getElementById('mwImgActions');
+      const btnClr = document.getElementById('btnClearImgExamFiles');
+      const sizeEl = document.getElementById('mwImgSizeHint');
+      if (!wrap) return;
+      const list = _mwPendingImages;
+      if (!list.length) {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        if (actions) actions.classList.add('hidden');
+        if (btnClr) btnClr.classList.add('hidden');
+        if (sizeEl) sizeEl.textContent = '';
+        return;
+      }
+      const totalBytes = list.reduce((sum, im) => sum + (im.dataUrl ? im.dataUrl.length : 0), 0);
+      if (sizeEl) sizeEl.textContent = `${list.length} trang · ~${window.MatrixWordKit ? window.MatrixWordKit.formatBytesKB(totalBytes) : ''}`;
+      if (btnClr) btnClr.classList.remove('hidden');
+      if (actions) actions.classList.remove('hidden');
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = list.map((im, idx) => `
+        <div class="relative bg-white border border-purple-200 rounded-xl overflow-hidden shadow-sm">
+          <img src="${esc(im.dataUrl)}" alt="Trang ${idx + 1}" data-zoom-exam-img="${esc(im.dataUrl)}" class="w-full h-24 object-cover cursor-zoom-in">
+          <div class="flex items-center justify-between px-1.5 py-1 bg-slate-50 border-t border-slate-100 text-[10px]">
+            <span class="font-extrabold text-purple-900">Trang ${idx + 1}</span>
+            <div class="flex items-center gap-0.5">
+              ${idx > 0 ? `<button type="button" data-img-mv="${idx}:-1" class="px-1 rounded hover:bg-slate-200 font-bold" title="Chuyển lên">◀</button>` : ''}
+              ${idx < list.length - 1 ? `<button type="button" data-img-mv="${idx}:1" class="px-1 rounded hover:bg-slate-200 font-bold" title="Chuyển xuống">▶</button>` : ''}
+              <button type="button" data-img-rm="${idx}" class="px-1 rounded text-rose-600 hover:bg-rose-100 font-extrabold" title="Xóa trang">×</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('[data-img-mv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [iStr, dStr] = btn.dataset.imgMv.split(':');
+          const i = Number(iStr); const j = i + Number(dStr);
+          if (j >= 0 && j < _mwPendingImages.length) {
+            [_mwPendingImages[i], _mwPendingImages[j]] = [_mwPendingImages[j], _mwPendingImages[i]];
+            renderPendingImageThumbs();
+          }
+        });
+      });
+      wrap.querySelectorAll('[data-img-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          _mwPendingImages.splice(Number(btn.dataset.imgRm), 1);
+          renderPendingImageThumbs();
+        });
+      });
+    }
+
     function renderMatrixWordUI() {
       const mList = document.getElementById('mwMatrixList');
       if (mList) {
-        const keys = Object.keys(state.subjectMatrices || {}).filter(k => state.subjectMatrices[k]);
+        const keys = Object.keys(state.subjectMatrices || {}).filter(k => k !== '_empty' && state.subjectMatrices[k]);
         if (!keys.length) {
           mList.innerHTML = '<div class="text-[11px] text-slate-500 italic">Chưa có ma trận tùy chỉnh nào — hệ thống đang dùng ma trận mặc định Sở GDĐT Tuyên Quang.</div>';
         } else {
@@ -21716,18 +22178,23 @@
       }
 
       const wList = document.getElementById('mwWordExamList');
+      const wWrap = document.getElementById('mwUploadedListWrap');
+      if (wWrap) wWrap.classList.toggle('hidden', _mwActiveTab === 'matrix');
       if (wList) {
         const list = Array.isArray(state.uploadedExams) ? state.uploadedExams : [];
         if (!list.length) {
-          wList.innerHTML = '<div class="text-[11px] text-slate-500 italic">Chưa có đề Word nào được tải lên.</div>';
+          wList.innerHTML = '<div class="text-[11px] text-slate-500 italic">Chưa có đề Word hoặc đề ảnh nào được tải lên.</div>';
         } else {
           wList.innerHTML = list.map(ex => {
             const sn = (getSubject(ex.subject) || {}).name || ex.subject.toUpperCase();
             const qCount = (ex.sections || []).reduce((s, sec) => s + (sec.questions || []).length, 0);
-            return `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-purple-200 rounded-xl px-3 py-2 text-xs">
+            const imgCount = Array.isArray(ex.examImages) ? ex.examImages.length : 0;
+            const icon = ex.isImageExam ? '🖼️' : '📄';
+            const imgTag = imgCount ? ` · ${imgCount} trang ảnh` : '';
+            return `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border ${ex.isImageExam ? 'border-purple-300' : 'border-emerald-200'} rounded-xl px-3 py-2 text-xs">
               <div>
-                <div class="font-extrabold text-slate-900">📄 ${esc(ex.title)}</div>
-                <div class="text-[11px] text-slate-600">${esc(sn)} 5 · ${esc(ex.term)} · ${qCount} câu · ${ex.duration} phút</div>
+                <div class="font-extrabold text-slate-900">${icon} ${esc(ex.title)}</div>
+                <div class="text-[11px] text-slate-600">${esc(sn)} 5 · ${esc(ex.term)} · ${qCount} câu${imgTag} · ${ex.duration} phút</div>
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-mw-try-w="${esc(ex.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-[11px]">Làm thử</button>
@@ -21742,7 +22209,10 @@
           wList.querySelectorAll('[data-mw-edit-w]').forEach(btn => {
             btn.addEventListener('click', () => {
               const found = (state.uploadedExams || []).find(e => e.id === btn.dataset.mwEditW);
-              if (found) { _mwDraftWordExam = JSON.parse(JSON.stringify(found)); showWordPreview(_mwDraftWordExam); }
+              if (found) {
+                _mwDraftWordExam = JSON.parse(JSON.stringify(found));
+                showWordPreview(_mwDraftWordExam);
+              }
             });
           });
           wList.querySelectorAll('[data-mw-del-w]').forEach(btn => {
@@ -21751,11 +22221,12 @@
               saveWordExamsState();
               renderMatrixWordUI();
               renderExamHub();
-              showToast('Đã xóa đề Word.', 'info');
+              showToast('Đã xóa đề kiểm tra.', 'info');
             });
           });
         }
       }
+      renderPendingImageThumbs();
     }
 
     function showMatrixPreview(mx) {
@@ -21772,16 +22243,61 @@
       document.getElementById('mwEditM2').value = mx.m2 || 0;
       document.getElementById('mwEditM3').value = mx.m3 || 0;
       document.getElementById('mwEditTopics').textContent = (mx.topics && mx.topics.length) ? ('Chủ đề: ' + mx.topics.join(', ')) : '';
+      const thumb = document.getElementById('mwMatrixImgThumb');
+      if (thumb) {
+        if (mx.previewImage) {
+          thumb.classList.remove('hidden');
+          thumb.innerHTML = `<button type="button" data-zoom-exam-img="${esc(mx.previewImage)}" class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 rounded-lg p-1.5 hover:bg-indigo-100"><img src="${esc(mx.previewImage)}" alt="Ảnh ma trận" class="h-14 w-auto rounded"><span class="text-[11px] font-bold text-indigo-900">🔍 Bấm phóng to ảnh ma trận để đối chiếu số</span></button>`;
+        } else {
+          thumb.classList.add('hidden');
+          thumb.innerHTML = '';
+        }
+      }
       document.getElementById('mwMatrixPreview').classList.remove('hidden');
+    }
+
+    function renderPreviewImagesBar() {
+      const ex = _mwDraftWordExam;
+      const titleEl = document.getElementById('mwPreviewImagesTitle');
+      const wrap = document.getElementById('mwPreviewImagesWrap');
+      if (!ex || !titleEl || !wrap) return;
+      const imgs = Array.isArray(ex.examImages) ? ex.examImages : [];
+      titleEl.textContent = `🖼️ Ảnh trang đề đính kèm (${imgs.length} trang)`;
+      if (!imgs.length) {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = imgs.map((im, idx) => `
+        <div class="relative shrink-0 bg-white border border-purple-200 rounded-lg overflow-hidden w-20">
+          <img src="${esc(im.dataUrl)}" alt="Trang ${idx + 1}" data-zoom-exam-img="${esc(im.dataUrl)}" class="w-20 h-16 object-cover cursor-zoom-in">
+          <div class="flex items-center justify-between px-1 py-0.5 text-[9px] font-bold bg-slate-50">
+            <span>Tr.${idx + 1}</span>
+            <button type="button" data-prev-img-rm="${idx}" class="text-rose-600 font-black">×</button>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('[data-prev-img-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ex.examImages.splice(Number(btn.dataset.prevImgRm), 1);
+          renderPreviewImagesBar();
+        });
+      });
     }
 
     function showWordPreview(ex) {
       _mwDraftWordExam = ex;
+      if (!Array.isArray(ex.examImages)) ex.examImages = [];
       const subSel = document.getElementById('mwWordSubject');
+      const imgSubSel = document.getElementById('mwImgSubject');
       if (subSel && ex.subject) subSel.value = ex.subject;
+      if (imgSubSel && ex.subject) imgSubSel.value = ex.subject;
       document.getElementById('mwWordTitle').value = ex.title || '';
       document.getElementById('mwWordTerm').value = ex.term || 'Cuối Học kì I';
       document.getElementById('mwWordDuration').value = ex.duration || 40;
+      renderPreviewImagesBar();
+
       const box = document.getElementById('mwWordQuestionsList');
       const items = [];
       (ex.sections || []).forEach((sec, si) => {
@@ -21799,15 +22315,17 @@
             </select>
             <input type="number" step="0.25" min="0.25" max="10" data-wq-pts="${idx}" value="${q.pts || 1}" class="w-16 px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[11px] font-bold text-center" title="Điểm">
             <span class="text-[10px] text-slate-500">điểm</span>
+            <button type="button" data-wq-add-img="${idx}" class="px-1.5 py-0.5 rounded bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-[10px] font-bold">${q.image ? '🖼️ Đổi ảnh' : '🖼️ + Ảnh'}</button>
             <button type="button" data-wq-del="${idx}" class="ml-auto text-[11px] font-bold text-rose-600 hover:underline">Xóa</button>
           </div>
           <textarea rows="2" data-wq-prompt="${idx}" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs">${esc(q.prompt || '')}</textarea>
+          ${q.image ? `<div class="flex items-center gap-2"><img src="${esc(q.image)}" alt="Ảnh câu ${idx + 1}" data-zoom-exam-img="${esc(q.image)}" class="h-16 w-auto rounded border border-slate-300 cursor-zoom-in"><button type="button" data-wq-del-img="${idx}" class="text-[10px] font-bold text-rose-600 hover:underline">Xóa ảnh câu</button></div>` : ''}
           ${isMcq ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1">` + ['A', 'B', 'C', 'D'].map((lt, oi) => `
-            <label class="flex items-center gap-1 bg-white border border-slate-200 rounded px-1.5 py-1">
+            <label class="flex items-center gap-1 bg-white border ${Number(q.answer) === oi ? 'border-emerald-500 ring-1 ring-emerald-300' : 'border-slate-200'} rounded px-1.5 py-1 cursor-pointer">
               <input type="radio" name="wq_ans_${idx}" data-wq-ans="${idx}" value="${oi}" ${Number(q.answer) === oi ? 'checked' : ''}>
               <span class="font-bold text-[11px]">${lt}.</span>
-              <input type="text" data-wq-opt="${idx}_${oi}" value="${esc((q.options && q.options[oi]) || '')}" class="flex-1 text-[11px] outline-none">
-            </label>`).join('') + `</div>` : `<input type="text" data-wq-sample="${idx}" value="${esc(q.sampleAnswer || '')}" placeholder="Đáp án / hướng dẫn chấm (tùy chọn)..." class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-[11px]">`}
+              <input type="text" data-wq-opt="${idx}_${oi}" value="${esc((q.options && q.options[oi]) || '')}" placeholder="Để trống nếu xem trên ảnh đề" class="flex-1 text-[11px] outline-none min-w-0">
+            </label>`).join('') + `</div>` : `<input type="text" data-wq-sample="${idx}" value="${esc(q.sampleAnswer || q.rubric || '')}" placeholder="Đáp án / hướng dẫn chấm (tùy chọn)..." class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-[11px]">`}
         </div>`;
       }).join('');
 
@@ -21817,7 +22335,7 @@
           const it = items[Number(sel.dataset.wqType)];
           if (!it) return;
           it.q.type = sel.value;
-          if (sel.value === 'mcq' && (!it.q.options || it.q.options.length < 2)) it.q.options = ['', '', '', ''];
+          if (sel.value === 'mcq' && (!it.q.options || it.q.options.length < 2)) it.q.options = ['A', 'B', 'C', 'D'];
           showWordPreview(_mwDraftWordExam);
         });
       });
@@ -21830,7 +22348,33 @@
           showWordPreview(_mwDraftWordExam);
         });
       });
-      document.getElementById('mwWordPreview').classList.remove('hidden');
+      box.querySelectorAll('[data-wq-add-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftWordFromDom();
+          _mwPendingQImgIdx = Number(btn.dataset.wqAddImg);
+          const inp = document.getElementById('inputSingleQImg');
+          if (inp) inp.click();
+        });
+      });
+      box.querySelectorAll('[data-wq-del-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftWordFromDom();
+          const it = items[Number(btn.dataset.wqDelImg)];
+          if (it) { it.q.image = ''; showWordPreview(_mwDraftWordExam); }
+        });
+      });
+      box.querySelectorAll('[data-wq-ans]').forEach(rad => {
+        rad.addEventListener('change', () => {
+          const i = rad.dataset.wqAns;
+          box.querySelectorAll(`input[name="wq_ans_${i}"]`).forEach(r => {
+            const lbl = r.closest('label');
+            if (!lbl) return;
+            lbl.className = `flex items-center gap-1 bg-white border ${r.checked ? 'border-emerald-500 ring-1 ring-emerald-300' : 'border-slate-200'} rounded px-1.5 py-1 cursor-pointer`;
+          });
+        });
+      });
+      const prevEl = document.getElementById('mwWordPreview');
+      if (prevEl) prevEl.classList.remove('hidden');
     }
 
     function syncDraftWordFromDom() {
@@ -21838,8 +22382,9 @@
       _mwDraftWordExam.title = document.getElementById('mwWordTitle').value.trim() || _mwDraftWordExam.title;
       _mwDraftWordExam.term = document.getElementById('mwWordTerm').value.trim() || 'Cuối Học kì I';
       _mwDraftWordExam.duration = Number(document.getElementById('mwWordDuration').value) || 40;
-      _mwDraftWordExam.subject = document.getElementById('mwWordSubject').value || _mwDraftWordExam.subject;
-      _mwDraftWordExam.isVietnamese = _mwDraftWordExam.subject === 'tv';
+      const activeSubEl = _mwActiveTab === 'image' ? document.getElementById('mwImgSubject') : document.getElementById('mwWordSubject');
+      _mwDraftWordExam.subject = (activeSubEl && activeSubEl.value) || _mwDraftWordExam.subject || 'toan';
+      _mwDraftWordExam.isVietnamese = false;
       let idx = 0;
       (_mwDraftWordExam.sections || []).forEach(sec => {
         (sec.questions || []).forEach(q => {
@@ -21848,15 +22393,19 @@
           if (pEl) q.prompt = pEl.value.trim();
           if (ptEl) q.pts = Math.max(0.25, Number(ptEl.value) || 1);
           if (q.type === 'mcq') {
-            q.options = [0, 1, 2, 3].map(oi => {
+            const rawOpts = [0, 1, 2, 3].map(oi => {
               const oEl = document.querySelector(`[data-wq-opt="${idx}_${oi}"]`);
               return oEl ? oEl.value.trim() : ((q.options && q.options[oi]) || '');
-            }).filter((v, i) => v !== '' || i < 2);
+            });
+            const hasAnyText = rawOpts.some((v, i) => v !== '' && v.toUpperCase() !== 'ABCD'[i]);
+            q.options = hasAnyText ? rawOpts.filter((v, i) => v !== '' || i < 2) : ['A', 'B', 'C', 'D'];
+            q.compactBubbles = !hasAnyText;
+            q.noShuffle = !hasAnyText || !!q.noShuffle;
             const ansEl = document.querySelector(`input[name="wq_ans_${idx}"]:checked`);
             if (ansEl) q.answer = Math.min(Number(ansEl.value) || 0, Math.max(0, q.options.length - 1));
           } else {
             const sEl = document.querySelector(`[data-wq-sample="${idx}"]`);
-            if (sEl) q.sampleAnswer = sEl.value.trim();
+            if (sEl) { q.sampleAnswer = sEl.value.trim(); q.rubric = q.sampleAnswer; }
           }
           idx++;
         });
@@ -21864,45 +22413,76 @@
     }
 
     function bindMatrixWordEvents() {
+      if (_mwEventsBound) return;
+      _mwEventsBound = true;
+
+      // Global zoom click handler for exam images (teacher preview, exam take, result)
+      document.addEventListener('click', e => {
+        const target = e.target && e.target.closest ? e.target.closest('[data-zoom-exam-img]') : null;
+        if (target) {
+          const src = target.getAttribute('data-zoom-exam-img') || target.getAttribute('src');
+          if (src && typeof openSocialLightbox === 'function') openSocialLightbox(src);
+          return;
+        }
+        if (e.target && e.target.id === 'socialLightbox' && typeof closeSocialLightbox === 'function') {
+          closeSocialLightbox();
+        }
+      });
+
       const tabMx = document.getElementById('btnMwTabMatrix');
       const tabWd = document.getElementById('btnMwTabWord');
+      const tabIm = document.getElementById('btnMwTabImage');
       const paneMx = document.getElementById('mwPaneMatrix');
       const paneWd = document.getElementById('mwPaneWord');
-      if (tabMx && tabWd && paneMx && paneWd) {
-        const setTab = isWord => {
-          paneMx.classList.toggle('hidden', isWord);
-          paneWd.classList.toggle('hidden', !isWord);
-          tabMx.className = isWord ? 'px-2.5 py-1 rounded-md text-[11px] font-extrabold text-indigo-800 hover:bg-indigo-50' : 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white';
-          tabWd.className = !isWord ? 'px-2.5 py-1 rounded-md text-[11px] font-extrabold text-indigo-800 hover:bg-indigo-50' : 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white';
-        };
-        tabMx.addEventListener('click', () => setTab(false));
-        tabWd.addEventListener('click', () => setTab(true));
-      }
+      const paneIm = document.getElementById('mwPaneImage');
+      const prevEl = document.getElementById('mwWordPreview');
+      const listWrap = document.getElementById('mwUploadedListWrap');
 
-      const mxStatus = msg => {
-        const el = document.getElementById('mwMatrixStatus');
+      const setTab = tab => {
+        _mwActiveTab = tab;
+        if (paneMx) paneMx.classList.toggle('hidden', tab !== 'matrix');
+        if (paneWd) paneWd.classList.toggle('hidden', tab !== 'word');
+        if (paneIm) paneIm.classList.toggle('hidden', tab !== 'image');
+        if (listWrap) listWrap.classList.toggle('hidden', tab === 'matrix');
+        if (prevEl && tab === 'matrix') prevEl.classList.add('hidden');
+        const inactive = 'px-2.5 py-1 rounded-md text-[11px] font-extrabold text-indigo-800 hover:bg-indigo-50';
+        if (tabMx) tabMx.className = tab === 'matrix' ? 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white' : inactive;
+        if (tabWd) tabWd.className = tab === 'word' ? 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white' : inactive;
+        if (tabIm) tabIm.className = tab === 'image' ? 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-purple-600 text-white' : inactive;
+      };
+      if (tabMx) tabMx.addEventListener('click', () => setTab('matrix'));
+      if (tabWd) tabWd.addEventListener('click', () => setTab('word'));
+      if (tabIm) tabIm.addEventListener('click', () => setTab('image'));
+
+      const setMsg = (id, msg) => {
+        const el = document.getElementById(id);
         if (!el) return;
         el.textContent = msg;
         el.classList.toggle('hidden', !msg);
       };
-      const wdStatus = msg => {
-        const el = document.getElementById('mwWordStatus');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.toggle('hidden', !msg);
+      const setImgProgress = (pct, show) => {
+        const wrap = document.getElementById('mwImgProgressWrap');
+        const bar = document.getElementById('mwImgProgressBar');
+        if (wrap) wrap.classList.toggle('hidden', !show);
+        if (bar) bar.style.width = Math.max(0, Math.min(100, Number(pct) || 0)) + '%';
       };
 
+      // --- TAB 1: MA TRAN ---
       const inpMx = document.getElementById('inputMatrixFile');
       if (inpMx) inpMx.addEventListener('change', async () => {
         const file = inpMx.files && inpMx.files[0];
         if (!file || !window.MatrixWordKit) return;
         try {
-          mxStatus('Đang đọc và phân tích tệp ma trận: ' + file.name + ' ...');
-          const mx = await window.MatrixWordKit.parseMatrixFile(file, document.getElementById('mwMatrixSubject').value);
-          mxStatus('Đã đọc xong ma trận! Vui lòng kiểm tra lại các số bên dưới rồi bấm Áp dụng.');
+          setMsg('mwMatrixStatus', 'Đang đọc và phân tích tệp ma trận: ' + file.name + ' ...');
+          const mx = await window.MatrixWordKit.parseMatrixFile(file, document.getElementById('mwMatrixSubject').value, (_, msg) => {
+            if (msg) setMsg('mwMatrixStatus', msg);
+          });
+          setMsg('mwMatrixStatus', mx.ocrEmpty
+            ? 'Đã tải ảnh ma trận! Bạn bấm phóng to ảnh bên dưới rồi điền nhanh số câu TN/TL và M1/M2/M3.'
+            : 'Đã đọc xong ma trận! Vui lòng kiểm tra lại các số bên dưới rồi bấm Áp dụng.');
           showMatrixPreview(mx);
         } catch (err) {
-          mxStatus('Lỗi đọc tệp: ' + (err && err.message ? err.message : err));
+          setMsg('mwMatrixStatus', 'Lỗi đọc tệp: ' + (err && err.message ? err.message : err));
         } finally {
           inpMx.value = '';
         }
@@ -21916,14 +22496,14 @@
       if (btnParseMxP) btnParseMxP.addEventListener('click', () => {
         try {
           const mx = window.MatrixWordKit.parseMatrixText(document.getElementById('mwMatrixPasteText').value, document.getElementById('mwMatrixSubject').value);
-          mxStatus('Đã phân tích nội dung ma trận dán vào.');
+          setMsg('mwMatrixStatus', 'Đã phân tích nội dung ma trận dán vào.');
           showMatrixPreview(mx);
         } catch (err) {
-          mxStatus('Lỗi: ' + (err && err.message ? err.message : err));
+          setMsg('mwMatrixStatus', 'Lỗi: ' + (err && err.message ? err.message : err));
         }
       });
 
-      const applyMatrix = (andOpenExam) => {
+      const applyMatrix = async andOpenExam => {
         if (!_mwDraftMatrix) return;
         const subject = document.getElementById('mwMatrixSubject').value || _mwDraftMatrix.subject || 'toan';
         const finalMx = Object.assign({}, _mwDraftMatrix, {
@@ -21939,10 +22519,11 @@
           m3: Math.max(0, Number(document.getElementById('mwEditM3').value) || 0),
           updatedAt: Date.now()
         });
+        delete finalMx.previewImage;
         state.subjectMatrices[subject] = finalMx;
-        saveMatrixState();
+        await saveMatrixState();
         document.getElementById('mwMatrixPreview').classList.add('hidden');
-        mxStatus('Đã áp dụng ma trận mới cho môn ' + ((getSubject(subject) || {}).name || subject) + '!');
+        setMsg('mwMatrixStatus', 'Đã áp dụng ma trận mới cho môn ' + ((getSubject(subject) || {}).name || subject) + '!');
         renderMatrixWordUI();
         renderExamHub();
         showToast('Đã cập nhật cấu trúc câu hỏi theo ma trận mới!', 'success');
@@ -21958,18 +22539,19 @@
         _mwDraftMatrix = null;
       });
 
+      // --- TAB 2: DE WORD ---
       const inpWd = document.getElementById('inputWordExamFile');
       if (inpWd) inpWd.addEventListener('change', async () => {
         const file = inpWd.files && inpWd.files[0];
         if (!file || !window.MatrixWordKit) return;
         try {
-          wdStatus('Đang đọc bản Word bài kiểm tra: ' + file.name + ' ...');
+          setMsg('mwWordStatus', 'Đang đọc bản Word bài kiểm tra: ' + file.name + ' ...');
           const ex = await window.MatrixWordKit.parseWordExamFile(file, document.getElementById('mwWordSubject').value);
           const cnt = (ex.sections || []).reduce((s, sec) => s + (sec.questions || []).length, 0);
-          wdStatus(`Đã tách được ${cnt} câu hỏi! Kiểm tra lại đáp án đúng rồi bấm Xuất bản.`);
+          setMsg('mwWordStatus', `Đã tách được ${cnt} câu hỏi! Kiểm tra lại đáp án đúng rồi bấm Xuất bản.`);
           showWordPreview(ex);
         } catch (err) {
-          wdStatus('Lỗi đọc tệp Word: ' + (err && err.message ? err.message : err));
+          setMsg('mwWordStatus', 'Lỗi đọc tệp Word: ' + (err && err.message ? err.message : err));
         } finally {
           inpWd.value = '';
         }
@@ -21984,10 +22566,148 @@
         try {
           const ex = window.MatrixWordKit.parseWordExamText(document.getElementById('mwWordPasteText').value, document.getElementById('mwWordSubject').value);
           const cnt = (ex.sections || []).reduce((s, sec) => s + (sec.questions || []).length, 0);
-          wdStatus(`Đã tách được ${cnt} câu hỏi từ văn bản dán vào.`);
+          setMsg('mwWordStatus', `Đã tách được ${cnt} câu hỏi từ văn bản dán vào.`);
           showWordPreview(ex);
         } catch (err) {
-          wdStatus('Lỗi: ' + (err && err.message ? err.message : err));
+          setMsg('mwWordStatus', 'Lỗi: ' + (err && err.message ? err.message : err));
+        }
+      });
+
+      // --- TAB 3: ANH DE THI ---
+      const inpImg = document.getElementById('inputImgExamFiles');
+      if (inpImg) inpImg.addEventListener('change', async () => {
+        const files = inpImg.files;
+        if (!files || !files.length || !window.MatrixWordKit) return;
+        try {
+          setMsg('mwImgStatus', 'Đang nén và chuẩn bị ảnh đề...');
+          const added = await window.MatrixWordKit.compressExamImages(files, _mwPendingImages.length);
+          if (!added.length) {
+            setMsg('mwImgStatus', 'Đã đạt tối đa 8 trang ảnh cho mỗi đề (hoặc tệp không phải ảnh).');
+            return;
+          }
+          _mwPendingImages = _mwPendingImages.concat(added);
+          const titleInp = document.getElementById('mwImgTitle');
+          if (titleInp && !titleInp.value.trim()) {
+            const subId = document.getElementById('mwImgSubject').value || 'toan';
+            const sn = (getSubject(subId) || {}).name || subId.toUpperCase();
+            titleInp.value = `Đề kiểm tra cuối HK1 — ${sn} 5`;
+          }
+          setMsg('mwImgStatus', `Đã tải ${_mwPendingImages.length} trang ảnh! Chọn "Tạo phiếu trả lời nhanh" (khuyên dùng) hoặc "Đọc chữ từ ảnh (OCR)".`);
+          renderPendingImageThumbs();
+        } catch (err) {
+          setMsg('mwImgStatus', 'Lỗi tải ảnh: ' + (err && err.message ? err.message : err));
+        } finally {
+          inpImg.value = '';
+        }
+      });
+
+      const btnClrImg = document.getElementById('btnClearImgExamFiles');
+      if (btnClrImg) btnClrImg.addEventListener('click', () => {
+        _mwPendingImages = [];
+        setMsg('mwImgStatus', '');
+        setImgProgress(0, false);
+        renderPendingImageThumbs();
+      });
+
+      const btnBuildSheet = document.getElementById('btnBuildImgSheet');
+      if (btnBuildSheet) btnBuildSheet.addEventListener('click', () => {
+        if (!_mwPendingImages.length || !window.MatrixWordKit) {
+          showToast('Hãy chọn ít nhất 1 ảnh đề thi trước!', 'warn');
+          return;
+        }
+        const tnCount = Number(document.getElementById('mwImgTnCount').value) || 0;
+        const tlCount = Number(document.getElementById('mwImgTlCount').value) || 0;
+        if (tnCount + tlCount <= 0) {
+          showToast('Cần ít nhất 1 câu trắc nghiệm hoặc tự luận.', 'warn');
+          return;
+        }
+        const ex = window.MatrixWordKit.buildImageSheetExam({
+          subject: document.getElementById('mwImgSubject').value || 'toan',
+          term: document.getElementById('mwImgTerm').value.trim() || 'Cuối Học kì I',
+          duration: Number(document.getElementById('mwImgDuration').value) || 40,
+          title: document.getElementById('mwImgTitle').value.trim(),
+          tnCount,
+          tlCount,
+          tnPts: Number(document.getElementById('mwImgTnPts').value) || 0,
+          tlPts: Number(document.getElementById('mwImgTlPts').value) || 0,
+          quickAnswers: document.getElementById('mwImgQuickAns').value || '',
+          examImages: _mwPendingImages
+        });
+        setMsg('mwImgStatus', `Đã tạo phiếu trả lời ${tnCount} TN / ${tlCount} TL kèm ${_mwPendingImages.length} trang ảnh. Kiểm tra đáp án bên dưới rồi bấm Xuất bản!`);
+        showWordPreview(ex);
+      });
+
+      const btnOcr = document.getElementById('btnOcrImgExam');
+      if (btnOcr) btnOcr.addEventListener('click', async () => {
+        if (!_mwPendingImages.length || !window.MatrixWordKit) {
+          showToast('Hãy chọn ít nhất 1 ảnh đề thi trước!', 'warn');
+          return;
+        }
+        btnOcr.disabled = true;
+        try {
+          setImgProgress(5, true);
+          const rawText = await window.MatrixWordKit.ocrImages(_mwPendingImages, (pct, msg) => {
+            setImgProgress(pct, true);
+            setMsg('mwImgStatus', msg);
+          });
+          const subId = document.getElementById('mwImgSubject').value || 'toan';
+          const parsed = window.MatrixWordKit.parseWordExamContent(rawText, '', document.getElementById('mwImgTitle').value.trim() || 'Đề ảnh OCR', subId);
+          parsed.isImageExam = true;
+          parsed.examImages = _mwPendingImages.map((im, i) => ({ name: im.name || `Trang ${i + 1}.jpg`, dataUrl: im.dataUrl }));
+          const customTitle = document.getElementById('mwImgTitle').value.trim();
+          if (customTitle) parsed.title = customTitle;
+          parsed.duration = Number(document.getElementById('mwImgDuration').value) || parsed.duration || 40;
+          const normalized = window.MatrixWordKit.normalizeUploadedExam(parsed);
+          const cnt = normalized.sections.reduce((s, sec) => s + sec.questions.length, 0);
+          if (cnt === 0) {
+            setMsg('mwImgStatus', 'Ảnh khó đọc chữ tự động (do chữ viết tay hoặc công thức). Bạn hãy bấm "Tạo phiếu trả lời nhanh" — học sinh vẫn xem nguyên ảnh gốc rất nét!');
+          } else {
+            setMsg('mwImgStatus', `OCR đọc được ${cnt} câu hỏi và đã giữ kèm ${_mwPendingImages.length} trang ảnh gốc. Kiểm tra lại bên dưới rồi bấm Xuất bản!`);
+            showWordPreview(normalized);
+          }
+        } catch (err) {
+          setMsg('mwImgStatus', 'Lỗi OCR: ' + (err && err.message ? err.message : err));
+        } finally {
+          btnOcr.disabled = false;
+          setTimeout(() => setImgProgress(0, false), 1500);
+        }
+      });
+
+      // --- PREVIEW SHARED: THEM ANH DE & ANH TUNG CAU ---
+      const inpAddPrev = document.getElementById('inputAddPreviewImg');
+      if (inpAddPrev) inpAddPrev.addEventListener('change', async () => {
+        if (!_mwDraftWordExam || !inpAddPrev.files || !inpAddPrev.files.length) return;
+        try {
+          const cur = Array.isArray(_mwDraftWordExam.examImages) ? _mwDraftWordExam.examImages : [];
+          const added = await window.MatrixWordKit.compressExamImages(inpAddPrev.files, cur.length);
+          _mwDraftWordExam.examImages = cur.concat(added.map((im, i) => ({ name: im.name || `Trang ${cur.length + i + 1}.jpg`, dataUrl: im.dataUrl })));
+          renderPreviewImagesBar();
+        } catch (e) {
+          showToast('Không thêm được ảnh đề.', 'error');
+        } finally {
+          inpAddPrev.value = '';
+        }
+      });
+
+      const inpSingleQ = document.getElementById('inputSingleQImg');
+      if (inpSingleQ) inpSingleQ.addEventListener('change', async () => {
+        const file = inpSingleQ.files && inpSingleQ.files[0];
+        if (!file || !_mwDraftWordExam || _mwPendingQImgIdx < 0) return;
+        try {
+          const comp = await window.MatrixWordKit.compressImageToDataUrl(file, 900, 0.72);
+          let k = 0;
+          for (const sec of (_mwDraftWordExam.sections || [])) {
+            for (const q of (sec.questions || [])) {
+              if (k === _mwPendingQImgIdx) q.image = comp.dataUrl;
+              k++;
+            }
+          }
+          showWordPreview(_mwDraftWordExam);
+        } catch (e) {
+          showToast('Không đọc được ảnh câu hỏi.', 'error');
+        } finally {
+          inpSingleQ.value = '';
+          _mwPendingQImgIdx = -1;
         }
       });
 
@@ -22002,27 +22722,42 @@
         const nextNum = _mwDraftWordExam.sections.reduce((s, sc) => s + sc.questions.length, 0) + 1;
         sec.questions.push({
           id: 'wq_add_' + Date.now(), num: 'Câu ' + nextNum, level: 'M1', pts: 1,
-          type: 'mcq', prompt: '', options: ['', '', '', ''], answer: 0, explain: '', sampleAnswer: ''
+          type: 'mcq', prompt: '', options: ['', '', '', ''], answer: 0, explain: '', sampleAnswer: '', isPlainText: true
         });
         showWordPreview(_mwDraftWordExam);
       });
 
       const btnPubWd = document.getElementById('btnPublishWordExam');
-      if (btnPubWd) btnPubWd.addEventListener('click', () => {
+      if (btnPubWd) btnPubWd.addEventListener('click', async () => {
         if (!_mwDraftWordExam) return;
         syncDraftWordFromDom();
         const normalized = window.MatrixWordKit.normalizeUploadedExam(_mwDraftWordExam);
         const totalQ = normalized.sections.reduce((s, sec) => s + sec.questions.length, 0);
         if (!totalQ) { showToast('Đề chưa có câu hỏi nào để xuất bản.', 'warn'); return; }
-        state.uploadedExams = (state.uploadedExams || []).filter(e => e.id !== normalized.id);
-        state.uploadedExams.unshift(normalized);
-        saveWordExamsState();
-        document.getElementById('mwWordPreview').classList.add('hidden');
-        wdStatus(`Đã xuất bản "${normalized.title}" (${totalQ} câu) — học sinh có thể làm ngay trong Kho Đề Thi Thử!`);
-        _mwDraftWordExam = null;
-        renderMatrixWordUI();
-        renderExamHub();
-        showToast('Đã xuất bản đề Word cho học sinh làm trực tiếp!', 'success');
+        btnPubWd.disabled = true;
+        try {
+          state.uploadedExams = (state.uploadedExams || []).filter(e => e.id !== normalized.id);
+          state.uploadedExams.unshift(normalized);
+          const ok = await saveWordExamsState();
+          if (ok) {
+            document.getElementById('mwWordPreview').classList.add('hidden');
+            const targetMsg = _mwActiveTab === 'image' ? 'mwImgStatus' : 'mwWordStatus';
+            setMsg(targetMsg, `Đã xuất bản "${normalized.title}" (${totalQ} câu) — học sinh có thể làm ngay trong Kho Đề Thi Thử!`);
+            if (_mwActiveTab === 'image') {
+              _mwPendingImages = [];
+              const qa = document.getElementById('mwImgQuickAns');
+              if (qa) qa.value = '';
+              const ti = document.getElementById('mwImgTitle');
+              if (ti) ti.value = '';
+            }
+            _mwDraftWordExam = null;
+            renderMatrixWordUI();
+            renderExamHub();
+            showToast('Đã xuất bản đề cho học sinh làm trực tiếp!', 'success');
+          }
+        } finally {
+          btnPubWd.disabled = false;
+        }
       });
 
       const btnCanWd = document.getElementById('btnCancelWordPreview');
@@ -22033,6 +22768,7 @@
 
       loadMatrixWordState();
       renderMatrixWordUI();
+      if (state.currentView === 'exam-hub') renderExamHub();
     }
 
     if (document.readyState === 'loading') {
