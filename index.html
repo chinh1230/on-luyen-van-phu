@@ -8919,11 +8919,7 @@
           } else {
             list = all.filter(r => r.w1 <= w && w <= r.w2);
           }
-          if (!list.length) {
-            const sem = w <= 18 ? 1 : 2;
-            const pool = all.filter(r => r.sem === sem || r.sem === 0);
-            list = pool.slice().sort((a, b) => Math.abs((a.w1 + a.w2) / 2 - w) - Math.abs((b.w1 + b.w2) / 2 - w)).slice(0, 1);
-          }
+          // Không tự chèn quy tắc không liên quan khi tuần/chủ đề không có quy tắc khớp.
         }
         // Không đưa hình tròn (HK2) vào phạm vi Toán HK1
         if (sub === 'toan' && (scope === 'hk1' || (scope === 'week' && Number(week || 15) <= 18))) {
@@ -8940,7 +8936,89 @@
         return getForOneSubject(subject, { scope, week, themeId, showAll });
       }
 
-      window.__DTTT_LESSON_RULES = { LESSON_RULES, getRulesForPractice };
+      function getRulesForQuestions(questions, opts = {}) {
+        const qs = Array.isArray(questions) ? questions.filter(Boolean) : [];
+        if (!qs.length) return [];
+        const fallbackSub = opts.subject && opts.subject !== 'mix' ? opts.subject : '';
+        const matchedMap = new Map();
+        const addRule = r => { if (r && r.id && !matchedMap.has(r.id)) matchedMap.set(r.id, r); };
+
+        const stripTxt = s => String(s || '').replace(/<[^>]+>/g, ' ').toLowerCase().replace(/\s+/g, ' ').trim();
+        const normTokens = s => stripTxt(s).split(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+/i).filter(t => t.length >= 3);
+
+        for (const q of qs) {
+          const sub = q._subId || q.subject || fallbackSub;
+          if (!sub) continue;
+          const pool = LESSON_RULES.filter(r => r.subject === sub);
+          if (!pool.length) continue;
+
+          let qMatched = false;
+          // 1. Khớp trực tiếp theo themeId / _themeId nếu có
+          const qTheme = q._themeId || q.themeId || q.theme || '';
+          if (qTheme && qTheme !== 'all') {
+            const hits = pool.filter(r => r.themeId === qTheme);
+            if (hits.length) {
+              hits.forEach(addRule);
+              qMatched = true;
+            }
+          }
+          // 2. Khớp theo khoảng tuần (w1..w2 hoặc week) nếu có
+          const qw1 = Number(q.w1 || q.week || 0);
+          const qw2 = Number(q.w2 || q.week || qw1 || 0);
+          if (!qMatched && qw1 > 0) {
+            const hits = pool.filter(r => r.w1 <= qw2 && r.w2 >= qw1);
+            if (hits.length) {
+              hits.forEach(addRule);
+              qMatched = true;
+            }
+          }
+          // 3. Khớp theo nửa học kì (half: hk1a/hk1b) trong đề thi nếu có
+          if (!qMatched && q.half) {
+            const h = String(q.half).toLowerCase();
+            let hits = [];
+            if (h === 'hk1a') hits = pool.filter(r => (r.sem === 1 || r.sem === 0) && r.w1 <= 9);
+            else if (h === 'hk1b') hits = pool.filter(r => (r.sem === 1 || r.sem === 0) && r.w2 >= 10);
+            else if (h === 'hk2a') hits = pool.filter(r => (r.sem === 2 || r.sem === 0) && r.w1 <= 26);
+            else if (h === 'hk2b') hits = pool.filter(r => (r.sem === 2 || r.sem === 0) && r.w2 >= 27);
+            if (hits.length) {
+              // Nếu là câu thi không có theme/week, ưu tiên lọc theo từ khóa trong tiêu đề quy tắc nếu khớp mạnh
+              const qText = stripTxt([q.prompt, q.explain, q.matrixSlot].filter(Boolean).join(' '));
+              const qToks = new Set(normTokens(qText));
+              const kwHits = hits.filter(r => {
+                const titleToks = normTokens(r.title).filter(t => !['tập', 'bài', 'các', 'của', 'với', 'trong', 'một', 'cho', 'phần', 'cách', 'lớp', 'học', 'ôn', 'liên', 'quan', 'đến'].includes(t));
+                const overlap = titleToks.filter(t => qToks.has(t)).length;
+                return overlap >= 2;
+              });
+              (kwHits.length ? kwHits : []).forEach(addRule);
+              if (kwHits.length) qMatched = true;
+            }
+          }
+          // 4. Với câu không có siêu dữ liệu tuần/chủ đề, chỉ khớp khi trùng >= 2 từ khóa tiêu đề quy tắc
+          if (!qMatched && opts.allowKeywordFallback !== false) {
+            const qText = stripTxt([q.prompt, q.explain, q.matrixSlot].filter(Boolean).join(' '));
+            const qToks = new Set(normTokens(qText));
+            if (qToks.size >= 2) {
+              const semLimit = opts.scope === 'hk1' ? 1 : (opts.scope === 'hk2' ? 2 : 0);
+              const scopedPool = semLimit ? pool.filter(r => r.sem === semLimit || r.sem === 0) : pool;
+              let bestRule = null;
+              let bestScore = 0;
+              for (const r of scopedPool) {
+                const titleToks = normTokens(r.title).filter(t => !['tập', 'bài', 'các', 'của', 'với', 'trong', 'một', 'cho', 'phần', 'cách', 'lớp', 'học', 'ôn', 'liên', 'quan', 'đến'].includes(t));
+                const score = titleToks.filter(t => qToks.has(t)).length;
+                if (score >= 2 && score > bestScore) {
+                  bestScore = score;
+                  bestRule = r;
+                }
+              }
+              if (bestRule) addRule(bestRule);
+            }
+          }
+        }
+        // Giữ nguyên thứ tự gốc của LESSON_RULES
+        return LESSON_RULES.filter(r => matchedMap.has(r.id));
+      }
+
+      window.__DTTT_LESSON_RULES = { LESSON_RULES, getRulesForPractice, getRulesForQuestions };
     })();
 
     // ==================== 2H. GOC GIAO LUU & DANG BAI (ANH, VIDEO, REACTION, NHAC) ====================
@@ -11854,6 +11932,7 @@
       // Active sessions
       activePractice: null,
       pendingPractice: null,
+      pendingExam: null,
       prChecked: {},
       prShowAll: false,
       prSubFilter: 'all',
@@ -14030,7 +14109,7 @@
 
     // ==================== 16B. XEM LAI QUY TAC & GHI NHO TRUOC KHI ON ====================
     function getRulesApi() {
-      return window.__DTTT_LESSON_RULES || { LESSON_RULES: [], getRulesForPractice: () => [] };
+      return window.__DTTT_LESSON_RULES || { LESSON_RULES: [], getRulesForPractice: () => [], getRulesForQuestions: () => [] };
     }
     function isRuleReviewBypass() {
       return !!state.teacher.unlocked;
@@ -14046,24 +14125,33 @@
     function getPrRequiredCards() {
       const m = state.prViewMeta;
       if (!m) return [];
-      return getRulesApi().getRulesForPractice({
+      const api = getRulesApi();
+      if (Array.isArray(m.matchedIds)) {
+        const idSet = new Set(m.matchedIds);
+        return (api.LESSON_RULES || []).filter(r => idSet.has(r.id));
+      }
+      return api.getRulesForPractice({
         subject: m.subject, scope: m.scope, week: m.week, themeId: m.themeId, showAll: false
       });
     }
-    function openPracticeReview({ pending = null, subject = 'toan', scope = 'week', week = CURRENT_WEEK, themeId = 'all', scopeTxt = '', returnView = 'practice-setup' } = {}) {
+    function openPracticeReview({ pending = null, pendingExam = null, matchedRules = null, subject = 'toan', scope = 'week', week = CURRENT_WEEK, themeId = 'all', scopeTxt = '', returnView = 'practice-setup' } = {}) {
       state.pendingPractice = pending;
+      state.pendingExam = pendingExam;
       state.prReturnView = returnView;
       state.prShowAll = false;
       state.prSubFilter = 'all';
       state.prChecked = {};
       state.prSpeakingId = null;
-      state.prViewMeta = { subject, scope, week, themeId, scopeTxt };
+      const matchedIds = Array.isArray(matchedRules) ? matchedRules.map(r => r.id) : null;
+      state.prViewMeta = { subject, scope, week, themeId, scopeTxt, matchedIds };
       const chk = document.getElementById('chkPrConfirmAll');
       if (chk) chk.checked = false;
       switchView('practice-review');
       renderPracticeReview();
-      if (pending && state.student.name && state.student.name.trim().length >= 2) {
-        speakVN(`Chào ${shortName(state.student.name)}! Trước khi bắt đầu làm bài môn ${getSubject(subject).name}, em hãy đọc và xem kĩ các quy tắc, ghi nhớ kèm công thức ở trên để áp dụng vào bài học nhé!`, { pitch: 1.08, rate: (state.settings.ttsRate || 1.0) * 0.98 });
+      const hasPending = !!(pending || pendingExam);
+      if (hasPending && state.student.name && state.student.name.trim().length >= 2) {
+        const label = pendingExam ? 'thi thử' : 'làm bài';
+        speakVN(`Chào ${shortName(state.student.name)}! Trước khi bắt đầu ${label} môn ${getSubject(subject).name}, em hãy đọc và xem kĩ các quy tắc, ghi nhớ liên quan ở trên nhé!`, { pitch: 1.08, rate: (state.settings.ttsRate || 1.0) * 0.98 });
       }
     }
     function renderPracticeReview() {
@@ -14088,10 +14176,13 @@
       }
       const hintEl = document.getElementById('prScopeHint');
       if (hintEl) {
-        if (state.pendingPractice) {
+        const hasPend = !!(state.pendingPractice || state.pendingExam);
+        if (hasPend) {
+          const qCount = state.pendingPractice ? state.pendingPractice.questions.length : (state.pendingExam ? state.pendingExam.qCount : 0);
+          const modeLabel = state.pendingExam ? 'vào làm đề thi' : `vào làm ${qCount} câu hỏi`;
           hintEl.textContent = state.prShowAll
-            ? `Đang mở rộng toàn bộ ${allForSub.length} mục cả năm. Em chỉ cần đánh dấu đủ ${required.length} mục trọng tâm của phạm vi đang ôn là có thể bắt đầu.`
-            : `Đang hiện đủ ${required.length} mục quy tắc & ghi nhớ thuộc phạm vi "${getPrScopeLabel(m)}". Đọc kĩ, đánh dấu đã đọc từng mục rồi tích xác nhận bên dưới để vào làm ${state.pendingPractice.questions.length} câu hỏi.`;
+            ? `Đang mở rộng toàn bộ ${allForSub.length} mục cả năm. Em chỉ cần đánh dấu đủ ${required.length} mục có trong bộ câu hỏi là có thể bắt đầu.`
+            : `Đang hiện ${required.length} mục quy tắc & ghi nhớ có liên quan đến "${getPrScopeLabel(m)}". Đọc kĩ, đánh dấu đã đọc từng mục rồi tích xác nhận bên dưới để ${modeLabel}.`;
         } else {
           hintEl.textContent = `Đang xem ${baseList.length} mục quy tắc & ghi nhớ môn ${subObj.name}. Bấm "Nghe đọc" nếu muốn nghe giọng đọc Tiếng Việt.`;
         }
@@ -14143,7 +14234,8 @@
             const done = !!state.prChecked[r.id];
             const weekTag = r.w1 === r.w2 ? `Tuần ${r.w1}` : `Tuần ${r.w1}–${r.w2}`;
             const semTag = r.sem === 1 ? 'HK1' : r.sem === 2 ? 'HK2' : 'Cả năm';
-            const cardBorder = isReq && done && state.pendingPractice ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-white';
+            const hasPending = !!(state.pendingPractice || state.pendingExam);
+            const cardBorder = isReq && done && hasPending ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-white';
             return `
               <article data-pr-card="${esc(r.id)}" class="rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 shadow-sm transition space-y-3">
                 <div class="flex flex-wrap items-start justify-between gap-2">
@@ -14151,7 +14243,7 @@
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="px-2 py-0.5 rounded-md ${s.bg} text-white text-[11px] font-extrabold">${esc(s.short)}</span>
                       <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${weekTag} · ${semTag}</span>
-                      ${!isReq && state.pendingPractice ? '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[11px] font-semibold">Tham khảo thêm</span>' : ''}
+                      ${!isReq && hasPending ? '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[11px] font-semibold">Tham khảo thêm</span>' : ''}
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${idx + 1}. ${esc(r.title)}</h3>
                   </div>
@@ -14174,7 +14266,7 @@
                 ${r.example ? `<div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Ví dụ:</strong> ${esc(r.example)}</div>` : ''}
                 ${r.note ? `<div class="text-[11px] font-semibold text-blue-700">${esc(r.note)}</div>` : ''}
 
-                ${state.pendingPractice && isReq ? `
+                ${hasPending && isReq ? `
                   <div class="pt-1 flex justify-end">
                     <button type="button" data-pr-check="${esc(r.id)}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition flex items-center gap-1.5 ${done ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-emerald-300 text-emerald-800 hover:bg-emerald-50'}">
                       <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
@@ -14204,7 +14296,8 @@
       const startTxt = document.getElementById('prStartBtnText');
       const chk = document.getElementById('chkPrConfirmAll');
 
-      if (!state.pendingPractice) {
+      const hasPending = !!(state.pendingPractice || state.pendingExam);
+      if (!hasPending) {
         if (prog) prog.textContent = `${total} mục trọng tâm`;
         if (fill) fill.style.width = '100%';
         if (markAllBtn) markAllBtn.classList.add('hidden');
@@ -14231,7 +14324,7 @@
       const canStart = bypass || (allDone && confirmed);
 
       if (startBtn) startBtn.disabled = !canStart;
-      if (startTxt) startTxt.textContent = `Bắt đầu làm ${state.pendingPractice.questions.length} câu ngay`;
+      if (startTxt) startTxt.textContent = state.pendingExam ? `Bắt đầu làm đề thi (${state.pendingExam.qCount} câu)` : `Bắt đầu làm ${state.pendingPractice.questions.length} câu ngay`;
       if (gateHint) {
         if (bypass) {
           gateHint.textContent = 'Chế độ xem trước / Giáo viên — có thể vào làm bài ngay.';
@@ -14249,7 +14342,7 @@
       }
     }
     function confirmAndStartPendingPractice() {
-      if (!state.pendingPractice) {
+      if (!state.pendingPractice && !state.pendingExam) {
         switchView(state.prReturnView || 'practice-setup');
         return;
       }
@@ -14267,6 +14360,12 @@
           showToast('Hãy tích vào ô xác nhận đã đọc kĩ quy tắc & ghi nhớ!', 'warn');
           return;
         }
+      }
+      if (state.pendingExam) {
+        const pe = state.pendingExam;
+        state.pendingExam = null;
+        startExam(pe.examId, null, true, Object.assign({}, pe.opts || {}, { skipRuleReview: true }));
+        return;
       }
       const launch = state.pendingPractice;
       state.pendingPractice = null;
@@ -14302,8 +14401,9 @@
         else if (sourceMode === 'weak_focus') scopeTxt += ' · Ôn điểm yếu';
         const pracCfg = { subject, scope: state.pracScope, week: state.pracWeek, count, mode, onlyConv, themeId, levelFilter, sourceMode, scopeTxt };
         const launchOpts = { grade, subject, scopeTxt, mode, questions, pracCfg };
-        if (state.teacher.requireRuleReview) {
-          openPracticeReview({ pending: launchOpts, subject, scope: state.pracScope, week: state.pracWeek, themeId, scopeTxt, returnView: 'practice-setup' });
+        const matchedRules = getRulesApi().getRulesForQuestions(questions, { subject, scope: state.pracScope, week: state.pracWeek, themeId });
+        if (state.teacher.requireRuleReview && matchedRules.length > 0) {
+          openPracticeReview({ pending: launchOpts, matchedRules, subject, scope: state.pracScope, week: state.pracWeek, themeId, scopeTxt, returnView: 'practice-setup' });
         } else {
           launchPracticeWithQuestions(launchOpts);
         }
@@ -14323,8 +14423,9 @@
         const pracCfg = { subject: 'mix', scope, week, count, mode, onlyConv: false, themeId: 'all', levelFilter, sourceMode: 'auto_mix', scopeTxt };
         const launchOpts = { grade: 5, subject: 'mix', scopeTxt, mode, questions, pracCfg };
         const backView = state.view === 'home' ? 'home' : 'practice-setup';
-        if (state.teacher.requireRuleReview) {
-          openPracticeReview({ pending: launchOpts, subject: 'mix', scope, week, themeId: 'all', scopeTxt, returnView: backView });
+        const matchedRules = getRulesApi().getRulesForQuestions(questions, { subject: 'mix', scope, week, themeId: 'all' });
+        if (state.teacher.requireRuleReview && matchedRules.length > 0) {
+          openPracticeReview({ pending: launchOpts, matchedRules, subject: 'mix', scope, week, themeId: 'all', scopeTxt, returnView: backView });
         } else {
           launchPracticeWithQuestions(launchOpts);
         }
@@ -14699,6 +14800,26 @@
             () => startExam(examId, null, true, Object.assign({}, opts, { skipRetakeCheck: true })),
             'Bắt đầu luyện lại'
           );
+          return;
+        }
+      }
+
+      if (!resumeData && !opts.isPrint && !opts.noShuffle && !opts.skipRuleReview && state.teacher.requireRuleReview && !isRuleReviewBypass()) {
+        const examQuestions = (baseEx.sections || []).flatMap(sec => (sec && Array.isArray(sec.questions)) ? sec.questions : []).map(q => Object.assign({}, q, { _subId: baseEx.subject }));
+        const matchedRules = getRulesApi().getRulesForQuestions(examQuestions, {
+          subject: baseEx.subject,
+          scope: getExamSem(baseEx) === 2 ? 'hk2' : 'hk1'
+        });
+        if (matchedRules.length > 0) {
+          openPracticeReview({
+            pending: null,
+            pendingExam: { examId: baseEx.id, qCount: examQuestions.length, opts },
+            matchedRules,
+            subject: baseEx.subject,
+            scope: getExamSem(baseEx) === 2 ? 'hk2' : 'hk1',
+            scopeTxt: baseEx.title || baseEx.code || 'Đề thi thử',
+            returnView: 'exam-hub'
+          });
           return;
         }
       }
@@ -17938,6 +18059,7 @@
       const btnPrBack = document.getElementById('btnPrBack');
       if (btnPrBack) btnPrBack.addEventListener('click', () => {
         state.pendingPractice = null;
+        state.pendingExam = null;
         switchView(state.prReturnView || 'practice-setup');
       });
       const btnPrToggleAll = document.getElementById('btnPrToggleAll');
