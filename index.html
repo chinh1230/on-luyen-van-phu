@@ -1766,9 +1766,9 @@
                   <option value="tv">Tiếng Việt 5</option>
                   <option value="kh">Khoa học 5</option>
                   <option value="lsdl">Lịch sử &amp; Địa lí 5</option>
-                  <option value="tin">Tin học 5</option>
+                  <option value="th">Tin học 5</option>
                   <option value="cn">Công nghệ 5</option>
-                  <option value="ta">Tiếng Anh 5</option>
+                  <option value="dd">Đạo đức 5</option>
                 </select>
                 <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn file / ảnh Ma trận (.xlsx / .docx / ảnh)
@@ -1831,9 +1831,9 @@
                   <option value="tv">Tiếng Việt 5</option>
                   <option value="kh">Khoa học 5</option>
                   <option value="lsdl">Lịch sử &amp; Địa lí 5</option>
-                  <option value="tin">Tin học 5</option>
+                  <option value="th">Tin học 5</option>
                   <option value="cn">Công nghệ 5</option>
-                  <option value="ta">Tiếng Anh 5</option>
+                  <option value="dd">Đạo đức 5</option>
                 </select>
                 <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
                   <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Tải bản Word bài kiểm tra (.docx / .txt)
@@ -1856,9 +1856,9 @@
                   <option value="tv">Tiếng Việt 5</option>
                   <option value="kh">Khoa học 5</option>
                   <option value="lsdl">Lịch sử &amp; Địa lí 5</option>
-                  <option value="tin">Tin học 5</option>
+                  <option value="th">Tin học 5</option>
                   <option value="cn">Công nghệ 5</option>
-                  <option value="ta">Tiếng Anh 5</option>
+                  <option value="dd">Đạo đức 5</option>
                 </select>
                 <label class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-sm">
                   <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Chọn loạt ảnh / file Word chứa ảnh (tối đa 20)
@@ -9912,6 +9912,7 @@
 
       function stripUndefined(obj) {
         if (obj === undefined) return null;
+        if (typeof obj === 'number' && !Number.isFinite(obj)) return null;
         if (obj === null || typeof obj !== 'object') return obj;
         if (Array.isArray(obj)) return obj.map(stripUndefined).filter(x => x !== null && x !== undefined);
         const out = {};
@@ -10228,7 +10229,9 @@
           wordExamsCb = snap => {
             const val = snap && snap.val ? snap.val() : null;
             if (val && typeof val === 'object' && typeof syncHooks.onWordExams === 'function') {
-              const list = (Array.isArray(val) ? val : Object.values(val)).filter(x => x && typeof x === 'object' && x.id);
+              const list = (Array.isArray(val) ? val : Object.values(val))
+                .filter(x => x && typeof x === 'object' && x.id)
+                .sort((a, b) => (Number(b.uploadedAt) || 0) - (Number(a.uploadedAt) || 0));
               syncHooks.onWordExams(list);
             }
           };
@@ -10573,8 +10576,13 @@
         async saveMatrices(matrices) {
           if (!fbDb) return false;
           try {
-            const obj = (matrices && typeof matrices === 'object' && Object.keys(matrices).length) ? matrices : { _empty: true };
-            await fbDb.ref('dttt_config/matrices').set(obj);
+            const raw = (matrices && typeof matrices === 'object') ? matrices : {};
+            const cleaned = {};
+            Object.keys(raw).forEach(k => {
+              if (k === '_empty' || !raw[k] || typeof raw[k] !== 'object') return;
+              cleaned[safeFbKey(k)] = stripUndefined(raw[k]);
+            });
+            await fbDb.ref('dttt_config/matrices').set(Object.keys(cleaned).length ? cleaned : { _empty: true });
             return true;
           } catch (e) {
             return false;
@@ -10584,7 +10592,11 @@
           if (!fbDb) return false;
           try {
             const map = {};
-            (Array.isArray(exams) ? exams : []).forEach(ex => { if (ex && ex.id) map[ex.id] = ex; });
+            (Array.isArray(exams) ? exams : []).forEach(ex => {
+              if (!ex || !ex.id) return;
+              const k = safeFbKey(ex.id);
+              map[k] = stripUndefined(Object.assign({}, ex, { id: k }));
+            });
             await fbDb.ref('dttt_config/wordExams').set(Object.keys(map).length ? map : { _empty: true });
             return true;
           } catch (e) {
@@ -10594,7 +10606,9 @@
         async saveWordExam(exam) {
           if (!fbDb || !exam || !exam.id) return false;
           try {
-            await fbDb.ref('dttt_config/wordExams/' + exam.id).set(exam);
+            const k = safeFbKey(exam.id);
+            const clean = stripUndefined(Object.assign({}, exam, { id: k }));
+            await fbDb.ref('dttt_config/wordExams/' + k).set(clean);
             try { await fbDb.ref('dttt_config/wordExams/_empty').remove(); } catch (e) {}
             return true;
           } catch (e) {
@@ -10604,7 +10618,8 @@
         async deleteWordExam(examId, remainingCount) {
           if (!fbDb || !examId) return false;
           try {
-            await fbDb.ref('dttt_config/wordExams/' + examId).remove();
+            const k = safeFbKey(examId);
+            await fbDb.ref('dttt_config/wordExams/' + k).remove();
             if (remainingCount === 0) {
               try { await fbDb.ref('dttt_config/wordExams/_empty').set(true); } catch (e) {}
             }
@@ -10648,6 +10663,8 @@
             name: String(acct.name || '').trim().slice(0, 60),
             className: /^5A[1-4]$/.test(String(acct.className || '')) ? String(acct.className) : '5A3',
             pwHash: String(acct.pwHash || ''),
+            socialPlatform: (acct.socialPlatform === 'zalo' || acct.socialPlatform === 'facebook') ? acct.socialPlatform : '',
+            socialHandle: String(acct.socialHandle || '').trim().slice(0, 100),
             stars: Math.max(0, Math.round(Number(acct.stars) || 0)),
             totalPoints: Math.max(0, Math.round(Number(acct.totalPoints) || 0)),
             completedCount: Math.max(0, Math.round(Number(acct.completedCount) || 0)),
@@ -12504,7 +12521,7 @@
       }
 
       function buildImageSheetExam(opts) {
-        const subject = (opts && opts.subject) || 'toan';
+        const subject = normalizeSubjectId(opts && opts.subject, 'toan');
         const term = (opts && opts.term) || 'Cuối Học kì I';
         const duration = Math.max(10, Math.min(120, Number(opts && opts.duration) || 40));
         const tnCount = Math.max(0, Math.min(40, Number(opts && opts.tnCount) || 0));
@@ -12592,7 +12609,7 @@
       }
 
       function buildPerImageQuestionsExam(opts) {
-        const subject = (opts && opts.subject) || 'toan';
+        const subject = normalizeSubjectId(opts && opts.subject, 'toan');
         const term = (opts && opts.term) || 'Cuối Học kì I';
         const duration = Math.max(10, Math.min(120, Number(opts && opts.duration) || 40));
         const examImages = Array.isArray(opts && opts.examImages) ? opts.examImages.filter(im => im && im.dataUrl) : [];
@@ -12667,7 +12684,7 @@
             '- Nếu là đề Tiếng Việt có bài đọc hiểu, đưa toàn bộ bài đọc vào trường passage của section tương ứng.',
             '- Đảm bảo mọi câu hỏi có num ("Câu 1", "Câu 2"...), level ("M1"|"M2"|"M3"), pts (số điểm, tổng thường bằng 10).',
             '- Schema JSON:',
-            '{"title":"...","subject":"toan|tv|kh|lsdl|tin|cn|ta","term":"Cuối Học kì I|Giữa Học kì I|Cuối Học kì II|Giữa Học kì II","duration":40,"sections":[{"title":"...","note":"...","passage":"...","questions":[{"num":"Câu 1","level":"M1","pts":1,"type":"mcq","prompt":"...","options":["...","...","...","..."],"answer":0,"sampleAnswer":"","explain":""}]}]}'
+            '{"title":"...","subject":"toan|tv|kh|lsdl|th|cn|dd","term":"Cuối Học kì I|Giữa Học kì I|Cuối Học kì II|Giữa Học kì II","duration":40,"sections":[{"title":"...","note":"...","passage":"...","questions":[{"num":"Câu 1","level":"M1","pts":1,"type":"mcq","prompt":"...","options":["...","...","...","..."],"answer":0,"sampleAnswer":"","explain":""}]}]}'
           ].join('\n')
         });
         eImgs.forEach((im, idx) => {
@@ -12702,8 +12719,7 @@
         if (!rawText) throw new Error('AI không trả về dữ liệu đề thi.');
         const cleaned = String(rawText).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
         const parsed = JSON.parse(cleaned);
-        const validSubs = ['toan', 'tv', 'kh', 'lsdl', 'tin', 'cn', 'ta'];
-        const sub = validSubs.includes(parsed.subject) ? parsed.subject : (fallbackSubject || 'toan');
+        const sub = normalizeSubjectId(parsed.subject, normalizeSubjectId(fallbackSubject, 'toan'));
         const ts = Date.now();
         return normalizeUploadedExam({
           id: `ai_${sub}_${ts}`,
@@ -12745,16 +12761,65 @@
           .replace(/đ/g, 'd');
       }
 
+      const VALID_SUBJECTS = ['toan', 'tv', 'kh', 'lsdl', 'th', 'cn', 'dd'];
+
+      function normalizeSubjectId(raw, fallback = 'toan') {
+        const s = String(raw || '').trim().toLowerCase();
+        if (s === 'tin') return 'th';
+        if (VALID_SUBJECTS.includes(s)) return s;
+        const fb = String(fallback || 'toan').trim().toLowerCase();
+        if (fb === 'tin') return 'th';
+        return VALID_SUBJECTS.includes(fb) ? fb : 'toan';
+      }
+
+      function toArrList(v) {
+        if (Array.isArray(v)) return v;
+        if (v && typeof v === 'object') {
+          return Object.keys(v)
+            .filter(k => /^\d+$/.test(k))
+            .sort((a, b) => Number(a) - Number(b))
+            .map(k => v[k]);
+        }
+        return [];
+      }
+
       function detectSubject(text, fileName, fallback) {
-        const src = normText((fileName || '') + ' ' + String(text || '').slice(0, 1200));
-        if (/(tieng viet|doc hieu|luyen tu|tap lam van|\btv\b|viet van)/.test(src)) return 'tv';
-        if (/(lich su|dia li|dia ly|\blsdl\b|\bls&dl\b)/.test(src)) return 'lsdl';
-        if (/(khoa hoc|\bkh\b|tu nhien|con nguoi va suc khoe)/.test(src)) return 'kh';
-        if (/(tin hoc|\btin\b|may tinh|scratch|lap trinh)/.test(src)) return 'tin';
-        if (/(cong nghe|\bcn\b|ky thuat|thiet ke)/.test(src)) return 'cn';
-        if (/(tieng anh|english|\bta\b|listen|reading|vocabulary)/.test(src)) return 'ta';
-        if (/(toan|so thap phan|phan so|hinh hoc|phep tinh|giai toan)/.test(src)) return 'toan';
-        return fallback || 'toan';
+        const fn = normText(fileName || '').replace(/[_./\\-]+/g, ' ');
+        const body = normText(String(text || '').slice(0, 1200)).replace(/[_-]+/g, ' ');
+        const src = fn + ' ' + body;
+        // Pass 1: tên môn đầy đủ và từ khóa đặc trưng rõ ràng
+        if (/(tieng viet|doc hieu|luyen tu|tap lam van|viet van)/.test(src)) return 'tv';
+        if (/(lich su|dia li|dia ly)/.test(src)) return 'lsdl';
+        if (/(khoa hoc|con nguoi va suc khoe)/.test(src)) return 'kh';
+        if (/(tin hoc|scratch|lap trinh)/.test(src)) return 'th';
+        if (/(cong nghe)/.test(src)) return 'cn';
+        if (/(dao duc|phong tranh xam hai)/.test(src)) return 'dd';
+        if (/(\btoan\d?\b|so thap phan|phep tinh|giai toan)/.test(src)) return 'toan';
+        // Pass 2: viết tắt (không bắt 'th' để tránh nhầm 'Trường TH Văn Phú')
+        const monBody = body.match(/mon\s*:?\s*(tieng viet|tv|lsdl|khoa hoc|kh|tin hoc|tin|cong nghe|cn|dao duc|dd|toan)\b/);
+        if (monBody) {
+          const mv = monBody[1];
+          if (mv === 'tieng viet' || mv === 'tv') return 'tv';
+          if (mv === 'lsdl') return 'lsdl';
+          if (mv === 'khoa hoc' || mv === 'kh') return 'kh';
+          if (mv === 'tin hoc' || mv === 'tin') return 'th';
+          if (mv === 'cong nghe' || mv === 'cn') return 'cn';
+          if (mv === 'dao duc' || mv === 'dd') return 'dd';
+          if (mv === 'toan') return 'toan';
+        }
+        if (/(\blsdl\b|ls\s*&\s*dl)/.test(src)) return 'lsdl';
+        if (/\btv\d?\b/.test(fn)) return 'tv';
+        if (/\bkh\d?\b/.test(fn)) return 'kh';
+        if (/\btin\d?\b/.test(fn)) return 'th';
+        if (/\bcn\d?\b/.test(fn)) return 'cn';
+        if (/\bdd\d?\b/.test(fn)) return 'dd';
+        // Pass 3: từ khóa chủ đề phụ
+        if (/(tu nhien)/.test(src)) return 'kh';
+        if (/(may tinh)/.test(src)) return 'th';
+        if (/(ky thuat|thiet ke)/.test(src)) return 'cn';
+        if (/(trung thuc|ton trong|vuot kho|tich cuc tham gia)/.test(src)) return 'dd';
+        if (/(phan so|hinh hoc)/.test(src)) return 'toan';
+        return normalizeSubjectId(fallback, 'toan');
       }
 
       function detectTerm(text, fileName) {
@@ -12774,7 +12839,8 @@
           const val = Number(m[1]);
           if (val >= 10 && val <= 120) return val;
         }
-        return (subject === 'tin' || subject === 'cn' || subject === 'ta') ? 35 : 40;
+        const sub = normalizeSubjectId(subject, 'toan');
+        return (sub === 'th' || sub === 'cn' || sub === 'dd') ? 35 : 40;
       }
 
       function parseNum(raw) {
@@ -13380,30 +13446,29 @@
       }
 
       function normalizeUploadedExam(raw) {
-        const secs = Array.isArray(raw && raw.sections) ? raw.sections : [];
-        const examImages = Array.isArray(raw && raw.examImages)
-          ? raw.examImages.filter(im => im && im.dataUrl).slice(0, 20).map((im, idx) => ({
-              name: String(im.name || `Trang ${idx + 1}.jpg`),
-              dataUrl: String(im.dataUrl)
-            }))
-          : [];
-        const answerImages = Array.isArray(raw && raw.answerImages)
-          ? raw.answerImages.filter(im => im && im.dataUrl).slice(0, 12).map((im, idx) => ({
-              name: String(im.name || `Đáp án ${idx + 1}.jpg`),
-              dataUrl: String(im.dataUrl)
-            }))
-          : [];
+        const secs = toArrList(raw && raw.sections).filter(Boolean);
+        const examImages = toArrList(raw && raw.examImages)
+          .filter(im => im && im.dataUrl).slice(0, 20).map((im, idx) => ({
+            name: String(im.name || `Trang ${idx + 1}.jpg`),
+            dataUrl: String(im.dataUrl)
+          }));
+        const answerImages = toArrList(raw && raw.answerImages)
+          .filter(im => im && im.dataUrl).slice(0, 12).map((im, idx) => ({
+            name: String(im.name || `Đáp án ${idx + 1}.jpg`),
+            dataUrl: String(im.dataUrl)
+          }));
         const isImageExam = !!(raw && (raw.isImageExam || (examImages.length > 0 && raw.code === 'Đề ảnh GV')));
         const cleanSecs = secs.map((sec, si) => ({
           title: String(sec.title || `PHẦN ${si + 1}`),
           note: String(sec.note || ''),
           passage: String(sec.passage || ''),
-          questions: (Array.isArray(sec.questions) ? sec.questions : []).map((q, qi) => {
-            const isMcq = q.type === 'mcq' && Array.isArray(q.options) && q.options.length >= 2;
-            const opts = isMcq ? q.options.slice(0, 5).map(o => String(o || '')) : [];
+          questions: toArrList(sec.questions).filter(Boolean).map((q, qi) => {
+            const rawOpts = toArrList(q.options);
+            const isMcq = q.type === 'mcq' && rawOpts.length >= 2;
+            const opts = isMcq ? rawOpts.slice(0, 5).map(o => String(o || '')) : [];
             const isCompact = isMcq && (!!q.compactBubbles || opts.every((o, i) => !o || o.trim().toUpperCase() === 'ABCDE'[i]));
             const sample = String(q.sampleAnswer || q.rubric || '');
-            return {
+            const cleanQ = {
               id: String(q.id || `wq_${si}_${qi}_${Math.random().toString(36).slice(2, 6)}`),
               num: String(q.num || `Câu ${qi + 1}`),
               level: ['M1', 'M2', 'M3'].includes(q.level) ? q.level : 'M1',
@@ -13411,7 +13476,6 @@
               type: isMcq ? 'mcq' : 'essay',
               prompt: String(q.prompt || ''),
               options: opts,
-              answer: isMcq ? Math.max(0, Math.min(opts.length - 1, Number(q.answer) || 0)) : undefined,
               noShuffle: !!(q.noShuffle || isCompact),
               compactBubbles: isCompact,
               isPlainText: true,
@@ -13420,15 +13484,19 @@
               sampleAnswer: sample,
               rubric: !isMcq ? sample : ''
             };
+            if (isMcq) cleanQ.answer = Math.max(0, Math.min(opts.length - 1, Number(q.answer) || 0));
+            return cleanQ;
           })
         })).filter(s => s.questions.length > 0 || s.passage);
 
         const totalQ = cleanSecs.reduce((sum, s) => sum + s.questions.length, 0);
         const pageNote = examImages.length ? ` · ${examImages.length} trang ảnh` : '';
+        const rawId = String((raw && raw.id) || ('word_' + Date.now()));
+        const safeId = rawId.replace(/[.#$\[\]\/\s]+/g, '_').slice(0, 64) || ('word_' + Date.now());
         return {
-          id: String((raw && raw.id) || ('word_' + Date.now())),
+          id: safeId,
           grade: 5,
-          subject: (raw && raw.subject) || 'toan',
+          subject: normalizeSubjectId(raw && raw.subject, 'toan'),
           code: isImageExam ? 'Đề ảnh GV' : 'Đề Word GV',
           term: (raw && raw.term) || 'Cuối Học kì I',
           title: String((raw && raw.title) || 'Đề kiểm tra giáo viên tải lên'),
@@ -13447,13 +13515,14 @@
 
       // ---- XAY DUNG DE THI DONG THEO MA TRAN GIAO VIEN ----
       function buildMatrixExam(subject, matrix, allExams, buildPoolFn, getSubNameFn) {
+        subject = normalizeSubjectId(subject, 'toan');
         const tnCount = Math.max(0, Number(matrix.tnCount) || 0);
         const tlCount = Math.max(0, Number(matrix.tlCount) || 0);
         const totalQ = tnCount + tlCount;
         if (totalQ === 0) return null;
 
-        const tnPtsTotal = Number(matrix.tnPts) || 5;
-        const tlPtsTotal = Number(matrix.tlPts) || 5;
+        const tnPtsTotal = (matrix.tnPts != null && matrix.tnPts !== '' && Number.isFinite(Number(matrix.tnPts))) ? Math.max(0, Number(matrix.tnPts)) : 5;
+        const tlPtsTotal = (matrix.tlPts != null && matrix.tlPts !== '' && Number.isFinite(Number(matrix.tlPts))) ? Math.max(0, Number(matrix.tlPts)) : 5;
         const tnPtsEach = tnCount > 0 ? Math.round((tnPtsTotal / tnCount) * 100) / 100 : 0;
         const tlPtsEach = tlCount > 0 ? Math.round((tlPtsTotal / tlCount) * 100) / 100 : 0;
 
@@ -13469,9 +13538,10 @@
           return a;
         };
         (allExams || []).forEach(ex => {
-          if (ex.grade !== 5 || ex.subject !== subject || ex.isDynamic) return;
+          if (ex.grade !== 5 || ex.subject !== subject || ex.isDynamic || ex.isUploaded || ex.isImageExam) return;
           (ex.sections || []).forEach(sec => {
             (sec.questions || []).forEach(q => {
+              if (ex.isVietnamese && ['mcq', 'tf_table', 'match'].includes(q.type)) return;
               const clone = JSON.parse(JSON.stringify(q));
               if (clone.type === 'mcq' || clone.type === 'match' || clone.type === 'tf_table' || clone.type === 'odd_one_out') {
                 bankTn.push(clone);
@@ -13560,6 +13630,7 @@
             questions: tlQs
           });
         }
+        if (!sections.length) return null;
         const subName = typeof getSubNameFn === 'function' ? getSubNameFn(subject) : subject.toUpperCase();
         return {
           id: `matrix_${subject}_${Date.now()}`,
@@ -13598,7 +13669,8 @@
         parseWordExamText,
         normalizeUploadedExam,
         buildMatrixExam,
-        detectSubject
+        detectSubject,
+        normalizeSubjectId
       };
     })();
 
@@ -13722,6 +13794,8 @@
         renameCount: Math.max(0, Math.round(Number(acct.renameCount) || 0)),
         postCounts: (acct.postCounts && typeof acct.postCounts === 'object') ? acct.postCounts : {},
         lastPostAt: Number(acct.lastPostAt) || 0,
+        socialPlatform: (acct.socialPlatform === 'zalo' || acct.socialPlatform === 'facebook') ? acct.socialPlatform : '',
+        socialHandle: String(acct.socialHandle || '').trim().slice(0, 100),
         syncedRemote: !!acct.syncedRemote
       };
     }
@@ -14553,7 +14627,7 @@
       return { blocked: false, locked: false, remainMin: 0, att };
     }
     function findUnattemptedExam(subject, excludeId, preferSem) {
-      const pool = ALL_EXAMS.filter(e => e.grade === 5 && e.subject === subject && !e.isDynamic && e.id !== excludeId);
+      const pool = ALL_EXAMS.filter(e => e.grade === 5 && e.subject === subject && !e.isDynamic && !isTeacherUploadedExam(e) && e.id !== excludeId);
       const isDone = e => { const a = getExamAttempt(e.id); return !!(a && a.attempts > 0); };
       return pool.find(e => !isDone(e) && getExamSem(e) === preferSem)
         || pool.find(e => !isDone(e))
@@ -14820,7 +14894,8 @@
         const qt = document.getElementById('homeUserQuota');
         if (av) av.textContent = (a.name || 'H').charAt(0).toUpperCase();
         if (nm) nm.textContent = a.name;
-        if (mt) mt.textContent = `@${a.username} · Lớp ${a.className} · ${rank ? `Hạng #${rank}` : 'Chưa có hạng'} · Tổng ${a.totalPoints}⭐`;
+        const socTxt = (a.socialHandle) ? ` · ${a.socialPlatform === 'facebook' ? 'FB' : 'Zalo'}: ${a.socialHandle}` : '';
+        if (mt) mt.textContent = `@${a.username} · Lớp ${a.className} · ${rank ? `Hạng #${rank}` : 'Chưa có hạng'} · Tổng ${a.totalPoints}⭐${socTxt}`;
         if (qt) {
           const qs = getPostQuotaStatus();
           qt.textContent = `Đăng bài: Cấp ${tier.tier} (${tier.name}) · Hôm nay ${qs.usedToday}/${tier.daily} bài · Chờ ${tier.cooldownMin}p`;
@@ -15077,7 +15152,7 @@
       if (draftRaw) {
         try {
           const dr = JSON.parse(draftRaw);
-          const ex = dr.examSnapshot || ALL_EXAMS.find(e => e.id === dr.examId);
+          const ex = (dr.examSnapshot && !dr.examSnapshot._strippedImgs) ? dr.examSnapshot : ALL_EXAMS.find(e => e.id === dr.examId);
           if (ex) {
             banner.classList.remove('hidden');
             document.getElementById('draftResumeInfo').textContent = `${ex.title} · Còn ${formatClock(dr.timeLeft)} · Lưu lúc ${dr.savedAt}`;
@@ -15651,7 +15726,9 @@
     }
 
     function getExamSem(ex) {
-      return ex && (ex.sem || (ex.term === 'Cuối năm học' ? 2 : 1));
+      if (!ex) return 1;
+      if (ex.sem === 1 || ex.sem === 2) return ex.sem;
+      return /(hk\s*(2|ii\b)|học\s*k[ìi]\s*(2|ii\b)|hoc\s*k[iy]\s*(2|ii\b)|cuối\s*năm|cuoi\s*nam)/i.test(String(ex.term || '')) ? 2 : 1;
     }
 
     function collectSubjectBank(grade, subject, scope) {
@@ -15678,7 +15755,7 @@
       });
       // 2. Câu hỏi tự động chấm được từ các đề thi cố định (trừ câu phụ thuộc bài đọc Tiếng Việt)
       ALL_EXAMS.forEach(ex => {
-        if (ex.grade !== grade || ex.subject !== subject || ex.isDynamic) return;
+        if (ex.grade !== grade || ex.subject !== subject || ex.isDynamic || isTeacherUploadedExam(ex)) return;
         const exSem = getExamSem(ex);
         if (scope === 'hk1' && exSem === 2) return;
         if (scope === 'hk2' && exSem === 1) return;
@@ -16418,9 +16495,10 @@
           bigPool.forEach(q => { const lv = (q.level === 'M2' || q.level === 'M3') ? q.level : 'M1'; byLv[lv].push(q); });
           const picked = []; const used = new Set();
           ['M1', 'M2', 'M3'].forEach(lv => {
+            let taken = 0;
             for (const q of byLv[lv]) {
-              if (picked.length >= count || byLv[lv].indexOf(q) >= want[lv]) break;
-              if (!used.has(q.sig)) { used.add(q.sig); picked.push(q); }
+              if (picked.length >= count || taken >= want[lv]) break;
+              if (!used.has(q.sig)) { used.add(q.sig); picked.push(q); taken++; }
             }
           });
           bigPool.forEach(q => { if (picked.length < count && !used.has(q.sig)) { used.add(q.sig); picked.push(q); } });
@@ -16936,7 +17014,21 @@
         showToast('Giáo viên hiện đang khóa phòng thi thử!', 'error');
         return;
       }
-      const baseEx = (resumeData && resumeData.examSnapshot) || ALL_EXAMS.find(e => e.id === examId);
+      let baseEx = (resumeData && resumeData.examSnapshot) || ALL_EXAMS.find(e => e.id === examId);
+      if (baseEx && baseEx._strippedImgs) {
+        const orig = ALL_EXAMS.find(e => e.id === examId);
+        if (!orig) return;
+        const imgById = {};
+        (orig.sections || []).forEach(sec => (sec.questions || []).forEach(q => { if (q && q.id && q.image) imgById[q.id] = q.image; }));
+        baseEx = Object.assign({}, baseEx, {
+          examImages: Array.isArray(orig.examImages) ? orig.examImages : [],
+          answerImages: Array.isArray(orig.answerImages) ? orig.answerImages : [],
+          sections: (baseEx.sections || []).map(sec => Object.assign({}, sec, {
+            questions: (sec.questions || []).map(q => (q && q.id && imgById[q.id]) ? Object.assign({}, q, { image: imgById[q.id] }) : q)
+          }))
+        });
+        delete baseEx._strippedImgs;
+      }
       if (!baseEx) return;
       if (!canActAsUser()) {
         requireStudentName(() => startExam(examId, resumeData, true, opts));
@@ -17065,7 +17157,16 @@
       if (!ae || ae.isPreview) return;
       safeSet(DRAFT_KEY, JSON.stringify({
         examId: ae.exam.id,
-        examSnapshot: (ae.exam && ae.exam.isUploaded) ? null : ae.exam,
+        examSnapshot: (ae.exam && ae.exam.isUploaded)
+          ? Object.assign({}, ae.exam, {
+              _strippedImgs: true,
+              examImages: [],
+              answerImages: [],
+              sections: (ae.exam.sections || []).map(sec => Object.assign({}, sec, {
+                questions: (sec.questions || []).map(q => q.image ? Object.assign({}, q, { image: '' }) : q)
+              }))
+            })
+          : ae.exam,
         answers: ae.answers,
         flagged: ae.flagged,
         timeLeft: ae.timeLeft,
@@ -17362,7 +17463,7 @@
       }));
       autoEarned = roundDec(autoEarned, 2);
       const totalPossible = ex.isVietnamese ? 7 : 10;
-      const score10 = roundDec((autoEarned / totalPossible) * totalPossible, 1);
+      const score10 = Math.min(totalPossible, Math.max(0, roundDec(autoEarned, 1)));
       const elapsed = Math.max(1, ex.duration * 60 - ae.timeLeft);
       const isPreview = !!ae.isPreview;
       const canSeeKey = !!state.teacher.showExamAnswers;
@@ -17423,7 +17524,7 @@
       state.lastResult = {
         mode: 'exam', isPreview, isRetake, attemptNo, officialScore, exSem: getExamSem(ex),
         subId: isPreview ? null : rec.id, examId: ex.id, title: ex.title, subject: ex.subject, grade: ex.grade,
-        isVietnamese: !!ex.isVietnamese, examImages: Array.isArray(ex.examImages) ? ex.examImages : [], answerImages: Array.isArray(ex.answerImages) ? ex.answerImages : [], writingRubric: ex.writing ? ex.writing.rubric : '',
+        isVietnamese: !!ex.isVietnamese, isUploaded: isTeacherUploadedExam(ex), examImages: Array.isArray(ex.examImages) ? ex.examImages : [], answerImages: Array.isArray(ex.answerImages) ? ex.answerImages : [], writingRubric: ex.writing ? ex.writing.rubric : '',
         writingText: ae.writingText, writingChoice: ae.writingChoice,
         score10, autoEarned, autoMax, manualEarned: 0, manualMax, readOralScore: 0, writingScore: '',
         elapsed, violations: ae.tabViolations, items, bonusStars: bonus
@@ -17483,7 +17584,7 @@
               <div>
                 <div class="flex flex-wrap items-center">
                   <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold ${r.mode === 'exam' ? 'bg-blue-100 text-blue-700' : 'bg-brand-100 text-brand-700'} mb-1">
-                    ${r.mode === 'exam' ? 'KẾT QUẢ THI THỬ MA TRẬN SỞ GD&ĐT' : 'KẾT QUẢ ÔN LUYỆN'}
+                    ${r.mode === 'exam' ? (r.isUploaded ? 'KẾT QUẢ ĐỀ GIÁO VIÊN GIAO' : 'KẾT QUẢ THI THỬ MA TRẬN SỞ GD&ĐT') : 'KẾT QUẢ ÔN LUYỆN'}
                   </span>
                   ${attemptPill}
                 </div>
@@ -18898,7 +18999,7 @@
           },
           onMatrices: mObj => {
             if (mObj && typeof mObj === 'object') {
-              state.subjectMatrices = mObj;
+              state.subjectMatrices = normalizeMatricesMap(mObj);
               try { localStorage.setItem('dttt_subject_matrices_v1', JSON.stringify(state.subjectMatrices)); } catch (e) {}
               if (state.view === 'exam-hub') renderExamHub();
               if (typeof renderMatrixWordUI === 'function') renderMatrixWordUI();
@@ -18906,10 +19007,16 @@
           },
           onWordExams: list => {
             if (Array.isArray(list)) {
+              _mwRemoteExamsLoaded = true;
               state.uploadedExams = list.map(ex => window.MatrixWordKit ? window.MatrixWordKit.normalizeUploadedExam(ex) : ex);
-              if (window.MatrixWordKit && window.MatrixWordKit.ExamLocalDB) window.MatrixWordKit.ExamLocalDB.save(state.uploadedExams);
-              try { localStorage.setItem('dttt_uploaded_exams_v1', JSON.stringify(state.uploadedExams)); } catch (e) {}
+              const _idbP = (window.MatrixWordKit && window.MatrixWordKit.ExamLocalDB)
+                ? window.MatrixWordKit.ExamLocalDB.save(state.uploadedExams)
+                : Promise.resolve(false);
+              try { localStorage.setItem('dttt_uploaded_exams_v1', JSON.stringify(state.uploadedExams)); } catch (e) {
+                _idbP.then(ok => { if (ok) { try { localStorage.removeItem('dttt_uploaded_exams_v1'); } catch (_) {} } }).catch(() => {});
+              }
               if (typeof syncUploadedExamsIntoAllExams === 'function') syncUploadedExamsIntoAllExams();
+              if (state.view === 'home') renderHome();
               if (state.view === 'exam-hub') renderExamHub();
               if (typeof renderMatrixWordUI === 'function') renderMatrixWordUI();
             }
@@ -20179,7 +20286,7 @@
           `Hệ thống đã ghi nhận ${cnt} lần rời khỏi màn hình. Em có muốn làm lại một đề xáo trộn mới hay tiếp tục bài này (số lần vi phạm sẽ được ghi trong báo cáo)?`,
           () => {
             const cur = state.activeExam.exam;
-            const others = ALL_EXAMS.filter(e => e.grade === cur.grade && e.subject === cur.subject && e.id !== cur.id);
+            const others = ALL_EXAMS.filter(e => e.grade === cur.grade && e.subject === cur.subject && !isTeacherUploadedExam(e) && e.id !== cur.id);
             const nextId = others.length ? others[randInt(0, others.length - 1)].id : cur.id;
             startExam(nextId);
           },
@@ -20253,7 +20360,8 @@
       document.getElementById('btnResumeDraft').addEventListener('click', () => {
         try {
           const dr = JSON.parse(safeGet(DRAFT_KEY));
-          if (dr && dr.examId && (dr.examSnapshot || ALL_EXAMS.some(e => e.id === dr.examId))) startExam(dr.examId, dr);
+          const canResume = dr && dr.examId && ((dr.examSnapshot && !dr.examSnapshot._strippedImgs) || ALL_EXAMS.some(e => e.id === dr.examId));
+          if (canResume) startExam(dr.examId, dr);
           else { safeRemove(DRAFT_KEY); renderHome(); showToast('Bản nháp cũ không còn khả dụng.', 'warn'); }
         } catch (e) {}
       });
@@ -22571,6 +22679,23 @@
     let _mwPendingJumpTab = '';
     let _mwSetTabFn = null;
     let _mwEventsBound = false;
+    let _mwRemoteExamsLoaded = false;
+
+    function normalizeMatricesMap(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      const valid = ['toan', 'tv', 'kh', 'lsdl', 'th', 'cn', 'dd'];
+      Object.keys(raw).forEach(k => {
+        const rawK = String(k || '').trim().toLowerCase();
+        if (rawK === '_empty' || !raw[k] || typeof raw[k] !== 'object') return;
+        const nk = rawK === 'tin' ? 'th' : rawK;
+        if (!valid.includes(nk)) return;
+        const prev = out[nk];
+        const cur = Object.assign({}, raw[k], { subject: nk });
+        if (!prev || (Number(cur.updatedAt) || 0) >= (Number(prev.updatedAt) || 0)) out[nk] = cur;
+      });
+      return out;
+    }
 
     function loadMatrixWordState() {
       try {
@@ -22578,27 +22703,32 @@
         if (mRaw) {
           const parsed = JSON.parse(mRaw);
           if (parsed && typeof parsed === 'object') {
-            delete parsed._empty;
-            state.subjectMatrices = parsed;
+            state.subjectMatrices = normalizeMatricesMap(parsed);
           }
         }
       } catch (e) {}
       try {
-        const eRaw = localStorage.getItem('dttt_uploaded_exams_v1');
-        if (eRaw) {
-          const arr = JSON.parse(eRaw) || [];
-          state.uploadedExams = Array.isArray(arr)
-            ? arr.map(x => window.MatrixWordKit ? window.MatrixWordKit.normalizeUploadedExam(x) : x)
-            : [];
+        if (!_mwRemoteExamsLoaded) {
+          const eRaw = localStorage.getItem('dttt_uploaded_exams_v1');
+          if (eRaw) {
+            const arr = JSON.parse(eRaw) || [];
+            state.uploadedExams = Array.isArray(arr)
+              ? arr.map(x => window.MatrixWordKit ? window.MatrixWordKit.normalizeUploadedExam(x) : x)
+              : [];
+          }
         }
       } catch (e) {}
       syncUploadedExamsIntoAllExams();
 
       if (window.MatrixWordKit && window.MatrixWordKit.ExamLocalDB) {
         window.MatrixWordKit.ExamLocalDB.load().then(arr => {
-          if (Array.isArray(arr) && arr.length > (state.uploadedExams || []).length) {
+          if (_mwRemoteExamsLoaded || !Array.isArray(arr)) return;
+          const cur = state.uploadedExams || [];
+          const maxTs = list => list.reduce((m, x) => Math.max(m, Number(x && x.uploadedAt) || 0), 0);
+          if (arr.length > cur.length || (arr.length > 0 && maxTs(arr) > maxTs(cur))) {
             state.uploadedExams = arr.map(x => window.MatrixWordKit.normalizeUploadedExam(x));
             syncUploadedExamsIntoAllExams();
+            if (state.view === 'home') renderHome();
             if (state.view === 'exam-hub') renderExamHub();
             renderMatrixWordUI();
           }
@@ -22625,6 +22755,7 @@
     }
 
     async function saveWordExamsState(changedExam = null, deletedId = null) {
+      _mwRemoteExamsLoaded = true;
       let idbOk = false;
       if (window.MatrixWordKit && window.MatrixWordKit.ExamLocalDB) {
         idbOk = await window.MatrixWordKit.ExamLocalDB.save(state.uploadedExams || []);
@@ -22634,9 +22765,11 @@
         localStorage.setItem('dttt_uploaded_exams_v1', JSON.stringify(state.uploadedExams || []));
       } catch (e) {
         lsOk = false;
+        if (idbOk) { try { localStorage.removeItem('dttt_uploaded_exams_v1'); } catch (_) {} }
       }
       const localOk = idbOk || lsOk;
       syncUploadedExamsIntoAllExams();
+      if (state.view === 'home') renderHome();
 
       const fbSync = (typeof getFbApi === 'function' && getFbApi().FirebaseSync) ? getFbApi().FirebaseSync : null;
       let remoteOk = null;
@@ -23216,12 +23349,17 @@
       const applyMatrix = async andOpenExam => {
         if (!_mwDraftMatrix) return;
         const subject = document.getElementById('mwMatrixSubject').value || _mwDraftMatrix.subject || 'toan';
+        const editedTerm = document.getElementById('mwEditTerm').value.trim() || 'Cuối Học kì I';
+        const tnC = Math.max(0, Number(document.getElementById('mwEditTnCount').value) || 0);
+        const tlC = Math.max(0, Number(document.getElementById('mwEditTlCount').value) || 0);
+        if (tnC + tlC <= 0) { showToast('Cần ít nhất 1 câu trắc nghiệm hoặc tự luận.', 'warn'); return; }
         const finalMx = Object.assign({}, _mwDraftMatrix, {
           subject,
-          term: document.getElementById('mwEditTerm').value.trim() || 'Cuối Học kì I',
+          term: editedTerm,
+          sem: getExamSem({ term: editedTerm }),
           duration: Math.max(10, Number(document.getElementById('mwEditDuration').value) || 40),
-          tnCount: Math.max(0, Number(document.getElementById('mwEditTnCount').value) || 0),
-          tlCount: Math.max(0, Number(document.getElementById('mwEditTlCount').value) || 0),
+          tnCount: tnC,
+          tlCount: tlC,
           tnPts: Math.max(0, Number(document.getElementById('mwEditTnPts').value) || 0),
           tlPts: Math.max(0, Number(document.getElementById('mwEditTlPts').value) || 0),
           m1: Math.max(0, Number(document.getElementById('mwEditM1').value) || 0),
@@ -23259,7 +23397,15 @@
           const ex = await window.MatrixWordKit.parseWordExamFile(file, document.getElementById('mwWordSubject').value);
           const cnt = (ex.sections || []).reduce((s, sec) => s + (sec.questions || []).length, 0);
           if (cnt === 0 && Array.isArray(ex._extractedImages) && ex._extractedImages.length) {
-            _mwPendingImages = _mwPendingImages.concat(ex._extractedImages.slice(0, Math.max(0, 20 - _mwPendingImages.length)));
+            const tagged = ex._extractedImages.slice(0, Math.max(0, 20 - _mwPendingImages.length)).map(im => {
+              const nmPlain = String(im.name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd');
+              return Object.assign({}, im, {
+                role: im.role || (/dap[\s_-]*an|huong[\s_-]*dan|bieu[\s_-]*diem/i.test(nmPlain) ? 'answer' : 'exam')
+              });
+            });
+            _mwPendingImages = _mwPendingImages.concat(tagged);
+            const imgSub = document.getElementById('mwImgSubject');
+            if (imgSub && ex.subject) imgSub.value = ex.subject;
             setTab('image');
             setMsg('mwImgStatus', `Tệp Word "${file.name}" chứa ${ex._extractedImages.length} ảnh (không có văn bản rời). Đã tự tách ảnh sang đây — bạn chọn cách tạo đề bên dưới nhé!`);
             renderPendingImageThumbs();
